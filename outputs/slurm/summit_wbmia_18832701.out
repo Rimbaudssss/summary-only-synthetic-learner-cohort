@@ -1,0 +1,45 @@
+Starting job 18832701 on gpu-12-1 on Saga at Mon Jul 6 09:16:53 CEST 2026
+
+[INFO] host=gpu-12-1
+[INFO] job_id=18832701
+[INFO] gpu=0
+[INFO] output_root=outputs/20260706_091654_strong_whitebox_mia
+[INFO] python=.venv/bin/python
+[INFO] seeds=0 1 2
+[INFO] oracle_epochs=100
+[INFO] privacy_batch_size=256
+[INFO] phase=s4_all_baselines_strong_whitebox_mia
+[INFO] no plots or paper outputs will be generated
+[INFO] sdv=1.37.3
+[INFO] torch_cuda_available=True
+[INFO] dataset=uci
+Done. Outputs written to outputs/20260706_091654_strong_whitebox_mia/uci_s4_strong_whitebox_mia
+[INFO] dataset=oulad
+Done. Outputs written to outputs/20260706_091654_strong_whitebox_mia/oulad_s4_strong_whitebox_mia
+[INFO] dataset=mooc
+Done. Outputs written to outputs/20260706_091654_strong_whitebox_mia/mooc_s4_strong_whitebox_mia
+[INFO] strong white-box MIA experiment completed
+
+Job 18832701 consumed 63.2 billing hours from project nn0000k.
+
+Submitted 2026-07-06T09:16:52; waited 1.0 seconds in the queue after becoming eligible to run.
+
+Requested wallclock time: 3.0 days
+Elapsed wallclock time:   4.0 hours
+
+Job exited normally.
+
+Task and CPU statistics:
+ID              CPUs  Tasks  CPU util                Start  Elapsed  Exit status
+18832701          16            0.0 %  2026-07-06T09:16:53    4.0 h  0
+18832701.batch    16      1     8.9 %  2026-07-06T09:16:53    4.0 h  0
+
+Used CPU time:   5.6 CPU hours
+Unused CPU time: 2.4 CPU days
+
+Memory statistics, in GiB:
+ID               Alloc   Usage
+18832701         220.0        
+18832701.batch   220.0    12.6
+
+Job 18832701 completed at Mon Jul 6 13:14:00 CEST 2026

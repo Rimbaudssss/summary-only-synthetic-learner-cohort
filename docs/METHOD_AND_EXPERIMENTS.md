@@ -107,6 +107,18 @@ Disclosure diagnostics:
 - unsupported-combination rate;
 - unique profile rate.
 
+Exact empirical privacy diagnostics:
+
+- exact synthetic-to-train row match rate;
+- train-record reproduction rate;
+- exact full categorical-profile rare and unsupported exposure;
+- exact distance to closest record (DCR) from synthetic rows to train and test rows;
+- exact nearest-neighbor distance ratio (NNDR) to train rows;
+- weak DCR-score membership inference AUC and attack advantage;
+- strong white-box membership inference AUC and attack advantage, using exact synthetic-neighbor distances, exact radius-neighborhood counts, exact match densities, and released Summary Card count signals in an oracle-calibrated attack classifier.
+
+These metrics are computed without row sampling or approximate nearest-neighbor search. The strong white-box attack is intentionally stronger than a deployment attacker: for empirical stress testing, it is calibrated with train-vs-holdout membership labels using cross-validated attack predictions. These are empirical diagnostics, not a formal differential privacy guarantee.
+
 ## Figures
 
 The plotting module creates:
@@ -120,4 +132,3 @@ The plotting module creates:
 7. high-risk group ranking fidelity;
 8. disclosure impact across summary levels;
 9. dashboard-level group risk fidelity.
-

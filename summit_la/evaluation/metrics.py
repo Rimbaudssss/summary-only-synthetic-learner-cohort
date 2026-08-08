@@ -233,7 +233,7 @@ def disclosure_metrics(
         raw_counts["is_small"] = raw_counts["count"] < min_cell
         syn_combo = count_table(syn, combo_cols)
         merged = syn_combo.merge(raw_counts[combo_cols + ["count", "is_small"]], on=combo_cols, how="left", suffixes=("_syn", "_raw"))
-        merged["is_small"] = merged["is_small"].fillna(True)
+        merged["is_small"] = merged["is_small"].where(merged["is_small"].notna(), True).astype(bool)
         merged["count_syn"] = merged["count_syn"].fillna(0)
         rare_records = merged.loc[merged["is_small"], "count_syn"].sum()
         out["rare_combination_exposure_rate"] = float(rare_records / max(len(syn), 1))

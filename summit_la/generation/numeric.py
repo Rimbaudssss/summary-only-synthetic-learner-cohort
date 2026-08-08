@@ -144,9 +144,10 @@ def _sample_values(rng: np.random.Generator, moment: Dict[str, Any], feature: st
 
 
 class ConditionalMomentSampler:
-    def __init__(self, card: SummaryCard, seed: int = 0):
+    def __init__(self, card: SummaryCard, seed: int = 0, hierarchy_mode: str = "full"):
         self.card = card
         self.rng = np.random.default_rng(seed)
+        self.hierarchy_mode = hierarchy_mode
         self.moments = pd.DataFrame(card.numeric_moments)
         self.index: Dict[Tuple[str, str, Tuple[Any, ...]], Dict[str, Any]] = {}
         if len(self.moments):
@@ -161,8 +162,21 @@ class ConditionalMomentSampler:
         self.hierarchy = self._build_hierarchy()
 
     def _build_hierarchy(self) -> List[List[str]]:
-        h: List[List[str]] = []
         target = self.card.target_col
+        if self.hierarchy_mode == "global":
+            return [[]]
+        if self.hierarchy_mode == "target":
+            return [[target], []]
+
+        h: List[List[str]] = []
+        if self.hierarchy_mode == "protected_target":
+            for col in self.card.protected_cols:
+                h.append([col, target])
+            h.append([target])
+            h.append([])
+            return h
+        if self.hierarchy_mode != "full":
+            raise ValueError("hierarchy_mode must be one of: global, target, protected_target, full")
         for a, b in self.card.intersectional_pairs:
             h.append([a, b, target])
         for col in self.card.protected_cols:

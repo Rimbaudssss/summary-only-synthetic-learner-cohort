@@ -1,0 +1,2867 @@
+{
+  "dataset_name": "mooc_harvardx_50k",
+  "level": "S3",
+  "n": 35000,
+  "target_col": "at_risk",
+  "positive_label": 1,
+  "categorical_cols": [
+    "course_id",
+    "institution",
+    "course_code",
+    "term",
+    "country_group",
+    "education_level",
+    "gender",
+    "age_band",
+    "start_month"
+  ],
+  "numeric_cols": [
+    "viewed",
+    "explored",
+    "nevents",
+    "ndays_act",
+    "nplay_video",
+    "nchapters",
+    "nforum_posts",
+    "days_active_span"
+  ],
+  "protected_cols": [
+    "gender",
+    "education_level",
+    "country_group",
+    "age_band"
+  ],
+  "intersectional_pairs": [
+    [
+      "gender",
+      "education_level"
+    ],
+    [
+      "country_group",
+      "education_level"
+    ],
+    [
+      "gender",
+      "age_band"
+    ]
+  ],
+  "policy": {
+    "min_cell": 10,
+    "suppress_small_cells": true,
+    "coarsen_low_frequency_categories": true,
+    "other_label": "__OTHER__",
+    "suppress_zero_cells": false
+  },
+  "categorical_levels": {
+    "course_id": [
+      "HarvardX/CB22x/2013_Spring",
+      "HarvardX/CS50x/2012",
+      "HarvardX/ER22x/2013_Spring",
+      "HarvardX/PH207x/2012_Fall",
+      "HarvardX/PH278x/2013_Spring"
+    ],
+    "institution": [
+      "HarvardX"
+    ],
+    "course_code": [
+      "CB22x",
+      "CS50x",
+      "ER22x",
+      "PH207x",
+      "PH278x"
+    ],
+    "term": [
+      "2012",
+      "2012_Fall",
+      "2013_Spring"
+    ],
+    "country_group": [
+      "Brazil",
+      "Canada",
+      "India",
+      "Nigeria",
+      "Other Africa",
+      "Other Europe",
+      "Other Middle East/Central Asia",
+      "Other South Asia",
+      "Spain",
+      "United Kingdom",
+      "United States",
+      "Unknown/Other",
+      "__OTHER__"
+    ],
+    "education_level": [
+      "Bachelor's",
+      "Doctorate",
+      "Less than Secondary",
+      "Master's",
+      "Secondary",
+      "missing"
+    ],
+    "gender": [
+      "__OTHER__",
+      "f",
+      "m",
+      "missing"
+    ],
+    "age_band": [
+      "18-24",
+      "25-34",
+      "35-44",
+      "45-54",
+      "55+",
+      "missing"
+    ],
+    "start_month": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  "tables": {
+    "target": {
+      "name": "target",
+      "dims": [
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "at_risk": 0,
+          "count": 666
+        },
+        {
+          "at_risk": 1,
+          "count": 34334
+        }
+      ],
+      "report": {
+        "dims": "at_risk",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 666,
+        "min_cell_released": 666,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "target"
+      }
+    },
+    "marginal::course_id": {
+      "name": "marginal::course_id",
+      "dims": [
+        "course_id"
+      ],
+      "counts": [
+        {
+          "course_id": "HarvardX/CB22x/2013_Spring",
+          "count": 3166
+        },
+        {
+          "course_id": "HarvardX/CS50x/2012",
+          "count": 17526
+        },
+        {
+          "course_id": "HarvardX/ER22x/2013_Spring",
+          "count": 5897
+        },
+        {
+          "course_id": "HarvardX/PH207x/2012_Fall",
+          "count": 4342
+        },
+        {
+          "course_id": "HarvardX/PH278x/2013_Spring",
+          "count": 4069
+        }
+      ],
+      "report": {
+        "dims": "course_id",
+        "total_cells": 5,
+        "released_cells": 5,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 3166,
+        "min_cell_released": 3166,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::course_id"
+      }
+    },
+    "marginal::institution": {
+      "name": "marginal::institution",
+      "dims": [
+        "institution"
+      ],
+      "counts": [
+        {
+          "institution": "HarvardX",
+          "count": 35000
+        }
+      ],
+      "report": {
+        "dims": "institution",
+        "total_cells": 1,
+        "released_cells": 1,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 35000,
+        "min_cell_released": 35000,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::institution"
+      }
+    },
+    "marginal::course_code": {
+      "name": "marginal::course_code",
+      "dims": [
+        "course_code"
+      ],
+      "counts": [
+        {
+          "course_code": "CB22x",
+          "count": 3166
+        },
+        {
+          "course_code": "CS50x",
+          "count": 17526
+        },
+        {
+          "course_code": "ER22x",
+          "count": 5897
+        },
+        {
+          "course_code": "PH207x",
+          "count": 4342
+        },
+        {
+          "course_code": "PH278x",
+          "count": 4069
+        }
+      ],
+      "report": {
+        "dims": "course_code",
+        "total_cells": 5,
+        "released_cells": 5,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 3166,
+        "min_cell_released": 3166,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::course_code"
+      }
+    },
+    "marginal::term": {
+      "name": "marginal::term",
+      "dims": [
+        "term"
+      ],
+      "counts": [
+        {
+          "term": "2012",
+          "count": 17526
+        },
+        {
+          "term": "2012_Fall",
+          "count": 4342
+        },
+        {
+          "term": "2013_Spring",
+          "count": 13132
+        }
+      ],
+      "report": {
+        "dims": "term",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 4342,
+        "min_cell_released": 4342,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::term"
+      }
+    },
+    "marginal::country_group": {
+      "name": "marginal::country_group",
+      "dims": [
+        "country_group"
+      ],
+      "counts": [
+        {
+          "country_group": "Brazil",
+          "count": 911
+        },
+        {
+          "country_group": "Canada",
+          "count": 808
+        },
+        {
+          "country_group": "India",
+          "count": 3184
+        },
+        {
+          "country_group": "Nigeria",
+          "count": 468
+        },
+        {
+          "country_group": "Other Africa",
+          "count": 1339
+        },
+        {
+          "country_group": "Other Europe",
+          "count": 1966
+        },
+        {
+          "country_group": "Other Middle East/Central Asia",
+          "count": 699
+        },
+        {
+          "country_group": "Other South Asia",
+          "count": 693
+        },
+        {
+          "country_group": "Spain",
+          "count": 455
+        },
+        {
+          "country_group": "United Kingdom",
+          "count": 1199
+        },
+        {
+          "country_group": "United States",
+          "count": 10438
+        },
+        {
+          "country_group": "Unknown/Other",
+          "count": 7176
+        },
+        {
+          "country_group": "__OTHER__",
+          "count": 5664
+        }
+      ],
+      "report": {
+        "dims": "country_group",
+        "total_cells": 13,
+        "released_cells": 13,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 455,
+        "min_cell_released": 455,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::country_group"
+      }
+    },
+    "marginal::education_level": {
+      "name": "marginal::education_level",
+      "dims": [
+        "education_level"
+      ],
+      "counts": [
+        {
+          "education_level": "Bachelor's",
+          "count": 12393
+        },
+        {
+          "education_level": "Doctorate",
+          "count": 963
+        },
+        {
+          "education_level": "Less than Secondary",
+          "count": 787
+        },
+        {
+          "education_level": "Master's",
+          "count": 7421
+        },
+        {
+          "education_level": "Secondary",
+          "count": 8871
+        },
+        {
+          "education_level": "missing",
+          "count": 4565
+        }
+      ],
+      "report": {
+        "dims": "education_level",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 787,
+        "min_cell_released": 787,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::education_level"
+      }
+    },
+    "marginal::gender": {
+      "name": "marginal::gender",
+      "dims": [
+        "gender"
+      ],
+      "counts": [
+        {
+          "gender": "f",
+          "count": 10125
+        },
+        {
+          "gender": "m",
+          "count": 21498
+        },
+        {
+          "gender": "missing",
+          "count": 3375
+        }
+      ],
+      "report": {
+        "dims": "gender",
+        "total_cells": 4,
+        "released_cells": 3,
+        "suppressed_cells": 1,
+        "suppression_rate": 0.25,
+        "min_cell_raw": 2,
+        "min_cell_released": 3375,
+        "small_cell_count": 1,
+        "small_cell_rate": 0.25,
+        "name": "marginal::gender"
+      }
+    },
+    "marginal::age_band": {
+      "name": "marginal::age_band",
+      "dims": [
+        "age_band"
+      ],
+      "counts": [
+        {
+          "age_band": "18-24",
+          "count": 10803
+        },
+        {
+          "age_band": "25-34",
+          "count": 12992
+        },
+        {
+          "age_band": "35-44",
+          "count": 3956
+        },
+        {
+          "age_band": "45-54",
+          "count": 1537
+        },
+        {
+          "age_band": "55+",
+          "count": 881
+        },
+        {
+          "age_band": "missing",
+          "count": 4831
+        }
+      ],
+      "report": {
+        "dims": "age_band",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 881,
+        "min_cell_released": 881,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::age_band"
+      }
+    },
+    "marginal::start_month": {
+      "name": "marginal::start_month",
+      "dims": [
+        "start_month"
+      ],
+      "counts": [
+        {
+          "start_month": "1",
+          "count": 3700
+        },
+        {
+          "start_month": "10",
+          "count": 5158
+        },
+        {
+          "start_month": "11",
+          "count": 1710
+        },
+        {
+          "start_month": "12",
+          "count": 2863
+        },
+        {
+          "start_month": "2",
+          "count": 2991
+        },
+        {
+          "start_month": "3",
+          "count": 3225
+        },
+        {
+          "start_month": "4",
+          "count": 1449
+        },
+        {
+          "start_month": "5",
+          "count": 1878
+        },
+        {
+          "start_month": "6",
+          "count": 1315
+        },
+        {
+          "start_month": "7",
+          "count": 2369
+        },
+        {
+          "start_month": "8",
+          "count": 4991
+        },
+        {
+          "start_month": "9",
+          "count": 3351
+        }
+      ],
+      "report": {
+        "dims": "start_month",
+        "total_cells": 12,
+        "released_cells": 12,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 1315,
+        "min_cell_released": 1315,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::start_month"
+      }
+    },
+    "group_outcome::course_id": {
+      "name": "group_outcome::course_id",
+      "dims": [
+        "course_id",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "course_id": "HarvardX/CB22x/2013_Spring",
+          "at_risk": 0,
+          "count": 35
+        },
+        {
+          "course_id": "HarvardX/CB22x/2013_Spring",
+          "at_risk": 1,
+          "count": 3131
+        },
+        {
+          "course_id": "HarvardX/CS50x/2012",
+          "at_risk": 0,
+          "count": 140
+        },
+        {
+          "course_id": "HarvardX/CS50x/2012",
+          "at_risk": 1,
+          "count": 17386
+        },
+        {
+          "course_id": "HarvardX/ER22x/2013_Spring",
+          "at_risk": 0,
+          "count": 239
+        },
+        {
+          "course_id": "HarvardX/ER22x/2013_Spring",
+          "at_risk": 1,
+          "count": 5658
+        },
+        {
+          "course_id": "HarvardX/PH207x/2012_Fall",
+          "at_risk": 0,
+          "count": 179
+        },
+        {
+          "course_id": "HarvardX/PH207x/2012_Fall",
+          "at_risk": 1,
+          "count": 4163
+        },
+        {
+          "course_id": "HarvardX/PH278x/2013_Spring",
+          "at_risk": 0,
+          "count": 73
+        },
+        {
+          "course_id": "HarvardX/PH278x/2013_Spring",
+          "at_risk": 1,
+          "count": 3996
+        }
+      ],
+      "report": {
+        "dims": "course_id|at_risk",
+        "total_cells": 10,
+        "released_cells": 10,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 35,
+        "min_cell_released": 35,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::course_id"
+      }
+    },
+    "group_outcome::institution": {
+      "name": "group_outcome::institution",
+      "dims": [
+        "institution",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "institution": "HarvardX",
+          "at_risk": 0,
+          "count": 666
+        },
+        {
+          "institution": "HarvardX",
+          "at_risk": 1,
+          "count": 34334
+        }
+      ],
+      "report": {
+        "dims": "institution|at_risk",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 666,
+        "min_cell_released": 666,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::institution"
+      }
+    },
+    "group_outcome::course_code": {
+      "name": "group_outcome::course_code",
+      "dims": [
+        "course_code",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "course_code": "CB22x",
+          "at_risk": 0,
+          "count": 35
+        },
+        {
+          "course_code": "CB22x",
+          "at_risk": 1,
+          "count": 3131
+        },
+        {
+          "course_code": "CS50x",
+          "at_risk": 0,
+          "count": 140
+        },
+        {
+          "course_code": "CS50x",
+          "at_risk": 1,
+          "count": 17386
+        },
+        {
+          "course_code": "ER22x",
+          "at_risk": 0,
+          "count": 239
+        },
+        {
+          "course_code": "ER22x",
+          "at_risk": 1,
+          "count": 5658
+        },
+        {
+          "course_code": "PH207x",
+          "at_risk": 0,
+          "count": 179
+        },
+        {
+          "course_code": "PH207x",
+          "at_risk": 1,
+          "count": 4163
+        },
+        {
+          "course_code": "PH278x",
+          "at_risk": 0,
+          "count": 73
+        },
+        {
+          "course_code": "PH278x",
+          "at_risk": 1,
+          "count": 3996
+        }
+      ],
+      "report": {
+        "dims": "course_code|at_risk",
+        "total_cells": 10,
+        "released_cells": 10,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 35,
+        "min_cell_released": 35,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::course_code"
+      }
+    },
+    "group_outcome::term": {
+      "name": "group_outcome::term",
+      "dims": [
+        "term",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "term": "2012",
+          "at_risk": 0,
+          "count": 140
+        },
+        {
+          "term": "2012",
+          "at_risk": 1,
+          "count": 17386
+        },
+        {
+          "term": "2012_Fall",
+          "at_risk": 0,
+          "count": 179
+        },
+        {
+          "term": "2012_Fall",
+          "at_risk": 1,
+          "count": 4163
+        },
+        {
+          "term": "2013_Spring",
+          "at_risk": 0,
+          "count": 347
+        },
+        {
+          "term": "2013_Spring",
+          "at_risk": 1,
+          "count": 12785
+        }
+      ],
+      "report": {
+        "dims": "term|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 140,
+        "min_cell_released": 140,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::term"
+      }
+    },
+    "group_outcome::country_group": {
+      "name": "group_outcome::country_group",
+      "dims": [
+        "country_group",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "country_group": "Brazil",
+          "at_risk": 0,
+          "count": 25
+        },
+        {
+          "country_group": "Brazil",
+          "at_risk": 1,
+          "count": 886
+        },
+        {
+          "country_group": "Canada",
+          "at_risk": 0,
+          "count": 16
+        },
+        {
+          "country_group": "Canada",
+          "at_risk": 1,
+          "count": 792
+        },
+        {
+          "country_group": "India",
+          "at_risk": 0,
+          "count": 116
+        },
+        {
+          "country_group": "India",
+          "at_risk": 1,
+          "count": 3068
+        },
+        {
+          "country_group": "Nigeria",
+          "at_risk": 0,
+          "count": 12
+        },
+        {
+          "country_group": "Nigeria",
+          "at_risk": 1,
+          "count": 456
+        },
+        {
+          "country_group": "Other Africa",
+          "at_risk": 0,
+          "count": 39
+        },
+        {
+          "country_group": "Other Africa",
+          "at_risk": 1,
+          "count": 1300
+        },
+        {
+          "country_group": "Other Europe",
+          "at_risk": 0,
+          "count": 85
+        },
+        {
+          "country_group": "Other Europe",
+          "at_risk": 1,
+          "count": 1881
+        },
+        {
+          "country_group": "Other Middle East/Central Asia",
+          "at_risk": 0,
+          "count": 13
+        },
+        {
+          "country_group": "Other Middle East/Central Asia",
+          "at_risk": 1,
+          "count": 686
+        },
+        {
+          "country_group": "Other South Asia",
+          "at_risk": 0,
+          "count": 17
+        },
+        {
+          "country_group": "Other South Asia",
+          "at_risk": 1,
+          "count": 676
+        },
+        {
+          "country_group": "Spain",
+          "at_risk": 0,
+          "count": 35
+        },
+        {
+          "country_group": "Spain",
+          "at_risk": 1,
+          "count": 420
+        },
+        {
+          "country_group": "United Kingdom",
+          "at_risk": 0,
+          "count": 33
+        },
+        {
+          "country_group": "United Kingdom",
+          "at_risk": 1,
+          "count": 1166
+        },
+        {
+          "country_group": "United States",
+          "at_risk": 0,
+          "count": 159
+        },
+        {
+          "country_group": "United States",
+          "at_risk": 1,
+          "count": 10279
+        },
+        {
+          "country_group": "Unknown/Other",
+          "at_risk": 1,
+          "count": 7174
+        },
+        {
+          "country_group": "__OTHER__",
+          "at_risk": 0,
+          "count": 114
+        },
+        {
+          "country_group": "__OTHER__",
+          "at_risk": 1,
+          "count": 5550
+        }
+      ],
+      "report": {
+        "dims": "country_group|at_risk",
+        "total_cells": 26,
+        "released_cells": 25,
+        "suppressed_cells": 1,
+        "suppression_rate": 0.038461538461538464,
+        "min_cell_raw": 2,
+        "min_cell_released": 12,
+        "small_cell_count": 1,
+        "small_cell_rate": 0.038461538461538464,
+        "name": "group_outcome::country_group"
+      }
+    },
+    "group_outcome::education_level": {
+      "name": "group_outcome::education_level",
+      "dims": [
+        "education_level",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 205
+        },
+        {
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 12188
+        },
+        {
+          "education_level": "Doctorate",
+          "at_risk": 0,
+          "count": 29
+        },
+        {
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 934
+        },
+        {
+          "education_level": "Less than Secondary",
+          "at_risk": 0,
+          "count": 15
+        },
+        {
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 772
+        },
+        {
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 197
+        },
+        {
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 7224
+        },
+        {
+          "education_level": "Secondary",
+          "at_risk": 0,
+          "count": 152
+        },
+        {
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 8719
+        },
+        {
+          "education_level": "missing",
+          "at_risk": 0,
+          "count": 68
+        },
+        {
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 4497
+        }
+      ],
+      "report": {
+        "dims": "education_level|at_risk",
+        "total_cells": 12,
+        "released_cells": 12,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 15,
+        "min_cell_released": 15,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::education_level"
+      }
+    },
+    "group_outcome::gender": {
+      "name": "group_outcome::gender",
+      "dims": [
+        "gender",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "gender": "f",
+          "at_risk": 0,
+          "count": 227
+        },
+        {
+          "gender": "f",
+          "at_risk": 1,
+          "count": 9898
+        },
+        {
+          "gender": "m",
+          "at_risk": 0,
+          "count": 383
+        },
+        {
+          "gender": "m",
+          "at_risk": 1,
+          "count": 21115
+        },
+        {
+          "gender": "missing",
+          "at_risk": 0,
+          "count": 56
+        },
+        {
+          "gender": "missing",
+          "at_risk": 1,
+          "count": 3319
+        }
+      ],
+      "report": {
+        "dims": "gender|at_risk",
+        "total_cells": 7,
+        "released_cells": 6,
+        "suppressed_cells": 1,
+        "suppression_rate": 0.14285714285714285,
+        "min_cell_raw": 2,
+        "min_cell_released": 56,
+        "small_cell_count": 1,
+        "small_cell_rate": 0.14285714285714285,
+        "name": "group_outcome::gender"
+      }
+    },
+    "group_outcome::age_band": {
+      "name": "group_outcome::age_band",
+      "dims": [
+        "age_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "age_band": "18-24",
+          "at_risk": 0,
+          "count": 189
+        },
+        {
+          "age_band": "18-24",
+          "at_risk": 1,
+          "count": 10614
+        },
+        {
+          "age_band": "25-34",
+          "at_risk": 0,
+          "count": 256
+        },
+        {
+          "age_band": "25-34",
+          "at_risk": 1,
+          "count": 12736
+        },
+        {
+          "age_band": "35-44",
+          "at_risk": 0,
+          "count": 95
+        },
+        {
+          "age_band": "35-44",
+          "at_risk": 1,
+          "count": 3861
+        },
+        {
+          "age_band": "45-54",
+          "at_risk": 0,
+          "count": 24
+        },
+        {
+          "age_band": "45-54",
+          "at_risk": 1,
+          "count": 1513
+        },
+        {
+          "age_band": "55+",
+          "at_risk": 0,
+          "count": 11
+        },
+        {
+          "age_band": "55+",
+          "at_risk": 1,
+          "count": 870
+        },
+        {
+          "age_band": "missing",
+          "at_risk": 0,
+          "count": 91
+        },
+        {
+          "age_band": "missing",
+          "at_risk": 1,
+          "count": 4740
+        }
+      ],
+      "report": {
+        "dims": "age_band|at_risk",
+        "total_cells": 12,
+        "released_cells": 12,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 11,
+        "min_cell_released": 11,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::age_band"
+      }
+    },
+    "group_outcome::start_month": {
+      "name": "group_outcome::start_month",
+      "dims": [
+        "start_month",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "start_month": "1",
+          "at_risk": 0,
+          "count": 67
+        },
+        {
+          "start_month": "1",
+          "at_risk": 1,
+          "count": 3633
+        },
+        {
+          "start_month": "10",
+          "at_risk": 0,
+          "count": 147
+        },
+        {
+          "start_month": "10",
+          "at_risk": 1,
+          "count": 5011
+        },
+        {
+          "start_month": "11",
+          "at_risk": 0,
+          "count": 18
+        },
+        {
+          "start_month": "11",
+          "at_risk": 1,
+          "count": 1692
+        },
+        {
+          "start_month": "12",
+          "at_risk": 0,
+          "count": 37
+        },
+        {
+          "start_month": "12",
+          "at_risk": 1,
+          "count": 2826
+        },
+        {
+          "start_month": "2",
+          "at_risk": 0,
+          "count": 53
+        },
+        {
+          "start_month": "2",
+          "at_risk": 1,
+          "count": 2938
+        },
+        {
+          "start_month": "3",
+          "at_risk": 0,
+          "count": 63
+        },
+        {
+          "start_month": "3",
+          "at_risk": 1,
+          "count": 3162
+        },
+        {
+          "start_month": "4",
+          "at_risk": 0,
+          "count": 28
+        },
+        {
+          "start_month": "4",
+          "at_risk": 1,
+          "count": 1421
+        },
+        {
+          "start_month": "5",
+          "at_risk": 0,
+          "count": 56
+        },
+        {
+          "start_month": "5",
+          "at_risk": 1,
+          "count": 1822
+        },
+        {
+          "start_month": "6",
+          "at_risk": 0,
+          "count": 40
+        },
+        {
+          "start_month": "6",
+          "at_risk": 1,
+          "count": 1275
+        },
+        {
+          "start_month": "7",
+          "at_risk": 0,
+          "count": 40
+        },
+        {
+          "start_month": "7",
+          "at_risk": 1,
+          "count": 2329
+        },
+        {
+          "start_month": "8",
+          "at_risk": 0,
+          "count": 60
+        },
+        {
+          "start_month": "8",
+          "at_risk": 1,
+          "count": 4931
+        },
+        {
+          "start_month": "9",
+          "at_risk": 0,
+          "count": 57
+        },
+        {
+          "start_month": "9",
+          "at_risk": 1,
+          "count": 3294
+        }
+      ],
+      "report": {
+        "dims": "start_month|at_risk",
+        "total_cells": 24,
+        "released_cells": 24,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 18,
+        "min_cell_released": 18,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::start_month"
+      }
+    },
+    "intersection::gender::education_level": {
+      "name": "intersection::gender::education_level",
+      "dims": [
+        "gender",
+        "education_level",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "gender": "f",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 74
+        },
+        {
+          "gender": "f",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 3973
+        },
+        {
+          "gender": "f",
+          "education_level": "Doctorate",
+          "at_risk": 0,
+          "count": 10
+        },
+        {
+          "gender": "f",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 316
+        },
+        {
+          "gender": "f",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 175
+        },
+        {
+          "gender": "f",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 84
+        },
+        {
+          "gender": "f",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 2640
+        },
+        {
+          "gender": "f",
+          "education_level": "Secondary",
+          "at_risk": 0,
+          "count": 48
+        },
+        {
+          "gender": "f",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 2447
+        },
+        {
+          "gender": "f",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 347
+        },
+        {
+          "gender": "m",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 131
+        },
+        {
+          "gender": "m",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 8186
+        },
+        {
+          "gender": "m",
+          "education_level": "Doctorate",
+          "at_risk": 0,
+          "count": 19
+        },
+        {
+          "gender": "m",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 613
+        },
+        {
+          "gender": "m",
+          "education_level": "Less than Secondary",
+          "at_risk": 0,
+          "count": 12
+        },
+        {
+          "gender": "m",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 595
+        },
+        {
+          "gender": "m",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 113
+        },
+        {
+          "gender": "m",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 4561
+        },
+        {
+          "gender": "m",
+          "education_level": "Secondary",
+          "at_risk": 0,
+          "count": 104
+        },
+        {
+          "gender": "m",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 6259
+        },
+        {
+          "gender": "m",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 901
+        },
+        {
+          "gender": "missing",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 29
+        },
+        {
+          "gender": "missing",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 23
+        },
+        {
+          "gender": "missing",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 13
+        },
+        {
+          "gender": "missing",
+          "education_level": "missing",
+          "at_risk": 0,
+          "count": 56
+        },
+        {
+          "gender": "missing",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 3247
+        }
+      ],
+      "report": {
+        "dims": "gender|education_level|at_risk",
+        "total_cells": 32,
+        "released_cells": 26,
+        "suppressed_cells": 6,
+        "suppression_rate": 0.1875,
+        "min_cell_raw": 2,
+        "min_cell_released": 10,
+        "small_cell_count": 6,
+        "small_cell_rate": 0.1875,
+        "name": "intersection::gender::education_level"
+      }
+    },
+    "intersection::country_group::education_level": {
+      "name": "intersection::country_group::education_level",
+      "dims": [
+        "country_group",
+        "education_level",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "country_group": "Brazil",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 11
+        },
+        {
+          "country_group": "Brazil",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 344
+        },
+        {
+          "country_group": "Brazil",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 12
+        },
+        {
+          "country_group": "Brazil",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 16
+        },
+        {
+          "country_group": "Brazil",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 136
+        },
+        {
+          "country_group": "Brazil",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 273
+        },
+        {
+          "country_group": "Brazil",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 105
+        },
+        {
+          "country_group": "Canada",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 287
+        },
+        {
+          "country_group": "Canada",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 34
+        },
+        {
+          "country_group": "Canada",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 128
+        },
+        {
+          "country_group": "Canada",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 236
+        },
+        {
+          "country_group": "Canada",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 105
+        },
+        {
+          "country_group": "India",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 32
+        },
+        {
+          "country_group": "India",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 987
+        },
+        {
+          "country_group": "India",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 70
+        },
+        {
+          "country_group": "India",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 38
+        },
+        {
+          "country_group": "India",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 40
+        },
+        {
+          "country_group": "India",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 723
+        },
+        {
+          "country_group": "India",
+          "education_level": "Secondary",
+          "at_risk": 0,
+          "count": 30
+        },
+        {
+          "country_group": "India",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 880
+        },
+        {
+          "country_group": "India",
+          "education_level": "missing",
+          "at_risk": 0,
+          "count": 10
+        },
+        {
+          "country_group": "India",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 370
+        },
+        {
+          "country_group": "Nigeria",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 287
+        },
+        {
+          "country_group": "Nigeria",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 77
+        },
+        {
+          "country_group": "Nigeria",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 77
+        },
+        {
+          "country_group": "Nigeria",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 15
+        },
+        {
+          "country_group": "Other Africa",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 21
+        },
+        {
+          "country_group": "Other Africa",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 625
+        },
+        {
+          "country_group": "Other Africa",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 19
+        },
+        {
+          "country_group": "Other Africa",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 10
+        },
+        {
+          "country_group": "Other Africa",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 239
+        },
+        {
+          "country_group": "Other Africa",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 294
+        },
+        {
+          "country_group": "Other Africa",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 116
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 24
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 508
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 40
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 49
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 27
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 551
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "Secondary",
+          "at_risk": 0,
+          "count": 17
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 496
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "missing",
+          "at_risk": 0,
+          "count": 12
+        },
+        {
+          "country_group": "Other Europe",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 237
+        },
+        {
+          "country_group": "Other Middle East/Central Asia",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 308
+        },
+        {
+          "country_group": "Other Middle East/Central Asia",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 107
+        },
+        {
+          "country_group": "Other Middle East/Central Asia",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 172
+        },
+        {
+          "country_group": "Other Middle East/Central Asia",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 85
+        },
+        {
+          "country_group": "Other South Asia",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 291
+        },
+        {
+          "country_group": "Other South Asia",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 112
+        },
+        {
+          "country_group": "Other South Asia",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 179
+        },
+        {
+          "country_group": "Other South Asia",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 85
+        },
+        {
+          "country_group": "Spain",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 11
+        },
+        {
+          "country_group": "Spain",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 92
+        },
+        {
+          "country_group": "Spain",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 22
+        },
+        {
+          "country_group": "Spain",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 17
+        },
+        {
+          "country_group": "Spain",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 198
+        },
+        {
+          "country_group": "Spain",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 47
+        },
+        {
+          "country_group": "Spain",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 61
+        },
+        {
+          "country_group": "United Kingdom",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 10
+        },
+        {
+          "country_group": "United Kingdom",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 374
+        },
+        {
+          "country_group": "United Kingdom",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 25
+        },
+        {
+          "country_group": "United Kingdom",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 12
+        },
+        {
+          "country_group": "United Kingdom",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 308
+        },
+        {
+          "country_group": "United Kingdom",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 255
+        },
+        {
+          "country_group": "United Kingdom",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 202
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 40
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 3415
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Doctorate",
+          "at_risk": 0,
+          "count": 20
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 589
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 352
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 42
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 2035
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Secondary",
+          "at_risk": 0,
+          "count": 29
+        },
+        {
+          "country_group": "United States",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 2585
+        },
+        {
+          "country_group": "United States",
+          "education_level": "missing",
+          "at_risk": 0,
+          "count": 19
+        },
+        {
+          "country_group": "United States",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 1303
+        },
+        {
+          "country_group": "Unknown/Other",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 2657
+        },
+        {
+          "country_group": "Unknown/Other",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 123
+        },
+        {
+          "country_group": "Unknown/Other",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 234
+        },
+        {
+          "country_group": "Unknown/Other",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 1334
+        },
+        {
+          "country_group": "Unknown/Other",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 1936
+        },
+        {
+          "country_group": "Unknown/Other",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 890
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "Bachelor's",
+          "at_risk": 0,
+          "count": 32
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "Bachelor's",
+          "at_risk": 1,
+          "count": 2013
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "Doctorate",
+          "at_risk": 1,
+          "count": 22
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "Less than Secondary",
+          "at_risk": 1,
+          "count": 27
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "Master's",
+          "at_risk": 0,
+          "count": 31
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "Master's",
+          "at_risk": 1,
+          "count": 1276
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "Secondary",
+          "at_risk": 0,
+          "count": 36
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "Secondary",
+          "at_risk": 1,
+          "count": 1289
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "missing",
+          "at_risk": 0,
+          "count": 14
+        },
+        {
+          "country_group": "__OTHER__",
+          "education_level": "missing",
+          "at_risk": 1,
+          "count": 923
+        }
+      ],
+      "report": {
+        "dims": "country_group|education_level|at_risk",
+        "total_cells": 133,
+        "released_cells": 92,
+        "suppressed_cells": 41,
+        "suppression_rate": 0.3082706766917293,
+        "min_cell_raw": 1,
+        "min_cell_released": 10,
+        "small_cell_count": 41,
+        "small_cell_rate": 0.3082706766917293,
+        "name": "intersection::country_group::education_level"
+      }
+    },
+    "intersection::gender::age_band": {
+      "name": "intersection::gender::age_band",
+      "dims": [
+        "gender",
+        "age_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "gender": "f",
+          "age_band": "18-24",
+          "at_risk": 0,
+          "count": 64
+        },
+        {
+          "gender": "f",
+          "age_band": "18-24",
+          "at_risk": 1,
+          "count": 3219
+        },
+        {
+          "gender": "f",
+          "age_band": "25-34",
+          "at_risk": 0,
+          "count": 104
+        },
+        {
+          "gender": "f",
+          "age_band": "25-34",
+          "at_risk": 1,
+          "count": 4125
+        },
+        {
+          "gender": "f",
+          "age_band": "35-44",
+          "at_risk": 0,
+          "count": 27
+        },
+        {
+          "gender": "f",
+          "age_band": "35-44",
+          "at_risk": 1,
+          "count": 1139
+        },
+        {
+          "gender": "f",
+          "age_band": "45-54",
+          "at_risk": 1,
+          "count": 594
+        },
+        {
+          "gender": "f",
+          "age_band": "55+",
+          "at_risk": 1,
+          "count": 342
+        },
+        {
+          "gender": "f",
+          "age_band": "missing",
+          "at_risk": 0,
+          "count": 18
+        },
+        {
+          "gender": "f",
+          "age_band": "missing",
+          "at_risk": 1,
+          "count": 479
+        },
+        {
+          "gender": "m",
+          "age_band": "18-24",
+          "at_risk": 0,
+          "count": 125
+        },
+        {
+          "gender": "m",
+          "age_band": "18-24",
+          "at_risk": 1,
+          "count": 7395
+        },
+        {
+          "gender": "m",
+          "age_band": "25-34",
+          "at_risk": 0,
+          "count": 152
+        },
+        {
+          "gender": "m",
+          "age_band": "25-34",
+          "at_risk": 1,
+          "count": 8611
+        },
+        {
+          "gender": "m",
+          "age_band": "35-44",
+          "at_risk": 0,
+          "count": 68
+        },
+        {
+          "gender": "m",
+          "age_band": "35-44",
+          "at_risk": 1,
+          "count": 2722
+        },
+        {
+          "gender": "m",
+          "age_band": "45-54",
+          "at_risk": 0,
+          "count": 15
+        },
+        {
+          "gender": "m",
+          "age_band": "45-54",
+          "at_risk": 1,
+          "count": 919
+        },
+        {
+          "gender": "m",
+          "age_band": "55+",
+          "at_risk": 1,
+          "count": 528
+        },
+        {
+          "gender": "m",
+          "age_band": "missing",
+          "at_risk": 0,
+          "count": 17
+        },
+        {
+          "gender": "m",
+          "age_band": "missing",
+          "at_risk": 1,
+          "count": 940
+        },
+        {
+          "gender": "missing",
+          "age_band": "missing",
+          "at_risk": 0,
+          "count": 56
+        },
+        {
+          "gender": "missing",
+          "age_band": "missing",
+          "at_risk": 1,
+          "count": 3319
+        }
+      ],
+      "report": {
+        "dims": "gender|age_band|at_risk",
+        "total_cells": 27,
+        "released_cells": 23,
+        "suppressed_cells": 4,
+        "suppression_rate": 0.14814814814814814,
+        "min_cell_raw": 2,
+        "min_cell_released": 15,
+        "small_cell_count": 4,
+        "small_cell_rate": 0.14814814814814814,
+        "name": "intersection::gender::age_band"
+      }
+    }
+  },
+  "numeric_moments": [
+    {
+      "feature": "viewed",
+      "group_dims": "",
+      "n": 35000,
+      "n_observed": 35000,
+      "missing_rate": 0.0,
+      "mean": 0.5763428571428572,
+      "std": 0.494144457318736,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "explored",
+      "group_dims": "",
+      "n": 35000,
+      "n_observed": 35000,
+      "missing_rate": 0.0,
+      "mean": 0.05962857142857143,
+      "std": 0.23680077497674834,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "nevents",
+      "group_dims": "",
+      "n": 35000,
+      "n_observed": 35000,
+      "missing_rate": 0.0,
+      "mean": 119.42454285714285,
+      "std": 711.1923473650759,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 20.0,
+      "min": 0.0,
+      "max": 43880.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "ndays_act",
+      "group_dims": "",
+      "n": 35000,
+      "n_observed": 35000,
+      "missing_rate": 0.0,
+      "mean": 2.792542857142857,
+      "std": 7.327440295739613,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 126.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "nplay_video",
+      "group_dims": "",
+      "n": 35000,
+      "n_observed": 35000,
+      "missing_rate": 0.0,
+      "mean": 14.770085714285715,
+      "std": 247.7702385547002,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 34596.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "nchapters",
+      "group_dims": "",
+      "n": 35000,
+      "n_observed": 35000,
+      "missing_rate": 0.0,
+      "mean": 1.9846,
+      "std": 3.9218875943763276,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 34.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "nforum_posts",
+      "group_dims": "",
+      "n": 35000,
+      "n_observed": 35000,
+      "missing_rate": 0.0,
+      "mean": 0.012085714285714286,
+      "std": 0.15765356210037482,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 6.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "days_active_span",
+      "group_dims": "",
+      "n": 35000,
+      "n_observed": 35000,
+      "missing_rate": 0.0,
+      "mean": 36.984742857142855,
+      "std": 75.2322494952511,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 32.0,
+      "min": 0.0,
+      "max": 404.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "viewed",
+      "group_dims": "at_risk",
+      "n": 666,
+      "n_observed": 666,
+      "missing_rate": 0.0,
+      "mean": 1.0,
+      "std": 0.0,
+      "q25": 1.0,
+      "q50": 1.0,
+      "q75": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "explored",
+      "group_dims": "at_risk",
+      "n": 666,
+      "n_observed": 666,
+      "missing_rate": 0.0,
+      "mean": 0.9009009009009009,
+      "std": 0.29901959967812874,
+      "q25": 1.0,
+      "q50": 1.0,
+      "q75": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "nevents",
+      "group_dims": "at_risk",
+      "n": 666,
+      "n_observed": 666,
+      "missing_rate": 0.0,
+      "mean": 2536.472972972973,
+      "std": 3260.840712208473,
+      "q25": 580.5,
+      "q50": 1441.0,
+      "q75": 2930.25,
+      "min": 12.0,
+      "max": 33820.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "ndays_act",
+      "group_dims": "at_risk",
+      "n": 666,
+      "n_observed": 666,
+      "missing_rate": 0.0,
+      "mean": 31.63063063063063,
+      "std": 20.76937939621602,
+      "q25": 16.0,
+      "q50": 28.0,
+      "q75": 43.0,
+      "min": 1.0,
+      "max": 126.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "nplay_video",
+      "group_dims": "at_risk",
+      "n": 666,
+      "n_observed": 666,
+      "missing_rate": 0.0,
+      "mean": 297.02702702702703,
+      "std": 846.4627127525887,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 161.0,
+      "min": 0.0,
+      "max": 12983.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "nchapters",
+      "group_dims": "at_risk",
+      "n": 666,
+      "n_observed": 666,
+      "missing_rate": 0.0,
+      "mean": 17.723723723723722,
+      "std": 9.088136956003437,
+      "q25": 12.0,
+      "q50": 14.0,
+      "q75": 27.0,
+      "min": 3.0,
+      "max": 34.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "nforum_posts",
+      "group_dims": "at_risk",
+      "n": 666,
+      "n_observed": 666,
+      "missing_rate": 0.0,
+      "mean": 0.09759759759759759,
+      "std": 0.4364176728745381,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 6.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "days_active_span",
+      "group_dims": "at_risk",
+      "n": 666,
+      "n_observed": 666,
+      "missing_rate": 0.0,
+      "mean": 156.46996996996998,
+      "std": 75.68450442212828,
+      "q25": 96.0,
+      "q50": 158.0,
+      "q75": 210.0,
+      "min": 0.0,
+      "max": 360.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "viewed",
+      "group_dims": "at_risk",
+      "n": 34334,
+      "n_observed": 34334,
+      "missing_rate": 0.0,
+      "mean": 0.5681248907788198,
+      "std": 0.49534447176119367,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "explored",
+      "group_dims": "at_risk",
+      "n": 34334,
+      "n_observed": 34334,
+      "missing_rate": 0.0,
+      "mean": 0.043309838643909825,
+      "std": 0.20355663425840578,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "nevents",
+      "group_dims": "at_risk",
+      "n": 34334,
+      "n_observed": 34334,
+      "missing_rate": 0.0,
+      "mean": 72.53940700180578,
+      "std": 440.59892491968776,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 17.0,
+      "min": 0.0,
+      "max": 43880.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "ndays_act",
+      "group_dims": "at_risk",
+      "n": 34334,
+      "n_observed": 34334,
+      "missing_rate": 0.0,
+      "mean": 2.2331508126055803,
+      "std": 5.471060506466804,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 98.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "nplay_video",
+      "group_dims": "at_risk",
+      "n": 34334,
+      "n_observed": 34334,
+      "missing_rate": 0.0,
+      "mean": 9.29495543775849,
+      "std": 217.08886935856268,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 34596.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "nchapters",
+      "group_dims": "at_risk",
+      "n": 34334,
+      "n_observed": 34334,
+      "missing_rate": 0.0,
+      "mean": 1.6792974893691384,
+      "std": 3.0300572188725345,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 34.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "nforum_posts",
+      "group_dims": "at_risk",
+      "n": 34334,
+      "n_observed": 34334,
+      "missing_rate": 0.0,
+      "mean": 0.010426982000349508,
+      "std": 0.1466394735021856,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 6.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "days_active_span",
+      "group_dims": "at_risk",
+      "n": 34334,
+      "n_observed": 34334,
+      "missing_rate": 0.0,
+      "mean": 34.66700646589386,
+      "std": 73.32406723352237,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 25.0,
+      "min": 0.0,
+      "max": 404.0,
+      "at_risk": 1.0
+    }
+  ],
+  "coarsening_report": {
+    "course_id": {
+      "n_categories_before": 5,
+      "n_rare_categories": 0,
+      "n_categories_after": 5
+    },
+    "institution": {
+      "n_categories_before": 1,
+      "n_rare_categories": 0,
+      "n_categories_after": 1
+    },
+    "course_code": {
+      "n_categories_before": 5,
+      "n_rare_categories": 0,
+      "n_categories_after": 5
+    },
+    "term": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "country_group": {
+      "n_categories_before": 13,
+      "n_rare_categories": 0,
+      "n_categories_after": 13
+    },
+    "education_level": {
+      "n_categories_before": 6,
+      "n_rare_categories": 0,
+      "n_categories_after": 6
+    },
+    "gender": {
+      "n_categories_before": 4,
+      "n_rare_categories": 1,
+      "n_categories_after": 4
+    },
+    "age_band": {
+      "n_categories_before": 6,
+      "n_rare_categories": 0,
+      "n_categories_after": 6
+    },
+    "start_month": {
+      "n_categories_before": 12,
+      "n_rare_categories": 0,
+      "n_categories_after": 12
+    }
+  },
+  "release_report": [
+    {
+      "dims": "at_risk",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 666,
+      "min_cell_released": 666,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "target"
+    },
+    {
+      "dims": "course_id",
+      "total_cells": 5,
+      "released_cells": 5,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 3166,
+      "min_cell_released": 3166,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::course_id"
+    },
+    {
+      "dims": "institution",
+      "total_cells": 1,
+      "released_cells": 1,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 35000,
+      "min_cell_released": 35000,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::institution"
+    },
+    {
+      "dims": "course_code",
+      "total_cells": 5,
+      "released_cells": 5,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 3166,
+      "min_cell_released": 3166,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::course_code"
+    },
+    {
+      "dims": "term",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 4342,
+      "min_cell_released": 4342,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::term"
+    },
+    {
+      "dims": "country_group",
+      "total_cells": 13,
+      "released_cells": 13,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 455,
+      "min_cell_released": 455,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::country_group"
+    },
+    {
+      "dims": "education_level",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 787,
+      "min_cell_released": 787,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::education_level"
+    },
+    {
+      "dims": "gender",
+      "total_cells": 4,
+      "released_cells": 3,
+      "suppressed_cells": 1,
+      "suppression_rate": 0.25,
+      "min_cell_raw": 2,
+      "min_cell_released": 3375,
+      "small_cell_count": 1,
+      "small_cell_rate": 0.25,
+      "name": "marginal::gender"
+    },
+    {
+      "dims": "age_band",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 881,
+      "min_cell_released": 881,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::age_band"
+    },
+    {
+      "dims": "start_month",
+      "total_cells": 12,
+      "released_cells": 12,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 1315,
+      "min_cell_released": 1315,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::start_month"
+    },
+    {
+      "dims": "course_id|at_risk",
+      "total_cells": 10,
+      "released_cells": 10,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 35,
+      "min_cell_released": 35,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::course_id"
+    },
+    {
+      "dims": "institution|at_risk",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 666,
+      "min_cell_released": 666,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::institution"
+    },
+    {
+      "dims": "course_code|at_risk",
+      "total_cells": 10,
+      "released_cells": 10,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 35,
+      "min_cell_released": 35,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::course_code"
+    },
+    {
+      "dims": "term|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 140,
+      "min_cell_released": 140,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::term"
+    },
+    {
+      "dims": "country_group|at_risk",
+      "total_cells": 26,
+      "released_cells": 25,
+      "suppressed_cells": 1,
+      "suppression_rate": 0.038461538461538464,
+      "min_cell_raw": 2,
+      "min_cell_released": 12,
+      "small_cell_count": 1,
+      "small_cell_rate": 0.038461538461538464,
+      "name": "group_outcome::country_group"
+    },
+    {
+      "dims": "education_level|at_risk",
+      "total_cells": 12,
+      "released_cells": 12,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 15,
+      "min_cell_released": 15,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::education_level"
+    },
+    {
+      "dims": "gender|at_risk",
+      "total_cells": 7,
+      "released_cells": 6,
+      "suppressed_cells": 1,
+      "suppression_rate": 0.14285714285714285,
+      "min_cell_raw": 2,
+      "min_cell_released": 56,
+      "small_cell_count": 1,
+      "small_cell_rate": 0.14285714285714285,
+      "name": "group_outcome::gender"
+    },
+    {
+      "dims": "age_band|at_risk",
+      "total_cells": 12,
+      "released_cells": 12,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 11,
+      "min_cell_released": 11,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::age_band"
+    },
+    {
+      "dims": "start_month|at_risk",
+      "total_cells": 24,
+      "released_cells": 24,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 18,
+      "min_cell_released": 18,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::start_month"
+    },
+    {
+      "dims": "gender|education_level|at_risk",
+      "total_cells": 32,
+      "released_cells": 26,
+      "suppressed_cells": 6,
+      "suppression_rate": 0.1875,
+      "min_cell_raw": 2,
+      "min_cell_released": 10,
+      "small_cell_count": 6,
+      "small_cell_rate": 0.1875,
+      "name": "intersection::gender::education_level"
+    },
+    {
+      "dims": "country_group|education_level|at_risk",
+      "total_cells": 133,
+      "released_cells": 92,
+      "suppressed_cells": 41,
+      "suppression_rate": 0.3082706766917293,
+      "min_cell_raw": 1,
+      "min_cell_released": 10,
+      "small_cell_count": 41,
+      "small_cell_rate": 0.3082706766917293,
+      "name": "intersection::country_group::education_level"
+    },
+    {
+      "dims": "gender|age_band|at_risk",
+      "total_cells": 27,
+      "released_cells": 23,
+      "suppressed_cells": 4,
+      "suppression_rate": 0.14814814814814814,
+      "min_cell_raw": 2,
+      "min_cell_released": 15,
+      "small_cell_count": 4,
+      "small_cell_rate": 0.14814814814814814,
+      "name": "intersection::gender::age_band"
+    }
+  ]
+}

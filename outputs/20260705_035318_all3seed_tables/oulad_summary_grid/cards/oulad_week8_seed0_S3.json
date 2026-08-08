@@ -1,0 +1,3076 @@
+{
+  "dataset_name": "oulad_week8",
+  "level": "S3",
+  "n": 22815,
+  "target_col": "at_risk",
+  "positive_label": 1,
+  "categorical_cols": [
+    "course_id",
+    "code_module",
+    "code_presentation",
+    "gender",
+    "region",
+    "highest_education3",
+    "imd_band3",
+    "age_band",
+    "prev_attempts_bin",
+    "studied_credits_bin",
+    "disability"
+  ],
+  "numeric_cols": [
+    "date_registration",
+    "clicks_week8",
+    "active_days_week8",
+    "vle_events_week8",
+    "resource_diversity_week8",
+    "submitted_count_week8",
+    "mean_score_week8",
+    "weighted_score_week8",
+    "avg_delay_week8",
+    "late_rate_week8",
+    "assessments_due_week8",
+    "missing_assessments_week8",
+    "clicks_forumng_week8",
+    "clicks_homepage_week8",
+    "clicks_oucontent_week8",
+    "clicks_resource_week8",
+    "clicks_subpage_week8",
+    "clicks_url_week8"
+  ],
+  "protected_cols": [
+    "gender",
+    "disability",
+    "highest_education3",
+    "imd_band3",
+    "age_band"
+  ],
+  "intersectional_pairs": [
+    [
+      "disability",
+      "highest_education3"
+    ],
+    [
+      "gender",
+      "age_band"
+    ],
+    [
+      "imd_band3",
+      "highest_education3"
+    ]
+  ],
+  "policy": {
+    "min_cell": 10,
+    "suppress_small_cells": true,
+    "coarsen_low_frequency_categories": true,
+    "other_label": "__OTHER__",
+    "suppress_zero_cells": false
+  },
+  "categorical_levels": {
+    "course_id": [
+      "AAA_2013J",
+      "AAA_2014J",
+      "BBB_2013B",
+      "BBB_2013J",
+      "BBB_2014B",
+      "BBB_2014J",
+      "CCC_2014B",
+      "CCC_2014J",
+      "DDD_2013B",
+      "DDD_2013J",
+      "DDD_2014B",
+      "DDD_2014J",
+      "EEE_2013J",
+      "EEE_2014B",
+      "EEE_2014J",
+      "FFF_2013B",
+      "FFF_2013J",
+      "FFF_2014B",
+      "FFF_2014J",
+      "GGG_2013J",
+      "GGG_2014B",
+      "GGG_2014J"
+    ],
+    "code_module": [
+      "AAA",
+      "BBB",
+      "CCC",
+      "DDD",
+      "EEE",
+      "FFF",
+      "GGG"
+    ],
+    "code_presentation": [
+      "2013B",
+      "2013J",
+      "2014B",
+      "2014J"
+    ],
+    "gender": [
+      "F",
+      "M"
+    ],
+    "region": [
+      "East Anglian Region",
+      "East Midlands Region",
+      "Ireland",
+      "London Region",
+      "North Region",
+      "North Western Region",
+      "Scotland",
+      "South East Region",
+      "South Region",
+      "South West Region",
+      "Wales",
+      "West Midlands Region",
+      "Yorkshire Region"
+    ],
+    "highest_education3": [
+      "high",
+      "low",
+      "medium"
+    ],
+    "imd_band3": [
+      "high",
+      "low",
+      "middle",
+      "missing"
+    ],
+    "age_band": [
+      "0-35",
+      "35-55",
+      "55<="
+    ],
+    "prev_attempts_bin": [
+      "0",
+      "1",
+      "2+"
+    ],
+    "studied_credits_bin": [
+      "high",
+      "low",
+      "normal"
+    ],
+    "disability": [
+      "N",
+      "Y"
+    ]
+  },
+  "tables": {
+    "target": {
+      "name": "target",
+      "dims": [
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "at_risk": 0,
+          "count": 10769
+        },
+        {
+          "at_risk": 1,
+          "count": 12046
+        }
+      ],
+      "report": {
+        "dims": "at_risk",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 10769,
+        "min_cell_released": 10769,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "target"
+      }
+    },
+    "marginal::course_id": {
+      "name": "marginal::course_id",
+      "dims": [
+        "course_id"
+      ],
+      "counts": [
+        {
+          "course_id": "AAA_2013J",
+          "count": 262
+        },
+        {
+          "course_id": "AAA_2014J",
+          "count": 254
+        },
+        {
+          "course_id": "BBB_2013B",
+          "count": 1241
+        },
+        {
+          "course_id": "BBB_2013J",
+          "count": 1573
+        },
+        {
+          "course_id": "BBB_2014B",
+          "count": 1103
+        },
+        {
+          "course_id": "BBB_2014J",
+          "count": 1569
+        },
+        {
+          "course_id": "CCC_2014B",
+          "count": 1357
+        },
+        {
+          "course_id": "CCC_2014J",
+          "count": 1751
+        },
+        {
+          "course_id": "DDD_2013B",
+          "count": 908
+        },
+        {
+          "course_id": "DDD_2013J",
+          "count": 1373
+        },
+        {
+          "course_id": "DDD_2014B",
+          "count": 863
+        },
+        {
+          "course_id": "DDD_2014J",
+          "count": 1290
+        },
+        {
+          "course_id": "EEE_2013J",
+          "count": 729
+        },
+        {
+          "course_id": "EEE_2014B",
+          "count": 479
+        },
+        {
+          "course_id": "EEE_2014J",
+          "count": 839
+        },
+        {
+          "course_id": "FFF_2013B",
+          "count": 1123
+        },
+        {
+          "course_id": "FFF_2013J",
+          "count": 1604
+        },
+        {
+          "course_id": "FFF_2014B",
+          "count": 1054
+        },
+        {
+          "course_id": "FFF_2014J",
+          "count": 1672
+        },
+        {
+          "course_id": "GGG_2013J",
+          "count": 674
+        },
+        {
+          "course_id": "GGG_2014B",
+          "count": 580
+        },
+        {
+          "course_id": "GGG_2014J",
+          "count": 517
+        }
+      ],
+      "report": {
+        "dims": "course_id",
+        "total_cells": 22,
+        "released_cells": 22,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 254,
+        "min_cell_released": 254,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::course_id"
+      }
+    },
+    "marginal::code_module": {
+      "name": "marginal::code_module",
+      "dims": [
+        "code_module"
+      ],
+      "counts": [
+        {
+          "code_module": "AAA",
+          "count": 516
+        },
+        {
+          "code_module": "BBB",
+          "count": 5486
+        },
+        {
+          "code_module": "CCC",
+          "count": 3108
+        },
+        {
+          "code_module": "DDD",
+          "count": 4434
+        },
+        {
+          "code_module": "EEE",
+          "count": 2047
+        },
+        {
+          "code_module": "FFF",
+          "count": 5453
+        },
+        {
+          "code_module": "GGG",
+          "count": 1771
+        }
+      ],
+      "report": {
+        "dims": "code_module",
+        "total_cells": 7,
+        "released_cells": 7,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 516,
+        "min_cell_released": 516,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::code_module"
+      }
+    },
+    "marginal::code_presentation": {
+      "name": "marginal::code_presentation",
+      "dims": [
+        "code_presentation"
+      ],
+      "counts": [
+        {
+          "code_presentation": "2013B",
+          "count": 3272
+        },
+        {
+          "code_presentation": "2013J",
+          "count": 6215
+        },
+        {
+          "code_presentation": "2014B",
+          "count": 5436
+        },
+        {
+          "code_presentation": "2014J",
+          "count": 7892
+        }
+      ],
+      "report": {
+        "dims": "code_presentation",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 3272,
+        "min_cell_released": 3272,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::code_presentation"
+      }
+    },
+    "marginal::gender": {
+      "name": "marginal::gender",
+      "dims": [
+        "gender"
+      ],
+      "counts": [
+        {
+          "gender": "F",
+          "count": 10332
+        },
+        {
+          "gender": "M",
+          "count": 12483
+        }
+      ],
+      "report": {
+        "dims": "gender",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 10332,
+        "min_cell_released": 10332,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::gender"
+      }
+    },
+    "marginal::region": {
+      "name": "marginal::region",
+      "dims": [
+        "region"
+      ],
+      "counts": [
+        {
+          "region": "East Anglian Region",
+          "count": 2356
+        },
+        {
+          "region": "East Midlands Region",
+          "count": 1629
+        },
+        {
+          "region": "Ireland",
+          "count": 812
+        },
+        {
+          "region": "London Region",
+          "count": 2283
+        },
+        {
+          "region": "North Region",
+          "count": 1295
+        },
+        {
+          "region": "North Western Region",
+          "count": 2008
+        },
+        {
+          "region": "Scotland",
+          "count": 2388
+        },
+        {
+          "region": "South East Region",
+          "count": 1497
+        },
+        {
+          "region": "South Region",
+          "count": 2157
+        },
+        {
+          "region": "South West Region",
+          "count": 1678
+        },
+        {
+          "region": "Wales",
+          "count": 1462
+        },
+        {
+          "region": "West Midlands Region",
+          "count": 1837
+        },
+        {
+          "region": "Yorkshire Region",
+          "count": 1413
+        }
+      ],
+      "report": {
+        "dims": "region",
+        "total_cells": 13,
+        "released_cells": 13,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 812,
+        "min_cell_released": 812,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::region"
+      }
+    },
+    "marginal::highest_education3": {
+      "name": "marginal::highest_education3",
+      "dims": [
+        "highest_education3"
+      ],
+      "counts": [
+        {
+          "highest_education3": "high",
+          "count": 220
+        },
+        {
+          "highest_education3": "low",
+          "count": 9424
+        },
+        {
+          "highest_education3": "medium",
+          "count": 13171
+        }
+      ],
+      "report": {
+        "dims": "highest_education3",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 220,
+        "min_cell_released": 220,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::highest_education3"
+      }
+    },
+    "marginal::imd_band3": {
+      "name": "marginal::imd_band3",
+      "dims": [
+        "imd_band3"
+      ],
+      "counts": [
+        {
+          "imd_band3": "high",
+          "count": 5697
+        },
+        {
+          "imd_band3": "low",
+          "count": 7276
+        },
+        {
+          "imd_band3": "middle",
+          "count": 9044
+        },
+        {
+          "imd_band3": "missing",
+          "count": 798
+        }
+      ],
+      "report": {
+        "dims": "imd_band3",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 798,
+        "min_cell_released": 798,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::imd_band3"
+      }
+    },
+    "marginal::age_band": {
+      "name": "marginal::age_band",
+      "dims": [
+        "age_band"
+      ],
+      "counts": [
+        {
+          "age_band": "0-35",
+          "count": 16065
+        },
+        {
+          "age_band": "35-55",
+          "count": 6600
+        },
+        {
+          "age_band": "55<=",
+          "count": 150
+        }
+      ],
+      "report": {
+        "dims": "age_band",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 150,
+        "min_cell_released": 150,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::age_band"
+      }
+    },
+    "marginal::prev_attempts_bin": {
+      "name": "marginal::prev_attempts_bin",
+      "dims": [
+        "prev_attempts_bin"
+      ],
+      "counts": [
+        {
+          "prev_attempts_bin": "0",
+          "count": 19881
+        },
+        {
+          "prev_attempts_bin": "1",
+          "count": 2318
+        },
+        {
+          "prev_attempts_bin": "2+",
+          "count": 616
+        }
+      ],
+      "report": {
+        "dims": "prev_attempts_bin",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 616,
+        "min_cell_released": 616,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::prev_attempts_bin"
+      }
+    },
+    "marginal::studied_credits_bin": {
+      "name": "marginal::studied_credits_bin",
+      "dims": [
+        "studied_credits_bin"
+      ],
+      "counts": [
+        {
+          "studied_credits_bin": "high",
+          "count": 1586
+        },
+        {
+          "studied_credits_bin": "low",
+          "count": 14403
+        },
+        {
+          "studied_credits_bin": "normal",
+          "count": 6826
+        }
+      ],
+      "report": {
+        "dims": "studied_credits_bin",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 1586,
+        "min_cell_released": 1586,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::studied_credits_bin"
+      }
+    },
+    "marginal::disability": {
+      "name": "marginal::disability",
+      "dims": [
+        "disability"
+      ],
+      "counts": [
+        {
+          "disability": "N",
+          "count": 20591
+        },
+        {
+          "disability": "Y",
+          "count": 2224
+        }
+      ],
+      "report": {
+        "dims": "disability",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 2224,
+        "min_cell_released": 2224,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::disability"
+      }
+    },
+    "group_outcome::course_id": {
+      "name": "group_outcome::course_id",
+      "dims": [
+        "course_id",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "course_id": "AAA_2013J",
+          "at_risk": 0,
+          "count": 191
+        },
+        {
+          "course_id": "AAA_2013J",
+          "at_risk": 1,
+          "count": 71
+        },
+        {
+          "course_id": "AAA_2014J",
+          "at_risk": 0,
+          "count": 171
+        },
+        {
+          "course_id": "AAA_2014J",
+          "at_risk": 1,
+          "count": 83
+        },
+        {
+          "course_id": "BBB_2013B",
+          "at_risk": 0,
+          "count": 557
+        },
+        {
+          "course_id": "BBB_2013B",
+          "at_risk": 1,
+          "count": 684
+        },
+        {
+          "course_id": "BBB_2013J",
+          "at_risk": 0,
+          "count": 762
+        },
+        {
+          "course_id": "BBB_2013J",
+          "at_risk": 1,
+          "count": 811
+        },
+        {
+          "course_id": "BBB_2014B",
+          "at_risk": 0,
+          "count": 497
+        },
+        {
+          "course_id": "BBB_2014B",
+          "at_risk": 1,
+          "count": 606
+        },
+        {
+          "course_id": "BBB_2014J",
+          "at_risk": 0,
+          "count": 790
+        },
+        {
+          "course_id": "BBB_2014J",
+          "at_risk": 1,
+          "count": 779
+        },
+        {
+          "course_id": "CCC_2014B",
+          "at_risk": 0,
+          "count": 454
+        },
+        {
+          "course_id": "CCC_2014B",
+          "at_risk": 1,
+          "count": 903
+        },
+        {
+          "course_id": "CCC_2014J",
+          "at_risk": 0,
+          "count": 707
+        },
+        {
+          "course_id": "CCC_2014J",
+          "at_risk": 1,
+          "count": 1044
+        },
+        {
+          "course_id": "DDD_2013B",
+          "at_risk": 0,
+          "count": 354
+        },
+        {
+          "course_id": "DDD_2013B",
+          "at_risk": 1,
+          "count": 554
+        },
+        {
+          "course_id": "DDD_2013J",
+          "at_risk": 0,
+          "count": 585
+        },
+        {
+          "course_id": "DDD_2013J",
+          "at_risk": 1,
+          "count": 788
+        },
+        {
+          "course_id": "DDD_2014B",
+          "at_risk": 0,
+          "count": 328
+        },
+        {
+          "course_id": "DDD_2014B",
+          "at_risk": 1,
+          "count": 535
+        },
+        {
+          "course_id": "DDD_2014J",
+          "at_risk": 0,
+          "count": 564
+        },
+        {
+          "course_id": "DDD_2014J",
+          "at_risk": 1,
+          "count": 726
+        },
+        {
+          "course_id": "EEE_2013J",
+          "at_risk": 0,
+          "count": 422
+        },
+        {
+          "course_id": "EEE_2013J",
+          "at_risk": 1,
+          "count": 307
+        },
+        {
+          "course_id": "EEE_2014B",
+          "at_risk": 0,
+          "count": 252
+        },
+        {
+          "course_id": "EEE_2014B",
+          "at_risk": 1,
+          "count": 227
+        },
+        {
+          "course_id": "EEE_2014J",
+          "at_risk": 0,
+          "count": 484
+        },
+        {
+          "course_id": "EEE_2014J",
+          "at_risk": 1,
+          "count": 355
+        },
+        {
+          "course_id": "FFF_2013B",
+          "at_risk": 0,
+          "count": 549
+        },
+        {
+          "course_id": "FFF_2013B",
+          "at_risk": 1,
+          "count": 574
+        },
+        {
+          "course_id": "FFF_2013J",
+          "at_risk": 0,
+          "count": 775
+        },
+        {
+          "course_id": "FFF_2013J",
+          "at_risk": 1,
+          "count": 829
+        },
+        {
+          "course_id": "FFF_2014B",
+          "at_risk": 0,
+          "count": 469
+        },
+        {
+          "course_id": "FFF_2014B",
+          "at_risk": 1,
+          "count": 585
+        },
+        {
+          "course_id": "FFF_2014J",
+          "at_risk": 0,
+          "count": 798
+        },
+        {
+          "course_id": "FFF_2014J",
+          "at_risk": 1,
+          "count": 874
+        },
+        {
+          "course_id": "GGG_2013J",
+          "at_risk": 0,
+          "count": 425
+        },
+        {
+          "course_id": "GGG_2013J",
+          "at_risk": 1,
+          "count": 249
+        },
+        {
+          "course_id": "GGG_2014B",
+          "at_risk": 0,
+          "count": 340
+        },
+        {
+          "course_id": "GGG_2014B",
+          "at_risk": 1,
+          "count": 240
+        },
+        {
+          "course_id": "GGG_2014J",
+          "at_risk": 0,
+          "count": 295
+        },
+        {
+          "course_id": "GGG_2014J",
+          "at_risk": 1,
+          "count": 222
+        }
+      ],
+      "report": {
+        "dims": "course_id|at_risk",
+        "total_cells": 44,
+        "released_cells": 44,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 71,
+        "min_cell_released": 71,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::course_id"
+      }
+    },
+    "group_outcome::code_module": {
+      "name": "group_outcome::code_module",
+      "dims": [
+        "code_module",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "code_module": "AAA",
+          "at_risk": 0,
+          "count": 362
+        },
+        {
+          "code_module": "AAA",
+          "at_risk": 1,
+          "count": 154
+        },
+        {
+          "code_module": "BBB",
+          "at_risk": 0,
+          "count": 2606
+        },
+        {
+          "code_module": "BBB",
+          "at_risk": 1,
+          "count": 2880
+        },
+        {
+          "code_module": "CCC",
+          "at_risk": 0,
+          "count": 1161
+        },
+        {
+          "code_module": "CCC",
+          "at_risk": 1,
+          "count": 1947
+        },
+        {
+          "code_module": "DDD",
+          "at_risk": 0,
+          "count": 1831
+        },
+        {
+          "code_module": "DDD",
+          "at_risk": 1,
+          "count": 2603
+        },
+        {
+          "code_module": "EEE",
+          "at_risk": 0,
+          "count": 1158
+        },
+        {
+          "code_module": "EEE",
+          "at_risk": 1,
+          "count": 889
+        },
+        {
+          "code_module": "FFF",
+          "at_risk": 0,
+          "count": 2591
+        },
+        {
+          "code_module": "FFF",
+          "at_risk": 1,
+          "count": 2862
+        },
+        {
+          "code_module": "GGG",
+          "at_risk": 0,
+          "count": 1060
+        },
+        {
+          "code_module": "GGG",
+          "at_risk": 1,
+          "count": 711
+        }
+      ],
+      "report": {
+        "dims": "code_module|at_risk",
+        "total_cells": 14,
+        "released_cells": 14,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 154,
+        "min_cell_released": 154,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::code_module"
+      }
+    },
+    "group_outcome::code_presentation": {
+      "name": "group_outcome::code_presentation",
+      "dims": [
+        "code_presentation",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "code_presentation": "2013B",
+          "at_risk": 0,
+          "count": 1460
+        },
+        {
+          "code_presentation": "2013B",
+          "at_risk": 1,
+          "count": 1812
+        },
+        {
+          "code_presentation": "2013J",
+          "at_risk": 0,
+          "count": 3160
+        },
+        {
+          "code_presentation": "2013J",
+          "at_risk": 1,
+          "count": 3055
+        },
+        {
+          "code_presentation": "2014B",
+          "at_risk": 0,
+          "count": 2340
+        },
+        {
+          "code_presentation": "2014B",
+          "at_risk": 1,
+          "count": 3096
+        },
+        {
+          "code_presentation": "2014J",
+          "at_risk": 0,
+          "count": 3809
+        },
+        {
+          "code_presentation": "2014J",
+          "at_risk": 1,
+          "count": 4083
+        }
+      ],
+      "report": {
+        "dims": "code_presentation|at_risk",
+        "total_cells": 8,
+        "released_cells": 8,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 1460,
+        "min_cell_released": 1460,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::code_presentation"
+      }
+    },
+    "group_outcome::gender": {
+      "name": "group_outcome::gender",
+      "dims": [
+        "gender",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "gender": "F",
+          "at_risk": 0,
+          "count": 5004
+        },
+        {
+          "gender": "F",
+          "at_risk": 1,
+          "count": 5328
+        },
+        {
+          "gender": "M",
+          "at_risk": 0,
+          "count": 5765
+        },
+        {
+          "gender": "M",
+          "at_risk": 1,
+          "count": 6718
+        }
+      ],
+      "report": {
+        "dims": "gender|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 5004,
+        "min_cell_released": 5004,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::gender"
+      }
+    },
+    "group_outcome::region": {
+      "name": "group_outcome::region",
+      "dims": [
+        "region",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "region": "East Anglian Region",
+          "at_risk": 0,
+          "count": 1161
+        },
+        {
+          "region": "East Anglian Region",
+          "at_risk": 1,
+          "count": 1195
+        },
+        {
+          "region": "East Midlands Region",
+          "at_risk": 0,
+          "count": 753
+        },
+        {
+          "region": "East Midlands Region",
+          "at_risk": 1,
+          "count": 876
+        },
+        {
+          "region": "Ireland",
+          "at_risk": 0,
+          "count": 444
+        },
+        {
+          "region": "Ireland",
+          "at_risk": 1,
+          "count": 368
+        },
+        {
+          "region": "London Region",
+          "at_risk": 0,
+          "count": 969
+        },
+        {
+          "region": "London Region",
+          "at_risk": 1,
+          "count": 1314
+        },
+        {
+          "region": "North Region",
+          "at_risk": 0,
+          "count": 658
+        },
+        {
+          "region": "North Region",
+          "at_risk": 1,
+          "count": 637
+        },
+        {
+          "region": "North Western Region",
+          "at_risk": 0,
+          "count": 827
+        },
+        {
+          "region": "North Western Region",
+          "at_risk": 1,
+          "count": 1181
+        },
+        {
+          "region": "Scotland",
+          "at_risk": 0,
+          "count": 1144
+        },
+        {
+          "region": "Scotland",
+          "at_risk": 1,
+          "count": 1244
+        },
+        {
+          "region": "South East Region",
+          "at_risk": 0,
+          "count": 779
+        },
+        {
+          "region": "South East Region",
+          "at_risk": 1,
+          "count": 718
+        },
+        {
+          "region": "South Region",
+          "at_risk": 0,
+          "count": 1101
+        },
+        {
+          "region": "South Region",
+          "at_risk": 1,
+          "count": 1056
+        },
+        {
+          "region": "South West Region",
+          "at_risk": 0,
+          "count": 869
+        },
+        {
+          "region": "South West Region",
+          "at_risk": 1,
+          "count": 809
+        },
+        {
+          "region": "Wales",
+          "at_risk": 0,
+          "count": 667
+        },
+        {
+          "region": "Wales",
+          "at_risk": 1,
+          "count": 795
+        },
+        {
+          "region": "West Midlands Region",
+          "at_risk": 0,
+          "count": 779
+        },
+        {
+          "region": "West Midlands Region",
+          "at_risk": 1,
+          "count": 1058
+        },
+        {
+          "region": "Yorkshire Region",
+          "at_risk": 0,
+          "count": 618
+        },
+        {
+          "region": "Yorkshire Region",
+          "at_risk": 1,
+          "count": 795
+        }
+      ],
+      "report": {
+        "dims": "region|at_risk",
+        "total_cells": 26,
+        "released_cells": 26,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 368,
+        "min_cell_released": 368,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::region"
+      }
+    },
+    "group_outcome::highest_education3": {
+      "name": "group_outcome::highest_education3",
+      "dims": [
+        "highest_education3",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "highest_education3": "high",
+          "at_risk": 0,
+          "count": 137
+        },
+        {
+          "highest_education3": "high",
+          "at_risk": 1,
+          "count": 83
+        },
+        {
+          "highest_education3": "low",
+          "at_risk": 0,
+          "count": 3660
+        },
+        {
+          "highest_education3": "low",
+          "at_risk": 1,
+          "count": 5764
+        },
+        {
+          "highest_education3": "medium",
+          "at_risk": 0,
+          "count": 6972
+        },
+        {
+          "highest_education3": "medium",
+          "at_risk": 1,
+          "count": 6199
+        }
+      ],
+      "report": {
+        "dims": "highest_education3|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 83,
+        "min_cell_released": 83,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::highest_education3"
+      }
+    },
+    "group_outcome::imd_band3": {
+      "name": "group_outcome::imd_band3",
+      "dims": [
+        "imd_band3",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "imd_band3": "high",
+          "at_risk": 0,
+          "count": 3084
+        },
+        {
+          "imd_band3": "high",
+          "at_risk": 1,
+          "count": 2613
+        },
+        {
+          "imd_band3": "low",
+          "at_risk": 0,
+          "count": 2791
+        },
+        {
+          "imd_band3": "low",
+          "at_risk": 1,
+          "count": 4485
+        },
+        {
+          "imd_band3": "middle",
+          "at_risk": 0,
+          "count": 4382
+        },
+        {
+          "imd_band3": "middle",
+          "at_risk": 1,
+          "count": 4662
+        },
+        {
+          "imd_band3": "missing",
+          "at_risk": 0,
+          "count": 512
+        },
+        {
+          "imd_band3": "missing",
+          "at_risk": 1,
+          "count": 286
+        }
+      ],
+      "report": {
+        "dims": "imd_band3|at_risk",
+        "total_cells": 8,
+        "released_cells": 8,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 286,
+        "min_cell_released": 286,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::imd_band3"
+      }
+    },
+    "group_outcome::age_band": {
+      "name": "group_outcome::age_band",
+      "dims": [
+        "age_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "age_band": "0-35",
+          "at_risk": 0,
+          "count": 7236
+        },
+        {
+          "age_band": "0-35",
+          "at_risk": 1,
+          "count": 8829
+        },
+        {
+          "age_band": "35-55",
+          "at_risk": 0,
+          "count": 3446
+        },
+        {
+          "age_band": "35-55",
+          "at_risk": 1,
+          "count": 3154
+        },
+        {
+          "age_band": "55<=",
+          "at_risk": 0,
+          "count": 87
+        },
+        {
+          "age_band": "55<=",
+          "at_risk": 1,
+          "count": 63
+        }
+      ],
+      "report": {
+        "dims": "age_band|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 63,
+        "min_cell_released": 63,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::age_band"
+      }
+    },
+    "group_outcome::prev_attempts_bin": {
+      "name": "group_outcome::prev_attempts_bin",
+      "dims": [
+        "prev_attempts_bin",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "prev_attempts_bin": "0",
+          "at_risk": 0,
+          "count": 9797
+        },
+        {
+          "prev_attempts_bin": "0",
+          "at_risk": 1,
+          "count": 10084
+        },
+        {
+          "prev_attempts_bin": "1",
+          "at_risk": 0,
+          "count": 800
+        },
+        {
+          "prev_attempts_bin": "1",
+          "at_risk": 1,
+          "count": 1518
+        },
+        {
+          "prev_attempts_bin": "2+",
+          "at_risk": 0,
+          "count": 172
+        },
+        {
+          "prev_attempts_bin": "2+",
+          "at_risk": 1,
+          "count": 444
+        }
+      ],
+      "report": {
+        "dims": "prev_attempts_bin|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 172,
+        "min_cell_released": 172,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::prev_attempts_bin"
+      }
+    },
+    "group_outcome::studied_credits_bin": {
+      "name": "group_outcome::studied_credits_bin",
+      "dims": [
+        "studied_credits_bin",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "studied_credits_bin": "high",
+          "at_risk": 0,
+          "count": 503
+        },
+        {
+          "studied_credits_bin": "high",
+          "at_risk": 1,
+          "count": 1083
+        },
+        {
+          "studied_credits_bin": "low",
+          "at_risk": 0,
+          "count": 7473
+        },
+        {
+          "studied_credits_bin": "low",
+          "at_risk": 1,
+          "count": 6930
+        },
+        {
+          "studied_credits_bin": "normal",
+          "at_risk": 0,
+          "count": 2793
+        },
+        {
+          "studied_credits_bin": "normal",
+          "at_risk": 1,
+          "count": 4033
+        }
+      ],
+      "report": {
+        "dims": "studied_credits_bin|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 503,
+        "min_cell_released": 503,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::studied_credits_bin"
+      }
+    },
+    "group_outcome::disability": {
+      "name": "group_outcome::disability",
+      "dims": [
+        "disability",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "disability": "N",
+          "at_risk": 0,
+          "count": 9906
+        },
+        {
+          "disability": "N",
+          "at_risk": 1,
+          "count": 10685
+        },
+        {
+          "disability": "Y",
+          "at_risk": 0,
+          "count": 863
+        },
+        {
+          "disability": "Y",
+          "at_risk": 1,
+          "count": 1361
+        }
+      ],
+      "report": {
+        "dims": "disability|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 863,
+        "min_cell_released": 863,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::disability"
+      }
+    },
+    "intersection::disability::highest_education3": {
+      "name": "intersection::disability::highest_education3",
+      "dims": [
+        "disability",
+        "highest_education3",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "disability": "N",
+          "highest_education3": "high",
+          "at_risk": 0,
+          "count": 137
+        },
+        {
+          "disability": "N",
+          "highest_education3": "high",
+          "at_risk": 1,
+          "count": 83
+        },
+        {
+          "disability": "N",
+          "highest_education3": "low",
+          "at_risk": 0,
+          "count": 3296
+        },
+        {
+          "disability": "N",
+          "highest_education3": "low",
+          "at_risk": 1,
+          "count": 5017
+        },
+        {
+          "disability": "N",
+          "highest_education3": "medium",
+          "at_risk": 0,
+          "count": 6473
+        },
+        {
+          "disability": "N",
+          "highest_education3": "medium",
+          "at_risk": 1,
+          "count": 5585
+        },
+        {
+          "disability": "Y",
+          "highest_education3": "low",
+          "at_risk": 0,
+          "count": 364
+        },
+        {
+          "disability": "Y",
+          "highest_education3": "low",
+          "at_risk": 1,
+          "count": 747
+        },
+        {
+          "disability": "Y",
+          "highest_education3": "medium",
+          "at_risk": 0,
+          "count": 499
+        },
+        {
+          "disability": "Y",
+          "highest_education3": "medium",
+          "at_risk": 1,
+          "count": 614
+        }
+      ],
+      "report": {
+        "dims": "disability|highest_education3|at_risk",
+        "total_cells": 10,
+        "released_cells": 10,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 83,
+        "min_cell_released": 83,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "intersection::disability::highest_education3"
+      }
+    },
+    "intersection::gender::age_band": {
+      "name": "intersection::gender::age_band",
+      "dims": [
+        "gender",
+        "age_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "gender": "F",
+          "age_band": "0-35",
+          "at_risk": 0,
+          "count": 3265
+        },
+        {
+          "gender": "F",
+          "age_band": "0-35",
+          "at_risk": 1,
+          "count": 3855
+        },
+        {
+          "gender": "F",
+          "age_band": "35-55",
+          "at_risk": 0,
+          "count": 1729
+        },
+        {
+          "gender": "F",
+          "age_band": "35-55",
+          "at_risk": 1,
+          "count": 1461
+        },
+        {
+          "gender": "F",
+          "age_band": "55<=",
+          "at_risk": 0,
+          "count": 10
+        },
+        {
+          "gender": "F",
+          "age_band": "55<=",
+          "at_risk": 1,
+          "count": 12
+        },
+        {
+          "gender": "M",
+          "age_band": "0-35",
+          "at_risk": 0,
+          "count": 3971
+        },
+        {
+          "gender": "M",
+          "age_band": "0-35",
+          "at_risk": 1,
+          "count": 4974
+        },
+        {
+          "gender": "M",
+          "age_band": "35-55",
+          "at_risk": 0,
+          "count": 1717
+        },
+        {
+          "gender": "M",
+          "age_band": "35-55",
+          "at_risk": 1,
+          "count": 1693
+        },
+        {
+          "gender": "M",
+          "age_band": "55<=",
+          "at_risk": 0,
+          "count": 77
+        },
+        {
+          "gender": "M",
+          "age_band": "55<=",
+          "at_risk": 1,
+          "count": 51
+        }
+      ],
+      "report": {
+        "dims": "gender|age_band|at_risk",
+        "total_cells": 12,
+        "released_cells": 12,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 10,
+        "min_cell_released": 10,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "intersection::gender::age_band"
+      }
+    },
+    "intersection::imd_band3::highest_education3": {
+      "name": "intersection::imd_band3::highest_education3",
+      "dims": [
+        "imd_band3",
+        "highest_education3",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "imd_band3": "high",
+          "highest_education3": "high",
+          "at_risk": 0,
+          "count": 46
+        },
+        {
+          "imd_band3": "high",
+          "highest_education3": "high",
+          "at_risk": 1,
+          "count": 27
+        },
+        {
+          "imd_band3": "high",
+          "highest_education3": "low",
+          "at_risk": 0,
+          "count": 886
+        },
+        {
+          "imd_band3": "high",
+          "highest_education3": "low",
+          "at_risk": 1,
+          "count": 1113
+        },
+        {
+          "imd_band3": "high",
+          "highest_education3": "medium",
+          "at_risk": 0,
+          "count": 2152
+        },
+        {
+          "imd_band3": "high",
+          "highest_education3": "medium",
+          "at_risk": 1,
+          "count": 1473
+        },
+        {
+          "imd_band3": "low",
+          "highest_education3": "low",
+          "at_risk": 0,
+          "count": 1117
+        },
+        {
+          "imd_band3": "low",
+          "highest_education3": "low",
+          "at_risk": 1,
+          "count": 2339
+        },
+        {
+          "imd_band3": "low",
+          "highest_education3": "medium",
+          "at_risk": 0,
+          "count": 1666
+        },
+        {
+          "imd_band3": "low",
+          "highest_education3": "medium",
+          "at_risk": 1,
+          "count": 2137
+        },
+        {
+          "imd_band3": "middle",
+          "highest_education3": "high",
+          "at_risk": 0,
+          "count": 20
+        },
+        {
+          "imd_band3": "middle",
+          "highest_education3": "high",
+          "at_risk": 1,
+          "count": 15
+        },
+        {
+          "imd_band3": "middle",
+          "highest_education3": "low",
+          "at_risk": 0,
+          "count": 1490
+        },
+        {
+          "imd_band3": "middle",
+          "highest_education3": "low",
+          "at_risk": 1,
+          "count": 2179
+        },
+        {
+          "imd_band3": "middle",
+          "highest_education3": "medium",
+          "at_risk": 0,
+          "count": 2872
+        },
+        {
+          "imd_band3": "middle",
+          "highest_education3": "medium",
+          "at_risk": 1,
+          "count": 2468
+        },
+        {
+          "imd_band3": "missing",
+          "highest_education3": "high",
+          "at_risk": 0,
+          "count": 63
+        },
+        {
+          "imd_band3": "missing",
+          "highest_education3": "high",
+          "at_risk": 1,
+          "count": 32
+        },
+        {
+          "imd_band3": "missing",
+          "highest_education3": "low",
+          "at_risk": 0,
+          "count": 167
+        },
+        {
+          "imd_band3": "missing",
+          "highest_education3": "low",
+          "at_risk": 1,
+          "count": 133
+        },
+        {
+          "imd_band3": "missing",
+          "highest_education3": "medium",
+          "at_risk": 0,
+          "count": 282
+        },
+        {
+          "imd_band3": "missing",
+          "highest_education3": "medium",
+          "at_risk": 1,
+          "count": 121
+        }
+      ],
+      "report": {
+        "dims": "imd_band3|highest_education3|at_risk",
+        "total_cells": 24,
+        "released_cells": 22,
+        "suppressed_cells": 2,
+        "suppression_rate": 0.08333333333333333,
+        "min_cell_raw": 8,
+        "min_cell_released": 15,
+        "small_cell_count": 2,
+        "small_cell_rate": 0.08333333333333333,
+        "name": "intersection::imd_band3::highest_education3"
+      }
+    }
+  },
+  "numeric_moments": [
+    {
+      "feature": "date_registration",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22779,
+      "missing_rate": 0.0015779092702169625,
+      "mean": -69.4944027393652,
+      "std": 49.372292174253715,
+      "q25": -100.0,
+      "q50": -57.0,
+      "q75": -29.0,
+      "min": -322.0,
+      "max": 167.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 403.8481262327416,
+      "std": 540.1161965496748,
+      "q25": 55.0,
+      "q50": 231.0,
+      "q75": 538.0,
+      "min": 0.0,
+      "max": 9396.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "active_days_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 17.364760026298487,
+      "std": 14.543180426469846,
+      "q25": 5.0,
+      "q50": 15.0,
+      "q75": 27.0,
+      "min": 0.0,
+      "max": 57.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "vle_events_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 111.20574183651107,
+      "std": 115.07930080676805,
+      "q25": 23.0,
+      "q50": 79.0,
+      "q75": 162.0,
+      "min": 0.0,
+      "max": 1021.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "resource_diversity_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 27.72132369055446,
+      "std": 23.766772603143163,
+      "q25": 10.0,
+      "q50": 23.0,
+      "q75": 40.0,
+      "min": 0.0,
+      "max": 267.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "submitted_count_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 1.3744028051720358,
+      "std": 1.039625433215139,
+      "q25": 0.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "mean_score_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 16436,
+      "missing_rate": 0.27959675651983346,
+      "mean": 74.32803500446174,
+      "std": 18.05054011691113,
+      "q25": 66.5,
+      "q50": 78.0,
+      "q75": 87.0,
+      "min": 0.0,
+      "max": 100.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "weighted_score_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 9.583358097742714,
+      "std": 8.012145917932147,
+      "q25": 0.0,
+      "q50": 9.66,
+      "q75": 17.0,
+      "min": 0.0,
+      "max": 26.9,
+      "at_risk": NaN
+    },
+    {
+      "feature": "avg_delay_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 16452,
+      "missing_rate": 0.27889546351084815,
+      "mean": -1.3308614960693734,
+      "std": 6.120992383873933,
+      "q25": -2.0,
+      "q50": -0.5,
+      "q75": 0.5,
+      "min": -55.0,
+      "max": 35.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "late_rate_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 0.17401563298999193,
+      "std": 0.3111727958196165,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.3333333333333333,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "assessments_due_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 2.006311637080868,
+      "std": 0.8550381098998437,
+      "q25": 2.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "missing_assessments_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 0.631908831908832,
+      "std": 0.9425686319561457,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 1.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_forumng_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 105.52193732193732,
+      "std": 224.37973716253083,
+      "q25": 0.0,
+      "q50": 33.0,
+      "q75": 122.0,
+      "min": 0.0,
+      "max": 4792.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_homepage_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 76.11878150339689,
+      "std": 113.61550567098556,
+      "q25": 13.0,
+      "q50": 48.0,
+      "q75": 101.0,
+      "min": 0.0,
+      "max": 7032.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_oucontent_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 95.7962305500767,
+      "std": 169.51390283383628,
+      "q25": 0.0,
+      "q50": 25.0,
+      "q75": 111.0,
+      "min": 0.0,
+      "max": 4139.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_resource_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 11.752575060267368,
+      "std": 32.3796206000228,
+      "q25": 1.0,
+      "q50": 7.0,
+      "q75": 15.0,
+      "min": 0.0,
+      "max": 4216.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_subpage_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 37.62283585360508,
+      "std": 52.87281993817113,
+      "q25": 3.0,
+      "q50": 17.0,
+      "q75": 51.0,
+      "min": 0.0,
+      "max": 725.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_url_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 6.767784352399737,
+      "std": 14.37516237496809,
+      "q25": 0.0,
+      "q50": 2.0,
+      "q75": 8.0,
+      "min": 0.0,
+      "max": 1134.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "date_registration",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": -66.3995728479896,
+      "std": 47.25972273335794,
+      "q25": -95.0,
+      "q50": -53.0,
+      "q75": -29.0,
+      "min": -310.0,
+      "max": 101.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 598.1976970935092,
+      "std": 631.2411110479213,
+      "q25": 194.0,
+      "q50": 408.0,
+      "q75": 790.0,
+      "min": 0.0,
+      "max": 9396.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "active_days_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 24.59782709629492,
+      "std": 13.916619102866791,
+      "q25": 13.0,
+      "q50": 23.0,
+      "q75": 35.0,
+      "min": 0.0,
+      "max": 57.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "vle_events_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 160.54981892469124,
+      "std": 123.4598353162127,
+      "q25": 69.0,
+      "q50": 130.0,
+      "q75": 222.0,
+      "min": 0.0,
+      "max": 1021.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "resource_diversity_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 36.883461788466896,
+      "std": 23.585103923740927,
+      "q25": 19.0,
+      "q50": 31.0,
+      "q75": 51.0,
+      "min": 0.0,
+      "max": 161.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "submitted_count_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 1.8093602005757266,
+      "std": 0.8716698724985588,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "mean_score_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 9681,
+      "missing_rate": 0.10103073637292227,
+      "mean": 79.86451984987777,
+      "std": 13.884969127246077,
+      "q25": 74.0,
+      "q50": 82.5,
+      "q75": 89.0,
+      "min": 0.0,
+      "max": 100.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "weighted_score_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 13.747001578605257,
+      "std": 6.989324268258946,
+      "q25": 9.095,
+      "q50": 15.36,
+      "q75": 19.355,
+      "min": 0.0,
+      "max": 26.9,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "avg_delay_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 9681,
+      "missing_rate": 0.10103073637292227,
+      "mean": -1.653711737768137,
+      "std": 4.889764278994673,
+      "q25": -2.25,
+      "q50": -1.0,
+      "q75": 0.0,
+      "min": -41.0,
+      "max": 30.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "late_rate_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 0.1680208623518123,
+      "std": 0.2814103589001979,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.3333333333333333,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "assessments_due_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 1.9299842139474417,
+      "std": 0.8924942977098987,
+      "q25": 2.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "missing_assessments_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 0.1206240133717151,
+      "std": 0.34750081598327215,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 3.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_forumng_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 163.3321571176525,
+      "std": 282.8994005762398,
+      "q25": 21.0,
+      "q50": 81.0,
+      "q75": 196.0,
+      "min": 0.0,
+      "max": 4792.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_homepage_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 112.41062308478038,
+      "std": 139.7730277196824,
+      "q25": 42.0,
+      "q50": 80.0,
+      "q75": 141.0,
+      "min": 0.0,
+      "max": 7032.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_oucontent_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 143.3284427523447,
+      "std": 203.76316430229602,
+      "q25": 11.0,
+      "q50": 58.0,
+      "q75": 209.0,
+      "min": 0.0,
+      "max": 4139.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_resource_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 15.642213761723465,
+      "std": 44.33827530375514,
+      "q25": 4.0,
+      "q50": 10.0,
+      "q75": 20.0,
+      "min": 0.0,
+      "max": 4216.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_subpage_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 52.0754944748816,
+      "std": 59.961169969129664,
+      "q25": 11.0,
+      "q50": 31.0,
+      "q75": 74.0,
+      "min": 0.0,
+      "max": 649.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_url_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 9.710650942520196,
+      "std": 14.755801955124786,
+      "q25": 1.0,
+      "q50": 5.0,
+      "q75": 13.0,
+      "min": 0.0,
+      "max": 309.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "date_registration",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12010,
+      "missing_rate": 0.0029885439149925285,
+      "mean": -72.26944213155704,
+      "std": 51.03510299263396,
+      "q25": -106.0,
+      "q50": -59.0,
+      "q75": -29.0,
+      "min": -322.0,
+      "max": 167.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 230.10161049310975,
+      "std": 363.8208753754613,
+      "q25": 1.0,
+      "q50": 101.0,
+      "q75": 300.0,
+      "min": 0.0,
+      "max": 5039.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "active_days_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 10.898472521999004,
+      "std": 11.784380935384497,
+      "q25": 1.0,
+      "q50": 7.0,
+      "q75": 17.0,
+      "min": 0.0,
+      "max": 57.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "vle_events_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 67.09264486136478,
+      "std": 85.63978671362334,
+      "q25": 1.0,
+      "q50": 38.0,
+      "q75": 98.0,
+      "min": 0.0,
+      "max": 992.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "resource_diversity_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 19.530466544911175,
+      "std": 20.747265107625118,
+      "q25": 1.0,
+      "q50": 14.0,
+      "q75": 30.0,
+      "min": 0.0,
+      "max": 267.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "submitted_count_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 0.9855553710775361,
+      "std": 1.0234886349395151,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "mean_score_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 6755,
+      "missing_rate": 0.4392329403951519,
+      "mean": 66.39336294103134,
+      "std": 20.239233225984677,
+      "q25": 56.0,
+      "q50": 70.0,
+      "q75": 80.5,
+      "min": 0.0,
+      "max": 100.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "weighted_score_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 5.861103685870829,
+      "std": 6.968582800209716,
+      "q25": 0.0,
+      "q50": 1.78,
+      "q75": 11.0,
+      "min": 0.0,
+      "max": 24.9,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "avg_delay_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 6771,
+      "missing_rate": 0.43790469865515524,
+      "mean": -0.8692586028651602,
+      "std": 7.516240868595337,
+      "q25": -1.0,
+      "q50": 0.0,
+      "q75": 1.5,
+      "min": -55.0,
+      "max": 35.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "late_rate_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 0.17937489623111405,
+      "std": 0.33547366997336764,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.3333333333333333,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "assessments_due_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 2.0745475676573135,
+      "std": 0.8141064460242139,
+      "q25": 2.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "missing_assessments_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 1.0889921965797775,
+      "std": 1.0640196646897708,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_forumng_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 53.84019591565665,
+      "std": 134.73195238522936,
+      "q25": 0.0,
+      "q50": 7.0,
+      "q75": 56.0,
+      "min": 0.0,
+      "max": 4219.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_homepage_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 43.67424871326581,
+      "std": 68.94875082933531,
+      "q25": 0.0,
+      "q50": 22.0,
+      "q75": 59.0,
+      "min": 0.0,
+      "max": 2402.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_oucontent_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 53.30292213182799,
+      "std": 116.11409257167513,
+      "q25": 0.0,
+      "q50": 7.0,
+      "q75": 52.0,
+      "min": 0.0,
+      "max": 2616.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_resource_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 8.275278100614312,
+      "std": 14.23837615629499,
+      "q25": 0.0,
+      "q50": 3.0,
+      "q75": 11.0,
+      "min": 0.0,
+      "max": 258.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_subpage_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 24.702307820023243,
+      "std": 41.55778831559618,
+      "q25": 0.0,
+      "q50": 8.0,
+      "q75": 31.0,
+      "min": 0.0,
+      "max": 725.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_url_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 4.136891914328408,
+      "std": 13.493867325383087,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 5.0,
+      "min": 0.0,
+      "max": 1134.0,
+      "at_risk": 1.0
+    }
+  ],
+  "coarsening_report": {
+    "course_id": {
+      "n_categories_before": 22,
+      "n_rare_categories": 0,
+      "n_categories_after": 22
+    },
+    "code_module": {
+      "n_categories_before": 7,
+      "n_rare_categories": 0,
+      "n_categories_after": 7
+    },
+    "code_presentation": {
+      "n_categories_before": 4,
+      "n_rare_categories": 0,
+      "n_categories_after": 4
+    },
+    "gender": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "region": {
+      "n_categories_before": 13,
+      "n_rare_categories": 0,
+      "n_categories_after": 13
+    },
+    "highest_education3": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "imd_band3": {
+      "n_categories_before": 4,
+      "n_rare_categories": 0,
+      "n_categories_after": 4
+    },
+    "age_band": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "prev_attempts_bin": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "studied_credits_bin": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "disability": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    }
+  },
+  "release_report": [
+    {
+      "dims": "at_risk",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 10769,
+      "min_cell_released": 10769,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "target"
+    },
+    {
+      "dims": "course_id",
+      "total_cells": 22,
+      "released_cells": 22,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 254,
+      "min_cell_released": 254,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::course_id"
+    },
+    {
+      "dims": "code_module",
+      "total_cells": 7,
+      "released_cells": 7,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 516,
+      "min_cell_released": 516,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::code_module"
+    },
+    {
+      "dims": "code_presentation",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 3272,
+      "min_cell_released": 3272,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::code_presentation"
+    },
+    {
+      "dims": "gender",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 10332,
+      "min_cell_released": 10332,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::gender"
+    },
+    {
+      "dims": "region",
+      "total_cells": 13,
+      "released_cells": 13,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 812,
+      "min_cell_released": 812,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::region"
+    },
+    {
+      "dims": "highest_education3",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 220,
+      "min_cell_released": 220,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::highest_education3"
+    },
+    {
+      "dims": "imd_band3",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 798,
+      "min_cell_released": 798,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::imd_band3"
+    },
+    {
+      "dims": "age_band",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 150,
+      "min_cell_released": 150,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::age_band"
+    },
+    {
+      "dims": "prev_attempts_bin",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 616,
+      "min_cell_released": 616,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::prev_attempts_bin"
+    },
+    {
+      "dims": "studied_credits_bin",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 1586,
+      "min_cell_released": 1586,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::studied_credits_bin"
+    },
+    {
+      "dims": "disability",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 2224,
+      "min_cell_released": 2224,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::disability"
+    },
+    {
+      "dims": "course_id|at_risk",
+      "total_cells": 44,
+      "released_cells": 44,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 71,
+      "min_cell_released": 71,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::course_id"
+    },
+    {
+      "dims": "code_module|at_risk",
+      "total_cells": 14,
+      "released_cells": 14,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 154,
+      "min_cell_released": 154,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::code_module"
+    },
+    {
+      "dims": "code_presentation|at_risk",
+      "total_cells": 8,
+      "released_cells": 8,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 1460,
+      "min_cell_released": 1460,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::code_presentation"
+    },
+    {
+      "dims": "gender|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 5004,
+      "min_cell_released": 5004,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::gender"
+    },
+    {
+      "dims": "region|at_risk",
+      "total_cells": 26,
+      "released_cells": 26,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 368,
+      "min_cell_released": 368,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::region"
+    },
+    {
+      "dims": "highest_education3|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 83,
+      "min_cell_released": 83,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::highest_education3"
+    },
+    {
+      "dims": "imd_band3|at_risk",
+      "total_cells": 8,
+      "released_cells": 8,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 286,
+      "min_cell_released": 286,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::imd_band3"
+    },
+    {
+      "dims": "age_band|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 63,
+      "min_cell_released": 63,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::age_band"
+    },
+    {
+      "dims": "prev_attempts_bin|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 172,
+      "min_cell_released": 172,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::prev_attempts_bin"
+    },
+    {
+      "dims": "studied_credits_bin|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 503,
+      "min_cell_released": 503,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::studied_credits_bin"
+    },
+    {
+      "dims": "disability|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 863,
+      "min_cell_released": 863,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::disability"
+    },
+    {
+      "dims": "disability|highest_education3|at_risk",
+      "total_cells": 10,
+      "released_cells": 10,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 83,
+      "min_cell_released": 83,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "intersection::disability::highest_education3"
+    },
+    {
+      "dims": "gender|age_band|at_risk",
+      "total_cells": 12,
+      "released_cells": 12,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 10,
+      "min_cell_released": 10,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "intersection::gender::age_band"
+    },
+    {
+      "dims": "imd_band3|highest_education3|at_risk",
+      "total_cells": 24,
+      "released_cells": 22,
+      "suppressed_cells": 2,
+      "suppression_rate": 0.08333333333333333,
+      "min_cell_raw": 8,
+      "min_cell_released": 15,
+      "small_cell_count": 2,
+      "small_cell_rate": 0.08333333333333333,
+      "name": "intersection::imd_band3::highest_education3"
+    }
+  ]
+}

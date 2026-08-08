@@ -1,0 +1,3441 @@
+{
+  "dataset_name": "uci_both_early",
+  "level": "S3",
+  "n": 730,
+  "target_col": "at_risk",
+  "positive_label": 1,
+  "categorical_cols": [
+    "course_id",
+    "school",
+    "sex",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic",
+    "age_band",
+    "Medu_band",
+    "Fedu_band",
+    "absences_bin"
+  ],
+  "numeric_cols": [
+    "age",
+    "Medu",
+    "Fedu",
+    "traveltime",
+    "studytime",
+    "failures",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences"
+  ],
+  "protected_cols": [
+    "sex",
+    "school",
+    "address",
+    "Medu_band",
+    "Fedu_band"
+  ],
+  "intersectional_pairs": [
+    [
+      "sex",
+      "school"
+    ],
+    [
+      "sex",
+      "Medu_band"
+    ],
+    [
+      "address",
+      "Medu_band"
+    ]
+  ],
+  "policy": {
+    "min_cell": 10,
+    "suppress_small_cells": true,
+    "coarsen_low_frequency_categories": true,
+    "other_label": "__OTHER__",
+    "suppress_zero_cells": false
+  },
+  "categorical_levels": {
+    "course_id": [
+      "Mathematics",
+      "Portuguese"
+    ],
+    "school": [
+      "GP",
+      "MS"
+    ],
+    "sex": [
+      "F",
+      "M"
+    ],
+    "address": [
+      "R",
+      "U"
+    ],
+    "famsize": [
+      "GT3",
+      "LE3"
+    ],
+    "Pstatus": [
+      "A",
+      "T"
+    ],
+    "Mjob": [
+      "at_home",
+      "health",
+      "other",
+      "services",
+      "teacher"
+    ],
+    "Fjob": [
+      "at_home",
+      "health",
+      "other",
+      "services",
+      "teacher"
+    ],
+    "reason": [
+      "course",
+      "home",
+      "other",
+      "reputation"
+    ],
+    "guardian": [
+      "father",
+      "mother",
+      "other"
+    ],
+    "schoolsup": [
+      "no",
+      "yes"
+    ],
+    "famsup": [
+      "no",
+      "yes"
+    ],
+    "paid": [
+      "no",
+      "yes"
+    ],
+    "activities": [
+      "no",
+      "yes"
+    ],
+    "nursery": [
+      "no",
+      "yes"
+    ],
+    "higher": [
+      "no",
+      "yes"
+    ],
+    "internet": [
+      "no",
+      "yes"
+    ],
+    "romantic": [
+      "no",
+      "yes"
+    ],
+    "age_band": [
+      "15-16",
+      "17-18",
+      "19+"
+    ],
+    "Medu_band": [
+      "high",
+      "low",
+      "medium"
+    ],
+    "Fedu_band": [
+      "high",
+      "low",
+      "medium"
+    ],
+    "absences_bin": [
+      "0",
+      "1-5",
+      "16+",
+      "6-15"
+    ]
+  },
+  "tables": {
+    "target": {
+      "name": "target",
+      "dims": [
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "at_risk": 0,
+          "count": 569
+        },
+        {
+          "at_risk": 1,
+          "count": 161
+        }
+      ],
+      "report": {
+        "dims": "at_risk",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 161,
+        "min_cell_released": 161,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "target"
+      }
+    },
+    "marginal::course_id": {
+      "name": "marginal::course_id",
+      "dims": [
+        "course_id"
+      ],
+      "counts": [
+        {
+          "course_id": "Mathematics",
+          "count": 261
+        },
+        {
+          "course_id": "Portuguese",
+          "count": 469
+        }
+      ],
+      "report": {
+        "dims": "course_id",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 261,
+        "min_cell_released": 261,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::course_id"
+      }
+    },
+    "marginal::school": {
+      "name": "marginal::school",
+      "dims": [
+        "school"
+      ],
+      "counts": [
+        {
+          "school": "GP",
+          "count": 536
+        },
+        {
+          "school": "MS",
+          "count": 194
+        }
+      ],
+      "report": {
+        "dims": "school",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 194,
+        "min_cell_released": 194,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::school"
+      }
+    },
+    "marginal::sex": {
+      "name": "marginal::sex",
+      "dims": [
+        "sex"
+      ],
+      "counts": [
+        {
+          "sex": "F",
+          "count": 416
+        },
+        {
+          "sex": "M",
+          "count": 314
+        }
+      ],
+      "report": {
+        "dims": "sex",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 314,
+        "min_cell_released": 314,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::sex"
+      }
+    },
+    "marginal::address": {
+      "name": "marginal::address",
+      "dims": [
+        "address"
+      ],
+      "counts": [
+        {
+          "address": "R",
+          "count": 205
+        },
+        {
+          "address": "U",
+          "count": 525
+        }
+      ],
+      "report": {
+        "dims": "address",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 205,
+        "min_cell_released": 205,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::address"
+      }
+    },
+    "marginal::famsize": {
+      "name": "marginal::famsize",
+      "dims": [
+        "famsize"
+      ],
+      "counts": [
+        {
+          "famsize": "GT3",
+          "count": 520
+        },
+        {
+          "famsize": "LE3",
+          "count": 210
+        }
+      ],
+      "report": {
+        "dims": "famsize",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 210,
+        "min_cell_released": 210,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::famsize"
+      }
+    },
+    "marginal::Pstatus": {
+      "name": "marginal::Pstatus",
+      "dims": [
+        "Pstatus"
+      ],
+      "counts": [
+        {
+          "Pstatus": "A",
+          "count": 81
+        },
+        {
+          "Pstatus": "T",
+          "count": 649
+        }
+      ],
+      "report": {
+        "dims": "Pstatus",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 81,
+        "min_cell_released": 81,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::Pstatus"
+      }
+    },
+    "marginal::Mjob": {
+      "name": "marginal::Mjob",
+      "dims": [
+        "Mjob"
+      ],
+      "counts": [
+        {
+          "Mjob": "at_home",
+          "count": 137
+        },
+        {
+          "Mjob": "health",
+          "count": 60
+        },
+        {
+          "Mjob": "other",
+          "count": 286
+        },
+        {
+          "Mjob": "services",
+          "count": 165
+        },
+        {
+          "Mjob": "teacher",
+          "count": 82
+        }
+      ],
+      "report": {
+        "dims": "Mjob",
+        "total_cells": 5,
+        "released_cells": 5,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 60,
+        "min_cell_released": 60,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::Mjob"
+      }
+    },
+    "marginal::Fjob": {
+      "name": "marginal::Fjob",
+      "dims": [
+        "Fjob"
+      ],
+      "counts": [
+        {
+          "Fjob": "at_home",
+          "count": 38
+        },
+        {
+          "Fjob": "health",
+          "count": 27
+        },
+        {
+          "Fjob": "other",
+          "count": 409
+        },
+        {
+          "Fjob": "services",
+          "count": 210
+        },
+        {
+          "Fjob": "teacher",
+          "count": 46
+        }
+      ],
+      "report": {
+        "dims": "Fjob",
+        "total_cells": 5,
+        "released_cells": 5,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 27,
+        "min_cell_released": 27,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::Fjob"
+      }
+    },
+    "marginal::reason": {
+      "name": "marginal::reason",
+      "dims": [
+        "reason"
+      ],
+      "counts": [
+        {
+          "reason": "course",
+          "count": 298
+        },
+        {
+          "reason": "home",
+          "count": 173
+        },
+        {
+          "reason": "other",
+          "count": 80
+        },
+        {
+          "reason": "reputation",
+          "count": 179
+        }
+      ],
+      "report": {
+        "dims": "reason",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 80,
+        "min_cell_released": 80,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::reason"
+      }
+    },
+    "marginal::guardian": {
+      "name": "marginal::guardian",
+      "dims": [
+        "guardian"
+      ],
+      "counts": [
+        {
+          "guardian": "father",
+          "count": 167
+        },
+        {
+          "guardian": "mother",
+          "count": 511
+        },
+        {
+          "guardian": "other",
+          "count": 52
+        }
+      ],
+      "report": {
+        "dims": "guardian",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 52,
+        "min_cell_released": 52,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::guardian"
+      }
+    },
+    "marginal::schoolsup": {
+      "name": "marginal::schoolsup",
+      "dims": [
+        "schoolsup"
+      ],
+      "counts": [
+        {
+          "schoolsup": "no",
+          "count": 646
+        },
+        {
+          "schoolsup": "yes",
+          "count": 84
+        }
+      ],
+      "report": {
+        "dims": "schoolsup",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 84,
+        "min_cell_released": 84,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::schoolsup"
+      }
+    },
+    "marginal::famsup": {
+      "name": "marginal::famsup",
+      "dims": [
+        "famsup"
+      ],
+      "counts": [
+        {
+          "famsup": "no",
+          "count": 288
+        },
+        {
+          "famsup": "yes",
+          "count": 442
+        }
+      ],
+      "report": {
+        "dims": "famsup",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 288,
+        "min_cell_released": 288,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::famsup"
+      }
+    },
+    "marginal::paid": {
+      "name": "marginal::paid",
+      "dims": [
+        "paid"
+      ],
+      "counts": [
+        {
+          "paid": "no",
+          "count": 579
+        },
+        {
+          "paid": "yes",
+          "count": 151
+        }
+      ],
+      "report": {
+        "dims": "paid",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 151,
+        "min_cell_released": 151,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::paid"
+      }
+    },
+    "marginal::activities": {
+      "name": "marginal::activities",
+      "dims": [
+        "activities"
+      ],
+      "counts": [
+        {
+          "activities": "no",
+          "count": 376
+        },
+        {
+          "activities": "yes",
+          "count": 354
+        }
+      ],
+      "report": {
+        "dims": "activities",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 354,
+        "min_cell_released": 354,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::activities"
+      }
+    },
+    "marginal::nursery": {
+      "name": "marginal::nursery",
+      "dims": [
+        "nursery"
+      ],
+      "counts": [
+        {
+          "nursery": "no",
+          "count": 147
+        },
+        {
+          "nursery": "yes",
+          "count": 583
+        }
+      ],
+      "report": {
+        "dims": "nursery",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 147,
+        "min_cell_released": 147,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::nursery"
+      }
+    },
+    "marginal::higher": {
+      "name": "marginal::higher",
+      "dims": [
+        "higher"
+      ],
+      "counts": [
+        {
+          "higher": "no",
+          "count": 59
+        },
+        {
+          "higher": "yes",
+          "count": 671
+        }
+      ],
+      "report": {
+        "dims": "higher",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 59,
+        "min_cell_released": 59,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::higher"
+      }
+    },
+    "marginal::internet": {
+      "name": "marginal::internet",
+      "dims": [
+        "internet"
+      ],
+      "counts": [
+        {
+          "internet": "no",
+          "count": 155
+        },
+        {
+          "internet": "yes",
+          "count": 575
+        }
+      ],
+      "report": {
+        "dims": "internet",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 155,
+        "min_cell_released": 155,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::internet"
+      }
+    },
+    "marginal::romantic": {
+      "name": "marginal::romantic",
+      "dims": [
+        "romantic"
+      ],
+      "counts": [
+        {
+          "romantic": "no",
+          "count": 471
+        },
+        {
+          "romantic": "yes",
+          "count": 259
+        }
+      ],
+      "report": {
+        "dims": "romantic",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 259,
+        "min_cell_released": 259,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::romantic"
+      }
+    },
+    "marginal::age_band": {
+      "name": "marginal::age_band",
+      "dims": [
+        "age_band"
+      ],
+      "counts": [
+        {
+          "age_band": "15-16",
+          "count": 341
+        },
+        {
+          "age_band": "17-18",
+          "count": 336
+        },
+        {
+          "age_band": "19+",
+          "count": 53
+        }
+      ],
+      "report": {
+        "dims": "age_band",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 53,
+        "min_cell_released": 53,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::age_band"
+      }
+    },
+    "marginal::Medu_band": {
+      "name": "marginal::Medu_band",
+      "dims": [
+        "Medu_band"
+      ],
+      "counts": [
+        {
+          "Medu_band": "high",
+          "count": 205
+        },
+        {
+          "Medu_band": "low",
+          "count": 153
+        },
+        {
+          "Medu_band": "medium",
+          "count": 372
+        }
+      ],
+      "report": {
+        "dims": "Medu_band",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 153,
+        "min_cell_released": 153,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::Medu_band"
+      }
+    },
+    "marginal::Fedu_band": {
+      "name": "marginal::Fedu_band",
+      "dims": [
+        "Fedu_band"
+      ],
+      "counts": [
+        {
+          "Fedu_band": "high",
+          "count": 148
+        },
+        {
+          "Fedu_band": "low",
+          "count": 195
+        },
+        {
+          "Fedu_band": "medium",
+          "count": 387
+        }
+      ],
+      "report": {
+        "dims": "Fedu_band",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 148,
+        "min_cell_released": 148,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::Fedu_band"
+      }
+    },
+    "marginal::absences_bin": {
+      "name": "marginal::absences_bin",
+      "dims": [
+        "absences_bin"
+      ],
+      "counts": [
+        {
+          "absences_bin": "0",
+          "count": 256
+        },
+        {
+          "absences_bin": "1-5",
+          "count": 271
+        },
+        {
+          "absences_bin": "16+",
+          "count": 32
+        },
+        {
+          "absences_bin": "6-15",
+          "count": 171
+        }
+      ],
+      "report": {
+        "dims": "absences_bin",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 32,
+        "min_cell_released": 32,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::absences_bin"
+      }
+    },
+    "group_outcome::course_id": {
+      "name": "group_outcome::course_id",
+      "dims": [
+        "course_id",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "course_id": "Mathematics",
+          "at_risk": 0,
+          "count": 179
+        },
+        {
+          "course_id": "Mathematics",
+          "at_risk": 1,
+          "count": 82
+        },
+        {
+          "course_id": "Portuguese",
+          "at_risk": 0,
+          "count": 390
+        },
+        {
+          "course_id": "Portuguese",
+          "at_risk": 1,
+          "count": 79
+        }
+      ],
+      "report": {
+        "dims": "course_id|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 79,
+        "min_cell_released": 79,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::course_id"
+      }
+    },
+    "group_outcome::school": {
+      "name": "group_outcome::school",
+      "dims": [
+        "school",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "school": "GP",
+          "at_risk": 0,
+          "count": 439
+        },
+        {
+          "school": "GP",
+          "at_risk": 1,
+          "count": 97
+        },
+        {
+          "school": "MS",
+          "at_risk": 0,
+          "count": 130
+        },
+        {
+          "school": "MS",
+          "at_risk": 1,
+          "count": 64
+        }
+      ],
+      "report": {
+        "dims": "school|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 64,
+        "min_cell_released": 64,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::school"
+      }
+    },
+    "group_outcome::sex": {
+      "name": "group_outcome::sex",
+      "dims": [
+        "sex",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "sex": "F",
+          "at_risk": 0,
+          "count": 327
+        },
+        {
+          "sex": "F",
+          "at_risk": 1,
+          "count": 89
+        },
+        {
+          "sex": "M",
+          "at_risk": 0,
+          "count": 242
+        },
+        {
+          "sex": "M",
+          "at_risk": 1,
+          "count": 72
+        }
+      ],
+      "report": {
+        "dims": "sex|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 72,
+        "min_cell_released": 72,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::sex"
+      }
+    },
+    "group_outcome::address": {
+      "name": "group_outcome::address",
+      "dims": [
+        "address",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "address": "R",
+          "at_risk": 0,
+          "count": 144
+        },
+        {
+          "address": "R",
+          "at_risk": 1,
+          "count": 61
+        },
+        {
+          "address": "U",
+          "at_risk": 0,
+          "count": 425
+        },
+        {
+          "address": "U",
+          "at_risk": 1,
+          "count": 100
+        }
+      ],
+      "report": {
+        "dims": "address|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 61,
+        "min_cell_released": 61,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::address"
+      }
+    },
+    "group_outcome::famsize": {
+      "name": "group_outcome::famsize",
+      "dims": [
+        "famsize",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "famsize": "GT3",
+          "at_risk": 0,
+          "count": 398
+        },
+        {
+          "famsize": "GT3",
+          "at_risk": 1,
+          "count": 122
+        },
+        {
+          "famsize": "LE3",
+          "at_risk": 0,
+          "count": 171
+        },
+        {
+          "famsize": "LE3",
+          "at_risk": 1,
+          "count": 39
+        }
+      ],
+      "report": {
+        "dims": "famsize|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 39,
+        "min_cell_released": 39,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::famsize"
+      }
+    },
+    "group_outcome::Pstatus": {
+      "name": "group_outcome::Pstatus",
+      "dims": [
+        "Pstatus",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "Pstatus": "A",
+          "at_risk": 0,
+          "count": 64
+        },
+        {
+          "Pstatus": "A",
+          "at_risk": 1,
+          "count": 17
+        },
+        {
+          "Pstatus": "T",
+          "at_risk": 0,
+          "count": 505
+        },
+        {
+          "Pstatus": "T",
+          "at_risk": 1,
+          "count": 144
+        }
+      ],
+      "report": {
+        "dims": "Pstatus|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 17,
+        "min_cell_released": 17,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::Pstatus"
+      }
+    },
+    "group_outcome::Mjob": {
+      "name": "group_outcome::Mjob",
+      "dims": [
+        "Mjob",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "Mjob": "at_home",
+          "at_risk": 0,
+          "count": 99
+        },
+        {
+          "Mjob": "at_home",
+          "at_risk": 1,
+          "count": 38
+        },
+        {
+          "Mjob": "health",
+          "at_risk": 0,
+          "count": 49
+        },
+        {
+          "Mjob": "health",
+          "at_risk": 1,
+          "count": 11
+        },
+        {
+          "Mjob": "other",
+          "at_risk": 0,
+          "count": 223
+        },
+        {
+          "Mjob": "other",
+          "at_risk": 1,
+          "count": 63
+        },
+        {
+          "Mjob": "services",
+          "at_risk": 0,
+          "count": 133
+        },
+        {
+          "Mjob": "services",
+          "at_risk": 1,
+          "count": 32
+        },
+        {
+          "Mjob": "teacher",
+          "at_risk": 0,
+          "count": 65
+        },
+        {
+          "Mjob": "teacher",
+          "at_risk": 1,
+          "count": 17
+        }
+      ],
+      "report": {
+        "dims": "Mjob|at_risk",
+        "total_cells": 10,
+        "released_cells": 10,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 11,
+        "min_cell_released": 11,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::Mjob"
+      }
+    },
+    "group_outcome::Fjob": {
+      "name": "group_outcome::Fjob",
+      "dims": [
+        "Fjob",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "Fjob": "at_home",
+          "at_risk": 0,
+          "count": 29
+        },
+        {
+          "Fjob": "health",
+          "at_risk": 0,
+          "count": 20
+        },
+        {
+          "Fjob": "other",
+          "at_risk": 0,
+          "count": 324
+        },
+        {
+          "Fjob": "other",
+          "at_risk": 1,
+          "count": 85
+        },
+        {
+          "Fjob": "services",
+          "at_risk": 0,
+          "count": 160
+        },
+        {
+          "Fjob": "services",
+          "at_risk": 1,
+          "count": 50
+        },
+        {
+          "Fjob": "teacher",
+          "at_risk": 0,
+          "count": 36
+        },
+        {
+          "Fjob": "teacher",
+          "at_risk": 1,
+          "count": 10
+        }
+      ],
+      "report": {
+        "dims": "Fjob|at_risk",
+        "total_cells": 10,
+        "released_cells": 8,
+        "suppressed_cells": 2,
+        "suppression_rate": 0.2,
+        "min_cell_raw": 7,
+        "min_cell_released": 10,
+        "small_cell_count": 2,
+        "small_cell_rate": 0.2,
+        "name": "group_outcome::Fjob"
+      }
+    },
+    "group_outcome::reason": {
+      "name": "group_outcome::reason",
+      "dims": [
+        "reason",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "reason": "course",
+          "at_risk": 0,
+          "count": 212
+        },
+        {
+          "reason": "course",
+          "at_risk": 1,
+          "count": 86
+        },
+        {
+          "reason": "home",
+          "at_risk": 0,
+          "count": 143
+        },
+        {
+          "reason": "home",
+          "at_risk": 1,
+          "count": 30
+        },
+        {
+          "reason": "other",
+          "at_risk": 0,
+          "count": 61
+        },
+        {
+          "reason": "other",
+          "at_risk": 1,
+          "count": 19
+        },
+        {
+          "reason": "reputation",
+          "at_risk": 0,
+          "count": 153
+        },
+        {
+          "reason": "reputation",
+          "at_risk": 1,
+          "count": 26
+        }
+      ],
+      "report": {
+        "dims": "reason|at_risk",
+        "total_cells": 8,
+        "released_cells": 8,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 19,
+        "min_cell_released": 19,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::reason"
+      }
+    },
+    "group_outcome::guardian": {
+      "name": "group_outcome::guardian",
+      "dims": [
+        "guardian",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "guardian": "father",
+          "at_risk": 0,
+          "count": 143
+        },
+        {
+          "guardian": "father",
+          "at_risk": 1,
+          "count": 24
+        },
+        {
+          "guardian": "mother",
+          "at_risk": 0,
+          "count": 391
+        },
+        {
+          "guardian": "mother",
+          "at_risk": 1,
+          "count": 120
+        },
+        {
+          "guardian": "other",
+          "at_risk": 0,
+          "count": 35
+        },
+        {
+          "guardian": "other",
+          "at_risk": 1,
+          "count": 17
+        }
+      ],
+      "report": {
+        "dims": "guardian|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 17,
+        "min_cell_released": 17,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::guardian"
+      }
+    },
+    "group_outcome::schoolsup": {
+      "name": "group_outcome::schoolsup",
+      "dims": [
+        "schoolsup",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "schoolsup": "no",
+          "at_risk": 0,
+          "count": 510
+        },
+        {
+          "schoolsup": "no",
+          "at_risk": 1,
+          "count": 136
+        },
+        {
+          "schoolsup": "yes",
+          "at_risk": 0,
+          "count": 59
+        },
+        {
+          "schoolsup": "yes",
+          "at_risk": 1,
+          "count": 25
+        }
+      ],
+      "report": {
+        "dims": "schoolsup|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 25,
+        "min_cell_released": 25,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::schoolsup"
+      }
+    },
+    "group_outcome::famsup": {
+      "name": "group_outcome::famsup",
+      "dims": [
+        "famsup",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "famsup": "no",
+          "at_risk": 0,
+          "count": 230
+        },
+        {
+          "famsup": "no",
+          "at_risk": 1,
+          "count": 58
+        },
+        {
+          "famsup": "yes",
+          "at_risk": 0,
+          "count": 339
+        },
+        {
+          "famsup": "yes",
+          "at_risk": 1,
+          "count": 103
+        }
+      ],
+      "report": {
+        "dims": "famsup|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 58,
+        "min_cell_released": 58,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::famsup"
+      }
+    },
+    "group_outcome::paid": {
+      "name": "group_outcome::paid",
+      "dims": [
+        "paid",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "paid": "no",
+          "at_risk": 0,
+          "count": 457
+        },
+        {
+          "paid": "no",
+          "at_risk": 1,
+          "count": 122
+        },
+        {
+          "paid": "yes",
+          "at_risk": 0,
+          "count": 112
+        },
+        {
+          "paid": "yes",
+          "at_risk": 1,
+          "count": 39
+        }
+      ],
+      "report": {
+        "dims": "paid|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 39,
+        "min_cell_released": 39,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::paid"
+      }
+    },
+    "group_outcome::activities": {
+      "name": "group_outcome::activities",
+      "dims": [
+        "activities",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "activities": "no",
+          "at_risk": 0,
+          "count": 284
+        },
+        {
+          "activities": "no",
+          "at_risk": 1,
+          "count": 92
+        },
+        {
+          "activities": "yes",
+          "at_risk": 0,
+          "count": 285
+        },
+        {
+          "activities": "yes",
+          "at_risk": 1,
+          "count": 69
+        }
+      ],
+      "report": {
+        "dims": "activities|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 69,
+        "min_cell_released": 69,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::activities"
+      }
+    },
+    "group_outcome::nursery": {
+      "name": "group_outcome::nursery",
+      "dims": [
+        "nursery",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "nursery": "no",
+          "at_risk": 0,
+          "count": 116
+        },
+        {
+          "nursery": "no",
+          "at_risk": 1,
+          "count": 31
+        },
+        {
+          "nursery": "yes",
+          "at_risk": 0,
+          "count": 453
+        },
+        {
+          "nursery": "yes",
+          "at_risk": 1,
+          "count": 130
+        }
+      ],
+      "report": {
+        "dims": "nursery|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 31,
+        "min_cell_released": 31,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::nursery"
+      }
+    },
+    "group_outcome::higher": {
+      "name": "group_outcome::higher",
+      "dims": [
+        "higher",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "higher": "no",
+          "at_risk": 0,
+          "count": 29
+        },
+        {
+          "higher": "no",
+          "at_risk": 1,
+          "count": 30
+        },
+        {
+          "higher": "yes",
+          "at_risk": 0,
+          "count": 540
+        },
+        {
+          "higher": "yes",
+          "at_risk": 1,
+          "count": 131
+        }
+      ],
+      "report": {
+        "dims": "higher|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 29,
+        "min_cell_released": 29,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::higher"
+      }
+    },
+    "group_outcome::internet": {
+      "name": "group_outcome::internet",
+      "dims": [
+        "internet",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "internet": "no",
+          "at_risk": 0,
+          "count": 112
+        },
+        {
+          "internet": "no",
+          "at_risk": 1,
+          "count": 43
+        },
+        {
+          "internet": "yes",
+          "at_risk": 0,
+          "count": 457
+        },
+        {
+          "internet": "yes",
+          "at_risk": 1,
+          "count": 118
+        }
+      ],
+      "report": {
+        "dims": "internet|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 43,
+        "min_cell_released": 43,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::internet"
+      }
+    },
+    "group_outcome::romantic": {
+      "name": "group_outcome::romantic",
+      "dims": [
+        "romantic",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "romantic": "no",
+          "at_risk": 0,
+          "count": 374
+        },
+        {
+          "romantic": "no",
+          "at_risk": 1,
+          "count": 97
+        },
+        {
+          "romantic": "yes",
+          "at_risk": 0,
+          "count": 195
+        },
+        {
+          "romantic": "yes",
+          "at_risk": 1,
+          "count": 64
+        }
+      ],
+      "report": {
+        "dims": "romantic|at_risk",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 64,
+        "min_cell_released": 64,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::romantic"
+      }
+    },
+    "group_outcome::age_band": {
+      "name": "group_outcome::age_band",
+      "dims": [
+        "age_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "age_band": "15-16",
+          "at_risk": 0,
+          "count": 278
+        },
+        {
+          "age_band": "15-16",
+          "at_risk": 1,
+          "count": 63
+        },
+        {
+          "age_band": "17-18",
+          "at_risk": 0,
+          "count": 257
+        },
+        {
+          "age_band": "17-18",
+          "at_risk": 1,
+          "count": 79
+        },
+        {
+          "age_band": "19+",
+          "at_risk": 0,
+          "count": 34
+        },
+        {
+          "age_band": "19+",
+          "at_risk": 1,
+          "count": 19
+        }
+      ],
+      "report": {
+        "dims": "age_band|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 19,
+        "min_cell_released": 19,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::age_band"
+      }
+    },
+    "group_outcome::Medu_band": {
+      "name": "group_outcome::Medu_band",
+      "dims": [
+        "Medu_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "Medu_band": "high",
+          "at_risk": 0,
+          "count": 170
+        },
+        {
+          "Medu_band": "high",
+          "at_risk": 1,
+          "count": 35
+        },
+        {
+          "Medu_band": "low",
+          "at_risk": 0,
+          "count": 108
+        },
+        {
+          "Medu_band": "low",
+          "at_risk": 1,
+          "count": 45
+        },
+        {
+          "Medu_band": "medium",
+          "at_risk": 0,
+          "count": 291
+        },
+        {
+          "Medu_band": "medium",
+          "at_risk": 1,
+          "count": 81
+        }
+      ],
+      "report": {
+        "dims": "Medu_band|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 35,
+        "min_cell_released": 35,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::Medu_band"
+      }
+    },
+    "group_outcome::Fedu_band": {
+      "name": "group_outcome::Fedu_band",
+      "dims": [
+        "Fedu_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "Fedu_band": "high",
+          "at_risk": 0,
+          "count": 119
+        },
+        {
+          "Fedu_band": "high",
+          "at_risk": 1,
+          "count": 29
+        },
+        {
+          "Fedu_band": "low",
+          "at_risk": 0,
+          "count": 140
+        },
+        {
+          "Fedu_band": "low",
+          "at_risk": 1,
+          "count": 55
+        },
+        {
+          "Fedu_band": "medium",
+          "at_risk": 0,
+          "count": 310
+        },
+        {
+          "Fedu_band": "medium",
+          "at_risk": 1,
+          "count": 77
+        }
+      ],
+      "report": {
+        "dims": "Fedu_band|at_risk",
+        "total_cells": 6,
+        "released_cells": 6,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 29,
+        "min_cell_released": 29,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::Fedu_band"
+      }
+    },
+    "group_outcome::absences_bin": {
+      "name": "group_outcome::absences_bin",
+      "dims": [
+        "absences_bin",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "absences_bin": "0",
+          "at_risk": 0,
+          "count": 197
+        },
+        {
+          "absences_bin": "0",
+          "at_risk": 1,
+          "count": 59
+        },
+        {
+          "absences_bin": "1-5",
+          "at_risk": 0,
+          "count": 225
+        },
+        {
+          "absences_bin": "1-5",
+          "at_risk": 1,
+          "count": 46
+        },
+        {
+          "absences_bin": "16+",
+          "at_risk": 0,
+          "count": 22
+        },
+        {
+          "absences_bin": "16+",
+          "at_risk": 1,
+          "count": 10
+        },
+        {
+          "absences_bin": "6-15",
+          "at_risk": 0,
+          "count": 125
+        },
+        {
+          "absences_bin": "6-15",
+          "at_risk": 1,
+          "count": 46
+        }
+      ],
+      "report": {
+        "dims": "absences_bin|at_risk",
+        "total_cells": 8,
+        "released_cells": 8,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 10,
+        "min_cell_released": 10,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "group_outcome::absences_bin"
+      }
+    },
+    "intersection::sex::school": {
+      "name": "intersection::sex::school",
+      "dims": [
+        "sex",
+        "school",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "sex": "F",
+          "school": "GP",
+          "at_risk": 0,
+          "count": 243
+        },
+        {
+          "sex": "F",
+          "school": "GP",
+          "at_risk": 1,
+          "count": 48
+        },
+        {
+          "sex": "F",
+          "school": "MS",
+          "at_risk": 0,
+          "count": 84
+        },
+        {
+          "sex": "F",
+          "school": "MS",
+          "at_risk": 1,
+          "count": 41
+        },
+        {
+          "sex": "M",
+          "school": "GP",
+          "at_risk": 0,
+          "count": 196
+        },
+        {
+          "sex": "M",
+          "school": "GP",
+          "at_risk": 1,
+          "count": 49
+        },
+        {
+          "sex": "M",
+          "school": "MS",
+          "at_risk": 0,
+          "count": 46
+        },
+        {
+          "sex": "M",
+          "school": "MS",
+          "at_risk": 1,
+          "count": 23
+        }
+      ],
+      "report": {
+        "dims": "sex|school|at_risk",
+        "total_cells": 8,
+        "released_cells": 8,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 23,
+        "min_cell_released": 23,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "intersection::sex::school"
+      }
+    },
+    "intersection::sex::Medu_band": {
+      "name": "intersection::sex::Medu_band",
+      "dims": [
+        "sex",
+        "Medu_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "sex": "F",
+          "Medu_band": "high",
+          "at_risk": 0,
+          "count": 82
+        },
+        {
+          "sex": "F",
+          "Medu_band": "high",
+          "at_risk": 1,
+          "count": 19
+        },
+        {
+          "sex": "F",
+          "Medu_band": "low",
+          "at_risk": 0,
+          "count": 69
+        },
+        {
+          "sex": "F",
+          "Medu_band": "low",
+          "at_risk": 1,
+          "count": 29
+        },
+        {
+          "sex": "F",
+          "Medu_band": "medium",
+          "at_risk": 0,
+          "count": 176
+        },
+        {
+          "sex": "F",
+          "Medu_band": "medium",
+          "at_risk": 1,
+          "count": 41
+        },
+        {
+          "sex": "M",
+          "Medu_band": "high",
+          "at_risk": 0,
+          "count": 88
+        },
+        {
+          "sex": "M",
+          "Medu_band": "high",
+          "at_risk": 1,
+          "count": 16
+        },
+        {
+          "sex": "M",
+          "Medu_band": "low",
+          "at_risk": 0,
+          "count": 39
+        },
+        {
+          "sex": "M",
+          "Medu_band": "low",
+          "at_risk": 1,
+          "count": 16
+        },
+        {
+          "sex": "M",
+          "Medu_band": "medium",
+          "at_risk": 0,
+          "count": 115
+        },
+        {
+          "sex": "M",
+          "Medu_band": "medium",
+          "at_risk": 1,
+          "count": 40
+        }
+      ],
+      "report": {
+        "dims": "sex|Medu_band|at_risk",
+        "total_cells": 12,
+        "released_cells": 12,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 16,
+        "min_cell_released": 16,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "intersection::sex::Medu_band"
+      }
+    },
+    "intersection::address::Medu_band": {
+      "name": "intersection::address::Medu_band",
+      "dims": [
+        "address",
+        "Medu_band",
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "address": "R",
+          "Medu_band": "high",
+          "at_risk": 0,
+          "count": 25
+        },
+        {
+          "address": "R",
+          "Medu_band": "low",
+          "at_risk": 0,
+          "count": 43
+        },
+        {
+          "address": "R",
+          "Medu_band": "low",
+          "at_risk": 1,
+          "count": 21
+        },
+        {
+          "address": "R",
+          "Medu_band": "medium",
+          "at_risk": 0,
+          "count": 76
+        },
+        {
+          "address": "R",
+          "Medu_band": "medium",
+          "at_risk": 1,
+          "count": 32
+        },
+        {
+          "address": "U",
+          "Medu_band": "high",
+          "at_risk": 0,
+          "count": 145
+        },
+        {
+          "address": "U",
+          "Medu_band": "high",
+          "at_risk": 1,
+          "count": 27
+        },
+        {
+          "address": "U",
+          "Medu_band": "low",
+          "at_risk": 0,
+          "count": 65
+        },
+        {
+          "address": "U",
+          "Medu_band": "low",
+          "at_risk": 1,
+          "count": 24
+        },
+        {
+          "address": "U",
+          "Medu_band": "medium",
+          "at_risk": 0,
+          "count": 215
+        },
+        {
+          "address": "U",
+          "Medu_band": "medium",
+          "at_risk": 1,
+          "count": 49
+        }
+      ],
+      "report": {
+        "dims": "address|Medu_band|at_risk",
+        "total_cells": 12,
+        "released_cells": 11,
+        "suppressed_cells": 1,
+        "suppression_rate": 0.08333333333333333,
+        "min_cell_raw": 8,
+        "min_cell_released": 21,
+        "small_cell_count": 1,
+        "small_cell_rate": 0.08333333333333333,
+        "name": "intersection::address::Medu_band"
+      }
+    }
+  },
+  "numeric_moments": [
+    {
+      "feature": "age",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 16.693150684931506,
+      "std": 1.2468152864828101,
+      "q25": 16.0,
+      "q50": 17.0,
+      "q75": 18.0,
+      "min": 15.0,
+      "max": 22.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "Medu",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 2.5712328767123287,
+      "std": 1.1250946556191725,
+      "q25": 2.0,
+      "q50": 3.0,
+      "q75": 4.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "Fedu",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 2.341095890410959,
+      "std": 1.0999857358394716,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "traveltime",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 1.536986301369863,
+      "std": 0.751314686656316,
+      "q25": 1.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 1.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "studytime",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 1.9986301369863013,
+      "std": 0.8518507489018514,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 1.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "failures",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 0.25616438356164384,
+      "std": 0.646927167709743,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 3.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "famrel",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 3.8986301369863012,
+      "std": 0.9532981015511915,
+      "q25": 4.0,
+      "q50": 4.0,
+      "q75": 5.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "freetime",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 3.1561643835616437,
+      "std": 1.0331921185029374,
+      "q25": 3.0,
+      "q50": 3.0,
+      "q75": 4.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "goout",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 3.1136986301369864,
+      "std": 1.1328509102136006,
+      "q25": 2.0,
+      "q50": 3.0,
+      "q75": 4.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "Dalc",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 1.4726027397260273,
+      "std": 0.9102013334873749,
+      "q25": 1.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "Walc",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 2.2424657534246575,
+      "std": 1.2712304407662045,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "health",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 3.5054794520547947,
+      "std": 1.4441965989606922,
+      "q25": 2.0,
+      "q50": 4.0,
+      "q75": 5.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "absences",
+      "group_dims": "",
+      "n": 730,
+      "n_observed": 730,
+      "missing_rate": 0.0,
+      "mean": 4.0698630136986305,
+      "std": 5.099750792251969,
+      "q25": 0.0,
+      "q50": 2.0,
+      "q75": 6.0,
+      "min": 0.0,
+      "max": 40.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "age",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 16.625659050966608,
+      "std": 1.2184507146833958,
+      "q25": 16.0,
+      "q50": 17.0,
+      "q75": 17.0,
+      "min": 15.0,
+      "max": 21.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "Medu",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 2.618629173989455,
+      "std": 1.1213693612223516,
+      "q25": 2.0,
+      "q50": 3.0,
+      "q75": 4.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "Fedu",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 2.381370826010545,
+      "std": 1.0975665551025935,
+      "q25": 2.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "traveltime",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 1.5254833040421794,
+      "std": 0.7433750736747198,
+      "q25": 1.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 1.0,
+      "max": 4.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "studytime",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 2.0562390158172232,
+      "std": 0.8601100808742825,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "min": 1.0,
+      "max": 4.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "failures",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 0.12126537785588752,
+      "std": 0.42091593814658107,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 3.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "famrel",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 3.9121265377855887,
+      "std": 0.9227240051032605,
+      "q25": 4.0,
+      "q50": 4.0,
+      "q75": 5.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "freetime",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 3.1195079086115993,
+      "std": 1.0207990709905799,
+      "q25": 3.0,
+      "q50": 3.0,
+      "q75": 4.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "goout",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 3.0439367311072054,
+      "std": 1.092469084329324,
+      "q25": 2.0,
+      "q50": 3.0,
+      "q75": 4.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "Dalc",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 1.4516695957820738,
+      "std": 0.8969048046861086,
+      "q25": 1.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "Walc",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 2.2144112478031635,
+      "std": 1.2544581259382153,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "health",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 3.483304042179262,
+      "std": 1.448707163082807,
+      "q25": 2.0,
+      "q50": 4.0,
+      "q75": 5.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "absences",
+      "group_dims": "at_risk",
+      "n": 569,
+      "n_observed": 569,
+      "missing_rate": 0.0,
+      "mean": 3.7943760984182777,
+      "std": 4.7104435221327465,
+      "q25": 0.0,
+      "q50": 2.0,
+      "q75": 6.0,
+      "min": 0.0,
+      "max": 40.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "age",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 16.93167701863354,
+      "std": 1.3187315098347565,
+      "q25": 16.0,
+      "q50": 17.0,
+      "q75": 18.0,
+      "min": 15.0,
+      "max": 22.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "Medu",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 2.4037267080745344,
+      "std": 1.1257157833328626,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "Fedu",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 2.198757763975155,
+      "std": 1.1001129247513497,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "min": 1.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "traveltime",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 1.5776397515527951,
+      "std": 0.7797415561645653,
+      "q25": 1.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 1.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "studytime",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 1.795031055900621,
+      "std": 0.7915018352976215,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 1.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "failures",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 0.7329192546583851,
+      "std": 0.9922056488901084,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 1.0,
+      "min": 0.0,
+      "max": 3.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "famrel",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 3.8509316770186337,
+      "std": 1.0560017763019127,
+      "q25": 3.0,
+      "q50": 4.0,
+      "q75": 5.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "freetime",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 3.2857142857142856,
+      "std": 1.0690449676496976,
+      "q25": 3.0,
+      "q50": 3.0,
+      "q75": 4.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "goout",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 3.360248447204969,
+      "std": 1.2377034935267004,
+      "q25": 2.0,
+      "q50": 3.0,
+      "q75": 4.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "Dalc",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 1.546583850931677,
+      "std": 0.9549234953584385,
+      "q25": 1.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "Walc",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 2.341614906832298,
+      "std": 1.3280888056814564,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "health",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 3.5838509316770186,
+      "std": 1.4298557891059336,
+      "q25": 3.0,
+      "q50": 4.0,
+      "q75": 5.0,
+      "min": 1.0,
+      "max": 5.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "absences",
+      "group_dims": "at_risk",
+      "n": 161,
+      "n_observed": 161,
+      "missing_rate": 0.0,
+      "mean": 5.043478260869565,
+      "std": 6.205187170914908,
+      "q25": 0.0,
+      "q50": 2.0,
+      "q75": 8.0,
+      "min": 0.0,
+      "max": 28.0,
+      "at_risk": 1.0
+    }
+  ],
+  "coarsening_report": {
+    "course_id": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "school": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "sex": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "address": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "famsize": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "Pstatus": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "Mjob": {
+      "n_categories_before": 5,
+      "n_rare_categories": 0,
+      "n_categories_after": 5
+    },
+    "Fjob": {
+      "n_categories_before": 5,
+      "n_rare_categories": 0,
+      "n_categories_after": 5
+    },
+    "reason": {
+      "n_categories_before": 4,
+      "n_rare_categories": 0,
+      "n_categories_after": 4
+    },
+    "guardian": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "schoolsup": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "famsup": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "paid": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "activities": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "nursery": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "higher": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "internet": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "romantic": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "age_band": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "Medu_band": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "Fedu_band": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "absences_bin": {
+      "n_categories_before": 4,
+      "n_rare_categories": 0,
+      "n_categories_after": 4
+    }
+  },
+  "release_report": [
+    {
+      "dims": "at_risk",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 161,
+      "min_cell_released": 161,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "target"
+    },
+    {
+      "dims": "course_id",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 261,
+      "min_cell_released": 261,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::course_id"
+    },
+    {
+      "dims": "school",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 194,
+      "min_cell_released": 194,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::school"
+    },
+    {
+      "dims": "sex",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 314,
+      "min_cell_released": 314,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::sex"
+    },
+    {
+      "dims": "address",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 205,
+      "min_cell_released": 205,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::address"
+    },
+    {
+      "dims": "famsize",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 210,
+      "min_cell_released": 210,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::famsize"
+    },
+    {
+      "dims": "Pstatus",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 81,
+      "min_cell_released": 81,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::Pstatus"
+    },
+    {
+      "dims": "Mjob",
+      "total_cells": 5,
+      "released_cells": 5,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 60,
+      "min_cell_released": 60,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::Mjob"
+    },
+    {
+      "dims": "Fjob",
+      "total_cells": 5,
+      "released_cells": 5,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 27,
+      "min_cell_released": 27,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::Fjob"
+    },
+    {
+      "dims": "reason",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 80,
+      "min_cell_released": 80,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::reason"
+    },
+    {
+      "dims": "guardian",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 52,
+      "min_cell_released": 52,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::guardian"
+    },
+    {
+      "dims": "schoolsup",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 84,
+      "min_cell_released": 84,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::schoolsup"
+    },
+    {
+      "dims": "famsup",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 288,
+      "min_cell_released": 288,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::famsup"
+    },
+    {
+      "dims": "paid",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 151,
+      "min_cell_released": 151,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::paid"
+    },
+    {
+      "dims": "activities",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 354,
+      "min_cell_released": 354,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::activities"
+    },
+    {
+      "dims": "nursery",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 147,
+      "min_cell_released": 147,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::nursery"
+    },
+    {
+      "dims": "higher",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 59,
+      "min_cell_released": 59,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::higher"
+    },
+    {
+      "dims": "internet",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 155,
+      "min_cell_released": 155,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::internet"
+    },
+    {
+      "dims": "romantic",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 259,
+      "min_cell_released": 259,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::romantic"
+    },
+    {
+      "dims": "age_band",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 53,
+      "min_cell_released": 53,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::age_band"
+    },
+    {
+      "dims": "Medu_band",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 153,
+      "min_cell_released": 153,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::Medu_band"
+    },
+    {
+      "dims": "Fedu_band",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 148,
+      "min_cell_released": 148,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::Fedu_band"
+    },
+    {
+      "dims": "absences_bin",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 32,
+      "min_cell_released": 32,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::absences_bin"
+    },
+    {
+      "dims": "course_id|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 79,
+      "min_cell_released": 79,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::course_id"
+    },
+    {
+      "dims": "school|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 64,
+      "min_cell_released": 64,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::school"
+    },
+    {
+      "dims": "sex|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 72,
+      "min_cell_released": 72,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::sex"
+    },
+    {
+      "dims": "address|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 61,
+      "min_cell_released": 61,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::address"
+    },
+    {
+      "dims": "famsize|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 39,
+      "min_cell_released": 39,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::famsize"
+    },
+    {
+      "dims": "Pstatus|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 17,
+      "min_cell_released": 17,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::Pstatus"
+    },
+    {
+      "dims": "Mjob|at_risk",
+      "total_cells": 10,
+      "released_cells": 10,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 11,
+      "min_cell_released": 11,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::Mjob"
+    },
+    {
+      "dims": "Fjob|at_risk",
+      "total_cells": 10,
+      "released_cells": 8,
+      "suppressed_cells": 2,
+      "suppression_rate": 0.2,
+      "min_cell_raw": 7,
+      "min_cell_released": 10,
+      "small_cell_count": 2,
+      "small_cell_rate": 0.2,
+      "name": "group_outcome::Fjob"
+    },
+    {
+      "dims": "reason|at_risk",
+      "total_cells": 8,
+      "released_cells": 8,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 19,
+      "min_cell_released": 19,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::reason"
+    },
+    {
+      "dims": "guardian|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 17,
+      "min_cell_released": 17,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::guardian"
+    },
+    {
+      "dims": "schoolsup|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 25,
+      "min_cell_released": 25,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::schoolsup"
+    },
+    {
+      "dims": "famsup|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 58,
+      "min_cell_released": 58,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::famsup"
+    },
+    {
+      "dims": "paid|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 39,
+      "min_cell_released": 39,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::paid"
+    },
+    {
+      "dims": "activities|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 69,
+      "min_cell_released": 69,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::activities"
+    },
+    {
+      "dims": "nursery|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 31,
+      "min_cell_released": 31,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::nursery"
+    },
+    {
+      "dims": "higher|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 29,
+      "min_cell_released": 29,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::higher"
+    },
+    {
+      "dims": "internet|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 43,
+      "min_cell_released": 43,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::internet"
+    },
+    {
+      "dims": "romantic|at_risk",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 64,
+      "min_cell_released": 64,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::romantic"
+    },
+    {
+      "dims": "age_band|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 19,
+      "min_cell_released": 19,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::age_band"
+    },
+    {
+      "dims": "Medu_band|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 35,
+      "min_cell_released": 35,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::Medu_band"
+    },
+    {
+      "dims": "Fedu_band|at_risk",
+      "total_cells": 6,
+      "released_cells": 6,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 29,
+      "min_cell_released": 29,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::Fedu_band"
+    },
+    {
+      "dims": "absences_bin|at_risk",
+      "total_cells": 8,
+      "released_cells": 8,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 10,
+      "min_cell_released": 10,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "group_outcome::absences_bin"
+    },
+    {
+      "dims": "sex|school|at_risk",
+      "total_cells": 8,
+      "released_cells": 8,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 23,
+      "min_cell_released": 23,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "intersection::sex::school"
+    },
+    {
+      "dims": "sex|Medu_band|at_risk",
+      "total_cells": 12,
+      "released_cells": 12,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 16,
+      "min_cell_released": 16,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "intersection::sex::Medu_band"
+    },
+    {
+      "dims": "address|Medu_band|at_risk",
+      "total_cells": 12,
+      "released_cells": 11,
+      "suppressed_cells": 1,
+      "suppression_rate": 0.08333333333333333,
+      "min_cell_raw": 8,
+      "min_cell_released": 21,
+      "small_cell_count": 1,
+      "small_cell_rate": 0.08333333333333333,
+      "name": "intersection::address::Medu_band"
+    }
+  ]
+}

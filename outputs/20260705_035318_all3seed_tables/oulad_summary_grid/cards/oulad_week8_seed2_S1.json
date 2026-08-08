@@ -1,0 +1,1687 @@
+{
+  "dataset_name": "oulad_week8",
+  "level": "S1",
+  "n": 22815,
+  "target_col": "at_risk",
+  "positive_label": 1,
+  "categorical_cols": [
+    "course_id",
+    "code_module",
+    "code_presentation",
+    "gender",
+    "region",
+    "highest_education3",
+    "imd_band3",
+    "age_band",
+    "prev_attempts_bin",
+    "studied_credits_bin",
+    "disability"
+  ],
+  "numeric_cols": [
+    "date_registration",
+    "clicks_week8",
+    "active_days_week8",
+    "vle_events_week8",
+    "resource_diversity_week8",
+    "submitted_count_week8",
+    "mean_score_week8",
+    "weighted_score_week8",
+    "avg_delay_week8",
+    "late_rate_week8",
+    "assessments_due_week8",
+    "missing_assessments_week8",
+    "clicks_forumng_week8",
+    "clicks_homepage_week8",
+    "clicks_oucontent_week8",
+    "clicks_resource_week8",
+    "clicks_subpage_week8",
+    "clicks_url_week8"
+  ],
+  "protected_cols": [
+    "gender",
+    "disability",
+    "highest_education3",
+    "imd_band3",
+    "age_band"
+  ],
+  "intersectional_pairs": [
+    [
+      "disability",
+      "highest_education3"
+    ],
+    [
+      "gender",
+      "age_band"
+    ],
+    [
+      "imd_band3",
+      "highest_education3"
+    ]
+  ],
+  "policy": {
+    "min_cell": 10,
+    "suppress_small_cells": true,
+    "coarsen_low_frequency_categories": true,
+    "other_label": "__OTHER__",
+    "suppress_zero_cells": false
+  },
+  "categorical_levels": {
+    "course_id": [
+      "AAA_2013J",
+      "AAA_2014J",
+      "BBB_2013B",
+      "BBB_2013J",
+      "BBB_2014B",
+      "BBB_2014J",
+      "CCC_2014B",
+      "CCC_2014J",
+      "DDD_2013B",
+      "DDD_2013J",
+      "DDD_2014B",
+      "DDD_2014J",
+      "EEE_2013J",
+      "EEE_2014B",
+      "EEE_2014J",
+      "FFF_2013B",
+      "FFF_2013J",
+      "FFF_2014B",
+      "FFF_2014J",
+      "GGG_2013J",
+      "GGG_2014B",
+      "GGG_2014J"
+    ],
+    "code_module": [
+      "AAA",
+      "BBB",
+      "CCC",
+      "DDD",
+      "EEE",
+      "FFF",
+      "GGG"
+    ],
+    "code_presentation": [
+      "2013B",
+      "2013J",
+      "2014B",
+      "2014J"
+    ],
+    "gender": [
+      "F",
+      "M"
+    ],
+    "region": [
+      "East Anglian Region",
+      "East Midlands Region",
+      "Ireland",
+      "London Region",
+      "North Region",
+      "North Western Region",
+      "Scotland",
+      "South East Region",
+      "South Region",
+      "South West Region",
+      "Wales",
+      "West Midlands Region",
+      "Yorkshire Region"
+    ],
+    "highest_education3": [
+      "high",
+      "low",
+      "medium"
+    ],
+    "imd_band3": [
+      "high",
+      "low",
+      "middle",
+      "missing"
+    ],
+    "age_band": [
+      "0-35",
+      "35-55",
+      "55<="
+    ],
+    "prev_attempts_bin": [
+      "0",
+      "1",
+      "2+"
+    ],
+    "studied_credits_bin": [
+      "high",
+      "low",
+      "normal"
+    ],
+    "disability": [
+      "N",
+      "Y"
+    ]
+  },
+  "tables": {
+    "target": {
+      "name": "target",
+      "dims": [
+        "at_risk"
+      ],
+      "counts": [
+        {
+          "at_risk": 0,
+          "count": 10769
+        },
+        {
+          "at_risk": 1,
+          "count": 12046
+        }
+      ],
+      "report": {
+        "dims": "at_risk",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 10769,
+        "min_cell_released": 10769,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "target"
+      }
+    },
+    "marginal::course_id": {
+      "name": "marginal::course_id",
+      "dims": [
+        "course_id"
+      ],
+      "counts": [
+        {
+          "course_id": "AAA_2013J",
+          "count": 272
+        },
+        {
+          "course_id": "AAA_2014J",
+          "count": 251
+        },
+        {
+          "course_id": "BBB_2013B",
+          "count": 1254
+        },
+        {
+          "course_id": "BBB_2013J",
+          "count": 1592
+        },
+        {
+          "course_id": "BBB_2014B",
+          "count": 1115
+        },
+        {
+          "course_id": "BBB_2014J",
+          "count": 1585
+        },
+        {
+          "course_id": "CCC_2014B",
+          "count": 1376
+        },
+        {
+          "course_id": "CCC_2014J",
+          "count": 1699
+        },
+        {
+          "course_id": "DDD_2013B",
+          "count": 909
+        },
+        {
+          "course_id": "DDD_2013J",
+          "count": 1351
+        },
+        {
+          "course_id": "DDD_2014B",
+          "count": 849
+        },
+        {
+          "course_id": "DDD_2014J",
+          "count": 1257
+        },
+        {
+          "course_id": "EEE_2013J",
+          "count": 756
+        },
+        {
+          "course_id": "EEE_2014B",
+          "count": 493
+        },
+        {
+          "course_id": "EEE_2014J",
+          "count": 838
+        },
+        {
+          "course_id": "FFF_2013B",
+          "count": 1115
+        },
+        {
+          "course_id": "FFF_2013J",
+          "count": 1586
+        },
+        {
+          "course_id": "FFF_2014B",
+          "count": 1054
+        },
+        {
+          "course_id": "FFF_2014J",
+          "count": 1672
+        },
+        {
+          "course_id": "GGG_2013J",
+          "count": 661
+        },
+        {
+          "course_id": "GGG_2014B",
+          "count": 607
+        },
+        {
+          "course_id": "GGG_2014J",
+          "count": 523
+        }
+      ],
+      "report": {
+        "dims": "course_id",
+        "total_cells": 22,
+        "released_cells": 22,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 251,
+        "min_cell_released": 251,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::course_id"
+      }
+    },
+    "marginal::code_module": {
+      "name": "marginal::code_module",
+      "dims": [
+        "code_module"
+      ],
+      "counts": [
+        {
+          "code_module": "AAA",
+          "count": 523
+        },
+        {
+          "code_module": "BBB",
+          "count": 5546
+        },
+        {
+          "code_module": "CCC",
+          "count": 3075
+        },
+        {
+          "code_module": "DDD",
+          "count": 4366
+        },
+        {
+          "code_module": "EEE",
+          "count": 2087
+        },
+        {
+          "code_module": "FFF",
+          "count": 5427
+        },
+        {
+          "code_module": "GGG",
+          "count": 1791
+        }
+      ],
+      "report": {
+        "dims": "code_module",
+        "total_cells": 7,
+        "released_cells": 7,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 523,
+        "min_cell_released": 523,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::code_module"
+      }
+    },
+    "marginal::code_presentation": {
+      "name": "marginal::code_presentation",
+      "dims": [
+        "code_presentation"
+      ],
+      "counts": [
+        {
+          "code_presentation": "2013B",
+          "count": 3278
+        },
+        {
+          "code_presentation": "2013J",
+          "count": 6218
+        },
+        {
+          "code_presentation": "2014B",
+          "count": 5494
+        },
+        {
+          "code_presentation": "2014J",
+          "count": 7825
+        }
+      ],
+      "report": {
+        "dims": "code_presentation",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 3278,
+        "min_cell_released": 3278,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::code_presentation"
+      }
+    },
+    "marginal::gender": {
+      "name": "marginal::gender",
+      "dims": [
+        "gender"
+      ],
+      "counts": [
+        {
+          "gender": "F",
+          "count": 10319
+        },
+        {
+          "gender": "M",
+          "count": 12496
+        }
+      ],
+      "report": {
+        "dims": "gender",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 10319,
+        "min_cell_released": 10319,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::gender"
+      }
+    },
+    "marginal::region": {
+      "name": "marginal::region",
+      "dims": [
+        "region"
+      ],
+      "counts": [
+        {
+          "region": "East Anglian Region",
+          "count": 2306
+        },
+        {
+          "region": "East Midlands Region",
+          "count": 1626
+        },
+        {
+          "region": "Ireland",
+          "count": 835
+        },
+        {
+          "region": "London Region",
+          "count": 2242
+        },
+        {
+          "region": "North Region",
+          "count": 1230
+        },
+        {
+          "region": "North Western Region",
+          "count": 2066
+        },
+        {
+          "region": "Scotland",
+          "count": 2449
+        },
+        {
+          "region": "South East Region",
+          "count": 1494
+        },
+        {
+          "region": "South Region",
+          "count": 2163
+        },
+        {
+          "region": "South West Region",
+          "count": 1691
+        },
+        {
+          "region": "Wales",
+          "count": 1441
+        },
+        {
+          "region": "West Midlands Region",
+          "count": 1838
+        },
+        {
+          "region": "Yorkshire Region",
+          "count": 1434
+        }
+      ],
+      "report": {
+        "dims": "region",
+        "total_cells": 13,
+        "released_cells": 13,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 835,
+        "min_cell_released": 835,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::region"
+      }
+    },
+    "marginal::highest_education3": {
+      "name": "marginal::highest_education3",
+      "dims": [
+        "highest_education3"
+      ],
+      "counts": [
+        {
+          "highest_education3": "high",
+          "count": 236
+        },
+        {
+          "highest_education3": "low",
+          "count": 9437
+        },
+        {
+          "highest_education3": "medium",
+          "count": 13142
+        }
+      ],
+      "report": {
+        "dims": "highest_education3",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 236,
+        "min_cell_released": 236,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::highest_education3"
+      }
+    },
+    "marginal::imd_band3": {
+      "name": "marginal::imd_band3",
+      "dims": [
+        "imd_band3"
+      ],
+      "counts": [
+        {
+          "imd_band3": "high",
+          "count": 5691
+        },
+        {
+          "imd_band3": "low",
+          "count": 7332
+        },
+        {
+          "imd_band3": "middle",
+          "count": 9025
+        },
+        {
+          "imd_band3": "missing",
+          "count": 767
+        }
+      ],
+      "report": {
+        "dims": "imd_band3",
+        "total_cells": 4,
+        "released_cells": 4,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 767,
+        "min_cell_released": 767,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::imd_band3"
+      }
+    },
+    "marginal::age_band": {
+      "name": "marginal::age_band",
+      "dims": [
+        "age_band"
+      ],
+      "counts": [
+        {
+          "age_band": "0-35",
+          "count": 15985
+        },
+        {
+          "age_band": "35-55",
+          "count": 6670
+        },
+        {
+          "age_band": "55<=",
+          "count": 160
+        }
+      ],
+      "report": {
+        "dims": "age_band",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 160,
+        "min_cell_released": 160,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::age_band"
+      }
+    },
+    "marginal::prev_attempts_bin": {
+      "name": "marginal::prev_attempts_bin",
+      "dims": [
+        "prev_attempts_bin"
+      ],
+      "counts": [
+        {
+          "prev_attempts_bin": "0",
+          "count": 19930
+        },
+        {
+          "prev_attempts_bin": "1",
+          "count": 2269
+        },
+        {
+          "prev_attempts_bin": "2+",
+          "count": 616
+        }
+      ],
+      "report": {
+        "dims": "prev_attempts_bin",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 616,
+        "min_cell_released": 616,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::prev_attempts_bin"
+      }
+    },
+    "marginal::studied_credits_bin": {
+      "name": "marginal::studied_credits_bin",
+      "dims": [
+        "studied_credits_bin"
+      ],
+      "counts": [
+        {
+          "studied_credits_bin": "high",
+          "count": 1561
+        },
+        {
+          "studied_credits_bin": "low",
+          "count": 14388
+        },
+        {
+          "studied_credits_bin": "normal",
+          "count": 6866
+        }
+      ],
+      "report": {
+        "dims": "studied_credits_bin",
+        "total_cells": 3,
+        "released_cells": 3,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 1561,
+        "min_cell_released": 1561,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::studied_credits_bin"
+      }
+    },
+    "marginal::disability": {
+      "name": "marginal::disability",
+      "dims": [
+        "disability"
+      ],
+      "counts": [
+        {
+          "disability": "N",
+          "count": 20581
+        },
+        {
+          "disability": "Y",
+          "count": 2234
+        }
+      ],
+      "report": {
+        "dims": "disability",
+        "total_cells": 2,
+        "released_cells": 2,
+        "suppressed_cells": 0,
+        "suppression_rate": 0.0,
+        "min_cell_raw": 2234,
+        "min_cell_released": 2234,
+        "small_cell_count": 0,
+        "small_cell_rate": 0.0,
+        "name": "marginal::disability"
+      }
+    }
+  },
+  "numeric_moments": [
+    {
+      "feature": "date_registration",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22784,
+      "missing_rate": 0.001358755204909051,
+      "mean": -69.1174069522472,
+      "std": 49.07889704642903,
+      "q25": -100.0,
+      "q50": -57.0,
+      "q75": -29.0,
+      "min": -322.0,
+      "max": 167.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 407.76620644312953,
+      "std": 550.1726284129757,
+      "q25": 57.0,
+      "q50": 234.0,
+      "q75": 542.0,
+      "min": 0.0,
+      "max": 9481.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "active_days_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 17.418891080429542,
+      "std": 14.57859245686406,
+      "q25": 5.0,
+      "q50": 15.0,
+      "q75": 27.0,
+      "min": 0.0,
+      "max": 57.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "vle_events_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 111.77102783256629,
+      "std": 115.5595778643182,
+      "q25": 23.0,
+      "q50": 79.0,
+      "q75": 163.0,
+      "min": 0.0,
+      "max": 1021.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "resource_diversity_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 27.759675651983343,
+      "std": 23.619040856461883,
+      "q25": 10.0,
+      "q50": 23.0,
+      "q75": 40.0,
+      "min": 0.0,
+      "max": 176.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "submitted_count_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 1.3785229015998246,
+      "std": 1.036272887940745,
+      "q25": 0.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "mean_score_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 16516,
+      "missing_rate": 0.2760902914749069,
+      "mean": 74.22233995317673,
+      "std": 18.11859959818039,
+      "q25": 66.0,
+      "q50": 78.0,
+      "q75": 87.0,
+      "min": 0.0,
+      "max": 100.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "weighted_score_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 9.618956169186937,
+      "std": 7.998196164590465,
+      "q25": 0.0,
+      "q50": 9.75,
+      "q75": 16.975,
+      "min": 0.0,
+      "max": 26.9,
+      "at_risk": NaN
+    },
+    {
+      "feature": "avg_delay_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 16529,
+      "missing_rate": 0.2755204909051063,
+      "mean": -1.3878990461209593,
+      "std": 6.161455321323774,
+      "q25": -2.0,
+      "q50": -0.5,
+      "q75": 0.5,
+      "min": -55.0,
+      "max": 36.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "late_rate_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 0.1750858353422456,
+      "std": 0.3119083071012506,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.3333333333333333,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "assessments_due_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 2.004821389436774,
+      "std": 0.8593431563903365,
+      "q25": 2.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "missing_assessments_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 0.6262984878369494,
+      "std": 0.9371832688963962,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 1.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_forumng_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 107.23256629410476,
+      "std": 230.9971806464532,
+      "q25": 0.0,
+      "q50": 33.0,
+      "q75": 122.0,
+      "min": 0.0,
+      "max": 4975.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_homepage_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 76.89704142011834,
+      "std": 108.39827767329946,
+      "q25": 13.0,
+      "q50": 48.0,
+      "q75": 102.0,
+      "min": 0.0,
+      "max": 2402.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_oucontent_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 95.99114617576156,
+      "std": 169.64364542592617,
+      "q25": 0.0,
+      "q50": 25.0,
+      "q75": 112.0,
+      "min": 0.0,
+      "max": 4139.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_resource_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 11.64514573745343,
+      "std": 21.118013754808853,
+      "q25": 1.0,
+      "q50": 7.0,
+      "q75": 15.0,
+      "min": 0.0,
+      "max": 2019.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_subpage_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 38.078457155380235,
+      "std": 59.432273422112985,
+      "q25": 4.0,
+      "q50": 17.0,
+      "q75": 51.0,
+      "min": 0.0,
+      "max": 4087.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "clicks_url_week8",
+      "group_dims": "",
+      "n": 22815,
+      "n_observed": 22815,
+      "missing_rate": 0.0,
+      "mean": 6.855840455840456,
+      "std": 14.643800985575126,
+      "q25": 0.0,
+      "q50": 2.0,
+      "q75": 8.0,
+      "min": 0.0,
+      "max": 1134.0,
+      "at_risk": NaN
+    },
+    {
+      "feature": "date_registration",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": -66.1190454081159,
+      "std": 47.12559822593834,
+      "q25": -95.0,
+      "q50": -53.0,
+      "q75": -29.0,
+      "min": -310.0,
+      "max": 101.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 599.7913455288327,
+      "std": 642.9176957134539,
+      "q25": 193.0,
+      "q50": 405.0,
+      "q75": 788.0,
+      "min": 0.0,
+      "max": 9481.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "active_days_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 24.560404865818555,
+      "std": 13.991689041827676,
+      "q25": 13.0,
+      "q50": 23.0,
+      "q75": 35.0,
+      "min": 0.0,
+      "max": 57.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "vle_events_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 160.31878540254434,
+      "std": 123.81627205067834,
+      "q25": 69.0,
+      "q50": 130.0,
+      "q75": 223.0,
+      "min": 0.0,
+      "max": 1021.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "resource_diversity_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 36.659949856068344,
+      "std": 23.46835769314154,
+      "q25": 19.0,
+      "q50": 31.0,
+      "q75": 51.0,
+      "min": 0.0,
+      "max": 168.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "submitted_count_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 1.804902962206333,
+      "std": 0.8731327520551048,
+      "q25": 1.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "mean_score_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 9672,
+      "missing_rate": 0.10186646856718358,
+      "mean": 79.74128067273229,
+      "std": 13.907354259086892,
+      "q25": 74.0,
+      "q50": 82.25,
+      "q75": 89.0,
+      "min": 0.0,
+      "max": 100.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "weighted_score_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 13.708050422509054,
+      "std": 7.011885385800152,
+      "q25": 9.0,
+      "q50": 15.32,
+      "q75": 19.35,
+      "min": 0.0,
+      "max": 26.9,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "avg_delay_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 9672,
+      "missing_rate": 0.10186646856718358,
+      "mean": -1.6923163082437274,
+      "std": 4.782232439446336,
+      "q25": -2.5,
+      "q50": -1.0,
+      "q75": 0.0,
+      "min": -41.0,
+      "max": 30.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "late_rate_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 0.16782740582536293,
+      "std": 0.281547547590163,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.3333333333333333,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "assessments_due_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 1.9310985235397902,
+      "std": 0.8944518555438415,
+      "q25": 2.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "missing_assessments_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 0.12619556133345713,
+      "std": 0.3568867458243315,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.0,
+      "min": 0.0,
+      "max": 3.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_forumng_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 165.75095180611012,
+      "std": 293.27056874289707,
+      "q25": 21.0,
+      "q50": 82.0,
+      "q75": 194.0,
+      "min": 0.0,
+      "max": 4975.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_homepage_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 112.63608505896555,
+      "std": 127.20234054429461,
+      "q25": 41.0,
+      "q50": 80.0,
+      "q75": 141.0,
+      "min": 0.0,
+      "max": 2387.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_oucontent_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 142.71585105395116,
+      "std": 204.10905643562273,
+      "q25": 10.0,
+      "q50": 58.0,
+      "q75": 208.0,
+      "min": 0.0,
+      "max": 4139.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_resource_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 15.334664314235305,
+      "std": 26.40294872043754,
+      "q25": 4.0,
+      "q50": 10.0,
+      "q75": 20.0,
+      "min": 0.0,
+      "max": 2019.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_subpage_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 51.92181261027022,
+      "std": 59.5342498897778,
+      "q25": 11.0,
+      "q50": 31.0,
+      "q75": 74.0,
+      "min": 0.0,
+      "max": 620.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "clicks_url_week8",
+      "group_dims": "at_risk",
+      "n": 10769,
+      "n_observed": 10769,
+      "missing_rate": 0.0,
+      "mean": 9.78335964342093,
+      "std": 15.206978320508824,
+      "q25": 1.0,
+      "q50": 5.0,
+      "q75": 13.0,
+      "min": 0.0,
+      "max": 309.0,
+      "at_risk": 0.0
+    },
+    {
+      "feature": "date_registration",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12015,
+      "missing_rate": 0.0025734683712435665,
+      "mean": -71.80482729920932,
+      "std": 50.61703446923625,
+      "q25": -106.0,
+      "q50": -59.0,
+      "q75": -29.0,
+      "min": -322.0,
+      "max": 167.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 236.0977087829985,
+      "std": 375.9697348334459,
+      "q25": 2.0,
+      "q50": 105.0,
+      "q75": 307.0,
+      "min": 0.0,
+      "max": 5660.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "active_days_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 11.034451270131164,
+      "std": 11.881938610734567,
+      "q25": 1.0,
+      "q50": 8.0,
+      "q75": 17.0,
+      "min": 0.0,
+      "max": 57.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "vle_events_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 68.36983230948033,
+      "std": 87.16184656512674,
+      "q25": 1.0,
+      "q50": 39.0,
+      "q75": 99.0,
+      "min": 0.0,
+      "max": 992.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "resource_diversity_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 19.802922131827994,
+      "std": 20.73909589540532,
+      "q25": 1.0,
+      "q50": 15.0,
+      "q75": 30.0,
+      "min": 0.0,
+      "max": 176.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "submitted_count_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 0.9973435165200066,
+      "std": 1.0220448898925478,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "mean_score_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 6844,
+      "missing_rate": 0.43184459571642037,
+      "mean": 66.42292518994739,
+      "std": 20.37271358149754,
+      "q25": 56.25,
+      "q50": 70.0,
+      "q75": 80.0,
+      "min": 0.0,
+      "max": 100.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "weighted_score_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 5.96334799933588,
+      "std": 6.992677551404401,
+      "q25": 0.0,
+      "q50": 2.25,
+      "q75": 11.3475,
+      "min": 0.0,
+      "max": 24.9,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "avg_delay_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 6857,
+      "missing_rate": 0.4307653993026731,
+      "mean": -0.9585095522823392,
+      "std": 7.6775689226209085,
+      "q25": -1.0,
+      "q50": 0.0,
+      "q75": 1.5,
+      "min": -55.0,
+      "max": 36.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "late_rate_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 0.18157479661298356,
+      "std": 0.3366202579366814,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 0.3333333333333333,
+      "min": 0.0,
+      "max": 1.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "assessments_due_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 2.070728872654823,
+      "std": 0.8211473814378164,
+      "q25": 2.0,
+      "q50": 2.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "missing_assessments_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 1.0733853561348166,
+      "std": 1.0612275975083338,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_forumng_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 54.91773202722896,
+      "std": 135.56843090509244,
+      "q25": 0.0,
+      "q50": 8.0,
+      "q75": 56.0,
+      "min": 0.0,
+      "max": 2876.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_homepage_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 44.94670430018263,
+      "std": 75.01817230192864,
+      "q25": 1.0,
+      "q50": 22.0,
+      "q75": 60.0,
+      "min": 0.0,
+      "max": 2402.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_oucontent_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 54.2197409928607,
+      "std": 116.48429392080135,
+      "q25": 0.0,
+      "q50": 7.0,
+      "q75": 54.0,
+      "min": 0.0,
+      "max": 1955.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_resource_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 8.346754109247883,
+      "std": 14.086793193373218,
+      "q25": 0.0,
+      "q50": 4.0,
+      "q75": 11.0,
+      "min": 0.0,
+      "max": 258.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_subpage_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 25.702639880458243,
+      "std": 56.54318844100016,
+      "q25": 0.0,
+      "q50": 9.0,
+      "q75": 32.0,
+      "min": 0.0,
+      "max": 4087.0,
+      "at_risk": 1.0
+    },
+    {
+      "feature": "clicks_url_week8",
+      "group_dims": "at_risk",
+      "n": 12046,
+      "n_observed": 12046,
+      "missing_rate": 0.0,
+      "mean": 4.238668437655654,
+      "std": 13.598423797758953,
+      "q25": 0.0,
+      "q50": 1.0,
+      "q75": 5.0,
+      "min": 0.0,
+      "max": 1134.0,
+      "at_risk": 1.0
+    }
+  ],
+  "coarsening_report": {
+    "course_id": {
+      "n_categories_before": 22,
+      "n_rare_categories": 0,
+      "n_categories_after": 22
+    },
+    "code_module": {
+      "n_categories_before": 7,
+      "n_rare_categories": 0,
+      "n_categories_after": 7
+    },
+    "code_presentation": {
+      "n_categories_before": 4,
+      "n_rare_categories": 0,
+      "n_categories_after": 4
+    },
+    "gender": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    },
+    "region": {
+      "n_categories_before": 13,
+      "n_rare_categories": 0,
+      "n_categories_after": 13
+    },
+    "highest_education3": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "imd_band3": {
+      "n_categories_before": 4,
+      "n_rare_categories": 0,
+      "n_categories_after": 4
+    },
+    "age_band": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "prev_attempts_bin": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "studied_credits_bin": {
+      "n_categories_before": 3,
+      "n_rare_categories": 0,
+      "n_categories_after": 3
+    },
+    "disability": {
+      "n_categories_before": 2,
+      "n_rare_categories": 0,
+      "n_categories_after": 2
+    }
+  },
+  "release_report": [
+    {
+      "dims": "at_risk",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 10769,
+      "min_cell_released": 10769,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "target"
+    },
+    {
+      "dims": "course_id",
+      "total_cells": 22,
+      "released_cells": 22,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 251,
+      "min_cell_released": 251,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::course_id"
+    },
+    {
+      "dims": "code_module",
+      "total_cells": 7,
+      "released_cells": 7,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 523,
+      "min_cell_released": 523,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::code_module"
+    },
+    {
+      "dims": "code_presentation",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 3278,
+      "min_cell_released": 3278,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::code_presentation"
+    },
+    {
+      "dims": "gender",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 10319,
+      "min_cell_released": 10319,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::gender"
+    },
+    {
+      "dims": "region",
+      "total_cells": 13,
+      "released_cells": 13,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 835,
+      "min_cell_released": 835,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::region"
+    },
+    {
+      "dims": "highest_education3",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 236,
+      "min_cell_released": 236,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::highest_education3"
+    },
+    {
+      "dims": "imd_band3",
+      "total_cells": 4,
+      "released_cells": 4,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 767,
+      "min_cell_released": 767,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::imd_band3"
+    },
+    {
+      "dims": "age_band",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 160,
+      "min_cell_released": 160,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::age_band"
+    },
+    {
+      "dims": "prev_attempts_bin",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 616,
+      "min_cell_released": 616,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::prev_attempts_bin"
+    },
+    {
+      "dims": "studied_credits_bin",
+      "total_cells": 3,
+      "released_cells": 3,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 1561,
+      "min_cell_released": 1561,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::studied_credits_bin"
+    },
+    {
+      "dims": "disability",
+      "total_cells": 2,
+      "released_cells": 2,
+      "suppressed_cells": 0,
+      "suppression_rate": 0.0,
+      "min_cell_raw": 2234,
+      "min_cell_released": 2234,
+      "small_cell_count": 0,
+      "small_cell_rate": 0.0,
+      "name": "marginal::disability"
+    }
+  ]
+}

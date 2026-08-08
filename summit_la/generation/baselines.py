@@ -74,8 +74,8 @@ class BaseGenerator:
         out.insert(0, "synthetic_id", [f"SYN_{self.name}_{self.seed}_{i:07d}" for i in range(len(out))])
         return out
 
-    def _add_numeric(self, df: pd.DataFrame) -> pd.DataFrame:
-        sampler = ConditionalMomentSampler(self.card, seed=self.seed + 101)
+    def _add_numeric(self, df: pd.DataFrame, hierarchy_mode: str = "full") -> pd.DataFrame:
+        sampler = ConditionalMomentSampler(self.card, seed=self.seed + 101, hierarchy_mode=hierarchy_mode)
         return sampler.generate(df)
 
 
@@ -94,7 +94,7 @@ class OutcomeOnlySampler(BaseGenerator):
                 out[col] = self.rng.choice(vals, size=n) if vals else "__MISSING__"
             else:
                 out[col] = _sample_from_count_table(tbl, [col], n, self.rng)[col].values
-        out = self._add_numeric(out)
+        out = self._add_numeric(out, hierarchy_mode="global")
         return self._add_id(out)
 
 
@@ -113,7 +113,7 @@ class IndependentMarginalSampler(BaseGenerator):
             else:
                 out[col] = _sample_from_count_table(tbl, [col], n, self.rng)[col].values
         out[self.card.target_col] = out[self.card.target_col].astype(int)
-        out = self._add_numeric(out)
+        out = self._add_numeric(out, hierarchy_mode="global")
         return self._add_id(out)
 
 
@@ -128,7 +128,7 @@ class OutcomeConditionedSampler(BaseGenerator):
         y = out[self.card.target_col].values.astype(int)
         for col in self.card.categorical_cols:
             out[col] = _sample_col_conditioned_on_target(self.card, col, y, self.rng)
-        out = self._add_numeric(out)
+        out = self._add_numeric(out, hierarchy_mode="target")
         return self._add_id(out)
 
 
@@ -151,7 +151,7 @@ class GroupOutcomeStratifiedSampler(BaseGenerator):
             if col == self.group_col:
                 continue
             out[col] = _sample_col_conditioned_on_target(self.card, col, y, self.rng)
-        out = self._add_numeric(out)
+        out = self._add_numeric(out, hierarchy_mode="protected_target")
         return self._add_id(out)
 
 
@@ -164,7 +164,7 @@ class IPFSampler(BaseGenerator):
         out = sample_from_joint(result.joint, n=n, seed=self.seed)
         out[self.card.target_col] = out[self.card.target_col].astype(int)
         self._fill_non_joint_categoricals(out, result.joint_cols)
-        out = self._add_numeric(out)
+        out = self._add_numeric(out, hierarchy_mode="global")
         return self._add_id(out)
 
     def _fill_non_joint_categoricals(self, out: pd.DataFrame, joint_cols: List[str]) -> None:
@@ -177,8 +177,17 @@ class IPFSampler(BaseGenerator):
 class IPFMomentsSampler(IPFSampler):
     name = "ipf_moments"
 
+    def generate(self, n: Optional[int] = None) -> pd.DataFrame:
+        n = int(n or self.card.n)
+        result = run_ipf(self.card, max_iter=100)
+        out = sample_from_joint(result.joint, n=n, seed=self.seed)
+        out[self.card.target_col] = out[self.card.target_col].astype(int)
+        self._fill_non_joint_categoricals(out, result.joint_cols)
+        out = self._add_numeric(out, hierarchy_mode="full")
+        return self._add_id(out)
 
-class SummitLAGenerator(IPFSampler):
+
+class SummitLAGenerator(IPFMomentsSampler):
     name = "summit"
 
     def generate(self, n: Optional[int] = None) -> pd.DataFrame:

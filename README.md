@@ -12,6 +12,7 @@ The code supports:
 - summary-only baselines: outcome-only, independent marginals, outcome-conditioned, group-outcome, IPF / maximum entropy, IPF + conditional moments, SUMMIT-LA full;
 - raw-access oracle references: real-data training, CTGAN, TVAE, GaussianCopula when SDV is installed;
 - summary fidelity, dashboard fidelity, TSTR/prototype-to-real utility, fairness insight fidelity, and disclosure-risk metrics;
+- exact empirical privacy diagnostics: exact row reproduction, full-profile rare exposure, DCR/NNDR, and DCR-based membership inference;
 - all main figures used in the paper narrative;
 - one main experiment entry point controlling dataset, summary levels, baselines, model, split, seeds, and plotting.
 
@@ -128,6 +129,7 @@ outputs/<run>/
     dashboard_metrics.csv
     fairness_metrics.csv
     disclosure_metrics.csv
+    privacy_metrics.csv
   figures/
     fig_01_problem_setting.png
     fig_02_summary_levels.png
@@ -146,3 +148,4 @@ The summary-only generators never access row-level training records after the Su
 
 CTGAN/TVAE/GaussianCopula are not direct baselines because they require row-level training data. They are implemented as optional raw-access oracle references only.
 
+The exact privacy metrics are empirical attack and disclosure diagnostics, not a formal differential privacy guarantee. When `--compute_privacy` is enabled, nearest-neighbor and membership-attack distances are computed over all rows with exact batched Gower distances; batching only limits memory use and does not approximate nearest neighbors.

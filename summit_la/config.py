@@ -67,6 +67,7 @@ class ExperimentConfig:
     output_dir: str
     include_oracles: bool = False
     save_synthetic: bool = True
+    compute_privacy: bool = False
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)

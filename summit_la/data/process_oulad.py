@@ -100,7 +100,9 @@ def _base_student_table(tables: dict) -> pd.DataFrame:
 
 def _vle_features(tables: dict, week: int) -> pd.DataFrame:
     cutoff = week * 7
-    svle = tables["studentVle"]
+    svle = tables["studentVle"].copy()
+    svle["date"] = pd.to_numeric(svle["date"], errors="coerce")
+    svle["sum_click"] = pd.to_numeric(svle["sum_click"], errors="coerce").fillna(0)
     svle = svle[(svle["date"] >= 0) & (svle["date"] <= cutoff)].copy()
     if svle.empty:
         return pd.DataFrame(columns=KEYS)
@@ -134,6 +136,8 @@ def _vle_features(tables: dict, week: int) -> pd.DataFrame:
 def _assessment_features(tables: dict, week: int) -> pd.DataFrame:
     cutoff = week * 7
     assessments = tables["assessments"].copy()
+    assessments["date"] = pd.to_numeric(assessments["date"], errors="coerce")
+    assessments["weight"] = pd.to_numeric(assessments["weight"], errors="coerce")
     assessments = assessments[assessments["date"].notna()].copy()
     due = assessments[(assessments["date"] >= 0) & (assessments["date"] <= cutoff)].copy()
 
@@ -153,6 +157,8 @@ def _assessment_features(tables: dict, week: int) -> pd.DataFrame:
     ).reset_index()
 
     sa = tables["studentAssessment"].copy()
+    sa["date_submitted"] = pd.to_numeric(sa["date_submitted"], errors="coerce")
+    sa["score"] = pd.to_numeric(sa["score"], errors="coerce")
     joined = sa.merge(assessments, on="id_assessment", how="left")
     joined = joined[(joined["date"].notna()) & (joined["date"] >= 0) & (joined["date"] <= cutoff)].copy()
     joined = joined[joined["date_submitted"].fillna(np.inf) <= cutoff].copy()

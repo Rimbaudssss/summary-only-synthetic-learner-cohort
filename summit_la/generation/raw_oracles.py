@@ -34,10 +34,10 @@ def _fit_sample_sdv(kind: str, train: pd.DataFrame, spec: DatasetSpec, n: int, s
     try:
         if kind == "ctgan":
             from sdv.single_table import CTGANSynthesizer
-            synth = CTGANSynthesizer(metadata, epochs=epochs, verbose=False)
+            synth = CTGANSynthesizer(metadata, epochs=epochs, verbose=False, enable_gpu=True)
         elif kind == "tvae":
             from sdv.single_table import TVAESynthesizer
-            synth = TVAESynthesizer(metadata, epochs=epochs)
+            synth = TVAESynthesizer(metadata, epochs=epochs, verbose=False, enable_gpu=True)
         elif kind == "gaussiancopula":
             from sdv.single_table import GaussianCopulaSynthesizer
             synth = GaussianCopulaSynthesizer(metadata)

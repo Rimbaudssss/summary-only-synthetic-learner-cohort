@@ -6,7 +6,8 @@ from typing import Iterable, List, Tuple
 import pandas as pd
 
 from summit_la.config import DatasetSpec
-from summit_la.data.download import download_oulad, download_uci_student
+from summit_la.data.download import download_mooc_harvardx, download_oulad, download_uci_student
+from summit_la.data.process_mooc import process_mooc_harvardx
 from summit_la.data.process_oulad import process_oulad
 from summit_la.data.process_uci import process_uci_student
 from summit_la.data.toy import save_toy
@@ -22,6 +23,8 @@ def maybe_prepare_dataset(
     uci_task: str = "early",
     oulad_weeks: Iterable[int] = (4, 8, 12),
     sample_max_rows: int | None = None,
+    mooc_sample_n: int = 50_000,
+    mooc_seed: int = 42,
 ) -> List[Tuple[Path, Path]]:
     raw_dir = Path(raw_dir)
     processed_dir = Path(processed_dir)
@@ -56,7 +59,16 @@ def maybe_prepare_dataset(
             outputs = process_oulad(extracted, processed_dir, weeks=oulad_weeks, sample_max_rows=sample_max_rows)
         return outputs
 
-    raise ValueError("dataset must be one of: toy, uci, oulad")
+    if dataset == "mooc":
+        name = f"mooc_harvardx_{mooc_sample_n // 1000}k"
+        csv_path = processed_dir / f"{name}.csv"
+        meta_path = processed_dir / f"{name}.meta.json"
+        if process or not csv_path.exists() or not meta_path.exists():
+            raw_file = download_mooc_harvardx(raw_dir) if download else raw_dir / "mooc_harvardx" / "HXPC13_DI_v3_11-13-2019.csv"
+            csv_path, meta_path = process_mooc_harvardx(raw_file, processed_dir, sample_n=mooc_sample_n, seed=mooc_seed)
+        return [(csv_path, meta_path)]
+
+    raise ValueError("dataset must be one of: toy, uci, oulad, mooc")
 
 
 def load_processed(csv_path: str | Path, meta_path: str | Path) -> tuple[pd.DataFrame, DatasetSpec]:

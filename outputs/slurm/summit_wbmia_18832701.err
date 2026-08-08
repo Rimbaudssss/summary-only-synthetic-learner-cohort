@@ -1,0 +1,422 @@
+[INFO] uci_both_early seed=0 level=S4
+[INFO] running method=outcome_only level=S4 seed=0
+[INFO] running method=independent level=S4 seed=0
+[INFO] running method=outcome_conditioned level=S4 seed=0
+[INFO] running method=group_outcome level=S4 seed=0
+[INFO] running method=ipf level=S4 seed=0
+[INFO] running method=ipf_moments level=S4 seed=0
+[INFO] running method=summit level=S4 seed=0
+[INFO] running method=gaussiancopula level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[WARN] Model training failed for tvae S4: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(0)
+[INFO] uci_both_early seed=1 level=S4
+[INFO] running method=outcome_only level=S4 seed=1
+[INFO] running method=independent level=S4 seed=1
+[INFO] running method=outcome_conditioned level=S4 seed=1
+[INFO] running method=group_outcome level=S4 seed=1
+[INFO] running method=ipf level=S4 seed=1
+[INFO] running method=ipf_moments level=S4 seed=1
+[INFO] running method=summit level=S4 seed=1
+[INFO] running method=gaussiancopula level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[WARN] Model training failed for tvae S4: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(0)
+[INFO] uci_both_early seed=2 level=S4
+[INFO] running method=outcome_only level=S4 seed=2
+[INFO] running method=independent level=S4 seed=2
+[INFO] running method=outcome_conditioned level=S4 seed=2
+[INFO] running method=group_outcome level=S4 seed=2
+[INFO] running method=ipf level=S4 seed=2
+[INFO] running method=ipf_moments level=S4 seed=2
+[INFO] running method=summit level=S4 seed=2
+[INFO] running method=gaussiancopula level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[WARN] Model training failed for tvae S4: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(0)
+[INFO] oulad_week4 seed=0 level=S4
+[INFO] running method=outcome_only level=S4 seed=0
+[INFO] running method=independent level=S4 seed=0
+[INFO] running method=outcome_conditioned level=S4 seed=0
+[INFO] running method=group_outcome level=S4 seed=0
+[INFO] running method=ipf level=S4 seed=0
+[INFO] running method=ipf_moments level=S4 seed=0
+[INFO] running method=summit level=S4 seed=0
+[INFO] running method=gaussiancopula level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[INFO] oulad_week4 seed=1 level=S4
+[INFO] running method=outcome_only level=S4 seed=1
+[INFO] running method=independent level=S4 seed=1
+[INFO] running method=outcome_conditioned level=S4 seed=1
+[INFO] running method=group_outcome level=S4 seed=1
+[INFO] running method=ipf level=S4 seed=1
+[INFO] running method=ipf_moments level=S4 seed=1
+[INFO] running method=summit level=S4 seed=1
+[INFO] running method=gaussiancopula level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[INFO] oulad_week4 seed=2 level=S4
+[INFO] running method=outcome_only level=S4 seed=2
+[INFO] running method=independent level=S4 seed=2
+[INFO] running method=outcome_conditioned level=S4 seed=2
+[INFO] running method=group_outcome level=S4 seed=2
+[INFO] running method=ipf level=S4 seed=2
+[INFO] running method=ipf_moments level=S4 seed=2
+[INFO] running method=summit level=S4 seed=2
+[INFO] running method=gaussiancopula level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[INFO] oulad_week8 seed=0 level=S4
+[INFO] running method=outcome_only level=S4 seed=0
+[INFO] running method=independent level=S4 seed=0
+[INFO] running method=outcome_conditioned level=S4 seed=0
+[INFO] running method=group_outcome level=S4 seed=0
+[INFO] running method=ipf level=S4 seed=0
+[INFO] running method=ipf_moments level=S4 seed=0
+[INFO] running method=summit level=S4 seed=0
+[INFO] running method=gaussiancopula level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[INFO] oulad_week8 seed=1 level=S4
+[INFO] running method=outcome_only level=S4 seed=1
+[INFO] running method=independent level=S4 seed=1
+[INFO] running method=outcome_conditioned level=S4 seed=1
+[INFO] running method=group_outcome level=S4 seed=1
+[INFO] running method=ipf level=S4 seed=1
+[INFO] running method=ipf_moments level=S4 seed=1
+[INFO] running method=summit level=S4 seed=1
+[INFO] running method=gaussiancopula level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[INFO] oulad_week8 seed=2 level=S4
+[INFO] running method=outcome_only level=S4 seed=2
+[INFO] running method=independent level=S4 seed=2
+[INFO] running method=outcome_conditioned level=S4 seed=2
+[INFO] running method=group_outcome level=S4 seed=2
+[INFO] running method=ipf level=S4 seed=2
+[INFO] running method=ipf_moments level=S4 seed=2
+[INFO] running method=summit level=S4 seed=2
+[INFO] running method=gaussiancopula level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[INFO] oulad_week12 seed=0 level=S4
+[INFO] running method=outcome_only level=S4 seed=0
+[INFO] running method=independent level=S4 seed=0
+[INFO] running method=outcome_conditioned level=S4 seed=0
+[INFO] running method=group_outcome level=S4 seed=0
+[INFO] running method=ipf level=S4 seed=0
+[INFO] running method=ipf_moments level=S4 seed=0
+[INFO] running method=summit level=S4 seed=0
+[INFO] running method=gaussiancopula level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[INFO] oulad_week12 seed=1 level=S4
+[INFO] running method=outcome_only level=S4 seed=1
+[INFO] running method=independent level=S4 seed=1
+[INFO] running method=outcome_conditioned level=S4 seed=1
+[INFO] running method=group_outcome level=S4 seed=1
+[INFO] running method=ipf level=S4 seed=1
+[INFO] running method=ipf_moments level=S4 seed=1
+[INFO] running method=summit level=S4 seed=1
+[INFO] running method=gaussiancopula level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+[INFO] oulad_week12 seed=2 level=S4
+[INFO] running method=outcome_only level=S4 seed=2
+[INFO] running method=independent level=S4 seed=2
+[INFO] running method=outcome_conditioned level=S4 seed=2
+[INFO] running method=group_outcome level=S4 seed=2
+[INFO] running method=ipf level=S4 seed=2
+[INFO] running method=ipf_moments level=S4 seed=2
+[INFO] running method=summit level=S4 seed=2
+[INFO] running method=gaussiancopula level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/evaluation/metrics.py:118: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = spearmanr(merged["risk_real"], merged["risk_syn"], nan_policy="omit").correlation
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/data/process_mooc.py:38: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  dt = pd.to_datetime(x, errors="coerce")
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/data/process_mooc.py:85: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  start = pd.to_datetime(df["start_time_DI"], errors="coerce")
+/cluster/home/peli/summary-only-synthetic-learner-cohort/summit_la/data/process_mooc.py:86: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  last = pd.to_datetime(df["last_event_DI"], errors="coerce")
+[INFO] mooc_harvardx_50k seed=0 level=S4
+[INFO] running method=outcome_only level=S4 seed=0
+[INFO] running method=independent level=S4 seed=0
+[INFO] running method=outcome_conditioned level=S4 seed=0
+[INFO] running method=group_outcome level=S4 seed=0
+[INFO] running method=ipf level=S4 seed=0
+[INFO] running method=ipf_moments level=S4 seed=0
+[INFO] running method=summit level=S4 seed=0
+[INFO] running method=gaussiancopula level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=0
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+[INFO] mooc_harvardx_50k seed=1 level=S4
+[INFO] running method=outcome_only level=S4 seed=1
+[INFO] running method=independent level=S4 seed=1
+[INFO] running method=outcome_conditioned level=S4 seed=1
+[INFO] running method=group_outcome level=S4 seed=1
+[INFO] running method=ipf level=S4 seed=1
+[INFO] running method=ipf_moments level=S4 seed=1
+[INFO] running method=summit level=S4 seed=1
+[INFO] running method=gaussiancopula level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=1
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] mooc_harvardx_50k seed=2 level=S4
+[INFO] running method=outcome_only level=S4 seed=2
+[INFO] running method=independent level=S4 seed=2
+[INFO] running method=outcome_conditioned level=S4 seed=2
+[INFO] running method=group_outcome level=S4 seed=2
+[INFO] running method=ipf level=S4 seed=2
+[INFO] running method=ipf_moments level=S4 seed=2
+[INFO] running method=summit level=S4 seed=2
+[INFO] running method=gaussiancopula level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=ctgan level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(
+[INFO] running method=tvae level=S4 seed=2
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:183: FutureWarning: The 'SingleTableMetadata' is deprecated. Please use the new 'Metadata' class for synthesizers.
+  warnings.warn(DEPRECATION_MSG, FutureWarning)
+/cluster/home/peli/summary-only-synthetic-learner-cohort/.venv/lib64/python3.9/site-packages/sdv/single_table/base.py:139: UserWarning: We strongly recommend saving the metadata using 'save_to_json' for replicability in future SDV versions.
+  warnings.warn(

@@ -21,6 +21,7 @@ from summit_la.evaluation.metrics import (
     summary_fidelity,
 )
 from summit_la.evaluation.modeling import train_and_evaluate
+from summit_la.evaluation.privacy import exact_privacy_metrics
 from summit_la.generation.baselines import make_generator
 from summit_la.generation.raw_oracles import OracleUnavailable, generate_raw_oracle
 from summit_la.summary.card import build_summary_card
@@ -40,7 +41,7 @@ RAW_ORACLE_METHODS = {"real", "ctgan", "tvae", "gaussiancopula"}
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Run SUMMIT-LA experiments.")
-    p.add_argument("--dataset", choices=["toy", "uci", "oulad"], required=True)
+    p.add_argument("--dataset", choices=["toy", "uci", "oulad", "mooc"], required=True)
     p.add_argument("--raw_data_dir", default="data/raw")
     p.add_argument("--processed_data_dir", default="data/processed")
     p.add_argument("--output_dir", default="outputs/run")
@@ -49,6 +50,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--uci_subject", choices=["mat", "por", "both"], default="both")
     p.add_argument("--uci_task", choices=["early", "gradeinformed"], default="early")
     p.add_argument("--oulad_weeks", nargs="+", type=int, default=[4, 8, 12])
+    p.add_argument("--mooc_sample_n", type=int, default=50_000)
+    p.add_argument("--mooc_seed", type=int, default=42)
     p.add_argument("--sample_max_rows", type=int, default=None, help="Optional row cap during OULAD processing/debugging.")
     p.add_argument("--summary_levels", nargs="+", default=["S1", "S2", "S3", "S4"])
     p.add_argument(
@@ -66,6 +69,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--save_synthetic", action="store_true")
     p.add_argument("--make_plots", action="store_true")
     p.add_argument("--no_coarsen", action="store_true")
+    p.add_argument("--compute_privacy", action="store_true", help="Compute exact full-data empirical privacy metrics.")
+    p.add_argument("--privacy_batch_size", type=int, default=128, help="Batch size for exact privacy distance computation.")
     return p.parse_args()
 
 
@@ -115,6 +120,7 @@ def run_one_dataset_instance(
     all_dashboard_rows: List[Dict] = []
     all_fairness_rows: List[Dict] = []
     all_disclosure_rows: List[Dict] = []
+    all_privacy_rows: List[Dict] = []
     all_result_rows: List[Dict] = []
 
     # Write/append helper at the end of this dataset instance.
@@ -208,6 +214,19 @@ def run_one_dataset_instance(
                 disc.update(extra)
                 all_disclosure_rows.append(disc)
 
+                if args.compute_privacy:
+                    privacy = exact_privacy_metrics(
+                        train_raw,
+                        test_raw,
+                        syn,
+                        spec,
+                        card=card,
+                        min_cell=args.min_cell,
+                        batch_size=args.privacy_batch_size,
+                    )
+                    privacy.update(extra)
+                    all_privacy_rows.append(privacy)
+
                 # TSTR/prototype-to-real utility.
                 try:
                     _, model_metrics, y_score = train_and_evaluate(syn, test_raw, spec, args.model, random_state=seed)
@@ -254,6 +273,7 @@ def run_one_dataset_instance(
         "dashboard_metrics.csv": pd.DataFrame(all_dashboard_rows),
         "fairness_metrics.csv": pd.DataFrame(all_fairness_rows),
         "disclosure_metrics.csv": pd.DataFrame(all_disclosure_rows),
+        "privacy_metrics.csv": pd.DataFrame(all_privacy_rows),
         "results_long.csv": pd.DataFrame(all_result_rows),
     })
 
@@ -286,6 +306,7 @@ def main() -> None:
         output_dir=str(output_dir),
         include_oracles=args.include_oracles,
         save_synthetic=args.save_synthetic,
+        compute_privacy=args.compute_privacy,
     )
     with (output_dir / "run_config.json").open("w", encoding="utf-8") as f:
         json.dump(config.to_dict(), f, indent=2, ensure_ascii=False)
@@ -300,6 +321,8 @@ def main() -> None:
         uci_task=args.uci_task,
         oulad_weeks=args.oulad_weeks,
         sample_max_rows=args.sample_max_rows,
+        mooc_sample_n=args.mooc_sample_n,
+        mooc_seed=args.mooc_seed,
     )
 
     for csv_path, meta_path in datasets:
