@@ -10,6 +10,9 @@ import pandas as pd
 from summit_la.summary.card import SummaryCard
 
 
+IPF_CONSTRAINT_ORDER = "arity_then_table_name_then_dimensions"
+
+
 @dataclass
 class IPFResult:
     joint: pd.DataFrame
@@ -88,7 +91,10 @@ def _constraint_tables(card: SummaryCard, joint_cols: List[str]) -> List[Tuple[s
             if col == card.target_col:
                 df[col] = df[col].astype(int)
         constraints.append((name, dims, df))
-    constraints.sort(key=lambda x: len(x[1]))
+    # IPF updates are not commutative.  Give semantically identical Cards one
+    # canonical constraint order instead of inheriting dictionary insertion
+    # order from an in-memory builder or JSON parser.
+    constraints.sort(key=lambda item: (len(item[1]), item[0], tuple(item[1])))
     return constraints
 
 

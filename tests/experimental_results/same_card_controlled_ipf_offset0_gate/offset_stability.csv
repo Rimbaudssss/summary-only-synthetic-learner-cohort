@@ -1,0 +1,10 @@
+week,method,n_split_seeds,auroc_offset_sd_mean,auroc_offset_sd_max,auprc_offset_sd_mean,auprc_offset_sd_max,top10_recall_offset_sd_mean,top10_recall_offset_sd_max,ece_offset_sd_mean,ece_offset_sd_max
+4,current_summit_s4,5,,,,,,,,
+4,same_card_controlled,5,,,,,,,,
+4,same_card_controlled_fd,5,,,,,,,,
+8,current_summit_s4,5,,,,,,,,
+8,same_card_controlled,5,,,,,,,,
+8,same_card_controlled_fd,5,,,,,,,,
+12,current_summit_s4,5,,,,,,,,
+12,same_card_controlled,5,,,,,,,,
+12,same_card_controlled_fd,5,,,,,,,,

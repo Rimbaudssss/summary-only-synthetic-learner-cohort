@@ -70,6 +70,9 @@ def process_mooc_harvardx(
     else:
         df = df.reset_index(drop=True)
 
+    # `learner_id` identifies a person-course record. `person_id` preserves the
+    # underlying learner across courses solely for leakage-safe splitting.
+    df["person_id"] = df["userid_DI"]
     df["learner_id"] = df["course_id"].astype(str) + "_" + df["userid_DI"].astype(str)
     df["institution"] = df["course_id"].map(lambda x: _course_part(x, 0, "unknown"))
     df["course_code"] = df["course_id"].map(lambda x: _course_part(x, 1, "unknown"))
@@ -110,7 +113,7 @@ def process_mooc_harvardx(
         "age_band",
         "start_month",
     ]
-    keep = ["learner_id", "at_risk"] + categorical_cols + numeric_cols
+    keep = ["learner_id", "person_id", "at_risk"] + categorical_cols + numeric_cols
     out = df[keep].copy()
     for col in categorical_cols:
         out[col] = out[col].astype(str).fillna("missing")
@@ -120,6 +123,7 @@ def process_mooc_harvardx(
         name=name,
         target_col="at_risk",
         id_col="learner_id",
+        split_group_col="person_id",
         course_col="course_id",
         categorical_cols=categorical_cols,
         numeric_cols=numeric_cols,

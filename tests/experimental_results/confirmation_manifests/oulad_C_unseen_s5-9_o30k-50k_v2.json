@@ -1,0 +1,135 @@
+{
+  "matrix_id": "oulad_C_unseen_s5-9_o30k-50k_v2",
+  "numeric_arm": "C_stratified_quantiles",
+  "axes": {
+    "weeks": [4, 8, 12],
+    "split_seeds": [5, 6, 7, 8, 9],
+    "synthesis_seed_offsets": [30000, 40000, 50000]
+  },
+  "seen_exploratory_axes": {
+    "weeks": [4, 8, 12],
+    "split_seeds": [0, 1, 2, 3, 4],
+    "synthesis_seed_offsets": [0, 10000, 20000]
+  },
+  "selection_artifacts": [
+    {
+      "path": "tests/experimental_results/same_card_numeric_oulad/REPORT.md",
+      "sha256": "355e585e644a980251a14eae84dceef5a1e0477d27cc454232f171511cee5808"
+    },
+    {
+      "path": "tests/experimental_results/same_card_controlled_ipf/REPORT.md",
+      "sha256": "c8d578d29d53ef1a4230adb8c0dfdb1a52e34d11c073d26eade6ef341994235f"
+    }
+  ],
+  "implementation_artifacts": [
+    {
+      "path": "tests/experimental_same_card_numeric.py",
+      "sha256": "410630c1a021ec77b2c80271f3c59490200b75fbef2bf34544501a25a3d8aa80"
+    },
+    {
+      "path": "tests/experiments/same_card_controlled_ipf.py",
+      "sha256": "49cc911bc1bd00ff3feb483816b4ea0b765680cb58d9f6ef322c07f68cc5937f"
+    },
+    {
+      "path": "tests/experiments/same_card_combined.py",
+      "sha256": "1490f5321a1cfb2ab032c239f270ce98a8febef37989337296b660355a6cdec7"
+    },
+    {
+      "path": "tests/experiments/run_same_card_combined_confirmation.py",
+      "sha256": "cd78aa7136b818fbe43c891af038d4dd469cf8048694c0dce394c4ef8a44a1e6"
+    }
+  ],
+  "selection_frozen_before_confirmation": true,
+  "unseen_confirmation": true,
+  "gates": [
+    {
+      "name": "protocol_all_pass",
+      "kind": "protocol_all_pass"
+    },
+    {
+      "name": "BN_minus_A_overall_auroc_positive",
+      "kind": "contrast_overall",
+      "contrast": "combined_BN_minus_A",
+      "metric": "auroc",
+      "operator": ">",
+      "threshold": 0.0
+    },
+    {
+      "name": "BN_minus_A_overall_auprc_positive",
+      "kind": "contrast_overall",
+      "contrast": "combined_BN_minus_A",
+      "metric": "auprc",
+      "operator": ">",
+      "threshold": 0.0
+    },
+    {
+      "name": "BN_minus_A_overall_top10_floor",
+      "kind": "contrast_overall",
+      "contrast": "combined_BN_minus_A",
+      "metric": "top10_recall",
+      "operator": ">=",
+      "threshold": -0.002
+    },
+    {
+      "name": "BN_minus_A_overall_ece_ceiling",
+      "kind": "contrast_overall",
+      "contrast": "combined_BN_minus_A",
+      "metric": "ece",
+      "operator": "<=",
+      "threshold": 0.01
+    },
+    {
+      "name": "BN_minus_A_each_week_auroc_floor",
+      "kind": "contrast_each_week",
+      "contrast": "combined_BN_minus_A",
+      "metric": "auroc",
+      "operator": ">=",
+      "threshold": -0.005
+    },
+    {
+      "name": "BN_minus_N_overall_auroc_floor",
+      "kind": "contrast_overall",
+      "contrast": "categorical_under_numeric",
+      "metric": "auroc",
+      "operator": ">=",
+      "threshold": -0.005
+    },
+    {
+      "name": "controlled_categorical_released_residual_exact",
+      "kind": "roles_all_runs_max",
+      "roles": ["B", "BN"],
+      "metric": "released_count_residual_max",
+      "operator": "==",
+      "threshold": 0.0
+    },
+    {
+      "name": "BN_numeric_mean_fidelity_not_worse_than_A",
+      "kind": "contrast_overall",
+      "contrast": "combined_BN_minus_A",
+      "metric": "numeric_mean_scaled_error",
+      "operator": "<=",
+      "threshold": 0.0
+    },
+    {
+      "name": "BN_numeric_std_fidelity_not_worse_than_A",
+      "kind": "contrast_overall",
+      "contrast": "combined_BN_minus_A",
+      "metric": "numeric_std_scaled_error",
+      "operator": "<=",
+      "threshold": 0.0
+    },
+    {
+      "name": "BN_numeric_quantile_fidelity_not_worse_than_A",
+      "kind": "contrast_overall",
+      "contrast": "combined_BN_minus_A",
+      "metric": "numeric_quantile_scaled_error",
+      "operator": "<=",
+      "threshold": 0.0
+    }
+  ],
+  "test_size": 0.3,
+  "min_cell": 10,
+  "max_cells": 200000,
+  "model": "logistic",
+  "scope_note": "Internal unseen-seed confirmation only; not an external independent cohort."
+}

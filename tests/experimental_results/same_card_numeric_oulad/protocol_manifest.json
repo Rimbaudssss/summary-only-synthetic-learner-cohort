@@ -1,0 +1,540 @@
+{
+  "analysis_status": "TESTS_ONLY_FIXED_PROTOCOL_NOT_FORMAL_RESULTS",
+  "protocol": "tests-only-same-serialized-s4-numeric-v1",
+  "fixed_before_heldout_evaluation": true,
+  "no_hyperparameter_sweep": true,
+  "weeks": [
+    4,
+    8,
+    12
+  ],
+  "split_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "synthesis_seed_offsets": [
+    0,
+    10000,
+    20000
+  ],
+  "methods": [
+    "A_current_summit",
+    "T_classification_fix",
+    "B_reliability_shrinkage",
+    "C_stratified_quantiles",
+    "M_order_invariant_pooling",
+    "D_shrinkage_stratified_projection"
+  ],
+  "outer_split": "learner-disjoint",
+  "generator_constructor_inputs": [
+    "JSON-roundtripped SummaryCard",
+    "JSON-roundtripped DatasetSpec",
+    "named seed"
+  ],
+  "additional_card_fields": [],
+  "sidecar": null,
+  "raw_train_developer_access": false,
+  "heldout_protocol_selection": false,
+  "result_completeness": {
+    "cell_count": 45,
+    "metric_row_count": 270,
+    "rows_by_method": {
+      "A_current_summit": 45,
+      "B_reliability_shrinkage": 45,
+      "C_stratified_quantiles": 45,
+      "D_shrinkage_stratified_projection": 45,
+      "M_order_invariant_pooling": 45,
+      "T_classification_fix": 45
+    },
+    "natural_key_duplicate_count": 0
+  },
+  "information_parity_audit": {
+    "unique_card_hash_count_one_in_every_cell": true,
+    "zero_sidecar_bytes_in_every_cell": true,
+    "zero_outer_learner_overlap_in_every_cell": true,
+    "card_unchanged_after_every_generation": true
+  },
+  "hierarchy_shadowing_audit": {
+    "cell_count": 45,
+    "feature_run_count": 810,
+    "assigned_row_feature_count": 18479340,
+    "first_intersection_assignment_rate": 0.9993425089857105,
+    "same_level_alternative_rate": 0.999948807695513,
+    "same_level_higher_support_rate": 0.18009463541446827,
+    "higher_support_ratio_mean_when_shadowed": 5.442686977834735,
+    "row_level_data_saved": false
+  },
+  "projection_post_semantic_audit": {
+    "run_count": 45,
+    "scaled_mean_abs_residual_before_mean": 0.10771940628653608,
+    "scaled_mean_abs_residual_after_mean": 0.03469320657066835,
+    "scaled_max_abs_residual_after_mean": 1.6061810198769273,
+    "unconstrained_bound_violation_rate_mean": 0.17329276273894978,
+    "semantic_adjustment_rate_mean": 0.7791668166665262,
+    "final_bound_violation_rate_mean": 0.0,
+    "exact_all_constraint_preservation_after_clip_round": false,
+    "record_order_reversal_output_exact_on_real_audit_cell": true
+  },
+  "tests_only_candidate_recommendation": {
+    "method": "C_stratified_quantiles",
+    "basis": "same-card deterministic quantile use without fitted shrinkage or post-semantic projection residual",
+    "selection_status": "post-hoc engineering recommendation; not preregistered model selection"
+  },
+  "shrinkage": {
+    "formula": "r=n_child/(n_child+sqrt(n_parent)); recursive single most-supported parent",
+    "parent_tie_break": "lexical",
+    "parameters_selected_on_test": false
+  },
+  "stratified_quantiles": {
+    "probabilities": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "existing_fields": [
+      "min",
+      "q25",
+      "q50",
+      "q75",
+      "max",
+      "mean",
+      "std"
+    ],
+    "uniforms": "(i+0.5)/n",
+    "missing_count": "largest remainder across assigned strata per feature",
+    "seed_role": "row and value permutation only"
+  },
+  "multi_view": {
+    "included_in_this_run": true,
+    "diagnostic_arm": "M_order_invariant_pooling",
+    "diagnostic_arm_status": "convex-pooling approximation; overlapping views are not treated as formal independent evidence",
+    "combined_arm": "D_shrinkage_stratified_projection",
+    "combined_arm_projection": "simultaneous minimum-information projection over every released target/protected/intersection mean",
+    "linear_solver": "canonical Moore-Penrose pseudoinverse, rcond=1e-12, no lambda",
+    "projection_moment_fields": [
+      "feature",
+      "group_dims",
+      "max",
+      "mean",
+      "min",
+      "std"
+    ],
+    "projection_fields_covered_by_reported_D_access_union": true
+  },
+  "classification_fix": {
+    "legacy_substring_bug_date_registration": true,
+    "safe_rule": "rate token/suffix AND released min/max within [0,1]",
+    "diagnostic_arm": "T_classification_fix"
+  },
+  "legacy_sampler_audit": {
+    "uses_q25_q50_q75": false,
+    "count_overdispersion_uses_std_gt_mean": true,
+    "independent_bernoulli_missingness": true
+  },
+  "moment_field_allowlist": [
+    "feature",
+    "group_dims",
+    "max",
+    "mean",
+    "min",
+    "n",
+    "n_observed",
+    "q25",
+    "q50",
+    "q75",
+    "std"
+  ],
+  "actual_accessed_fields_by_method": {
+    "A_current_summit": [],
+    "T_classification_fix": [
+      "age_band",
+      "at_risk",
+      "disability",
+      "feature",
+      "gender",
+      "group_dims",
+      "highest_education3",
+      "imd_band3",
+      "max",
+      "mean",
+      "min",
+      "n",
+      "n_observed",
+      "q25",
+      "q50",
+      "q75",
+      "std"
+    ],
+    "B_reliability_shrinkage": [
+      "age_band",
+      "at_risk",
+      "disability",
+      "feature",
+      "gender",
+      "group_dims",
+      "highest_education3",
+      "imd_band3",
+      "max",
+      "mean",
+      "min",
+      "n",
+      "n_observed",
+      "q25",
+      "q50",
+      "q75",
+      "std"
+    ],
+    "C_stratified_quantiles": [
+      "age_band",
+      "at_risk",
+      "disability",
+      "feature",
+      "gender",
+      "group_dims",
+      "highest_education3",
+      "imd_band3",
+      "max",
+      "mean",
+      "min",
+      "n",
+      "n_observed",
+      "q25",
+      "q50",
+      "q75",
+      "std"
+    ],
+    "M_order_invariant_pooling": [
+      "age_band",
+      "at_risk",
+      "disability",
+      "feature",
+      "gender",
+      "group_dims",
+      "highest_education3",
+      "imd_band3",
+      "max",
+      "mean",
+      "min",
+      "n",
+      "n_observed",
+      "q25",
+      "q50",
+      "q75",
+      "std"
+    ],
+    "D_shrinkage_stratified_projection": [
+      "age_band",
+      "at_risk",
+      "disability",
+      "feature",
+      "gender",
+      "group_dims",
+      "highest_education3",
+      "imd_band3",
+      "max",
+      "mean",
+      "min",
+      "n",
+      "n_observed",
+      "q25",
+      "q50",
+      "q75",
+      "std"
+    ]
+  },
+  "component_manifests": {
+    "A_current_summit": {
+      "method": "A_current_summit",
+      "card_sha256": "65fa798601836552dfc9dddf0b2153818a58791d96359976f7ec818882d5efc2",
+      "schema_sha256": "24d5d70eb656caa7298db8a7acd5a3eea653555c0f0eefc9314e628864fda7e6",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "code_module",
+        "code_presentation",
+        "course_id",
+        "disability",
+        "gender",
+        "highest_education3",
+        "imd_band3",
+        "prev_attempts_bin",
+        "region",
+        "studied_credits_bin"
+      ],
+      "components": [
+        "current ConditionalMomentSampler",
+        "legacy substring type classification",
+        "legacy parametric draws",
+        "independent Bernoulli missingness"
+      ],
+      "legacy_numeric_fields_observed_in_source": [
+        "feature",
+        "group_dims",
+        "mean",
+        "std",
+        "min",
+        "max",
+        "missing_rate"
+      ]
+    },
+    "T_classification_fix": {
+      "method": "T_classification_fix",
+      "card_sha256": "65fa798601836552dfc9dddf0b2153818a58791d96359976f7ec818882d5efc2",
+      "schema_sha256": "24d5d70eb656caa7298db8a7acd5a3eea653555c0f0eefc9314e628864fda7e6",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "code_module",
+        "code_presentation",
+        "course_id",
+        "disability",
+        "gender",
+        "highest_education3",
+        "imd_band3",
+        "prev_attempts_bin",
+        "region",
+        "studied_credits_bin"
+      ],
+      "components": [
+        "current SUMMIT",
+        "safe type resampling of misclassified columns only"
+      ],
+      "corrected_columns": [
+        "date_registration"
+      ]
+    },
+    "B_reliability_shrinkage": {
+      "method": "B_reliability_shrinkage",
+      "card_sha256": "65fa798601836552dfc9dddf0b2153818a58791d96359976f7ec818882d5efc2",
+      "schema_sha256": "24d5d70eb656caa7298db8a7acd5a3eea653555c0f0eefc9314e628864fda7e6",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "code_module",
+        "code_presentation",
+        "course_id",
+        "disability",
+        "gender",
+        "highest_education3",
+        "imd_band3",
+        "prev_attempts_bin",
+        "region",
+        "studied_credits_bin"
+      ],
+      "components": [
+        "fixed root-n reliability hierarchical shrinkage",
+        "safe token-and-bound type classification",
+        "corrected variance-greater-than-mean count family",
+        "named parametric draws"
+      ]
+    },
+    "C_stratified_quantiles": {
+      "method": "C_stratified_quantiles",
+      "card_sha256": "65fa798601836552dfc9dddf0b2153818a58791d96359976f7ec818882d5efc2",
+      "schema_sha256": "24d5d70eb656caa7298db8a7acd5a3eea653555c0f0eefc9314e628864fda7e6",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "code_module",
+        "code_presentation",
+        "course_id",
+        "disability",
+        "gender",
+        "highest_education3",
+        "imd_band3",
+        "prev_attempts_bin",
+        "region",
+        "studied_credits_bin"
+      ],
+      "components": [
+        "piecewise released-quantile inverse CDF",
+        "deterministic stratified uniforms",
+        "largest-remainder exact missing counts",
+        "named seed used only for row/value permutations",
+        "safe token-and-bound type classification"
+      ]
+    },
+    "M_order_invariant_pooling": {
+      "method": "M_order_invariant_pooling",
+      "card_sha256": "65fa798601836552dfc9dddf0b2153818a58791d96359976f7ec818882d5efc2",
+      "schema_sha256": "24d5d70eb656caa7298db8a7acd5a3eea653555c0f0eefc9314e628864fda7e6",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "code_module",
+        "code_presentation",
+        "course_id",
+        "disability",
+        "gender",
+        "highest_education3",
+        "imd_band3",
+        "prev_attempts_bin",
+        "region",
+        "studied_credits_bin"
+      ],
+      "components": [
+        "order-invariant same-level convex precision pooling (diagnostic approximation)",
+        "recursive root-n reliability toward target/global",
+        "overlapping views never selected by first-match Card order",
+        "safe parametric sampling"
+      ],
+      "approximation_warning": "Overlapping released margins are not independent; this diagnostic arm is reported separately from simultaneous projection."
+    },
+    "D_shrinkage_stratified_projection": {
+      "method": "D_shrinkage_stratified_projection",
+      "card_sha256": "65fa798601836552dfc9dddf0b2153818a58791d96359976f7ec818882d5efc2",
+      "schema_sha256": "24d5d70eb656caa7298db8a7acd5a3eea653555c0f0eefc9314e628864fda7e6",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "code_module",
+        "code_presentation",
+        "course_id",
+        "disability",
+        "gender",
+        "highest_education3",
+        "imd_band3",
+        "prev_attempts_bin",
+        "region",
+        "studied_credits_bin"
+      ],
+      "components": [
+        "fixed root-n reliability hierarchical shrinkage",
+        "piecewise released-quantile inverse CDF",
+        "deterministic stratified uniforms",
+        "largest-remainder exact missing counts",
+        "named seed used only for row/value permutations",
+        "safe token-and-bound type classification",
+        "simultaneous minimum-information projection of all released conditional means",
+        "canonical Moore-Penrose pseudoinverse; no order or lambda"
+      ]
+    }
+  },
+  "input_files": [
+    {
+      "path": "data/processed/oulad_week4.csv",
+      "sha256": "47622d02bcb876d266e56144ad4c7b99d8e5e118e5ec7a45593ee1708be6455b"
+    },
+    {
+      "path": "data/processed/oulad_week4.meta.json",
+      "sha256": "02fb74f97da3823bcce5030e462dcdaa5dc55bb85eef9af3ddf33544bfaafbdf"
+    },
+    {
+      "path": "data/processed/oulad_week8.csv",
+      "sha256": "f18c9d3e3c23f83a693ffa913aa7a12ff53b5ecb268829689166160094ed5ba9"
+    },
+    {
+      "path": "data/processed/oulad_week8.meta.json",
+      "sha256": "097028d5318ee90044e4fca388763b21e6672096040628f6f87939b9d3766cc3"
+    },
+    {
+      "path": "data/processed/oulad_week12.csv",
+      "sha256": "a0fb883f236c75c74bdf65c9a81640c7627602dc162d0f5ccb65d253515e3307"
+    },
+    {
+      "path": "data/processed/oulad_week12.meta.json",
+      "sha256": "32c3b18524f21d4369d33dcff10222200f42ef4d4cd138bd226be75e56bb3a59"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Dict, Iterable, List, Optional
+from typing import List, Optional
 
 import numpy as np
 import pandas as pd
@@ -38,6 +37,7 @@ def _sample_col_conditioned_on_target(
     target_values: np.ndarray,
     rng: np.random.Generator,
 ) -> np.ndarray:
+    # ``group_outcome::`` names a released card table; it is not a generator.
     cond_tbl = _table_for(card, f"group_outcome::{col}")
     n = len(target_values)
     out = np.empty(n, dtype=object)
@@ -79,25 +79,6 @@ class BaseGenerator:
         return sampler.generate(df)
 
 
-class OutcomeOnlySampler(BaseGenerator):
-    name = "outcome_only"
-
-    def generate(self, n: Optional[int] = None) -> pd.DataFrame:
-        n = int(n or self.card.n)
-        target_tbl = _table_for(self.card, "target")
-        out = _sample_from_count_table(target_tbl, [self.card.target_col], n, self.rng)
-        # Features are sampled globally and independently, so target is the only task-aware structure.
-        for col in self.card.categorical_cols:
-            tbl = _table_for(self.card, f"marginal::{col}")
-            if tbl.empty:
-                vals = self.card.categorical_levels[col]
-                out[col] = self.rng.choice(vals, size=n) if vals else "__MISSING__"
-            else:
-                out[col] = _sample_from_count_table(tbl, [col], n, self.rng)[col].values
-        out = self._add_numeric(out, hierarchy_mode="global")
-        return self._add_id(out)
-
-
 class IndependentMarginalSampler(BaseGenerator):
     name = "independent"
 
@@ -132,29 +113,6 @@ class OutcomeConditionedSampler(BaseGenerator):
         return self._add_id(out)
 
 
-class GroupOutcomeStratifiedSampler(BaseGenerator):
-    name = "group_outcome"
-
-    def __init__(self, card: SummaryCard, seed: int = 0, group_col: Optional[str] = None):
-        super().__init__(card, seed)
-        self.group_col = group_col or (card.protected_cols[0] if card.protected_cols else card.categorical_cols[0])
-
-    def generate(self, n: Optional[int] = None) -> pd.DataFrame:
-        n = int(n or self.card.n)
-        tbl = _table_for(self.card, f"group_outcome::{self.group_col}")
-        if tbl.empty:
-            return OutcomeConditionedSampler(self.card, self.seed).generate(n)
-        out = _sample_from_count_table(tbl, [self.group_col, self.card.target_col], n, self.rng)
-        out[self.card.target_col] = out[self.card.target_col].astype(int)
-        y = out[self.card.target_col].values.astype(int)
-        for col in self.card.categorical_cols:
-            if col == self.group_col:
-                continue
-            out[col] = _sample_col_conditioned_on_target(self.card, col, y, self.rng)
-        out = self._add_numeric(out, hierarchy_mode="protected_target")
-        return self._add_id(out)
-
-
 class IPFSampler(BaseGenerator):
     name = "ipf"
 
@@ -174,8 +132,10 @@ class IPFSampler(BaseGenerator):
             out[col] = _sample_col_conditioned_on_target(self.card, col, y, self.rng)
 
 
-class IPFMomentsSampler(IPFSampler):
-    name = "ipf_moments"
+class SummitLAGenerator(IPFSampler):
+    """Bounded-IPF categorical synthesis with conditional numerical moments."""
+
+    name = "summit"
 
     def generate(self, n: Optional[int] = None) -> pd.DataFrame:
         n = int(n or self.card.n)
@@ -187,45 +147,10 @@ class IPFMomentsSampler(IPFSampler):
         return self._add_id(out)
 
 
-class SummitLAGenerator(IPFMomentsSampler):
-    name = "summit"
-
-    def generate(self, n: Optional[int] = None) -> pd.DataFrame:
-        out = super().generate(n)
-        # Constraint repair: force categorical domains and basic temporal monotonicity for common week features.
-        for col in self.card.categorical_cols:
-            if col in out:
-                allowed = set(self.card.categorical_levels.get(col, []))
-                if allowed:
-                    out[col] = out[col].where(out[col].isin(allowed), list(allowed)[0])
-        self._repair_temporal_monotonicity(out)
-        return out
-
-    def _repair_temporal_monotonicity(self, df: pd.DataFrame) -> None:
-        prefixes = ["clicks", "active_days", "vle_events", "resource_diversity", "submitted_count", "missing_assessments"]
-        for prefix in prefixes:
-            cols = []
-            for c in df.columns:
-                if c.startswith(prefix + "_week"):
-                    try:
-                        w = int(c.split("_week")[-1])
-                    except Exception:
-                        continue
-                    cols.append((w, c))
-            cols.sort()
-            for i in range(1, len(cols)):
-                prev = cols[i - 1][1]
-                cur = cols[i][1]
-                df[cur] = np.maximum(pd.to_numeric(df[cur], errors="coerce"), pd.to_numeric(df[prev], errors="coerce"))
-
-
 GENERATOR_REGISTRY = {
-    "outcome_only": OutcomeOnlySampler,
     "independent": IndependentMarginalSampler,
     "outcome_conditioned": OutcomeConditionedSampler,
-    "group_outcome": GroupOutcomeStratifiedSampler,
     "ipf": IPFSampler,
-    "ipf_moments": IPFMomentsSampler,
     "summit": SummitLAGenerator,
 }
 

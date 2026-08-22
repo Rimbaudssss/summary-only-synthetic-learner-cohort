@@ -28,7 +28,7 @@ ROOT_OUT="outputs/${RUN_TAG}"
 ORACLE_EPOCHS="${ORACLE_EPOCHS:-100}"
 PRIVACY_BATCH_SIZE="${PRIVACY_BATCH_SIZE:-128}"
 SEEDS="${SEEDS:-0 1 2 3 4}"
-METHODS="${METHODS:-independent ipf_moments summit real gaussiancopula ctgan tvae}"
+METHODS="${METHODS:-independent outcome_conditioned ipf summit ctgan tvae}"
 read -r -a SEED_ARGS <<< "${SEEDS}"
 read -r -a METHOD_ARGS <<< "${METHODS}"
 export ROOT_OUT

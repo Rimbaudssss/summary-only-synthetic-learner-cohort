@@ -7,6 +7,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from summit_la.methods import RAW_GENERATOR_METHODS
+
 
 def _save(fig, out_path: str | Path) -> None:
     out_path = Path(out_path)
@@ -77,7 +79,7 @@ def fig_tstr_across_weeks(model_metrics: pd.DataFrame, out_dir: str | Path, metr
         df["week"] = df.get("dataset_instance", "all")
     fig, ax = plt.subplots(figsize=(9, 5))
     for (method, level), g in df.groupby(["method", "summary_level"], dropna=False):
-        if method in {"ctgan", "tvae", "gaussiancopula"}:
+        if method in RAW_GENERATOR_METHODS:
             continue
         agg = g.groupby("week", dropna=False)[metric].mean().reset_index()
         ax.plot(agg["week"].astype(str), agg[metric], marker="o", label=f"{method}-{level}")

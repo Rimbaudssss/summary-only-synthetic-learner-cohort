@@ -1,0 +1,5 @@
+edge,selected_split_week_count,eligible_split_week_count,selection_rate,score_mean,score_sd,released_cells_mean,released_mass_min,min_released_cell_min
+xdep::course_id::gender,15,15,1.0,3.738142242282166e-05,8.029266007663491e-06,88.0,1.0,20
+xdep::course_id::prev_attempts_bin,15,15,1.0,5.394313540120172e-06,4.492305450502886e-07,99.8,0.9970630780695218,10
+xdep::course_id::studied_credits_bin,15,15,1.0,4.961954358789165e-06,9.006206485437912e-07,121.0,0.997370151216305,10
+xdep::region::imd_band3,15,15,1.0,7.550889586940622e-05,6.066594727364209e-06,84.8,0.9984659215428446,11

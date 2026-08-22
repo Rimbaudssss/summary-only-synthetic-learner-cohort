@@ -1,0 +1,2 @@
+C:\Users\Administrator\Desktop\summary-only-synthetic-learner-cohort\summit_la\evaluation\metrics.py:297: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  row["fnr_rank_spearman"] = float(spearmanr(merged["fnr_real"], merged["fnr_syn"], nan_policy="omit").correlation)

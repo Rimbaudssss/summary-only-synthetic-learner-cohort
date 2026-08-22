@@ -1,0 +1,53 @@
+{
+  "gate_status": "FAIL",
+  "passed": false,
+  "interpretation": "Tests-only advancement gate; passing does not promote the method into formal results.",
+  "global_checks": {
+    "all_categorical_target_exact": true,
+    "all_missing_masks_exact": true,
+    "all_s4_conditional_multisets_exact": true,
+    "all_edge_metrics_finite": true,
+    "all_inner_fold_learner_overlap_zero": true,
+    "developer_transport_has_no_rng_parameter": true,
+    "all_forests_respect_edge_budget": true,
+    "minimum_selected_value_coverage_ge_0_85": true
+  },
+  "offset_checks": [
+    {
+      "synthesis_seed_offset": 0,
+      "checks": {
+        "mean_edge_rank_error_reduction_ge_0_50": true,
+        "mean_delta_auroc_ge_minus_0_01": true,
+        "mean_delta_auprc_ge_minus_0_01": true,
+        "mean_delta_top10_ge_minus_0_005": true,
+        "mean_delta_ece_le_plus_0_02": true,
+        "auroc_std_increase_le_0_01": true
+      },
+      "passed": true
+    },
+    {
+      "synthesis_seed_offset": 10000,
+      "checks": {
+        "mean_edge_rank_error_reduction_ge_0_50": true,
+        "mean_delta_auroc_ge_minus_0_01": true,
+        "mean_delta_auprc_ge_minus_0_01": true,
+        "mean_delta_top10_ge_minus_0_005": true,
+        "mean_delta_ece_le_plus_0_02": true,
+        "auroc_std_increase_le_0_01": false
+      },
+      "passed": false
+    },
+    {
+      "synthesis_seed_offset": 20000,
+      "checks": {
+        "mean_edge_rank_error_reduction_ge_0_50": true,
+        "mean_delta_auroc_ge_minus_0_01": true,
+        "mean_delta_auprc_ge_minus_0_01": true,
+        "mean_delta_top10_ge_minus_0_005": true,
+        "mean_delta_ece_le_plus_0_02": true,
+        "auroc_std_increase_le_0_01": true
+      },
+      "passed": true
+    }
+  ]
+}

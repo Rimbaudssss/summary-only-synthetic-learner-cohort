@@ -78,6 +78,10 @@ def _load_oulad_tables(extracted_dir: Path) -> dict:
 
 def _base_student_table(tables: dict) -> pd.DataFrame:
     info = tables["studentInfo"].copy()
+    # `learner_id` identifies a registration, while `person_id` identifies the
+    # same learner across module presentations.  The latter is split-only
+    # metadata and is deliberately excluded from every feature list below.
+    info["person_id"] = info["id_student"]
     info["learner_id"] = (
         info["code_module"].astype(str)
         + "_"
@@ -264,7 +268,7 @@ def process_oulad(
             if col.startswith("clicks_") and col.endswith(f"_week{week}") and col not in numeric_cols:
                 numeric_cols.append(col)
 
-        keep = ["learner_id", "at_risk"] + categorical_cols + numeric_cols
+        keep = ["learner_id", "person_id", "at_risk"] + categorical_cols + numeric_cols
         out = df[keep].copy()
         for col in categorical_cols:
             out[col] = out[col].astype(str).fillna("__MISSING__")
@@ -276,6 +280,7 @@ def process_oulad(
             name=name,
             target_col="at_risk",
             id_col="learner_id",
+            split_group_col="person_id",
             course_col="course_id",
             categorical_cols=categorical_cols,
             numeric_cols=numeric_cols,

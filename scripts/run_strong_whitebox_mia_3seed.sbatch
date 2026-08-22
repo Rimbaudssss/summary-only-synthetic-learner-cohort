@@ -1,4 +1,7 @@
 #!/bin/bash
+# LEGACY PROVENANCE ONLY: this obsolete three-seed appendix runner is intentionally inert.
+# Use scripts/run_main_uci_oulad_mooc.sbatch for the maintained five-seed,
+# learner-disjoint main experiment and its audited privacy phase.
 #SBATCH --job-name=summit_wbmia
 #SBATCH --account=nn0000k
 #SBATCH --qos=nn0000k
@@ -14,6 +17,11 @@
 
 set -euo pipefail
 
+echo "[ERROR] Legacy three-seed runner is disabled; use scripts/run_main_uci_oulad_mooc.sbatch." >&2
+exit 2
+
+# Historical implementation retained below for provenance; it is unreachable by design.
+
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 
 export MPLBACKEND=Agg
@@ -28,7 +36,7 @@ ROOT_OUT="outputs/${RUN_TAG}"
 ORACLE_EPOCHS="${ORACLE_EPOCHS:-100}"
 PRIVACY_BATCH_SIZE="${PRIVACY_BATCH_SIZE:-256}"
 SEEDS=(0 1 2)
-ALL_BASELINES=(outcome_only independent outcome_conditioned group_outcome ipf ipf_moments summit gaussiancopula ctgan tvae)
+ALL_BASELINES=(independent outcome_conditioned ipf summit ctgan tvae)
 
 export ROOT_OUT
 mkdir -p "${ROOT_OUT}" outputs/slurm

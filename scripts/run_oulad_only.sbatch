@@ -37,7 +37,7 @@ echo "[INFO] python=${PYTHON}"
   --download --process \
   --oulad_weeks 4 8 12 \
   --summary_levels S1 S2 S3 S4 \
-  --methods outcome_only independent outcome_conditioned group_outcome ipf ipf_moments summit real \
+  --methods independent outcome_conditioned ipf summit \
   --model logistic \
   --min_cell 10 \
   --seeds 0 1 2 3 4 \

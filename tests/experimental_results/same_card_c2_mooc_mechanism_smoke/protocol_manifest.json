@@ -1,0 +1,274 @@
+{
+  "analysis_status": "TESTS_ONLY_C2_FIDELITY_MECHANISM_SMOKE_NOT_FORMAL_RESULT",
+  "protocol": "tests-only-same-card-C2-mooc-mechanism-smoke-v1",
+  "development_smoke_only": true,
+  "formal_unseen_gate_started": false,
+  "method_selection_performed": false,
+  "hyperparameter_search_performed": false,
+  "utility_metrics_evaluated": false,
+  "calibration_objective": "released assigned-stratum mean/std fidelity and semantic invariants only",
+  "fixed_cell": {
+    "family": "MOOC",
+    "dataset": "mooc_harvardx_50k",
+    "split_seed": 5,
+    "synthesis_seed_offset": 30000,
+    "synthesis_seed": 30005
+  },
+  "outer_split": "learner-disjoint",
+  "outer_learner_overlap_count": 0,
+  "heldout_role": "not evaluated in mechanism smoke",
+  "generator_constructor_inputs": [
+    "JSON-roundtripped SummaryCard",
+    "JSON-roundtripped DatasetSpec",
+    "named synthesis seed"
+  ],
+  "additional_card_fields": [],
+  "sidecar": null,
+  "learner_or_synthetic_rows_saved": false,
+  "bindings": {
+    "frozen_C_implementation": {
+      "path": "tests/experimental_same_card_numeric.py",
+      "sha256": "410630c1a021ec77b2c80271f3c59490200b75fbef2bf34544501a25a3d8aa80"
+    },
+    "C2_implementation": {
+      "path": "tests/experimental_same_card_c2.py",
+      "sha256": "f5fe17946f6bebb331b4f12981764d000c7ab2218e26a4cbd8633bebc706f17c"
+    },
+    "C2_smoke_runner": {
+      "path": "tests/run_same_card_c2_smoke.py",
+      "sha256": "514e9295e7b82dbb7a24524eaff0223cfa12bafb94ed7eaf59bad75e60c72ea4"
+    },
+    "OULAD_C_selection_report": {
+      "path": "tests/experimental_results/same_card_numeric_oulad/REPORT.md",
+      "sha256": "355e585e644a980251a14eae84dceef5a1e0477d27cc454232f171511cee5808"
+    },
+    "cross_family_C_report": {
+      "path": "tests/experimental_results/same_card_numeric_cross_family_frozen_c_v2/REPORT.md",
+      "sha256": "e6566da1a3de48a3f6a3c864c56cd8294edb594d424f931987f587feb5280c49"
+    }
+  },
+  "bindings_unchanged_during_run": true,
+  "C2_class_source_sha256": "6407008bd4673cfefab77efdc063a669c0d560d32d51a3d96b83edea5492ae29",
+  "components": {
+    "A_current_summit": {
+      "method": "A_current_summit",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "country_group",
+        "course_code",
+        "course_id",
+        "education_level",
+        "gender",
+        "institution",
+        "start_month",
+        "term"
+      ],
+      "components": [
+        "current ConditionalMomentSampler",
+        "legacy substring type classification",
+        "legacy parametric draws",
+        "independent Bernoulli missingness"
+      ],
+      "legacy_numeric_fields_observed_in_source": [
+        "feature",
+        "group_dims",
+        "mean",
+        "std",
+        "min",
+        "max",
+        "missing_rate"
+      ]
+    },
+    "C_stratified_quantiles": {
+      "method": "C_stratified_quantiles",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "country_group",
+        "course_code",
+        "course_id",
+        "education_level",
+        "gender",
+        "institution",
+        "start_month",
+        "term"
+      ],
+      "components": [
+        "piecewise released-quantile inverse CDF",
+        "deterministic stratified uniforms",
+        "largest-remainder exact missing counts",
+        "named seed used only for row/value permutations",
+        "safe token-and-bound type classification"
+      ]
+    },
+    "C2_assigned_moment_calibration": {
+      "method": "C2_assigned_moment_calibration",
+      "sidecar_bytes": 0,
+      "raw_train_received": false,
+      "heldout_received": false,
+      "numeric_moment_field_allowlist": [
+        "feature",
+        "group_dims",
+        "max",
+        "mean",
+        "min",
+        "n",
+        "n_observed",
+        "q25",
+        "q50",
+        "q75",
+        "std"
+      ],
+      "group_key_field_allowlist": [
+        "age_band",
+        "at_risk",
+        "country_group",
+        "course_code",
+        "course_id",
+        "education_level",
+        "gender",
+        "institution",
+        "start_month",
+        "term"
+      ],
+      "components": [
+        "piecewise released-quantile inverse CDF",
+        "deterministic stratified uniforms",
+        "largest-remainder exact missing counts",
+        "named seed used only for row/value permutations",
+        "safe token-and-bound type classification",
+        "post-C actual-assigned-stratum positive affine mean/std calibration",
+        "deterministic Card-bound clipping and feasible mean repair",
+        "monotone largest-remainder rounding for count features",
+        "missing mask and weak rank preserved; no additional RNG"
+      ],
+      "calibration_objective": "existing released assigned-stratum mean/std only; no utility or held-out data",
+      "additional_card_fields": []
+    }
+  },
+  "actual_accessed_fields_by_method": {
+    "A_current_summit": [],
+    "C_stratified_quantiles": [
+      "age_band",
+      "at_risk",
+      "country_group",
+      "education_level",
+      "feature",
+      "gender",
+      "group_dims",
+      "max",
+      "mean",
+      "min",
+      "n",
+      "n_observed",
+      "q25",
+      "q50",
+      "q75",
+      "std"
+    ],
+    "C2_assigned_moment_calibration": [
+      "age_band",
+      "at_risk",
+      "country_group",
+      "education_level",
+      "feature",
+      "gender",
+      "group_dims",
+      "max",
+      "mean",
+      "min",
+      "n",
+      "n_observed",
+      "q25",
+      "q50",
+      "q75",
+      "std"
+    ]
+  },
+  "moment_field_allowlist": [
+    "feature",
+    "group_dims",
+    "max",
+    "mean",
+    "min",
+    "n",
+    "n_observed",
+    "q25",
+    "q50",
+    "q75",
+    "std"
+  ],
+  "protocol_checks": {
+    "one_identical_card_hash": true,
+    "zero_sidecar": true,
+    "zero_additional_card_fields": true,
+    "learner_disjoint": true,
+    "heldout_not_used": true,
+    "utility_not_evaluated": true,
+    "categorical_target_skeleton_exact": true,
+    "C_to_C2_missing_mask_exact": true,
+    "C2_rank_preserved": true,
+    "C2_bounds_valid": true,
+    "C2_count_values_integer": true,
+    "binding_hashes_unchanged": true
+  },
+  "mechanism_gate_definition": "all protocol invariants; C2<=C for released mean/std/quantile error; post<=pre for assigned-stratum mean/std/quantile error",
+  "mechanism_repaired": false,
+  "failed_gates": [
+    "post_minus_pre_std_scaled_error_noninferior"
+  ],
+  "strict_interpretation": {
+    "released_card_mean_error_relative_change": -0.5858496672412457,
+    "released_card_std_error_relative_change": -0.529658254906102,
+    "released_card_quantile_error_relative_change": -0.13010219665271228,
+    "assigned_stratum_std_error_delta": 0.09739221959674643,
+    "assigned_stratum_count": 592,
+    "unidentifiable_positive_std_from_constant_source_count": 194,
+    "formal_unseen_gate_started": false,
+    "reason_full_gate_not_started": "predeclared assigned-stratum std non-inferiority gate failed"
+  },
+  "input_files": [
+    {
+      "path": "data/processed/mooc_harvardx_50k.csv",
+      "sha256": "ed3b9128aa54690432d7217464da54c935b128eac7521f9ac1eefba629faf7db"
+    },
+    {
+      "path": "data/processed/mooc_harvardx_50k.meta.json",
+      "sha256": "40ce6e24845927b92aeecbba71adfbfbe8cbd40848c9b874990fe93839e7c47a"
+    }
+  ],
+  "result_files_are_aggregate_only": true
+}

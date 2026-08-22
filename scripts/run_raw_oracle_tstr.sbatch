@@ -26,6 +26,9 @@ PYTHON="${PYTHON:-.venv/bin/python}"
 RUN_TAG="${RUN_TAG:-$(date +%Y%m%d_%H%M%S)_oracle_tstr}"
 ROOT_OUT="outputs/${RUN_TAG}"
 ORACLE_EPOCHS="${ORACLE_EPOCHS:-100}"
+TABDDPM_TRAINING_STEPS="${TABDDPM_TRAINING_STEPS:-5000}"
+TABDDPM_BATCH_SIZE="${TABDDPM_BATCH_SIZE:-1024}"
+TABDDPM_NUM_TIMESTEPS="${TABDDPM_NUM_TIMESTEPS:-1000}"
 export ROOT_OUT
 mkdir -p "${ROOT_OUT}" outputs/slurm
 
@@ -35,11 +38,16 @@ echo "[INFO] gpu=${CUDA_VISIBLE_DEVICES:-none}"
 echo "[INFO] output_root=${ROOT_OUT}"
 echo "[INFO] python=${PYTHON}"
 echo "[INFO] oracle_epochs=${ORACLE_EPOCHS}"
+echo "[INFO] tabddpm_training_steps=${TABDDPM_TRAINING_STEPS}"
+echo "[INFO] tabddpm_batch_size=${TABDDPM_BATCH_SIZE}"
+echo "[INFO] tabddpm_num_timesteps=${TABDDPM_NUM_TIMESTEPS}"
 
 "${PYTHON}" - <<'PY'
+import importlib.metadata as metadata
 import sdv
 import torch
 print(f"[INFO] sdv={sdv.__version__}")
+print(f"[INFO] synthyverse={metadata.version('synthyverse')}")
 print(f"[INFO] torch_cuda_available={torch.cuda.is_available()}")
 PY
 
@@ -49,9 +57,12 @@ PY
   --uci_subject both \
   --uci_task early \
   --summary_levels S4 \
-  --methods summit real gaussiancopula ctgan tvae \
+  --methods summit ctgan tvae tabddpm \
   --include_oracles \
   --oracle_epochs "${ORACLE_EPOCHS}" \
+  --tabddpm_training_steps "${TABDDPM_TRAINING_STEPS}" \
+  --tabddpm_batch_size "${TABDDPM_BATCH_SIZE}" \
+  --tabddpm_num_timesteps "${TABDDPM_NUM_TIMESTEPS}" \
   --model logistic \
   --min_cell 10 \
   --seeds 0 1 2 3 4 \
@@ -62,9 +73,12 @@ PY
   --download --process \
   --oulad_weeks 4 8 12 \
   --summary_levels S4 \
-  --methods summit real gaussiancopula ctgan tvae \
+  --methods summit ctgan tvae tabddpm \
   --include_oracles \
   --oracle_epochs "${ORACLE_EPOCHS}" \
+  --tabddpm_training_steps "${TABDDPM_TRAINING_STEPS}" \
+  --tabddpm_batch_size "${TABDDPM_BATCH_SIZE}" \
+  --tabddpm_num_timesteps "${TABDDPM_NUM_TIMESTEPS}" \
   --model logistic \
   --min_cell 10 \
   --seeds 0 1 2 3 4 \
@@ -76,9 +90,12 @@ PY
   --mooc_sample_n 50000 \
   --mooc_seed 42 \
   --summary_levels S4 \
-  --methods summit real gaussiancopula ctgan tvae \
+  --methods summit ctgan tvae tabddpm \
   --include_oracles \
   --oracle_epochs "${ORACLE_EPOCHS}" \
+  --tabddpm_training_steps "${TABDDPM_TRAINING_STEPS}" \
+  --tabddpm_batch_size "${TABDDPM_BATCH_SIZE}" \
+  --tabddpm_num_timesteps "${TABDDPM_NUM_TIMESTEPS}" \
   --model logistic \
   --min_cell 10 \
   --seeds 0 1 2 3 4 \

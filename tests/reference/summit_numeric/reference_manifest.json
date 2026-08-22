@@ -1,0 +1,17 @@
+{
+  "aggregate_only": true,
+  "completed_cell_count": 300,
+  "completed_method_row_count": 900,
+  "completed_real_reference_count": 25,
+  "exact_privacy_computed": false,
+  "independent_audit_passed": true,
+  "learner_or_synthetic_rows_saved": false,
+  "output_sha256": {
+    "independent_audit.json": "a03294e151965b8d5474e36436f8f24d623330b6ea2328d7246488dd49bb50f3",
+    "input_audit.csv": "9208568d8fc99436df33372badf2a3d075e4e329516ea3b95d303a8e24c1afb9",
+    "method_metrics.csv": "051eb6fc72f341e7c366940d5ad618ba248feb3e7c5f5aa2cbc2a4b3c9aa5a91",
+    "real_reference.csv": "bf25270558c402d2b80306e37b09afbaf8ce2a29dad43391f14ec4319c9aae25"
+  },
+  "protocol": "summit-numeric-reference",
+  "status": "COMPLETE"
+}

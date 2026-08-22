@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import hashlib
+import json
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Tuple
 
 import numpy as np
 import pandas as pd
@@ -30,6 +32,23 @@ OBJECT_COLS = [
     "romantic",
 ]
 
+UCI_STUDENT_MATCH_COLS = [
+    "school",
+    "sex",
+    "age",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Medu",
+    "Fedu",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "nursery",
+    "internet",
+]
+SPLIT_GROUP_COL = "person_id"
+
 
 def _bin_age(age: int) -> str:
     if age <= 16:
@@ -54,6 +73,17 @@ def _read_subject(extracted_dir: Path, subject: str) -> pd.DataFrame:
     df = pd.read_csv(path, sep=";")
     df["subject"] = subject
     return df
+
+
+def _official_student_group_id(row: pd.Series) -> str:
+    """Return a stable pseudonymous ID for the UCI-documented match key."""
+    values = [
+        "__MISSING__" if pd.isna(row[col]) else str(row[col])
+        for col in UCI_STUDENT_MATCH_COLS
+    ]
+    payload = json.dumps(values, ensure_ascii=False, separators=(",", ":"))
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    return f"UCI_GROUP_{digest}"
 
 
 def process_uci_student(
@@ -84,6 +114,12 @@ def process_uci_student(
 
     df = df.copy()
     df["learner_id"] = [f"UCI_{i:05d}" for i in range(len(df))]
+    if subjects == "both":
+        df[SPLIT_GROUP_COL] = df.apply(_official_student_group_id, axis=1)
+    else:
+        # A single subject file contains one record per enrollment, so every
+        # row is its own learner-level split group.
+        df[SPLIT_GROUP_COL] = df["learner_id"]
     df["course_id"] = df["subject"].map({"mat": "Mathematics", "por": "Portuguese"}).fillna(df["subject"])
     df["at_risk"] = (df["G3"] < 10).astype(int)
     df["age_band"] = df["age"].map(_bin_age)
@@ -138,7 +174,7 @@ def process_uci_student(
     elif task != "early":
         raise ValueError("task must be 'early' or 'gradeinformed'")
 
-    keep_cols = ["learner_id", "at_risk"] + categorical_cols + numeric_cols
+    keep_cols = ["learner_id", SPLIT_GROUP_COL, "at_risk"] + categorical_cols + numeric_cols
     out = df[keep_cols].copy()
     for col in categorical_cols:
         out[col] = out[col].astype(str).fillna("__MISSING__")
@@ -150,6 +186,7 @@ def process_uci_student(
         target_col="at_risk",
         id_col="learner_id",
         course_col="course_id",
+        split_group_col=SPLIT_GROUP_COL,
         categorical_cols=categorical_cols,
         numeric_cols=numeric_cols,
         protected_cols=["sex", "school", "address", "Medu_band", "Fedu_band"],

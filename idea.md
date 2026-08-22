@@ -1,5 +1,10 @@
 # LAK Project Brief: Summary-Only Synthetic Learner Cohorts for Fairness Audits and Early-Warning Prototyping
 
+> **Historical brainstorming only.** This document preserves earlier design ideas and is not
+> the maintained experiment protocol. For the current three research questions, S1--S4
+> release design, methods, five-seed learner-disjoint run, and supported entry points, use
+> [`README.md`](README.md) and [`docs/METHOD_AND_EXPERIMENTS.md`](docs/METHOD_AND_EXPERIMENTS.md).
+
 > **用途说明**：这份 Markdown 是给另一个 AI、合作者、导师或未来的自己快速理解当前 LAK 项目 idea 的“项目说明书”。它不是论文全文，而是一个完整的 research design brief，覆盖定位、贡献、方法、实验、指标、图表、baseline、风险和写作边界。
 
 ---
@@ -249,8 +254,7 @@ Core components:
 3. categorical learner skeleton sampling;
 4. numerical learning behavior synthesis using conditional moments;
 5. missingness synthesis;
-6. temporal and logical constraint repair;
-7. final validation against released summaries.
+6. final validation against released summaries.
 
 ---
 
@@ -326,7 +330,7 @@ Conditional numerical feature synthesis
         ↓
 Missingness synthesis
         ↓
-Constraint repair and validation
+Released-summary validation
         ↓
 Synthetic learner cohort
         ↓
@@ -600,7 +604,7 @@ clicks_week12 = clicks_0_4 + clicks_5_8 + clicks_9_12
 
 ---
 
-## 15. Repair and Validation
+## 15. Validation
 
 After generation, validate:
 
@@ -610,18 +614,11 @@ outcome rate error ≤ tolerance
 group count error ≤ tolerance
 numerical moment error ≤ tolerance
 small-cell violation = 0
-temporal violation = 0
-logical violation = 0
 ```
 
-Repair options:
-
-1. categorical weight repair;
-2. outcome reassignment under constraints;
-3. resampling numerical features;
-4. moment matching adjustment;
-5. monotonic projection for temporal features;
-6. category coarsening if rare profiles appear.
+Disclosure controls are applied while building the Summary Card. The generator is
+validated against the released constraints without claiming a separate post-generation
+repair contribution.
 
 ---
 
@@ -738,15 +735,12 @@ These are the fair baselines because they do not access raw rows.
 
 | ID | Method | Raw Row Access? | Description |
 |---|---|---:|---|
-| B0 | outcome-only sampler | No | only matches outcome prevalence |
 | B1 | independent marginal sampler | No | matches one-way marginals, assumes independence |
 | B2 | outcome-conditioned independent sampler | No | matches P(Cᵢ  Y), weak task-aware baseline |
-| B3 | group-outcome stratified sampler | No | matches protected group × outcome counts |
-| B4 | IPF / max-entropy categorical sampler | No | matches multiple marginal/intersectional constraints |
-| B5 | IPF + conditional numerical moments | No | main generator without disclosure repair |
-| B6 | SUMMIT-LA full | No | IPF + moments + disclosure-aware suppression/coarsening/repair |
+| B3 | IPF / max-entropy categorical sampler | No | matches multiple marginal/intersectional constraints and uses global numerical moments |
+| B4 | SUMMIT-LA | No | bounded IPF plus the released conditional numerical moments |
 
-B6 is the full proposed method.
+B4 is the full proposed method.
 
 ---
 
@@ -759,7 +753,6 @@ These are **not** direct baselines. They access raw rows.
 | R1 | real-data training | Yes | upper bound |
 | R2 | CTGAN | Yes | raw-access oracle reference |
 | R3 | TVAE | Yes | raw-access oracle reference |
-| R4 optional | GaussianCopula / Bayesian network | Yes | classical raw-access reference |
 
 ### How to Explain CTGAN/TVAE
 
@@ -1068,15 +1061,13 @@ Compare:
 Independent marginal sampler
 Outcome-conditioned sampler
 IPF categorical only
-IPF + numerical moments
-SUMMIT-LA full
+SUMMIT-LA
 ```
 
 Purpose:
 
 1. isolate value of IPF;
 2. isolate value of conditional numerical moments;
-3. isolate value/cost of disclosure-aware repair.
 
 ---
 
@@ -1277,7 +1268,6 @@ summary validation
 IPF/max-ent categorical reconstruction
 synthetic skeleton sampling
 conditional numerical synthesis
-constraint repair
 synthetic cohort validation
 ```
 
@@ -1713,7 +1703,7 @@ Explain:
 - disclosure-aware validation;
 - IPF / max-entropy categorical reconstruction;
 - conditional numerical feature synthesis;
-- repair and validation.
+- released-summary validation.
 
 ### 5. Experiments
 
@@ -1845,12 +1835,12 @@ results/
 The main runner should allow controlling:
 
 ```text
---dataset oulad|uci|toy
+--dataset oulad|uci|mooc|toy
 --summary_levels S1,S2,S3,S4
---methods independent,outcome_conditioned,ipf,ipf_moments,summit_full
---model logistic|lightgbm
+--methods independent,outcome_conditioned,ipf,summit
+--model logistic
 --min_cell 10
---seeds 1 2 3 4 5
+--seeds 0 1 2 3 4
 --download
 --process
 --make_plots
@@ -1872,4 +1862,3 @@ The most important sentence:
 The second most important sentence:
 
 > **Summary-only synthetic cohorts can support selected LA workflows, but they should not replace raw learner records for final model training or deployment.**
-

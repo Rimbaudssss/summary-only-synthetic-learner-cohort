@@ -1,2 +1,10 @@
 sdv>=1.11
 ctgan>=0.9
+torch-ema==0.3
+einops==0.8.2
+imbalanced-learn==0.14.2
+
+# Synthyverse 0.2.6 declares an unrelated xgb-diffusion dependency that pip
+# cannot resolve in this environment. After installing this file, install the
+# pinned wrapper without dependency resolution:
+#   python -m pip install --no-deps synthyverse==0.2.6

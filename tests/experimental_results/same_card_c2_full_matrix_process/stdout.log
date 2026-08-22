@@ -1,0 +1,602 @@
+[c2-matrix] start mode=full cells=300 resume=0
+[c2-matrix] cell=1/300 uci_both_early/S1/split=0/offset=0
+[c2-matrix] cell=1/300 done wall=1.00s eta=5.5m
+[c2-matrix] cell=2/300 uci_both_early/S1/split=0/offset=10000
+[c2-matrix] cell=2/300 done wall=0.95s eta=5.1m
+[c2-matrix] cell=3/300 uci_both_early/S1/split=0/offset=20000
+[c2-matrix] cell=3/300 done wall=0.94s eta=5.0m
+[c2-matrix] cell=4/300 uci_both_early/S2/split=0/offset=0
+[c2-matrix] cell=4/300 done wall=6.37s eta=11.6m
+[c2-matrix] cell=5/300 uci_both_early/S2/split=0/offset=10000
+[c2-matrix] cell=5/300 done wall=6.26s eta=15.4m
+[c2-matrix] cell=6/300 uci_both_early/S2/split=0/offset=20000
+[c2-matrix] cell=6/300 done wall=6.21s eta=17.9m
+[c2-matrix] cell=7/300 uci_both_early/S3/split=0/offset=0
+[c2-matrix] cell=7/300 done wall=7.21s eta=20.4m
+[c2-matrix] cell=8/300 uci_both_early/S3/split=0/offset=10000
+[c2-matrix] cell=8/300 done wall=7.20s eta=22.1m
+[c2-matrix] cell=9/300 uci_both_early/S3/split=0/offset=20000
+[c2-matrix] cell=9/300 done wall=7.23s eta=23.5m
+[c2-matrix] cell=10/300 uci_both_early/S4/split=0/offset=0
+[c2-matrix] cell=10/300 done wall=7.72s eta=25.0m
+[c2-matrix] cell=11/300 uci_both_early/S4/split=0/offset=10000
+[c2-matrix] cell=11/300 done wall=7.71s eta=26.1m
+[c2-matrix] cell=12/300 uci_both_early/S4/split=0/offset=20000
+[c2-matrix] cell=12/300 done wall=7.60s eta=26.9m
+[c2-matrix] cell=13/300 uci_both_early/S1/split=1/offset=0
+[c2-matrix] cell=13/300 done wall=0.93s eta=25.1m
+[c2-matrix] cell=14/300 uci_both_early/S1/split=1/offset=10000
+[c2-matrix] cell=14/300 done wall=0.91s eta=23.5m
+[c2-matrix] cell=15/300 uci_both_early/S1/split=1/offset=20000
+[c2-matrix] cell=15/300 done wall=0.91s eta=22.2m
+[c2-matrix] cell=16/300 uci_both_early/S2/split=1/offset=0
+[c2-matrix] cell=16/300 done wall=8.02s eta=23.1m
+[c2-matrix] cell=17/300 uci_both_early/S2/split=1/offset=10000
+[c2-matrix] cell=17/300 done wall=7.99s eta=23.9m
+[c2-matrix] cell=18/300 uci_both_early/S2/split=1/offset=20000
+[c2-matrix] cell=18/300 done wall=7.97s eta=24.6m
+[c2-matrix] cell=19/300 uci_both_early/S3/split=1/offset=0
+[c2-matrix] cell=19/300 done wall=9.35s eta=25.5m
+[c2-matrix] cell=20/300 uci_both_early/S3/split=1/offset=10000
+[c2-matrix] cell=20/300 done wall=9.51s eta=26.4m
+[c2-matrix] cell=21/300 uci_both_early/S3/split=1/offset=20000
+[c2-matrix] cell=21/300 done wall=9.39s eta=27.1m
+[c2-matrix] cell=22/300 uci_both_early/S4/split=1/offset=0
+[c2-matrix] cell=22/300 done wall=9.98s eta=28.0m
+[c2-matrix] cell=23/300 uci_both_early/S4/split=1/offset=10000
+[c2-matrix] cell=23/300 done wall=10.02s eta=28.7m
+[c2-matrix] cell=24/300 uci_both_early/S4/split=1/offset=20000
+[c2-matrix] cell=24/300 done wall=9.97s eta=29.3m
+[c2-matrix] cell=25/300 uci_both_early/S1/split=2/offset=0
+[c2-matrix] cell=25/300 done wall=0.91s eta=28.2m
+[c2-matrix] cell=26/300 uci_both_early/S1/split=2/offset=10000
+[c2-matrix] cell=26/300 done wall=0.93s eta=27.2m
+[c2-matrix] cell=27/300 uci_both_early/S1/split=2/offset=20000
+[c2-matrix] cell=27/300 done wall=0.90s eta=26.2m
+[c2-matrix] cell=28/300 uci_both_early/S2/split=2/offset=0
+[c2-matrix] cell=28/300 done wall=10.41s eta=26.9m
+[c2-matrix] cell=29/300 uci_both_early/S2/split=2/offset=10000
+[c2-matrix] cell=29/300 done wall=10.32s eta=27.5m
+[c2-matrix] cell=30/300 uci_both_early/S2/split=2/offset=20000
+[c2-matrix] cell=30/300 done wall=10.46s eta=28.0m
+[c2-matrix] cell=31/300 uci_both_early/S3/split=2/offset=0
+[c2-matrix] cell=31/300 done wall=12.20s eta=28.8m
+[c2-matrix] cell=32/300 uci_both_early/S3/split=2/offset=10000
+[c2-matrix] cell=32/300 done wall=12.24s eta=29.5m
+[c2-matrix] cell=33/300 uci_both_early/S3/split=2/offset=20000
+[c2-matrix] cell=33/300 done wall=12.27s eta=30.2m
+[c2-matrix] cell=34/300 uci_both_early/S4/split=2/offset=0
+[c2-matrix] cell=34/300 done wall=12.78s eta=30.9m
+[c2-matrix] cell=35/300 uci_both_early/S4/split=2/offset=10000
+[c2-matrix] cell=35/300 done wall=12.68s eta=31.5m
+[c2-matrix] cell=36/300 uci_both_early/S4/split=2/offset=20000
+[c2-matrix] cell=36/300 done wall=12.76s eta=32.1m
+[c2-matrix] cell=37/300 uci_both_early/S1/split=3/offset=0
+[c2-matrix] cell=37/300 done wall=0.91s eta=31.2m
+[c2-matrix] cell=38/300 uci_both_early/S1/split=3/offset=10000
+[c2-matrix] cell=38/300 done wall=0.92s eta=30.4m
+[c2-matrix] cell=39/300 uci_both_early/S1/split=3/offset=20000
+[c2-matrix] cell=39/300 done wall=0.90s eta=29.6m
+[c2-matrix] cell=40/300 uci_both_early/S2/split=3/offset=0
+[c2-matrix] cell=40/300 done wall=5.23s eta=29.3m
+[c2-matrix] cell=41/300 uci_both_early/S2/split=3/offset=10000
+[c2-matrix] cell=41/300 done wall=5.19s eta=29.0m
+[c2-matrix] cell=42/300 uci_both_early/S2/split=3/offset=20000
+[c2-matrix] cell=42/300 done wall=5.27s eta=28.8m
+[c2-matrix] cell=43/300 uci_both_early/S3/split=3/offset=0
+[c2-matrix] cell=43/300 done wall=6.02s eta=28.6m
+[c2-matrix] cell=44/300 uci_both_early/S3/split=3/offset=10000
+[c2-matrix] cell=44/300 done wall=6.02s eta=28.4m
+[c2-matrix] cell=45/300 uci_both_early/S3/split=3/offset=20000
+[c2-matrix] cell=45/300 done wall=5.98s eta=28.2m
+[c2-matrix] cell=46/300 uci_both_early/S4/split=3/offset=0
+[c2-matrix] cell=46/300 done wall=6.47s eta=28.2m
+[c2-matrix] cell=47/300 uci_both_early/S4/split=3/offset=10000
+[c2-matrix] cell=47/300 done wall=6.49s eta=28.0m
+[c2-matrix] cell=48/300 uci_both_early/S4/split=3/offset=20000
+[c2-matrix] cell=48/300 done wall=6.51s eta=27.9m
+[c2-matrix] cell=49/300 uci_both_early/S1/split=4/offset=0
+[c2-matrix] cell=49/300 done wall=0.91s eta=27.3m
+[c2-matrix] cell=50/300 uci_both_early/S1/split=4/offset=10000
+[c2-matrix] cell=50/300 done wall=0.92s eta=26.7m
+[c2-matrix] cell=51/300 uci_both_early/S1/split=4/offset=20000
+[c2-matrix] cell=51/300 done wall=0.92s eta=26.2m
+[c2-matrix] cell=52/300 uci_both_early/S2/split=4/offset=0
+[c2-matrix] cell=52/300 done wall=5.21s eta=26.0m
+[c2-matrix] cell=53/300 uci_both_early/S2/split=4/offset=10000
+[c2-matrix] cell=53/300 done wall=5.24s eta=25.8m
+[c2-matrix] cell=54/300 uci_both_early/S2/split=4/offset=20000
+[c2-matrix] cell=54/300 done wall=5.17s eta=25.6m
+[c2-matrix] cell=55/300 uci_both_early/S3/split=4/offset=0
+[c2-matrix] cell=55/300 done wall=6.01s eta=25.5m
+[c2-matrix] cell=56/300 uci_both_early/S3/split=4/offset=10000
+[c2-matrix] cell=56/300 done wall=6.00s eta=25.4m
+[c2-matrix] cell=57/300 uci_both_early/S3/split=4/offset=20000
+[c2-matrix] cell=57/300 done wall=5.99s eta=25.3m
+[c2-matrix] cell=58/300 uci_both_early/S4/split=4/offset=0
+[c2-matrix] cell=58/300 done wall=6.52s eta=25.2m
+[c2-matrix] cell=59/300 uci_both_early/S4/split=4/offset=10000
+[c2-matrix] cell=59/300 done wall=6.52s eta=25.1m
+[c2-matrix] cell=60/300 uci_both_early/S4/split=4/offset=20000
+[c2-matrix] cell=60/300 done wall=6.63s eta=25.1m
+[c2-matrix] cell=61/300 oulad_week4/S1/split=0/offset=0
+[c2-matrix] cell=61/300 done wall=3.75s eta=24.8m
+[c2-matrix] cell=62/300 oulad_week4/S1/split=0/offset=10000
+[c2-matrix] cell=62/300 done wall=3.65s eta=24.5m
+[c2-matrix] cell=63/300 oulad_week4/S1/split=0/offset=20000
+[c2-matrix] cell=63/300 done wall=3.75s eta=24.3m
+[c2-matrix] cell=64/300 oulad_week4/S2/split=0/offset=0
+[c2-matrix] cell=64/300 done wall=4.28s eta=24.1m
+[c2-matrix] cell=65/300 oulad_week4/S2/split=0/offset=10000
+[c2-matrix] cell=65/300 done wall=4.34s eta=23.9m
+[c2-matrix] cell=66/300 oulad_week4/S2/split=0/offset=20000
+[c2-matrix] cell=66/300 done wall=4.50s eta=23.7m
+[c2-matrix] cell=67/300 oulad_week4/S3/split=0/offset=0
+[c2-matrix] cell=67/300 done wall=6.02s eta=23.6m
+[c2-matrix] cell=68/300 oulad_week4/S3/split=0/offset=10000
+[c2-matrix] cell=68/300 done wall=5.99s eta=23.5m
+[c2-matrix] cell=69/300 oulad_week4/S3/split=0/offset=20000
+[c2-matrix] cell=69/300 done wall=6.17s eta=23.4m
+[c2-matrix] cell=70/300 oulad_week4/S4/split=0/offset=0
+[c2-matrix] cell=70/300 done wall=6.05s eta=23.3m
+[c2-matrix] cell=71/300 oulad_week4/S4/split=0/offset=10000
+[c2-matrix] cell=71/300 done wall=6.02s eta=23.2m
+[c2-matrix] cell=72/300 oulad_week4/S4/split=0/offset=20000
+[c2-matrix] cell=72/300 done wall=6.05s eta=23.1m
+[c2-matrix] cell=73/300 oulad_week4/S1/split=1/offset=0
+[c2-matrix] cell=73/300 done wall=3.72s eta=22.9m
+[c2-matrix] cell=74/300 oulad_week4/S1/split=1/offset=10000
+[c2-matrix] cell=74/300 done wall=3.69s eta=22.7m
+[c2-matrix] cell=75/300 oulad_week4/S1/split=1/offset=20000
+[c2-matrix] cell=75/300 done wall=3.87s eta=22.5m
+[c2-matrix] cell=76/300 oulad_week4/S2/split=1/offset=0
+[c2-matrix] cell=76/300 done wall=4.33s eta=22.3m
+[c2-matrix] cell=77/300 oulad_week4/S2/split=1/offset=10000
+[c2-matrix] cell=77/300 done wall=4.32s eta=22.1m
+[c2-matrix] cell=78/300 oulad_week4/S2/split=1/offset=20000
+[c2-matrix] cell=78/300 done wall=4.30s eta=22.0m
+[c2-matrix] cell=79/300 oulad_week4/S3/split=1/offset=0
+[c2-matrix] cell=79/300 done wall=4.55s eta=21.8m
+[c2-matrix] cell=80/300 oulad_week4/S3/split=1/offset=10000
+[c2-matrix] cell=80/300 done wall=4.55s eta=21.6m
+[c2-matrix] cell=81/300 oulad_week4/S3/split=1/offset=20000
+[c2-matrix] cell=81/300 done wall=4.65s eta=21.5m
+[c2-matrix] cell=82/300 oulad_week4/S4/split=1/offset=0
+[c2-matrix] cell=82/300 done wall=4.79s eta=21.4m
+[c2-matrix] cell=83/300 oulad_week4/S4/split=1/offset=10000
+[c2-matrix] cell=83/300 done wall=4.73s eta=21.2m
+[c2-matrix] cell=84/300 oulad_week4/S4/split=1/offset=20000
+[c2-matrix] cell=84/300 done wall=4.82s eta=21.1m
+[c2-matrix] cell=85/300 oulad_week4/S1/split=2/offset=0
+[c2-matrix] cell=85/300 done wall=3.85s eta=20.9m
+[c2-matrix] cell=86/300 oulad_week4/S1/split=2/offset=10000
+[c2-matrix] cell=86/300 done wall=3.85s eta=20.7m
+[c2-matrix] cell=87/300 oulad_week4/S1/split=2/offset=20000
+[c2-matrix] cell=87/300 done wall=3.70s eta=20.6m
+[c2-matrix] cell=88/300 oulad_week4/S2/split=2/offset=0
+[c2-matrix] cell=88/300 done wall=4.30s eta=20.4m
+[c2-matrix] cell=89/300 oulad_week4/S2/split=2/offset=10000
+[c2-matrix] cell=89/300 done wall=4.25s eta=20.3m
+[c2-matrix] cell=90/300 oulad_week4/S2/split=2/offset=20000
+[c2-matrix] cell=90/300 done wall=4.32s eta=20.1m
+[c2-matrix] cell=91/300 oulad_week4/S3/split=2/offset=0
+[c2-matrix] cell=91/300 done wall=6.01s eta=20.0m
+[c2-matrix] cell=92/300 oulad_week4/S3/split=2/offset=10000
+[c2-matrix] cell=92/300 done wall=5.99s eta=19.9m
+[c2-matrix] cell=93/300 oulad_week4/S3/split=2/offset=20000
+[c2-matrix] cell=93/300 done wall=5.97s eta=19.8m
+[c2-matrix] cell=94/300 oulad_week4/S4/split=2/offset=0
+[c2-matrix] cell=94/300 done wall=6.02s eta=19.8m
+[c2-matrix] cell=95/300 oulad_week4/S4/split=2/offset=10000
+[c2-matrix] cell=95/300 done wall=6.03s eta=19.7m
+[c2-matrix] cell=96/300 oulad_week4/S4/split=2/offset=20000
+[c2-matrix] cell=96/300 done wall=6.03s eta=19.6m
+[c2-matrix] cell=97/300 oulad_week4/S1/split=3/offset=0
+[c2-matrix] cell=97/300 done wall=3.70s eta=19.5m
+[c2-matrix] cell=98/300 oulad_week4/S1/split=3/offset=10000
+[c2-matrix] cell=98/300 done wall=3.76s eta=19.3m
+[c2-matrix] cell=99/300 oulad_week4/S1/split=3/offset=20000
+[c2-matrix] cell=99/300 done wall=3.70s eta=19.1m
+[c2-matrix] cell=100/300 oulad_week4/S2/split=3/offset=0
+[c2-matrix] cell=100/300 done wall=4.29s eta=19.0m
+[c2-matrix] cell=101/300 oulad_week4/S2/split=3/offset=10000
+[c2-matrix] cell=101/300 done wall=4.26s eta=18.9m
+[c2-matrix] cell=102/300 oulad_week4/S2/split=3/offset=20000
+[c2-matrix] cell=102/300 done wall=4.36s eta=18.7m
+[c2-matrix] cell=103/300 oulad_week4/S3/split=3/offset=0
+[c2-matrix] cell=103/300 done wall=4.54s eta=18.6m
+[c2-matrix] cell=104/300 oulad_week4/S3/split=3/offset=10000
+[c2-matrix] cell=104/300 done wall=4.55s eta=18.5m
+[c2-matrix] cell=105/300 oulad_week4/S3/split=3/offset=20000
+[c2-matrix] cell=105/300 done wall=4.59s eta=18.3m
+[c2-matrix] cell=106/300 oulad_week4/S4/split=3/offset=0
+[c2-matrix] cell=106/300 done wall=4.70s eta=18.2m
+[c2-matrix] cell=107/300 oulad_week4/S4/split=3/offset=10000
+[c2-matrix] cell=107/300 done wall=4.69s eta=18.1m
+[c2-matrix] cell=108/300 oulad_week4/S4/split=3/offset=20000
+[c2-matrix] cell=108/300 done wall=4.68s eta=18.0m
+[c2-matrix] cell=109/300 oulad_week4/S1/split=4/offset=0
+[c2-matrix] cell=109/300 done wall=3.68s eta=17.9m
+[c2-matrix] cell=110/300 oulad_week4/S1/split=4/offset=10000
+[c2-matrix] cell=110/300 done wall=3.74s eta=17.7m
+[c2-matrix] cell=111/300 oulad_week4/S1/split=4/offset=20000
+[c2-matrix] cell=111/300 done wall=3.72s eta=17.6m
+[c2-matrix] cell=112/300 oulad_week4/S2/split=4/offset=0
+[c2-matrix] cell=112/300 done wall=4.32s eta=17.4m
+[c2-matrix] cell=113/300 oulad_week4/S2/split=4/offset=10000
+[c2-matrix] cell=113/300 done wall=4.32s eta=17.3m
+[c2-matrix] cell=114/300 oulad_week4/S2/split=4/offset=20000
+[c2-matrix] cell=114/300 done wall=4.31s eta=17.2m
+[c2-matrix] cell=115/300 oulad_week4/S3/split=4/offset=0
+[c2-matrix] cell=115/300 done wall=6.80s eta=17.1m
+[c2-matrix] cell=116/300 oulad_week4/S3/split=4/offset=10000
+[c2-matrix] cell=116/300 done wall=6.66s eta=17.1m
+[c2-matrix] cell=117/300 oulad_week4/S3/split=4/offset=20000
+[c2-matrix] cell=117/300 done wall=6.67s eta=17.0m
+[c2-matrix] cell=118/300 oulad_week4/S4/split=4/offset=0
+[c2-matrix] cell=118/300 done wall=6.71s eta=17.0m
+[c2-matrix] cell=119/300 oulad_week4/S4/split=4/offset=10000
+[c2-matrix] cell=119/300 done wall=6.71s eta=16.9m
+[c2-matrix] cell=120/300 oulad_week4/S4/split=4/offset=20000
+[c2-matrix] cell=120/300 done wall=6.77s eta=16.8m
+[c2-matrix] cell=121/300 oulad_week8/S1/split=0/offset=0
+[c2-matrix] cell=121/300 done wall=3.81s eta=16.7m
+[c2-matrix] cell=122/300 oulad_week8/S1/split=0/offset=10000
+[c2-matrix] cell=122/300 done wall=3.85s eta=16.6m
+[c2-matrix] cell=123/300 oulad_week8/S1/split=0/offset=20000
+[c2-matrix] cell=123/300 done wall=3.84s eta=16.4m
+[c2-matrix] cell=124/300 oulad_week8/S2/split=0/offset=0
+[c2-matrix] cell=124/300 done wall=4.52s eta=16.3m
+[c2-matrix] cell=125/300 oulad_week8/S2/split=0/offset=10000
+[c2-matrix] cell=125/300 done wall=4.50s eta=16.2m
+[c2-matrix] cell=126/300 oulad_week8/S2/split=0/offset=20000
+[c2-matrix] cell=126/300 done wall=4.40s eta=16.1m
+[c2-matrix] cell=127/300 oulad_week8/S3/split=0/offset=0
+[c2-matrix] cell=127/300 done wall=6.00s eta=16.0m
+[c2-matrix] cell=128/300 oulad_week8/S3/split=0/offset=10000
+[c2-matrix] cell=128/300 done wall=6.03s eta=15.9m
+[c2-matrix] cell=129/300 oulad_week8/S3/split=0/offset=20000
+[c2-matrix] cell=129/300 done wall=6.04s eta=15.8m
+[c2-matrix] cell=130/300 oulad_week8/S4/split=0/offset=0
+[c2-matrix] cell=130/300 done wall=6.02s eta=15.8m
+[c2-matrix] cell=131/300 oulad_week8/S4/split=0/offset=10000
+[c2-matrix] cell=131/300 done wall=6.07s eta=15.7m
+[c2-matrix] cell=132/300 oulad_week8/S4/split=0/offset=20000
+[c2-matrix] cell=132/300 done wall=6.17s eta=15.6m
+[c2-matrix] cell=133/300 oulad_week8/S1/split=1/offset=0
+[c2-matrix] cell=133/300 done wall=3.71s eta=15.5m
+[c2-matrix] cell=134/300 oulad_week8/S1/split=1/offset=10000
+[c2-matrix] cell=134/300 done wall=3.67s eta=15.4m
+[c2-matrix] cell=135/300 oulad_week8/S1/split=1/offset=20000
+[c2-matrix] cell=135/300 done wall=3.71s eta=15.2m
+[c2-matrix] cell=136/300 oulad_week8/S2/split=1/offset=0
+[c2-matrix] cell=136/300 done wall=4.30s eta=15.1m
+[c2-matrix] cell=137/300 oulad_week8/S2/split=1/offset=10000
+[c2-matrix] cell=137/300 done wall=4.28s eta=15.0m
+[c2-matrix] cell=138/300 oulad_week8/S2/split=1/offset=20000
+[c2-matrix] cell=138/300 done wall=4.30s eta=14.9m
+[c2-matrix] cell=139/300 oulad_week8/S3/split=1/offset=0
+[c2-matrix] cell=139/300 done wall=4.57s eta=14.8m
+[c2-matrix] cell=140/300 oulad_week8/S3/split=1/offset=10000
+[c2-matrix] cell=140/300 done wall=4.60s eta=14.7m
+[c2-matrix] cell=141/300 oulad_week8/S3/split=1/offset=20000
+[c2-matrix] cell=141/300 done wall=4.60s eta=14.6m
+[c2-matrix] cell=142/300 oulad_week8/S4/split=1/offset=0
+[c2-matrix] cell=142/300 done wall=4.89s eta=14.5m
+[c2-matrix] cell=143/300 oulad_week8/S4/split=1/offset=10000
+[c2-matrix] cell=143/300 done wall=4.69s eta=14.4m
+[c2-matrix] cell=144/300 oulad_week8/S4/split=1/offset=20000
+[c2-matrix] cell=144/300 done wall=4.70s eta=14.3m
+[c2-matrix] cell=145/300 oulad_week8/S1/split=2/offset=0
+[c2-matrix] cell=145/300 done wall=3.70s eta=14.2m
+[c2-matrix] cell=146/300 oulad_week8/S1/split=2/offset=10000
+[c2-matrix] cell=146/300 done wall=3.72s eta=14.0m
+[c2-matrix] cell=147/300 oulad_week8/S1/split=2/offset=20000
+[c2-matrix] cell=147/300 done wall=3.76s eta=13.9m
+[c2-matrix] cell=148/300 oulad_week8/S2/split=2/offset=0
+[c2-matrix] cell=148/300 done wall=4.33s eta=13.8m
+[c2-matrix] cell=149/300 oulad_week8/S2/split=2/offset=10000
+[c2-matrix] cell=149/300 done wall=4.42s eta=13.7m
+[c2-matrix] cell=150/300 oulad_week8/S2/split=2/offset=20000
+[c2-matrix] cell=150/300 done wall=4.33s eta=13.6m
+[c2-matrix] cell=151/300 oulad_week8/S3/split=2/offset=0
+[c2-matrix] cell=151/300 done wall=5.98s eta=13.5m
+[c2-matrix] cell=152/300 oulad_week8/S3/split=2/offset=10000
+[c2-matrix] cell=152/300 done wall=5.92s eta=13.4m
+[c2-matrix] cell=153/300 oulad_week8/S3/split=2/offset=20000
+[c2-matrix] cell=153/300 done wall=5.92s eta=13.3m
+[c2-matrix] cell=154/300 oulad_week8/S4/split=2/offset=0
+[c2-matrix] cell=154/300 done wall=6.00s eta=13.3m
+[c2-matrix] cell=155/300 oulad_week8/S4/split=2/offset=10000
+[c2-matrix] cell=155/300 done wall=5.99s eta=13.2m
+[c2-matrix] cell=156/300 oulad_week8/S4/split=2/offset=20000
+[c2-matrix] cell=156/300 done wall=6.03s eta=13.1m
+[c2-matrix] cell=157/300 oulad_week8/S1/split=3/offset=0
+[c2-matrix] cell=157/300 done wall=3.68s eta=13.0m
+[c2-matrix] cell=158/300 oulad_week8/S1/split=3/offset=10000
+[c2-matrix] cell=158/300 done wall=3.77s eta=12.9m
+[c2-matrix] cell=159/300 oulad_week8/S1/split=3/offset=20000
+[c2-matrix] cell=159/300 done wall=3.67s eta=12.8m
+[c2-matrix] cell=160/300 oulad_week8/S2/split=3/offset=0
+[c2-matrix] cell=160/300 done wall=4.30s eta=12.7m
+[c2-matrix] cell=161/300 oulad_week8/S2/split=3/offset=10000
+[c2-matrix] cell=161/300 done wall=4.24s eta=12.6m
+[c2-matrix] cell=162/300 oulad_week8/S2/split=3/offset=20000
+[c2-matrix] cell=162/300 done wall=4.30s eta=12.4m
+[c2-matrix] cell=163/300 oulad_week8/S3/split=3/offset=0
+[c2-matrix] cell=163/300 done wall=4.55s eta=12.3m
+[c2-matrix] cell=164/300 oulad_week8/S3/split=3/offset=10000
+[c2-matrix] cell=164/300 done wall=4.60s eta=12.2m
+[c2-matrix] cell=165/300 oulad_week8/S3/split=3/offset=20000
+[c2-matrix] cell=165/300 done wall=4.55s eta=12.1m
+[c2-matrix] cell=166/300 oulad_week8/S4/split=3/offset=0
+[c2-matrix] cell=166/300 done wall=4.68s eta=12.1m
+[c2-matrix] cell=167/300 oulad_week8/S4/split=3/offset=10000
+[c2-matrix] cell=167/300 done wall=4.67s eta=12.0m
+[c2-matrix] cell=168/300 oulad_week8/S4/split=3/offset=20000
+[c2-matrix] cell=168/300 done wall=4.66s eta=11.9m
+[c2-matrix] cell=169/300 oulad_week8/S1/split=4/offset=0
+[c2-matrix] cell=169/300 done wall=3.63s eta=11.7m
+[c2-matrix] cell=170/300 oulad_week8/S1/split=4/offset=10000
+[c2-matrix] cell=170/300 done wall=3.77s eta=11.6m
+[c2-matrix] cell=171/300 oulad_week8/S1/split=4/offset=20000
+[c2-matrix] cell=171/300 done wall=3.70s eta=11.5m
+[c2-matrix] cell=172/300 oulad_week8/S2/split=4/offset=0
+[c2-matrix] cell=172/300 done wall=4.35s eta=11.4m
+[c2-matrix] cell=173/300 oulad_week8/S2/split=4/offset=10000
+[c2-matrix] cell=173/300 done wall=4.30s eta=11.3m
+[c2-matrix] cell=174/300 oulad_week8/S2/split=4/offset=20000
+[c2-matrix] cell=174/300 done wall=4.34s eta=11.2m
+[c2-matrix] cell=175/300 oulad_week8/S3/split=4/offset=0
+[c2-matrix] cell=175/300 done wall=6.55s eta=11.2m
+[c2-matrix] cell=176/300 oulad_week8/S3/split=4/offset=10000
+[c2-matrix] cell=176/300 done wall=6.58s eta=11.1m
+[c2-matrix] cell=177/300 oulad_week8/S3/split=4/offset=20000
+[c2-matrix] cell=177/300 done wall=6.65s eta=11.0m
+[c2-matrix] cell=178/300 oulad_week8/S4/split=4/offset=0
+[c2-matrix] cell=178/300 done wall=6.74s eta=10.9m
+[c2-matrix] cell=179/300 oulad_week8/S4/split=4/offset=10000
+[c2-matrix] cell=179/300 done wall=6.65s eta=10.9m
+[c2-matrix] cell=180/300 oulad_week8/S4/split=4/offset=20000
+[c2-matrix] cell=180/300 done wall=6.69s eta=10.8m
+[c2-matrix] cell=181/300 oulad_week12/S1/split=0/offset=0
+[c2-matrix] cell=181/300 done wall=3.73s eta=10.7m
+[c2-matrix] cell=182/300 oulad_week12/S1/split=0/offset=10000
+[c2-matrix] cell=182/300 done wall=3.72s eta=10.6m
+[c2-matrix] cell=183/300 oulad_week12/S1/split=0/offset=20000
+[c2-matrix] cell=183/300 done wall=3.68s eta=10.5m
+[c2-matrix] cell=184/300 oulad_week12/S2/split=0/offset=0
+[c2-matrix] cell=184/300 done wall=4.29s eta=10.4m
+[c2-matrix] cell=185/300 oulad_week12/S2/split=0/offset=10000
+[c2-matrix] cell=185/300 done wall=4.30s eta=10.3m
+[c2-matrix] cell=186/300 oulad_week12/S2/split=0/offset=20000
+[c2-matrix] cell=186/300 done wall=4.29s eta=10.2m
+[c2-matrix] cell=187/300 oulad_week12/S3/split=0/offset=0
+[c2-matrix] cell=187/300 done wall=5.93s eta=10.1m
+[c2-matrix] cell=188/300 oulad_week12/S3/split=0/offset=10000
+[c2-matrix] cell=188/300 done wall=5.89s eta=10.0m
+[c2-matrix] cell=189/300 oulad_week12/S3/split=0/offset=20000
+[c2-matrix] cell=189/300 done wall=5.90s eta=9.9m
+[c2-matrix] cell=190/300 oulad_week12/S4/split=0/offset=0
+[c2-matrix] cell=190/300 done wall=5.96s eta=9.8m
+[c2-matrix] cell=191/300 oulad_week12/S4/split=0/offset=10000
+[c2-matrix] cell=191/300 done wall=6.07s eta=9.8m
+[c2-matrix] cell=192/300 oulad_week12/S4/split=0/offset=20000
+[c2-matrix] cell=192/300 done wall=6.04s eta=9.7m
+[c2-matrix] cell=193/300 oulad_week12/S1/split=1/offset=0
+[c2-matrix] cell=193/300 done wall=3.65s eta=9.6m
+[c2-matrix] cell=194/300 oulad_week12/S1/split=1/offset=10000
+[c2-matrix] cell=194/300 done wall=3.70s eta=9.5m
+[c2-matrix] cell=195/300 oulad_week12/S1/split=1/offset=20000
+[c2-matrix] cell=195/300 done wall=3.73s eta=9.4m
+[c2-matrix] cell=196/300 oulad_week12/S2/split=1/offset=0
+[c2-matrix] cell=196/300 done wall=4.29s eta=9.3m
+[c2-matrix] cell=197/300 oulad_week12/S2/split=1/offset=10000
+[c2-matrix] cell=197/300 done wall=4.31s eta=9.2m
+[c2-matrix] cell=198/300 oulad_week12/S2/split=1/offset=20000
+[c2-matrix] cell=198/300 done wall=4.26s eta=9.1m
+[c2-matrix] cell=199/300 oulad_week12/S3/split=1/offset=0
+[c2-matrix] cell=199/300 done wall=4.54s eta=9.0m
+[c2-matrix] cell=200/300 oulad_week12/S3/split=1/offset=10000
+[c2-matrix] cell=200/300 done wall=4.64s eta=8.9m
+[c2-matrix] cell=201/300 oulad_week12/S3/split=1/offset=20000
+[c2-matrix] cell=201/300 done wall=4.62s eta=8.8m
+[c2-matrix] cell=202/300 oulad_week12/S4/split=1/offset=0
+[c2-matrix] cell=202/300 done wall=4.74s eta=8.7m
+[c2-matrix] cell=203/300 oulad_week12/S4/split=1/offset=10000
+[c2-matrix] cell=203/300 done wall=4.66s eta=8.6m
+[c2-matrix] cell=204/300 oulad_week12/S4/split=1/offset=20000
+[c2-matrix] cell=204/300 done wall=4.72s eta=8.5m
+[c2-matrix] cell=205/300 oulad_week12/S1/split=2/offset=0
+[c2-matrix] cell=205/300 done wall=3.76s eta=8.4m
+[c2-matrix] cell=206/300 oulad_week12/S1/split=2/offset=10000
+[c2-matrix] cell=206/300 done wall=3.71s eta=8.3m
+[c2-matrix] cell=207/300 oulad_week12/S1/split=2/offset=20000
+[c2-matrix] cell=207/300 done wall=3.68s eta=8.2m
+[c2-matrix] cell=208/300 oulad_week12/S2/split=2/offset=0
+[c2-matrix] cell=208/300 done wall=4.30s eta=8.1m
+[c2-matrix] cell=209/300 oulad_week12/S2/split=2/offset=10000
+[c2-matrix] cell=209/300 done wall=4.30s eta=8.0m
+[c2-matrix] cell=210/300 oulad_week12/S2/split=2/offset=20000
+[c2-matrix] cell=210/300 done wall=4.31s eta=7.9m
+[c2-matrix] cell=211/300 oulad_week12/S3/split=2/offset=0
+[c2-matrix] cell=211/300 done wall=5.96s eta=7.9m
+[c2-matrix] cell=212/300 oulad_week12/S3/split=2/offset=10000
+[c2-matrix] cell=212/300 done wall=5.93s eta=7.8m
+[c2-matrix] cell=213/300 oulad_week12/S3/split=2/offset=20000
+[c2-matrix] cell=213/300 done wall=5.96s eta=7.7m
+[c2-matrix] cell=214/300 oulad_week12/S4/split=2/offset=0
+[c2-matrix] cell=214/300 done wall=5.98s eta=7.6m
+[c2-matrix] cell=215/300 oulad_week12/S4/split=2/offset=10000
+[c2-matrix] cell=215/300 done wall=6.11s eta=7.5m
+[c2-matrix] cell=216/300 oulad_week12/S4/split=2/offset=20000
+[c2-matrix] cell=216/300 done wall=5.99s eta=7.4m
+[c2-matrix] cell=217/300 oulad_week12/S1/split=3/offset=0
+[c2-matrix] cell=217/300 done wall=3.72s eta=7.3m
+[c2-matrix] cell=218/300 oulad_week12/S1/split=3/offset=10000
+[c2-matrix] cell=218/300 done wall=3.69s eta=7.2m
+[c2-matrix] cell=219/300 oulad_week12/S1/split=3/offset=20000
+[c2-matrix] cell=219/300 done wall=3.73s eta=7.1m
+[c2-matrix] cell=220/300 oulad_week12/S2/split=3/offset=0
+[c2-matrix] cell=220/300 done wall=4.28s eta=7.1m
+[c2-matrix] cell=221/300 oulad_week12/S2/split=3/offset=10000
+[c2-matrix] cell=221/300 done wall=4.29s eta=7.0m
+[c2-matrix] cell=222/300 oulad_week12/S2/split=3/offset=20000
+[c2-matrix] cell=222/300 done wall=4.36s eta=6.9m
+[c2-matrix] cell=223/300 oulad_week12/S3/split=3/offset=0
+[c2-matrix] cell=223/300 done wall=4.63s eta=6.8m
+[c2-matrix] cell=224/300 oulad_week12/S3/split=3/offset=10000
+[c2-matrix] cell=224/300 done wall=4.58s eta=6.7m
+[c2-matrix] cell=225/300 oulad_week12/S3/split=3/offset=20000
+[c2-matrix] cell=225/300 done wall=4.58s eta=6.6m
+[c2-matrix] cell=226/300 oulad_week12/S4/split=3/offset=0
+[c2-matrix] cell=226/300 done wall=4.70s eta=6.5m
+[c2-matrix] cell=227/300 oulad_week12/S4/split=3/offset=10000
+[c2-matrix] cell=227/300 done wall=4.62s eta=6.4m
+[c2-matrix] cell=228/300 oulad_week12/S4/split=3/offset=20000
+[c2-matrix] cell=228/300 done wall=4.62s eta=6.3m
+[c2-matrix] cell=229/300 oulad_week12/S1/split=4/offset=0
+[c2-matrix] cell=229/300 done wall=3.67s eta=6.2m
+[c2-matrix] cell=230/300 oulad_week12/S1/split=4/offset=10000
+[c2-matrix] cell=230/300 done wall=3.65s eta=6.1m
+[c2-matrix] cell=231/300 oulad_week12/S1/split=4/offset=20000
+[c2-matrix] cell=231/300 done wall=3.76s eta=6.0m
+[c2-matrix] cell=232/300 oulad_week12/S2/split=4/offset=0
+[c2-matrix] cell=232/300 done wall=4.29s eta=5.9m
+[c2-matrix] cell=233/300 oulad_week12/S2/split=4/offset=10000
+[c2-matrix] cell=233/300 done wall=4.33s eta=5.9m
+[c2-matrix] cell=234/300 oulad_week12/S2/split=4/offset=20000
+[c2-matrix] cell=234/300 done wall=4.26s eta=5.8m
+[c2-matrix] cell=235/300 oulad_week12/S3/split=4/offset=0
+[c2-matrix] cell=235/300 done wall=6.58s eta=5.7m
+[c2-matrix] cell=236/300 oulad_week12/S3/split=4/offset=10000
+[c2-matrix] cell=236/300 done wall=6.66s eta=5.6m
+[c2-matrix] cell=237/300 oulad_week12/S3/split=4/offset=20000
+[c2-matrix] cell=237/300 done wall=6.68s eta=5.5m
+[c2-matrix] cell=238/300 oulad_week12/S4/split=4/offset=0
+[c2-matrix] cell=238/300 done wall=6.72s eta=5.4m
+[c2-matrix] cell=239/300 oulad_week12/S4/split=4/offset=10000
+[c2-matrix] cell=239/300 done wall=6.74s eta=5.4m
+[c2-matrix] cell=240/300 oulad_week12/S4/split=4/offset=20000
+[c2-matrix] cell=240/300 done wall=6.69s eta=5.3m
+[c2-matrix] cell=241/300 mooc_harvardx_50k/S1/split=0/offset=0
+[c2-matrix] cell=241/300 done wall=11.77s eta=5.2m
+[c2-matrix] cell=242/300 mooc_harvardx_50k/S1/split=0/offset=10000
+[c2-matrix] cell=242/300 done wall=11.77s eta=5.2m
+[c2-matrix] cell=243/300 mooc_harvardx_50k/S1/split=0/offset=20000
+[c2-matrix] cell=243/300 done wall=11.98s eta=5.1m
+[c2-matrix] cell=244/300 mooc_harvardx_50k/S2/split=0/offset=0
+[c2-matrix] cell=244/300 done wall=23.62s eta=5.1m
+[c2-matrix] cell=245/300 mooc_harvardx_50k/S2/split=0/offset=10000
+[c2-matrix] cell=245/300 done wall=23.18s eta=5.1m
+[c2-matrix] cell=246/300 mooc_harvardx_50k/S2/split=0/offset=20000
+[c2-matrix] cell=246/300 done wall=23.48s eta=5.0m
+[c2-matrix] cell=247/300 mooc_harvardx_50k/S3/split=0/offset=0
+[c2-matrix] cell=247/300 done wall=29.47s eta=5.0m
+[c2-matrix] cell=248/300 mooc_harvardx_50k/S3/split=0/offset=10000
+[c2-matrix] cell=248/300 done wall=29.38s eta=5.0m
+[c2-matrix] cell=249/300 mooc_harvardx_50k/S3/split=0/offset=20000
+[c2-matrix] cell=249/300 done wall=29.10s eta=5.0m
+[c2-matrix] cell=250/300 mooc_harvardx_50k/S4/split=0/offset=0
+[c2-matrix] cell=250/300 done wall=30.45s eta=5.0m
+[c2-matrix] cell=251/300 mooc_harvardx_50k/S4/split=0/offset=10000
+[c2-matrix] cell=251/300 done wall=30.47s eta=5.0m
+[c2-matrix] cell=252/300 mooc_harvardx_50k/S4/split=0/offset=20000
+[c2-matrix] cell=252/300 done wall=30.17s eta=4.9m
+[c2-matrix] cell=253/300 mooc_harvardx_50k/S1/split=1/offset=0
+[c2-matrix] cell=253/300 done wall=12.05s eta=4.8m
+[c2-matrix] cell=254/300 mooc_harvardx_50k/S1/split=1/offset=10000
+[c2-matrix] cell=254/300 done wall=11.97s eta=4.8m
+[c2-matrix] cell=255/300 mooc_harvardx_50k/S1/split=1/offset=20000
+[c2-matrix] cell=255/300 done wall=11.99s eta=4.7m
+[c2-matrix] cell=256/300 mooc_harvardx_50k/S2/split=1/offset=0
+[c2-matrix] cell=256/300 done wall=23.13s eta=4.6m
+[c2-matrix] cell=257/300 mooc_harvardx_50k/S2/split=1/offset=10000
+[c2-matrix] cell=257/300 done wall=23.23s eta=4.6m
+[c2-matrix] cell=258/300 mooc_harvardx_50k/S2/split=1/offset=20000
+[c2-matrix] cell=258/300 done wall=23.44s eta=4.5m
+[c2-matrix] cell=259/300 mooc_harvardx_50k/S3/split=1/offset=0
+[c2-matrix] cell=259/300 done wall=29.12s eta=4.5m
+[c2-matrix] cell=260/300 mooc_harvardx_50k/S3/split=1/offset=10000
+[c2-matrix] cell=260/300 done wall=29.40s eta=4.4m
+[c2-matrix] cell=261/300 mooc_harvardx_50k/S3/split=1/offset=20000
+[c2-matrix] cell=261/300 done wall=29.16s eta=4.4m
+[c2-matrix] cell=262/300 mooc_harvardx_50k/S4/split=1/offset=0
+[c2-matrix] cell=262/300 done wall=30.44s eta=4.3m
+[c2-matrix] cell=263/300 mooc_harvardx_50k/S4/split=1/offset=10000
+[c2-matrix] cell=263/300 done wall=30.29s eta=4.2m
+[c2-matrix] cell=264/300 mooc_harvardx_50k/S4/split=1/offset=20000
+[c2-matrix] cell=264/300 done wall=30.59s eta=4.2m
+[c2-matrix] cell=265/300 mooc_harvardx_50k/S1/split=2/offset=0
+[c2-matrix] cell=265/300 done wall=11.98s eta=4.1m
+[c2-matrix] cell=266/300 mooc_harvardx_50k/S1/split=2/offset=10000
+[c2-matrix] cell=266/300 done wall=11.94s eta=4.0m
+[c2-matrix] cell=267/300 mooc_harvardx_50k/S1/split=2/offset=20000
+[c2-matrix] cell=267/300 done wall=11.85s eta=3.9m
+[c2-matrix] cell=268/300 mooc_harvardx_50k/S2/split=2/offset=0
+[c2-matrix] cell=268/300 done wall=23.24s eta=3.8m
+[c2-matrix] cell=269/300 mooc_harvardx_50k/S2/split=2/offset=10000
+[c2-matrix] cell=269/300 done wall=23.16s eta=3.7m
+[c2-matrix] cell=270/300 mooc_harvardx_50k/S2/split=2/offset=20000
+[c2-matrix] cell=270/300 done wall=23.22s eta=3.6m
+[c2-matrix] cell=271/300 mooc_harvardx_50k/S3/split=2/offset=0
+[c2-matrix] cell=271/300 done wall=29.17s eta=3.5m
+[c2-matrix] cell=272/300 mooc_harvardx_50k/S3/split=2/offset=10000
+[c2-matrix] cell=272/300 done wall=29.26s eta=3.4m
+[c2-matrix] cell=273/300 mooc_harvardx_50k/S3/split=2/offset=20000
+[c2-matrix] cell=273/300 done wall=29.15s eta=3.4m
+[c2-matrix] cell=274/300 mooc_harvardx_50k/S4/split=2/offset=0
+[c2-matrix] cell=274/300 done wall=30.23s eta=3.3m
+[c2-matrix] cell=275/300 mooc_harvardx_50k/S4/split=2/offset=10000
+[c2-matrix] cell=275/300 done wall=30.16s eta=3.2m
+[c2-matrix] cell=276/300 mooc_harvardx_50k/S4/split=2/offset=20000
+[c2-matrix] cell=276/300 done wall=30.00s eta=3.1m
+[c2-matrix] cell=277/300 mooc_harvardx_50k/S1/split=3/offset=0
+[c2-matrix] cell=277/300 done wall=11.85s eta=3.0m
+[c2-matrix] cell=278/300 mooc_harvardx_50k/S1/split=3/offset=10000
+[c2-matrix] cell=278/300 done wall=11.91s eta=2.8m
+[c2-matrix] cell=279/300 mooc_harvardx_50k/S1/split=3/offset=20000
+[c2-matrix] cell=279/300 done wall=12.05s eta=2.7m
+[c2-matrix] cell=280/300 mooc_harvardx_50k/S2/split=3/offset=0
+[c2-matrix] cell=280/300 done wall=23.33s eta=2.6m
+[c2-matrix] cell=281/300 mooc_harvardx_50k/S2/split=3/offset=10000
+[c2-matrix] cell=281/300 done wall=23.14s eta=2.5m
+[c2-matrix] cell=282/300 mooc_harvardx_50k/S2/split=3/offset=20000
+[c2-matrix] cell=282/300 done wall=23.22s eta=2.4m
+[c2-matrix] cell=283/300 mooc_harvardx_50k/S3/split=3/offset=0
+[c2-matrix] cell=283/300 done wall=28.94s eta=2.3m
+[c2-matrix] cell=284/300 mooc_harvardx_50k/S3/split=3/offset=10000
+[c2-matrix] cell=284/300 done wall=29.00s eta=2.2m
+[c2-matrix] cell=285/300 mooc_harvardx_50k/S3/split=3/offset=20000
+[c2-matrix] cell=285/300 done wall=29.31s eta=2.0m
+[c2-matrix] cell=286/300 mooc_harvardx_50k/S4/split=3/offset=0
+[c2-matrix] cell=286/300 done wall=30.31s eta=1.9m
+[c2-matrix] cell=287/300 mooc_harvardx_50k/S4/split=3/offset=10000
+[c2-matrix] cell=287/300 done wall=30.46s eta=1.8m
+[c2-matrix] cell=288/300 mooc_harvardx_50k/S4/split=3/offset=20000
+[c2-matrix] cell=288/300 done wall=30.26s eta=1.7m
+[c2-matrix] cell=289/300 mooc_harvardx_50k/S1/split=4/offset=0
+[c2-matrix] cell=289/300 done wall=11.65s eta=1.5m
+[c2-matrix] cell=290/300 mooc_harvardx_50k/S1/split=4/offset=10000
+[c2-matrix] cell=290/300 done wall=11.68s eta=1.4m
+[c2-matrix] cell=291/300 mooc_harvardx_50k/S1/split=4/offset=20000
+[c2-matrix] cell=291/300 done wall=11.71s eta=1.3m
+[c2-matrix] cell=292/300 mooc_harvardx_50k/S2/split=4/offset=0
+[c2-matrix] cell=292/300 done wall=23.04s eta=1.1m
+[c2-matrix] cell=293/300 mooc_harvardx_50k/S2/split=4/offset=10000
+[c2-matrix] cell=293/300 done wall=23.07s eta=1.0m
+[c2-matrix] cell=294/300 mooc_harvardx_50k/S2/split=4/offset=20000
+[c2-matrix] cell=294/300 done wall=23.04s eta=0.9m
+[c2-matrix] cell=295/300 mooc_harvardx_50k/S3/split=4/offset=0
+[c2-matrix] cell=295/300 done wall=28.95s eta=0.7m
+[c2-matrix] cell=296/300 mooc_harvardx_50k/S3/split=4/offset=10000
+[c2-matrix] cell=296/300 done wall=28.94s eta=0.6m
+[c2-matrix] cell=297/300 mooc_harvardx_50k/S3/split=4/offset=20000
+[c2-matrix] cell=297/300 done wall=29.06s eta=0.4m
+[c2-matrix] cell=298/300 mooc_harvardx_50k/S4/split=4/offset=0
+[c2-matrix] cell=298/300 done wall=30.01s eta=0.3m
+[c2-matrix] cell=299/300 mooc_harvardx_50k/S4/split=4/offset=10000
+[c2-matrix] cell=299/300 done wall=29.81s eta=0.1m
+[c2-matrix] cell=300/300 mooc_harvardx_50k/S4/split=4/offset=20000
+[c2-matrix] cell=300/300 done wall=30.02s eta=0.0m
+[c2-matrix] complete cells=300 output=C:\Users\Administrator\Desktop\summary-only-synthetic-learner-cohort\tests\experimental_results\same_card_c2_full_matrix

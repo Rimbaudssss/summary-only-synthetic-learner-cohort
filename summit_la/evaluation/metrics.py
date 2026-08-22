@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from numbers import Number
 from typing import Any, Dict, Iterable, List, Tuple
 
 import numpy as np
@@ -24,65 +25,154 @@ def total_variation_from_counts(a: pd.Series, b: pd.Series) -> float:
 
 
 def summary_fidelity(syn: pd.DataFrame, card: SummaryCard) -> List[Dict[str, Any]]:
+    """Measure agreement on cells that the card actually released.
+
+    Suppressed and otherwise-unreleased keys have no published reference count,
+    so they cannot validly be interpreted as zero.  They are excluded from the
+    error calculation rather than introduced by an outer join.
+    """
     rows: List[Dict[str, Any]] = []
     for name, dims, released, report in card.iter_tables():
         if released.empty:
             continue
         syn_tbl = count_table(syn, dims)
-        merged = released.merge(syn_tbl, on=dims, how="outer", suffixes=("_summary", "_syn")).fillna(0)
+        merged = released.merge(syn_tbl, on=dims, how="left", suffixes=("_summary", "_syn"))
+        merged["count_syn"] = merged["count_syn"].fillna(0)
         denom = max(card.n, 1)
-        l1 = float(np.abs(merged["count_summary"] - merged["count_syn"]).sum() / denom)
-        mae = float(np.abs(merged["count_summary"] - merged["count_syn"]).mean())
-        max_abs = float(np.abs(merged["count_summary"] - merged["count_syn"]).max())
+        absolute_error = np.abs(merged["count_summary"] - merged["count_syn"])
+        l1 = float(absolute_error.sum() / denom)
+        mae = float(absolute_error.mean())
+        max_abs = float(absolute_error.max())
+        reference_mass = float(merged["count_summary"].sum())
+        synthetic_mass = float(merged["count_syn"].sum())
         rows.append(
             {
                 "table": name,
                 "dims": "|".join(dims),
                 "n_dims": len(dims),
+                "comparison_scope": "released_cells_only",
+                "released_cell_normalized_l1": l1,
+                "released_cell_mae": mae,
+                "released_cell_max_abs_error": max_abs,
+                # Backwards-compatible aliases used by the plotting code. Their
+                # semantics are now explicitly released-cell-only.
                 "normalized_l1": l1,
                 "cell_mae": mae,
                 "max_abs_error": max_abs,
-                "released_cells": len(released),
+                "released_cells": int(len(released)),
+                "released_reference_mass": reference_mass,
+                "released_reference_mass_rate": float(reference_mass / denom),
+                "synthetic_mass_on_released_keys": synthetic_mass,
+                "synthetic_mass_on_released_keys_rate": float(synthetic_mass / max(len(syn), 1)),
             }
         )
     return rows
 
 
+def _is_missing_scalar(value: Any) -> bool:
+    if value is None:
+        return True
+    try:
+        missing = pd.isna(value)
+    except (TypeError, ValueError):
+        return False
+    return bool(missing) if isinstance(missing, (bool, np.bool_)) else False
+
+
+def _canonical_group_value(value: Any, *, numeric: bool = False) -> tuple[str, Any]:
+    """Canonicalize scalar group keys without stringifying integer labels to ``0.0``.
+
+    Categorical columns are stored as strings by the card builder and retain exact
+    string identity. Numeric keys (notably the target) normalize integral floats,
+    NumPy scalars, and numeric strings to the same representation.
+    """
+    if _is_missing_scalar(value):
+        return ("missing", None)
+    if isinstance(value, np.generic):
+        value = value.item()
+    if numeric or isinstance(value, Number):
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            pass
+        else:
+            if np.isfinite(number):
+                if number.is_integer():
+                    return ("number", int(number))
+                return ("number", format(number, ".17g"))
+    return ("string", str(value))
+
+
+def _absolute_error(value: Any, reference: Any) -> float:
+    try:
+        value_float = float(value)
+        reference_float = float(reference)
+    except (TypeError, ValueError):
+        return np.nan
+    if not np.isfinite(value_float) or not np.isfinite(reference_float):
+        return np.nan
+    return float(abs(value_float - reference_float))
+
+
 def numeric_moment_fidelity(syn: pd.DataFrame, card: SummaryCard) -> List[Dict[str, Any]]:
-    moments = pd.DataFrame(card.numeric_moments)
-    if moments.empty:
+    if not card.numeric_moments:
         return []
     rows: List[Dict[str, Any]] = []
-    for _, m in moments.iterrows():
+    # Iterate over the original records. Constructing a mixed DataFrame and then
+    # using iterrows coerces integer target keys to floats (0 -> 0.0), which made
+    # every conditional row miss when compared through strings.
+    for moment in card.numeric_moments:
+        m = dict(moment)
         if str(m.get("group_dims", "")) == "GLOBAL_CORRELATION":
             continue
-        feature = m["feature"]
+        feature = m.get("feature")
         if feature not in syn.columns:
             continue
         dims = [] if str(m.get("group_dims", "")) == "" else str(m.get("group_dims", "")).split("|")
         sub = syn
+        missing_dims: List[str] = []
         for d in dims:
-            if d in sub.columns:
-                sub = sub[sub[d].astype(str) == str(m[d])]
+            if d not in sub.columns or d not in m:
+                missing_dims.append(d)
+                continue
+            reference_key = _canonical_group_value(m[d], numeric=d == card.target_col)
+            # Compare inside the mapper. Comparing a Series of tuple keys with a
+            # tuple scalar lets pandas/NumPy interpret the tuple as a length-two
+            # array, which raises a broadcasting error once an earlier dimension
+            # has already reduced ``sub`` to zero rows.
+            key_mask = sub[d].map(
+                lambda value: _canonical_group_value(value, numeric=d == card.target_col) == reference_key
+            ).astype(bool)
+            sub = sub.loc[key_mask]
+        if missing_dims:
+            # Do not report errors computed over a partially filtered population.
+            sub = syn.iloc[0:0]
         x = pd.to_numeric(sub[feature], errors="coerce")
         obs = x.dropna()
-        if len(sub) == 0:
-            continue
-        mean_syn = obs.mean() if len(obs) else np.nan
-        std_syn = obs.std(ddof=1) if len(obs) > 1 else 0.0
+        mean_syn = float(obs.mean()) if len(obs) else np.nan
+        std_syn = float(obs.std(ddof=1)) if len(obs) > 1 else (0.0 if len(obs) == 1 else np.nan)
+        missing_rate_syn = float(x.isna().mean()) if len(sub) else np.nan
         scale = float(m.get("std", 0.0) or 0.0)
         if not np.isfinite(scale) or scale <= 1e-9:
             scale = 1.0
-        rows.append(
-            {
-                "feature": feature,
-                "group_dims": m.get("group_dims", ""),
-                "mean_abs_error": float(abs(mean_syn - m.get("mean", np.nan))) if pd.notna(mean_syn) else np.nan,
-                "mean_scaled_error": float(abs(mean_syn - m.get("mean", np.nan)) / scale) if pd.notna(mean_syn) else np.nan,
-                "std_abs_error": float(abs(std_syn - m.get("std", 0.0))) if pd.notna(std_syn) else np.nan,
-                "missing_rate_error": float(abs(x.isna().mean() - m.get("missing_rate", 0.0))),
-            }
-        )
+        mean_error = _absolute_error(mean_syn, m.get("mean", np.nan))
+        row: Dict[str, Any] = {
+            "feature": feature,
+            "group_dims": m.get("group_dims", ""),
+            "comparison_scope": "released_numeric_moment",
+            "evaluation_status": "missing_group_dimension" if missing_dims else ("empty_synthetic_group" if len(sub) == 0 else "evaluated"),
+            "mean_abs_error": mean_error,
+            "mean_scaled_error": float(mean_error / scale) if np.isfinite(mean_error) else np.nan,
+            "std_abs_error": _absolute_error(std_syn, m.get("std", np.nan)),
+            "missing_rate_error": _absolute_error(missing_rate_syn, m.get("missing_rate", np.nan)),
+            "reference_group_n": m.get("n", np.nan),
+            "reference_observed_n": m.get("n_observed", np.nan),
+            "synthetic_group_n": int(len(sub)),
+            "synthetic_observed_n": int(len(obs)),
+        }
+        for d in dims:
+            row[d] = m.get(d)
+        rows.append(row)
     return rows
 
 
@@ -219,14 +309,54 @@ def disclosure_metrics(
     spec: DatasetSpec,
     min_cell: int = 10,
 ) -> Dict[str, Any]:
-    reports = pd.DataFrame(card.release_report)
+    # Freshly built cards carry evaluator-only aggregate diagnostics containing
+    # pre-suppression minima. These minima are deliberately omitted from
+    # serialized/public cards; loaded cards fall back to public diagnostics.
+    report_records = getattr(card, "_evaluation_release_report", card.release_report)
+    reports = pd.DataFrame(report_records)
+
+    def _numeric_report_column(name: str) -> pd.Series:
+        if reports.empty or name not in reports.columns:
+            return pd.Series(dtype=float)
+        return pd.to_numeric(reports[name], errors="coerce")
+
+    released_min = _numeric_report_column("min_cell_released").replace(0, np.nan)
+    raw_min = _numeric_report_column("min_cell_raw").replace(0, np.nan)
+    suppression_rates = _numeric_report_column("suppression_rate")
+    small_cell_rates = _numeric_report_column("small_cell_rate")
+    suppressed_cells = _numeric_report_column("suppressed_cells")
     out: Dict[str, Any] = {
-        "released_min_cell": float(reports["min_cell_released"].replace(0, np.nan).min()) if not reports.empty else np.nan,
-        "raw_min_cell_before_suppression": float(reports["min_cell_raw"].replace(0, np.nan).min()) if not reports.empty else np.nan,
-        "mean_suppression_rate": float(reports["suppression_rate"].mean()) if not reports.empty else 0.0,
-        "max_small_cell_rate": float(reports["small_cell_rate"].max()) if not reports.empty else 0.0,
-        "total_suppressed_cells": int(reports["suppressed_cells"].sum()) if not reports.empty else 0,
+        "released_min_cell": float(released_min.min()) if not released_min.empty else np.nan,
+        "raw_min_cell_before_suppression": float(raw_min.min()) if not raw_min.empty else np.nan,
+        "mean_suppression_rate": float(suppression_rates.mean()) if not suppression_rates.empty else 0.0,
+        "max_small_cell_rate": float(small_cell_rates.max()) if not small_cell_rates.empty else 0.0,
+        "total_suppressed_cells": int(suppressed_cells.sum()) if not suppressed_cells.empty else 0,
     }
+
+    if not reports.empty and "release_type" in reports.columns:
+        numeric_reports = reports.loc[reports["release_type"].eq("numeric_moment")].copy()
+    else:
+        numeric_reports = pd.DataFrame()
+    numeric_total = pd.to_numeric(numeric_reports.get("total_cells", pd.Series(dtype=float)), errors="coerce").sum()
+    numeric_released = pd.to_numeric(numeric_reports.get("released_cells", pd.Series(dtype=float)), errors="coerce").sum()
+    numeric_suppressed = pd.to_numeric(numeric_reports.get("suppressed_cells", pd.Series(dtype=float)), errors="coerce").sum()
+    numeric_released_min = pd.to_numeric(
+        numeric_reports.get("min_cell_released", pd.Series(dtype=float)), errors="coerce"
+    ).replace(0, np.nan)
+    numeric_raw_min = pd.to_numeric(
+        numeric_reports.get("min_cell_raw", pd.Series(dtype=float)), errors="coerce"
+    ).replace(0, np.nan)
+    out.update(
+        {
+            "numeric_moment_report_count": int(len(numeric_reports)),
+            "numeric_total_moments": int(numeric_total),
+            "numeric_released_moments": int(numeric_released),
+            "numeric_suppressed_moments": int(numeric_suppressed),
+            "numeric_moment_suppression_rate": float(numeric_suppressed / numeric_total) if numeric_total else 0.0,
+            "numeric_released_min_observed": float(numeric_released_min.min()) if not numeric_released_min.empty else np.nan,
+            "numeric_raw_min_observed_before_suppression": float(numeric_raw_min.min()) if not numeric_raw_min.empty else np.nan,
+        }
+    )
     combo_cols = [c for c in spec.protected_cols if c in train.columns][:4] + [spec.target_col]
     if combo_cols:
         raw_counts = count_table(train, combo_cols)

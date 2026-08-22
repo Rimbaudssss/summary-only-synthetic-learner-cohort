@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict, Iterable, List, Tuple
+import hashlib
+import json
+import re
+from typing import Any, Dict, List, Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -9,234 +12,439 @@ import pandas as pd
 from summit_la.summary.card import SummaryCard
 
 
-COUNT_HINTS = [
-    "click",
-    "count",
-    "events",
-    "days",
-    "diversity",
-    "missing",
-    "assessments_due",
-    "submitted",
-    "absences",
-    "failures",
-]
-SCORE_HINTS = ["score", "grade", "G1", "G2", "weighted_score", "mean_score"]
-RATE_HINTS = ["rate", "ratio", "proportion"]
+NUMERIC_SAMPLING = "stratified_released_quantiles"
+NUMERIC_FEATURE_TYPING = "token_and_released_bounds"
+NUMERIC_MISSINGNESS = "largest_remainder_exact"
+
+_RATE_TOKENS = frozenset({"rate", "ratio", "proportion"})
+_COUNT_TOKENS = frozenset(
+    {
+        "click",
+        "clicks",
+        "count",
+        "counts",
+        "events",
+        "days",
+        "diversity",
+        "missing",
+        "assessments",
+        "due",
+        "submitted",
+        "absences",
+        "failures",
+    }
+)
+_SCORE_TOKENS = frozenset({"score", "scores", "grade", "g1", "g2", "g3"})
+_QUANTILE_PROBABILITIES = np.asarray([0.0, 0.25, 0.5, 0.75, 1.0], dtype=float)
+_NUMERIC_FIELDS = (
+    "n",
+    "n_observed",
+    "mean",
+    "std",
+    "q25",
+    "q50",
+    "q75",
+    "min",
+    "max",
+)
+_GLOBAL_ONLY_LEVELS = frozenset({"S1", "S2", "S3"})
 
 
-def _feature_type(feature: str, row: Dict[str, Any]) -> str:
-    f = feature.lower()
-    if any(h.lower() in f for h in RATE_HINTS):
+def _finite_float(value: Any, default: float = 0.0) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return default
+    return number if np.isfinite(number) else default
+
+
+def _feature_tokens(feature: str) -> set[str]:
+    return {
+        token
+        for token in re.split(r"[^a-z0-9]+", str(feature).lower())
+        if token
+    }
+
+
+def _feature_type(feature: str, row: Mapping[str, Any]) -> str:
+    """Infer numeric semantics from whole name tokens and released bounds."""
+
+    tokens = _feature_tokens(feature)
+    low = _finite_float(row.get("min"), np.nan)
+    high = _finite_float(row.get("max"), np.nan)
+    if (
+        tokens.intersection(_RATE_TOKENS)
+        and np.isfinite(low)
+        and np.isfinite(high)
+        and low >= 0.0
+        and high <= 1.0
+    ):
         return "rate"
-    if any(h.lower() in f for h in SCORE_HINTS):
+    if tokens.intersection(_SCORE_TOKENS):
         return "score"
-    if any(h.lower() in f for h in COUNT_HINTS):
+    if tokens.intersection(_COUNT_TOKENS):
         return "count"
     return "continuous"
 
 
-def _sample_value(rng: np.random.Generator, moment: Dict[str, Any], feature: str) -> float:
-    mean = moment.get("mean", np.nan)
-    std = moment.get("std", 0.0)
-    min_v = moment.get("min", np.nan)
-    max_v = moment.get("max", np.nan)
-    if pd.isna(mean):
-        return np.nan
-    std = 0.0 if pd.isna(std) else float(std)
-    mean = float(mean)
-    ftype = _feature_type(feature, moment)
+def _clip_values(
+    values: np.ndarray,
+    feature_type: str,
+    moment: Mapping[str, Any],
+) -> np.ndarray:
+    low = _finite_float(moment.get("min"), np.nan)
+    high = _finite_float(moment.get("max"), np.nan)
+    if feature_type == "rate":
+        low = max(low, 0.0) if np.isfinite(low) else 0.0
+        high = min(high, 1.0) if np.isfinite(high) else 1.0
+    elif feature_type == "score":
+        low = max(low, 0.0) if np.isfinite(low) else 0.0
+        high = min(high, 100.0) if np.isfinite(high) else 100.0
+    if np.isfinite(low):
+        values = np.maximum(values, low)
+    if np.isfinite(high):
+        values = np.minimum(values, high)
+    return values
 
-    if ftype == "rate":
-        # Moment-matched beta if possible; otherwise clipped normal.
-        m = np.clip(mean, 1e-4, 1 - 1e-4)
-        v = max(std**2, 1e-6)
-        common = m * (1 - m) / v - 1
-        if common > 0:
-            a = max(m * common, 1e-3)
-            b = max((1 - m) * common, 1e-3)
-            return float(rng.beta(a, b))
-        return float(np.clip(rng.normal(mean, std), 0, 1))
 
-    if ftype == "count":
-        if mean <= 0:
-            val = 0.0
-        elif std > mean and std > 0:
-            # Negative binomial with mean/variance.
-            var = std**2
-            p = np.clip(mean / var, 1e-4, 0.999)
-            r = max(mean * p / (1 - p), 1e-3)
-            val = rng.negative_binomial(r, p)
+def _sample_values(
+    rng: np.random.Generator,
+    moment: Mapping[str, Any],
+    feature: str,
+    size: int,
+) -> np.ndarray:
+    """Draw from released parametric moments for direct helper callers."""
+
+    mean = _finite_float(moment.get("mean"), np.nan)
+    if size <= 0:
+        return np.empty(0, dtype=float)
+    if not np.isfinite(mean):
+        return np.full(size, np.nan, dtype=float)
+    std = max(_finite_float(moment.get("std")), 0.0)
+    feature_type = _feature_type(feature, moment)
+
+    if feature_type == "rate":
+        clipped_mean = float(np.clip(mean, 1e-4, 1.0 - 1e-4))
+        variance = max(std**2, 1e-6)
+        common = clipped_mean * (1.0 - clipped_mean) / variance - 1.0
+        if common > 0.0:
+            values = rng.beta(
+                max(clipped_mean * common, 1e-3),
+                max((1.0 - clipped_mean) * common, 1e-3),
+                size=size,
+            )
         else:
-            val = rng.poisson(max(mean, 0))
-        if not pd.isna(min_v):
-            val = max(val, min_v)
-        if not pd.isna(max_v):
-            val = min(val, max_v)
-        return float(np.round(val))
-
-    if ftype == "score":
-        # Scores are bounded in most educational datasets. Use observed min/max where possible.
-        low = 0.0 if pd.isna(min_v) else float(min_v)
-        high = 100.0 if pd.isna(max_v) or max_v > 100 else float(max_v)
-        if high <= 20 and feature in {"G1", "G2", "G3"}:
-            high = 20.0
-        val = rng.normal(mean, std if std > 0 else 1e-6)
-        return float(np.clip(val, low, high))
-
-    val = rng.normal(mean, std if std > 0 else 1e-6)
-    if not pd.isna(min_v):
-        val = max(val, float(min_v))
-    if not pd.isna(max_v):
-        val = min(val, float(max_v))
-    return float(val)
-
-
-def _sample_values(rng: np.random.Generator, moment: Dict[str, Any], feature: str, size: int) -> np.ndarray:
-    mean = moment.get("mean", np.nan)
-    std = moment.get("std", 0.0)
-    min_v = moment.get("min", np.nan)
-    max_v = moment.get("max", np.nan)
-    if pd.isna(mean) or size <= 0:
-        return np.full(size, np.nan)
-    std = 0.0 if pd.isna(std) else float(std)
-    mean = float(mean)
-    ftype = _feature_type(feature, moment)
-    if ftype == "rate":
-        m = np.clip(mean, 1e-4, 1 - 1e-4)
-        v = max(std**2, 1e-6)
-        common = m * (1 - m) / v - 1
-        if common > 0:
-            a = max(m * common, 1e-3)
-            b = max((1 - m) * common, 1e-3)
-            vals = rng.beta(a, b, size=size)
+            values = rng.normal(mean, std if std > 0.0 else 1e-6, size=size)
+    elif feature_type == "count":
+        variance = std**2
+        if mean <= 0.0:
+            values = np.zeros(size, dtype=float)
+        elif variance > mean:
+            probability = float(np.clip(mean / variance, 1e-4, 0.999))
+            shape = max(mean * probability / (1.0 - probability), 1e-3)
+            values = rng.negative_binomial(shape, probability, size=size)
         else:
-            vals = rng.normal(mean, std if std > 0 else 1e-6, size=size)
-        return np.clip(vals, 0, 1).astype(float)
-    if ftype == "count":
-        if mean <= 0:
-            vals = np.zeros(size)
-        elif std > mean and std > 0:
-            var = std**2
-            p = np.clip(mean / var, 1e-4, 0.999)
-            r = max(mean * p / (1 - p), 1e-3)
-            vals = rng.negative_binomial(r, p, size=size)
-        else:
-            vals = rng.poisson(max(mean, 0), size=size)
-        if not pd.isna(min_v):
-            vals = np.maximum(vals, float(min_v))
-        if not pd.isna(max_v):
-            vals = np.minimum(vals, float(max_v))
-        return np.round(vals).astype(float)
-    vals = rng.normal(mean, std if std > 0 else 1e-6, size=size)
-    if ftype == "score":
-        low = 0.0 if pd.isna(min_v) else float(min_v)
-        high = 100.0 if pd.isna(max_v) or max_v > 100 else float(max_v)
-        if high <= 20 and feature in {"G1", "G2", "G3"}:
-            high = 20.0
-        vals = np.clip(vals, low, high)
+            values = rng.poisson(mean, size=size)
     else:
-        if not pd.isna(min_v):
-            vals = np.maximum(vals, float(min_v))
-        if not pd.isna(max_v):
-            vals = np.minimum(vals, float(max_v))
-    return vals.astype(float)
+        values = rng.normal(mean, std if std > 0.0 else 1e-6, size=size)
+
+    values = _clip_values(np.asarray(values, dtype=float), feature_type, moment)
+    return np.round(values) if feature_type == "count" else values.astype(float)
+
+
+def _sample_value(
+    rng: np.random.Generator,
+    moment: Mapping[str, Any],
+    feature: str,
+) -> float:
+    return float(_sample_values(rng, moment, feature, size=1)[0])
+
+
+def _canonical_key_value(value: Any) -> tuple[str, str]:
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        number = float(value)
+        if np.isfinite(number):
+            text = str(int(number)) if number.is_integer() else format(number, ".17g")
+            return ("number", text)
+    return ("string", str(value))
+
+
+def _canonical_json(payload: Mapping[str, Any]) -> str:
+    return json.dumps(
+        payload,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    )
+
+
+@dataclass(frozen=True)
+class _MomentRecord:
+    feature: str
+    dims: tuple[str, ...]
+    key_values: tuple[Any, ...]
+    values: Mapping[str, float | int]
+
+    @property
+    def index_key(self) -> tuple[str, str, tuple[tuple[str, str], ...]]:
+        return (
+            self.feature,
+            "|".join(self.dims),
+            tuple(_canonical_key_value(value) for value in self.key_values),
+        )
+
+    @property
+    def lexical_key(self) -> str:
+        return _canonical_json(
+            {
+                "feature": self.feature,
+                "dims": list(self.dims),
+                "keys": [list(_canonical_key_value(value)) for value in self.key_values],
+            }
+        )
 
 
 class ConditionalMomentSampler:
+    """Generate numeric columns solely from released Summary Card moments."""
+
     def __init__(self, card: SummaryCard, seed: int = 0, hierarchy_mode: str = "full"):
         self.card = card
-        self.rng = np.random.default_rng(seed)
+        self.seed = int(seed)
         self.hierarchy_mode = hierarchy_mode
         self.moments = pd.DataFrame(card.numeric_moments)
-        self.index: Dict[Tuple[str, str, Tuple[Any, ...]], Dict[str, Any]] = {}
-        if len(self.moments):
-            for _, row in self.moments.iterrows():
-                if row.get("group_dims") == "GLOBAL_CORRELATION":
-                    continue
-                dims = str(row.get("group_dims", ""))
-                group_cols = [] if dims == "" else dims.split("|")
-                key_vals = tuple(row.get(c) for c in group_cols)
-                feature = row.get("feature")
-                self.index[(str(feature), dims, key_vals)] = row.to_dict()
         self.hierarchy = self._build_hierarchy()
+        allowed_dims = {tuple(dims) for dims in self.hierarchy}
+        self.records: Dict[
+            tuple[str, str, tuple[tuple[str, str], ...]], _MomentRecord
+        ] = {}
+        for raw in card.numeric_moments:
+            record = self._project_record(raw)
+            if record is not None and record.dims in allowed_dims:
+                self.records[record.index_key] = record
 
     def _build_hierarchy(self) -> List[List[str]]:
         target = self.card.target_col
+        valid_modes = {"global", "target", "protected_target", "full"}
+        if self.hierarchy_mode not in valid_modes:
+            options = ", ".join(sorted(valid_modes))
+            raise ValueError(f"hierarchy_mode must be one of: {options}")
+
+        # S1--S3 do not release conditional numeric information. Fail closed if
+        # an externally supplied card contains records beyond that contract.
+        if str(self.card.level).upper() in _GLOBAL_ONLY_LEVELS:
+            return [[]]
         if self.hierarchy_mode == "global":
             return [[]]
         if self.hierarchy_mode == "target":
             return [[target], []]
-
-        h: List[List[str]] = []
         if self.hierarchy_mode == "protected_target":
-            for col in self.card.protected_cols:
-                h.append([col, target])
-            h.append([target])
-            h.append([])
-            return h
-        if self.hierarchy_mode != "full":
-            raise ValueError("hierarchy_mode must be one of: global, target, protected_target, full")
-        for a, b in self.card.intersectional_pairs:
-            h.append([a, b, target])
-        for col in self.card.protected_cols:
-            h.append([col, target])
-        h.append([target])
-        h.append([])
-        return h
+            hierarchy = [[column, target] for column in self.card.protected_cols]
+            hierarchy.extend(([target], []))
+            return _deduplicate_hierarchy(hierarchy)
+
+        hierarchy = [
+            [left, right, target]
+            for left, right in self.card.intersectional_pairs
+        ]
+        hierarchy.extend([column, target] for column in self.card.protected_cols)
+        hierarchy.extend(([target], []))
+        return _deduplicate_hierarchy(hierarchy)
+
+    def _project_record(self, raw: Mapping[str, Any]) -> _MomentRecord | None:
+        dims_text = str(raw.get("group_dims", ""))
+        if dims_text == "GLOBAL_CORRELATION":
+            return None
+        feature = str(raw.get("feature", ""))
+        if feature not in self.card.numeric_cols:
+            return None
+        dims = tuple(dims_text.split("|")) if dims_text else tuple()
+        if any(dim not in raw for dim in dims):
+            return None
+        key_values = tuple(raw[dim] for dim in dims)
+        values: dict[str, float | int] = {}
+        for field in _NUMERIC_FIELDS:
+            value = raw.get(field, 0)
+            values[field] = (
+                int(_finite_float(value))
+                if field in {"n", "n_observed"}
+                else _finite_float(value)
+            )
+        n = max(int(values["n"]), 0)
+        n_observed = min(max(int(values["n_observed"]), 0), n)
+        values["n"] = n
+        values["n_observed"] = n_observed
+        return _MomentRecord(feature, dims, key_values, values)
+
+    def _record_for(
+        self,
+        feature: str,
+        dims: Sequence[str],
+        key_values: Sequence[Any],
+    ) -> _MomentRecord | None:
+        key = (
+            feature,
+            "|".join(dims),
+            tuple(_canonical_key_value(value) for value in key_values),
+        )
+        return self.records.get(key)
 
     def _lookup(self, row: pd.Series, feature: str) -> Dict[str, Any] | None:
         for dims in self.hierarchy:
-            dims_str = "|".join(dims)
-            try:
-                key_vals = tuple(row[c] for c in dims)
-            except KeyError:
+            if not all(dim in row.index for dim in dims):
                 continue
-            key = (feature, dims_str, key_vals)
-            if key in self.index:
-                return self.index[key]
+            record = self._record_for(feature, dims, tuple(row[dim] for dim in dims))
+            if record is not None:
+                return self._moment_values(record)
         return None
 
-    def generate(self, df: pd.DataFrame) -> pd.DataFrame:
-        out = df.copy()
-        n = len(out)
-        for feature in self.card.numeric_cols:
-            values = np.full(n, np.nan, dtype=float)
-            assigned = np.zeros(n, dtype=bool)
-            # Assign using the most specific available hierarchy first.
-            for dims in self.hierarchy:
-                dims_str = "|".join(dims)
-                if dims and not all(d in out.columns for d in dims):
+    def _assignments(
+        self,
+        frame: pd.DataFrame,
+        feature: str,
+    ) -> dict[tuple[str, str, tuple[tuple[str, str], ...]], np.ndarray]:
+        assigned = np.zeros(len(frame), dtype=bool)
+        groups: dict[
+            tuple[str, str, tuple[tuple[str, str], ...]], list[int]
+        ] = {}
+        for dims_list in self.hierarchy:
+            dims = tuple(dims_list)
+            if dims and not all(dim in frame.columns for dim in dims):
+                continue
+            positions = np.flatnonzero(~assigned)
+            if not len(positions):
+                break
+            if not dims:
+                record = self._record_for(feature, tuple(), tuple())
+                if record is not None:
+                    groups.setdefault(record.index_key, []).extend(positions.tolist())
+                    assigned[positions] = True
+                continue
+
+            subset = frame.iloc[positions][list(dims)].copy()
+            subset["__position__"] = positions
+            for key, group in subset.groupby(list(dims), dropna=False, sort=True):
+                key_values = key if isinstance(key, tuple) else (key,)
+                record = self._record_for(feature, dims, key_values)
+                if record is None:
                     continue
-                if assigned.all():
-                    break
-                if dims:
-                    grouped = out.loc[~assigned].groupby(dims, dropna=False).indices
-                    # groupby indices are positional within the filtered frame, so map them back.
-                    filtered_index = out.index[~assigned].to_numpy()
-                    for _, rel_idx in grouped.items():
-                        abs_idx = filtered_index[np.asarray(rel_idx, dtype=int)]
-                        row0 = out.iloc[int(abs_idx[0])]
-                        key_vals = tuple(row0[d] for d in dims)
-                        moment = self.index.get((feature, dims_str, key_vals))
-                        if moment is None:
-                            continue
-                        vals = _sample_values(self.rng, moment, feature, size=len(abs_idx))
-                        miss_rate = float(moment.get("missing_rate", 0.0) or 0.0)
-                        if miss_rate > 0:
-                            vals[self.rng.random(len(abs_idx)) < miss_rate] = np.nan
-                        values[abs_idx] = vals
-                        assigned[abs_idx] = True
-                else:
-                    moment = self.index.get((feature, "", tuple()))
-                    if moment is None:
-                        continue
-                    abs_idx = np.where(~assigned)[0]
-                    vals = _sample_values(self.rng, moment, feature, size=len(abs_idx))
-                    miss_rate = float(moment.get("missing_rate", 0.0) or 0.0)
-                    if miss_rate > 0:
-                        vals[self.rng.random(len(abs_idx)) < miss_rate] = np.nan
-                    values[abs_idx] = vals
-                    assigned[abs_idx] = True
+                absolute = group["__position__"].to_numpy(dtype=int)
+                groups.setdefault(record.index_key, []).extend(absolute.tolist())
+                assigned[absolute] = True
+        return {
+            key: np.asarray(sorted(positions), dtype=int)
+            for key, positions in sorted(
+                groups.items(),
+                key=lambda item: self.records[item[0]].lexical_key,
+            )
+        }
+
+    @staticmethod
+    def _moment_values(record: _MomentRecord) -> dict[str, float]:
+        moment = {key: float(value) for key, value in record.values.items()}
+        moment["missing_rate"] = 1.0 - moment["n_observed"] / max(moment["n"], 1.0)
+        return moment
+
+    def _named_rng(self, record: _MomentRecord, purpose: str) -> np.random.Generator:
+        material = f"{self.seed}|{record.lexical_key}|{purpose}".encode("utf-8")
+        named_seed = int.from_bytes(hashlib.sha256(material).digest()[:8], "little")
+        return np.random.default_rng(named_seed)
+
+    def _stratified_values(
+        self,
+        record: _MomentRecord,
+        moment: Mapping[str, float],
+        size: int,
+    ) -> np.ndarray:
+        if size <= 0:
+            return np.empty(0, dtype=float)
+        anchors = np.asarray(
+            [
+                moment["min"],
+                moment["q25"],
+                moment["q50"],
+                moment["q75"],
+                moment["max"],
+            ],
+            dtype=float,
+        )
+        anchors = np.maximum.accumulate(anchors)
+        uniforms = (np.arange(size, dtype=float) + 0.5) / size
+        values = np.interp(uniforms, _QUANTILE_PROBABILITIES, anchors)
+        target_mean = moment["mean"]
+        target_std = max(moment["std"], 0.0)
+        feature_type = _feature_type(record.feature, moment)
+        for _ in range(3):
+            current_std = float(values.std(ddof=1)) if size > 1 else 0.0
+            if current_std > 1e-12 and target_std > 0.0:
+                values = (values - values.mean()) * (target_std / current_std) + target_mean
+            else:
+                values = values - values.mean() + target_mean
+            values = _clip_values(values, feature_type, moment)
+        return np.round(values) if feature_type == "count" else values.astype(float)
+
+    @staticmethod
+    def _missing_counts(
+        groups: Sequence[tuple[_MomentRecord, np.ndarray, Mapping[str, float]]],
+    ) -> dict[tuple[str, str, tuple[tuple[str, str], ...]], int]:
+        expected = [
+            len(positions) * float(moment["missing_rate"])
+            for _, positions, moment in groups
+        ]
+        floors = np.floor(expected).astype(int)
+        total = int(np.rint(np.sum(expected)))
+        remainder = max(total - int(floors.sum()), 0)
+        order = sorted(
+            range(len(groups)),
+            key=lambda index: (
+                -(expected[index] - floors[index]),
+                groups[index][0].lexical_key,
+            ),
+        )
+        allocated = floors.copy()
+        for index in order[:remainder]:
+            allocated[index] += 1
+        return {
+            record.index_key: int(min(max(count, 0), len(positions)))
+            for (record, positions, _), count in zip(groups, allocated)
+        }
+
+    def generate(self, df: pd.DataFrame) -> pd.DataFrame:
+        out = df.reset_index(drop=True).copy()
+        for feature in self.card.numeric_cols:
+            assignments = self._assignments(out, feature)
+            groups = [
+                (
+                    self.records[key],
+                    positions,
+                    self._moment_values(self.records[key]),
+                )
+                for key, positions in assignments.items()
+            ]
+            values = np.full(len(out), np.nan, dtype=float)
+            missing_counts = self._missing_counts(groups)
+            for record, positions, moment in groups:
+                missing_count = missing_counts[record.index_key]
+                observed_count = len(positions) - missing_count
+                sampled = self._stratified_values(record, moment, observed_count)
+                row_order = self._named_rng(record, "row-permutation").permutation(positions)
+                observed_positions = row_order[missing_count:]
+                value_order = self._named_rng(record, "value-permutation").permutation(
+                    observed_count
+                )
+                values[observed_positions] = sampled[value_order]
             out[feature] = values
         return out
+
+
+def _deduplicate_hierarchy(hierarchy: Sequence[Sequence[str]]) -> List[List[str]]:
+    seen: set[tuple[str, ...]] = set()
+    result: List[List[str]] = []
+    for dims in hierarchy:
+        key = tuple(dims)
+        if key not in seen:
+            result.append(list(dims))
+            seen.add(key)
+    return result

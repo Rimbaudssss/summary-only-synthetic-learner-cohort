@@ -16,6 +16,7 @@ class DatasetSpec:
     protected_cols: List[str]
     intersectional_pairs: List[Tuple[str, str]] = field(default_factory=list)
     course_col: Optional[str] = None
+    split_group_col: Optional[str] = None
     week: Optional[int] = None
     positive_label: int = 1
 

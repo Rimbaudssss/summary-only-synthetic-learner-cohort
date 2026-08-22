@@ -8,32 +8,20 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from summit_la.methods import (
+    METHOD_LABELS,
+    RAW_GENERATOR_METHODS as CANONICAL_RAW_GENERATOR_METHODS,
+    SUMMARY_LEVELS as CANONICAL_SUMMARY_LEVELS,
+    SUMMARY_ONLY_METHODS as CANONICAL_SUMMARY_ONLY_METHODS,
+)
 
-SUMMARY_LEVELS = ["S1", "S2", "S3", "S4"]
-METHOD_ORDER = [
-    "outcome_only",
-    "independent",
-    "outcome_conditioned",
-    "group_outcome",
-    "ipf",
-    "ipf_moments",
-    "summit",
-]
-MAIN_METHODS = ["independent", "outcome_conditioned", "ipf", "summit"]
-ORACLE_METHODS = ["real", "summit", "gaussiancopula", "ctgan", "tvae"]
-METHOD_LABELS = {
-    "outcome_only": "Outcome only",
-    "independent": "Independent",
-    "outcome_conditioned": "Y-conditioned",
-    "group_outcome": "Group x Y",
-    "ipf": "IPF",
-    "ipf_moments": "IPF + moments",
-    "summit": "SUMMIT-LA",
-    "gaussiancopula": "GaussianCopula",
-    "ctgan": "CTGAN",
-    "tvae": "TVAE",
-    "real": "Raw upper bound",
-}
+
+SUMMARY_LEVELS = list(CANONICAL_SUMMARY_LEVELS)
+METHOD_ORDER = list(CANONICAL_SUMMARY_ONLY_METHODS)
+MAIN_METHODS = list(CANONICAL_SUMMARY_ONLY_METHODS)
+RAW_GENERATOR_METHODS = list(CANONICAL_RAW_GENERATOR_METHODS)
+SYNTHETIC_METHODS = MAIN_METHODS + RAW_GENERATOR_METHODS
+ORACLE_METHODS = ["real", "summit"] + RAW_GENERATOR_METHODS
 DATASET_COLORS = {
     "UCI": "#4C78A8",
     "OULAD": "#F58518",
@@ -51,9 +39,9 @@ METHOD_MARKERS = {
     "ipf": "^",
     "summit": "D",
     "real": "*",
-    "gaussiancopula": "P",
     "ctgan": "X",
     "tvae": "v",
+    "tabddpm": "P",
 }
 
 
@@ -91,7 +79,54 @@ def _read_table(root: Path, table_name: str) -> pd.DataFrame:
         df.insert(0, "run", run_dir.name)
         df.insert(1, "dataset_family", _dataset_family(run_dir.name))
         frames.append(df)
-    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    if not frames:
+        return pd.DataFrame()
+    return _deduplicate_collected_real_rows(pd.concat(frames, ignore_index=True), table_name)
+
+
+def _deduplicate_collected_real_rows(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
+    """Keep one natural-key real reference when phases are run independently.
+
+    A TabDDPM-only reference phase intentionally repeats the deterministic real
+    evaluation produced by the summary grid/raw-reference phase.  Synthetic rows
+    remain phase-specific; only duplicated ``real/RAW`` rows are collapsed.
+    """
+    required = {"run", "dataset_family", "dataset_instance", "week", "seed", "summary_level", "method"}
+    if df.empty or not required.issubset(df.columns):
+        return df
+
+    real_mask = df["method"].astype(str).str.lower().eq("real") & df["summary_level"].astype(str).eq("RAW")
+    if not real_mask.any():
+        return df
+
+    keys = ["dataset_family", "dataset_instance", "week", "seed", "summary_level", "method"]
+    if table_name in {"dashboard_metrics.csv", "fairness_metrics.csv"} and "grouping" in df.columns:
+        keys.append("grouping")
+    if table_name == "summary_fidelity.csv" and "table" in df.columns:
+        keys.append("table")
+    if table_name == "numeric_fidelity.csv":
+        keys.extend(
+            column
+            for column in ("feature", "group_dims", "comparison_scope")
+            if column in df.columns
+        )
+
+    real = df.loc[real_mask].copy()
+    real["__run_priority"] = np.select(
+        [
+            real["run"].astype(str).str.contains("summary_grid", regex=False),
+            real["run"].astype(str).str.contains("s4_raw", regex=False),
+        ],
+        [0, 1],
+        default=2,
+    )
+    keep_real = set(
+        real.sort_values(["__run_priority"], kind="stable")
+        .drop_duplicates(keys, keep="first")
+        .index
+    )
+    keep = ~real_mask | df.index.to_series().isin(keep_real)
+    return df.loc[keep].reset_index(drop=True)
 
 
 def load_paper_bundle(root: str | Path) -> PaperBundle:
@@ -126,40 +161,220 @@ def _collapse_metric(df: pd.DataFrame, group_cols: List[str], metrics: List[str]
     for metric in metrics:
         if metric not in df.columns:
             continue
-        agg = df.groupby(keep, dropna=False)[metric].mean(numeric_only=True).reset_index()
+        values = pd.to_numeric(df[metric], errors="coerce")
+        agg = (
+            df[keep]
+            .assign(**{metric: values})
+            .groupby(keep, dropna=False)[metric]
+            .mean()
+            .reset_index()
+        )
         out = out.merge(agg, on=keep, how="left")
     return out
 
 
-def make_analysis_frame(bundle: PaperBundle) -> pd.DataFrame:
-    keys = ["run", "dataset_family", "dataset_instance", "week", "seed", "summary_level", "method"]
+def _collapse_numeric_fidelity(
+    df: pd.DataFrame,
+    group_cols: List[str],
+    error_metrics: List[str],
+) -> pd.DataFrame:
+    """Aggregate errors over observed rows and retain released-moment coverage."""
+    if df.empty:
+        return pd.DataFrame(columns=group_cols + ["numeric_coverage_rate"])
+    keep = [c for c in group_cols if c in df.columns]
+    out = df[keep].drop_duplicates().copy()
+    work = df.copy()
 
-    model = bundle.tables["model_metrics.csv"].copy()
+    if "evaluation_status" in work.columns:
+        evaluated = work["evaluation_status"].astype(str).eq("evaluated")
+    else:
+        evaluated = pd.Series(True, index=work.index)
+    if "synthetic_observed_n" in work.columns:
+        observed = pd.to_numeric(work["synthetic_observed_n"], errors="coerce").gt(0)
+    else:
+        observed = pd.Series(False, index=work.index)
+
+    required_errors_present = all(metric in work.columns for metric in error_metrics)
+    if required_errors_present and "synthetic_observed_n" in work.columns:
+        covered = evaluated & observed
+        for metric in error_metrics:
+            covered &= np.isfinite(pd.to_numeric(work[metric], errors="coerce"))
+        coverage = (
+            work.assign(_numeric_covered=covered.astype(float))
+            .groupby(keep, dropna=False)["_numeric_covered"]
+            .mean()
+            .rename("numeric_coverage_rate")
+            .reset_index()
+        )
+        out = out.merge(coverage, on=keep, how="left")
+    else:
+        # Missing diagnostics must remain visible rather than being treated as
+        # uncovered released moments.
+        out["numeric_coverage_rate"] = np.nan
+
+    for metric in error_metrics:
+        if metric not in work.columns:
+            continue
+        values = pd.to_numeric(work[metric], errors="coerce")
+        valid = evaluated & np.isfinite(values)
+        agg = (
+            work.loc[valid, keep]
+            .assign(**{metric: values.loc[valid].astype(float)})
+            .groupby(keep, dropna=False)[metric]
+            .mean()
+            .reset_index()
+        )
+        out = out.merge(agg, on=keep, how="left")
+    return out
+
+
+def _collapse_dashboard_fidelity(
+    df: pd.DataFrame,
+    group_cols: List[str],
+    metrics: List[str],
+) -> pd.DataFrame:
+    """Aggregate finite dashboard metrics and retain rank-correlation coverage."""
+    if df.empty:
+        return pd.DataFrame(columns=group_cols + ["dashboard_rank_coverage_rate"])
+    keep = [c for c in group_cols if c in df.columns]
+    out = df[keep].drop_duplicates().copy()
+    work = df.copy()
+
+    rank_metrics = ("risk_spearman", "risk_kendall")
+    if all(metric in work.columns for metric in rank_metrics):
+        covered = np.ones(len(work), dtype=bool)
+        for metric in rank_metrics:
+            covered &= np.isfinite(pd.to_numeric(work[metric], errors="coerce"))
+        coverage = (
+            work.assign(_dashboard_rank_covered=covered.astype(float))
+            .groupby(keep, dropna=False)["_dashboard_rank_covered"]
+            .mean()
+            .rename("dashboard_rank_coverage_rate")
+            .reset_index()
+        )
+        out = out.merge(coverage, on=keep, how="left")
+    else:
+        out["dashboard_rank_coverage_rate"] = np.nan
+
+    for metric in metrics:
+        if metric not in work.columns:
+            continue
+        values = pd.to_numeric(work[metric], errors="coerce")
+        valid = np.isfinite(values)
+        agg = (
+            work.loc[valid, keep]
+            .assign(**{metric: values.loc[valid].astype(float)})
+            .groupby(keep, dropna=False)[metric]
+            .mean()
+            .reset_index()
+        )
+        out = out.merge(agg, on=keep, how="left")
+    return out
+
+
+def _collapse_fairness_fidelity(
+    df: pd.DataFrame,
+    group_cols: List[str],
+    metrics: List[str],
+) -> pd.DataFrame:
+    """Aggregate finite fairness metrics and retain FNR-rank coverage.
+
+    FNR rank correlation is mathematically undefined when either grouping has
+    constant FNR values. Such rows remain uncovered rather than being imputed.
+    All finite fairness values are still aggregated over the available groups.
+    """
+    if df.empty:
+        return pd.DataFrame(columns=group_cols + ["fairness_rank_coverage_rate"])
+    keep = [c for c in group_cols if c in df.columns]
+    out = df[keep].drop_duplicates().copy()
+    work = df.copy()
+
+    rank_metric = "fnr_rank_spearman"
+    if rank_metric in work.columns:
+        rank_values = pd.to_numeric(work[rank_metric], errors="coerce")
+        covered = np.isfinite(rank_values)
+        coverage = (
+            work.assign(_fairness_rank_covered=covered.astype(float))
+            .groupby(keep, dropna=False)["_fairness_rank_covered"]
+            .mean()
+            .rename("fairness_rank_coverage_rate")
+            .reset_index()
+        )
+        out = out.merge(coverage, on=keep, how="left")
+    else:
+        out["fairness_rank_coverage_rate"] = np.nan
+
+    for metric in metrics:
+        if metric not in work.columns:
+            continue
+        values = pd.to_numeric(work[metric], errors="coerce")
+        valid = np.isfinite(values)
+        agg = (
+            work.loc[valid, keep]
+            .assign(**{metric: values.loc[valid].astype(float)})
+            .groupby(keep, dropna=False)[metric]
+            .mean()
+            .reset_index()
+        )
+        out = out.merge(agg, on=keep, how="left")
+    return out
+
+
+def _prefer_summary_grid(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep repeated S4 utility/fidelity rows from the primary grid, not the privacy rerun."""
+    if df.empty or not {"run", "dataset_family", "method", "summary_level"}.issubset(df.columns):
+        return df.copy()
+    is_grid = df["run"].astype(str).str.contains("summary_grid", regex=False)
+    grid_families = set(df.loc[is_grid, "dataset_family"].dropna())
+    duplicate = (
+        ~is_grid
+        & df["dataset_family"].isin(grid_families)
+        & df["method"].isin(MAIN_METHODS)
+        & df["summary_level"].isin(SUMMARY_LEVELS)
+    )
+    return df.loc[~duplicate].copy()
+
+
+def _analysis_source(df: pd.DataFrame) -> pd.DataFrame:
+    """Select one clean synthetic source row set before base-level aggregation."""
+    out = _prefer_summary_grid(df)
+    if out.empty or not {"method", "summary_level"}.issubset(out.columns):
+        return out
+    method = out["method"].astype(str)
+    level = out["summary_level"].astype(str)
+    keep = method.isin(SYNTHETIC_METHODS) & level.isin(SUMMARY_LEVELS)
+    keep &= method.isin(MAIN_METHODS) | level.eq("S4")
+    return out.loc[keep].copy()
+
+
+def make_analysis_frame(bundle: PaperBundle) -> pd.DataFrame:
+    keys = ["dataset_family", "dataset_instance", "week", "seed", "summary_level", "method"]
+
+    model = _analysis_source(bundle.tables["model_metrics.csv"])
     if not model.empty:
-        model = model[(model["method"] != "real") & (model["summary_level"].isin(SUMMARY_LEVELS))]
         model = _collapse_metric(
             model,
             keys,
             ["auroc", "auprc", "top10_recall", "auroc_utility_ratio", "top10_recall_ratio", "ece"],
         )
 
-    dash = _collapse_metric(
-        bundle.tables["dashboard_metrics.csv"],
+    dash = _collapse_dashboard_fidelity(
+        _analysis_source(bundle.tables["dashboard_metrics.csv"]),
         keys,
         ["risk_mae", "risk_spearman", "risk_kendall", "top_group_overlap"],
     )
-    fair = _collapse_metric(
-        bundle.tables["fairness_metrics.csv"],
+    fair = _collapse_fairness_fidelity(
+        _analysis_source(bundle.tables["fairness_metrics.csv"]),
         keys,
         ["fnr_gap_error", "tpr_gap_error", "worst_group_recall_error", "fnr_rank_spearman", "high_fnr_overlap"],
     )
     disc = _collapse_metric(
-        bundle.tables["disclosure_metrics.csv"],
+        _analysis_source(bundle.tables["disclosure_metrics.csv"]),
         keys,
         ["released_min_cell", "mean_suppression_rate", "rare_combination_exposure_rate", "unsupported_combination_rate"],
     )
     priv = _collapse_metric(
-        bundle.tables["privacy_metrics.csv"],
+        _analysis_source(bundle.tables["privacy_metrics.csv"]),
         keys,
         [
             "exact_train_match_rate",
@@ -180,17 +395,27 @@ def make_analysis_frame(bundle: PaperBundle) -> pd.DataFrame:
             "whitebox_mia_best_feature_advantage",
         ],
     )
-    summ = _collapse_metric(bundle.tables["summary_fidelity.csv"], keys, ["normalized_l1", "cell_mae"])
-    num = _collapse_metric(bundle.tables["numeric_fidelity.csv"], keys, ["mean_scaled_error", "missing_rate_error"])
+    summ = _collapse_metric(
+        _analysis_source(bundle.tables["summary_fidelity.csv"]), keys, ["normalized_l1", "cell_mae"]
+    )
+    num = _collapse_numeric_fidelity(
+        _analysis_source(bundle.tables["numeric_fidelity.csv"]),
+        keys,
+        ["mean_scaled_error", "missing_rate_error"],
+    )
 
     frames = [x for x in [model, dash, fair, disc, priv, summ, num] if not x.empty]
     if not frames:
         return pd.DataFrame()
     out = frames[0]
     for frame in frames[1:]:
-        out = out.merge(frame, on=[c for c in keys if c in out.columns and c in frame.columns], how="outer")
+        merge_keys = [c for c in keys if c in out.columns and c in frame.columns]
+        out = out.merge(frame, on=merge_keys, how="outer", validate="one_to_one")
+    if out.duplicated(keys).any():
+        raise ValueError("Analysis frame contains duplicate synthetic base natural keys")
     out["method_label"] = out["method"].map(METHOD_LABELS).fillna(out["method"])
-    return out
+    sort_keys = ["dataset_family", "dataset_instance", "seed", "summary_level", "method"]
+    return out.sort_values(sort_keys).reset_index(drop=True)
 
 
 def _paper_main(df: pd.DataFrame) -> pd.DataFrame:
@@ -223,6 +448,38 @@ def _write_markdown_table(df: pd.DataFrame, path: Path, max_rows: int = 80) -> N
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _paired_seed_metric_values(df: pd.DataFrame, metric: str) -> pd.Series:
+    """Collapse repeated dataset instances within seed using complete cases."""
+    if metric not in df.columns:
+        return pd.Series(dtype=float)
+    numeric = pd.to_numeric(df[metric], errors="coerce")
+    if "seed" not in df.columns:
+        return numeric
+
+    paired = df.assign(_metric=numeric)
+    unit_col = next(
+        (
+            col
+            for col in ("dataset_instance", "week")
+            if col in paired.columns and paired[col].notna().any()
+        ),
+        None,
+    )
+    if unit_col is None:
+        return paired.groupby("seed", dropna=False)["_metric"].mean()
+
+    per_unit = paired.groupby(["seed", unit_col], dropna=False)["_metric"].mean()
+    expected_units = int(paired[unit_col].nunique(dropna=False))
+
+    def complete_seed_mean(seed_values: pd.Series) -> float:
+        finite = seed_values.dropna()
+        if len(finite) != expected_units:
+            return np.nan
+        return float(finite.mean())
+
+    return per_unit.groupby(level="seed").apply(complete_seed_mean)
+
+
 def _summary_stats(df: pd.DataFrame, group_cols: List[str], metrics: List[str]) -> pd.DataFrame:
     rows = []
     for group_vals, g in df.groupby(group_cols, dropna=False):
@@ -232,7 +489,15 @@ def _summary_stats(df: pd.DataFrame, group_cols: List[str], metrics: List[str]) 
         for metric in metrics:
             if metric not in g.columns:
                 continue
-            stat = _mean_ci(g[metric])
+            # OULAD weeks are repeated measurements under the same split seed,
+            # not independent replicates.  For dataset-level summaries, first
+            # average instances within each seed and then estimate uncertainty
+            # across paired seeds.  Instance-level tables retain their own CI.
+            if "seed" in g.columns and not {"dataset_instance", "week"}.intersection(group_cols):
+                values = _paired_seed_metric_values(g, metric)
+            else:
+                values = g[metric]
+            stat = _mean_ci(values)
             row = dict(base)
             row.update({"metric": metric, **stat.to_dict()})
             rows.append(row)
@@ -242,7 +507,7 @@ def _summary_stats(df: pd.DataFrame, group_cols: List[str], metrics: List[str]) 
 def _oracle_model_frame(model: pd.DataFrame) -> pd.DataFrame:
     if model.empty:
         return pd.DataFrame()
-    data = _paper_main(model.copy())
+    data = _paper_main(_prefer_summary_grid(model))
     if data.empty or "method" not in data:
         return pd.DataFrame()
     data = data[data["method"].isin(ORACLE_METHODS)].copy()
@@ -250,6 +515,13 @@ def _oracle_model_frame(model: pd.DataFrame) -> pd.DataFrame:
         return data
 
     real = data[(data["method"] == "real") & (data["summary_level"] == "RAW")].copy()
+    real_keys = [
+        c
+        for c in ["dataset_family", "dataset_instance", "week", "seed", "summary_level", "method"]
+        if c in real.columns
+    ]
+    if real_keys:
+        real = real.drop_duplicates(subset=real_keys, keep="first")
     real["auroc_utility_ratio"] = 1.0
     real["top10_recall_ratio"] = 1.0
 
@@ -271,7 +543,7 @@ def _oracle_model_frame(model: pd.DataFrame) -> pd.DataFrame:
 
 def fig_raw_oracle_tstr(model: pd.DataFrame, out_dir: Path) -> None:
     data = _oracle_model_frame(model)
-    if data.empty or not data["method"].isin(["ctgan", "tvae", "gaussiancopula"]).any():
+    if data.empty or not data["method"].isin(RAW_GENERATOR_METHODS).any():
         return
     metrics = [
         ("auroc_utility_ratio", "AUROC utility ratio", "higher better", 1.0),
@@ -294,7 +566,10 @@ def fig_raw_oracle_tstr(model: pd.DataFrame, out_dir: Path) -> None:
             means = []
             cis = []
             for method in methods:
-                stat = _mean_ci(data.loc[(data["dataset_family"] == dataset) & (data["method"] == method), metric])
+                subset = data.loc[
+                    (data["dataset_family"] == dataset) & (data["method"] == method)
+                ]
+                stat = _mean_ci(_paired_seed_metric_values(subset, metric))
                 means.append(stat["mean"])
                 cis.append(stat["ci95"])
             ax.errorbar(
@@ -322,7 +597,7 @@ def fig_raw_oracle_tstr(model: pd.DataFrame, out_dir: Path) -> None:
     fig.text(
         0.5,
         0.91,
-        "SUMMIT-LA S4 uses only the released Summary Card; GaussianCopula, CTGAN, and TVAE train on raw rows.",
+        "SUMMIT-LA S4 uses only the released Summary Card; CTGAN, TVAE, and TabDDPM train on raw rows.",
         ha="center",
         fontsize=9,
     )
@@ -337,7 +612,7 @@ def fig_exact_privacy(df: pd.DataFrame, out_dir: Path) -> None:
         return
     if "summary_level" in data.columns and (data["summary_level"] == "S4").any():
         data = data[(data["summary_level"] == "S4") | data["summary_level"].isna()].copy()
-    method_order = METHOD_ORDER + ["gaussiancopula", "ctgan", "tvae"]
+    method_order = METHOD_ORDER + ["ctgan", "tvae"]
     methods = [m for m in method_order if m in set(data["method"])]
     datasets = sorted(data["dataset_family"].dropna().unique().tolist())
     if not methods or not datasets:
@@ -360,7 +635,10 @@ def fig_exact_privacy(df: pd.DataFrame, out_dir: Path) -> None:
             means = []
             cis = []
             for method in methods:
-                stat = _mean_ci(data.loc[(data["dataset_family"] == dataset) & (data["method"] == method), metric])
+                subset = data.loc[
+                    (data["dataset_family"] == dataset) & (data["method"] == method)
+                ]
+                stat = _mean_ci(_paired_seed_metric_values(subset, metric))
                 means.append(stat["mean"])
                 cis.append(stat["ci95"])
             ax.errorbar(
@@ -463,7 +741,8 @@ def fig_summary_richness(df: pd.DataFrame, out_dir: Path) -> None:
         for dataset, g in data.groupby("dataset_family"):
             rows = []
             for lvl in SUMMARY_LEVELS:
-                stat = _mean_ci(g.loc[g["summary_level"] == lvl, metric])
+                subset = g.loc[g["summary_level"] == lvl]
+                stat = _mean_ci(_paired_seed_metric_values(subset, metric))
                 rows.append(stat)
             means = np.array([r["mean"] for r in rows], dtype=float)
             cis = np.array([r["ci95"] for r in rows], dtype=float)
@@ -712,11 +991,14 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "auroc_utility_ratio",
         "top10_recall_ratio",
         "risk_spearman",
+        "dashboard_rank_coverage_rate",
         "risk_mae",
         "fnr_gap_error",
+        "fairness_rank_coverage_rate",
         "high_fnr_overlap",
         "normalized_l1",
         "mean_scaled_error",
+        "numeric_coverage_rate",
         "rare_combination_exposure_rate",
         "mean_suppression_rate",
         "exact_train_match_rate",
@@ -751,7 +1033,7 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
     _write_markdown_table(table3, main_dir / "table_03_summit_release_frontier.md")
 
     oracle = _oracle_model_frame(model)
-    if not oracle.empty and oracle["method"].isin(["ctgan", "tvae", "gaussiancopula"]).any():
+    if not oracle.empty and oracle["method"].isin(RAW_GENERATOR_METHODS).any():
         table4 = _summary_stats(
             oracle,
             ["dataset_family", "method", "method_label", "access", "summary_level"],
@@ -779,7 +1061,16 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "whitebox_mia_best_feature_advantage",
     ]
     if any(metric in df.columns for metric in privacy_metrics):
-        table5 = _summary_stats(_paper_main(df), ["dataset_family", "method", "summary_level"], privacy_metrics)
+        privacy_data = _paper_main(df)
+        present_metrics = [metric for metric in privacy_metrics if metric in privacy_data.columns]
+        has_privacy = pd.Series(False, index=privacy_data.index)
+        for metric in present_metrics:
+            has_privacy |= np.isfinite(pd.to_numeric(privacy_data[metric], errors="coerce"))
+        table5 = _summary_stats(
+            privacy_data.loc[has_privacy],
+            ["dataset_family", "method", "summary_level"],
+            privacy_metrics,
+        )
         table5.to_csv(main_dir / "table_05_exact_privacy_metrics.csv", index=False)
         _write_markdown_table(table5, main_dir / "table_05_exact_privacy_metrics.md")
 
