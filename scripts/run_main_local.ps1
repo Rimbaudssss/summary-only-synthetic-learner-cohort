@@ -87,6 +87,7 @@ foreach ($dataset in $datasetArguments) {
         "--model", "logistic", "--min_cell", "10", "--seeds"
     ) + $seeds + @(
         "--compute_privacy", "--privacy_batch_size", "$PrivacyBatchSize",
+        "--card_reference_dir", (Join-Path (Join-Path $runRoot $dataset.SummaryOut) "cards"),
         "--output_dir", (Join-Path $runRoot $dataset.PrivacyOut)
     )
     Invoke-Python -Arguments $arguments
@@ -104,6 +105,7 @@ foreach ($dataset in $datasetArguments) {
         "--tabddpm_num_timesteps", "$TabDDPMNumTimesteps",
         "--model", "logistic", "--min_cell", "10", "--seeds"
     ) + $seeds + @(
+        "--card_reference_dir", (Join-Path (Join-Path $runRoot $dataset.SummaryOut) "cards"),
         "--output_dir", (Join-Path $runRoot $dataset.TabDDPMOut)
     )
     Invoke-Python -Arguments $arguments

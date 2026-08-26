@@ -25,6 +25,7 @@ SUMMARY_DIRECTORIES = (
     "mooc_summary_grid",
 )
 UTILITY_METRICS = ("auroc", "auprc", "top10_recall", "ece")
+FROZEN_SUMMARY_LEVELS = ("S1", "S2", "S3")
 SYNTHETIC_KEY = ("dataset_instance", "seed", "summary_level")
 REAL_KEY = ("dataset_instance", "seed")
 CARD_PATTERN = re.compile(r"^(?P<instance>.+)_seed(?P<seed>[0-4])_(?P<level>S[1-4])\.json$")
@@ -94,8 +95,9 @@ def _normalized_main_summit(frame: pd.DataFrame) -> pd.DataFrame:
     if missing:
         raise RuntimeError(f"main model table lacks columns: {missing}")
     out = frame.loc[frame["method"].astype(str).str.lower().eq("summit")].copy()
+    out = out.loc[out["summary_level"].astype(str).isin(FROZEN_SUMMARY_LEVELS)].copy()
     out["seed"] = pd.to_numeric(out["seed"], errors="raise").astype(int)
-    if len(out) != 100 or out.duplicated(list(SYNTHETIC_KEY)).any():
+    if len(out) != 75 or out.duplicated(list(SYNTHETIC_KEY)).any():
         raise RuntimeError(
             f"main SUMMIT natural keys are incomplete or duplicated: rows={len(out)}"
         )
@@ -107,6 +109,7 @@ def _normalized_reference_summit() -> pd.DataFrame:
     selected = frame.loc[
         frame["method_role"].astype(str).eq("N")
         & pd.to_numeric(frame["synthesis_seed_offset"], errors="coerce").eq(0)
+        & frame["level"].astype(str).isin(FROZEN_SUMMARY_LEVELS)
     ].copy()
     selected = selected.rename(
         columns={
@@ -116,7 +119,7 @@ def _normalized_reference_summit() -> pd.DataFrame:
         }
     )
     selected["seed"] = pd.to_numeric(selected["seed"], errors="raise").astype(int)
-    if len(selected) != 100 or selected.duplicated(list(SYNTHETIC_KEY)).any():
+    if len(selected) != 75 or selected.duplicated(list(SYNTHETIC_KEY)).any():
         raise RuntimeError(
             f"frozen SUMMIT reference keys are incomplete or duplicated: rows={len(selected)}"
         )
@@ -196,6 +199,7 @@ def _audit_card_hashes(run_root: Path) -> None:
     reference = pd.read_csv(REFERENCE_ROOT / "input_audit.csv", low_memory=False)
     reference = reference.loc[
         pd.to_numeric(reference["synthesis_seed_offset"], errors="coerce").eq(0)
+        & reference["level"].astype(str).isin(FROZEN_SUMMARY_LEVELS)
     ].copy()
     reference = reference.rename(
         columns={
@@ -224,6 +228,8 @@ def _audit_card_hashes(run_root: Path) -> None:
                 int(match.group("seed")),
                 match.group("level"),
             )
+            if key[2] not in FROZEN_SUMMARY_LEVELS:
+                continue
             if key in observed_hashes:
                 raise RuntimeError(f"duplicate main Card key: {key}")
             observed_hashes[key] = _canonical_sha256(payload)
@@ -251,8 +257,9 @@ def audit(run_root: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Verify that a clean main run realizes the frozen selected numeric sampler "
-            "on identical Cards, splits, seeds, and aggregate utility metrics."
+            "Verify the frozen S1-S3 numeric sampler and Real split/evaluator. "
+            "The compact target-only S4 has a separate development gate and is "
+            "not self-certified against the retired full-hierarchy S4."
         )
     )
     parser.add_argument("run_root", type=Path)
@@ -262,7 +269,7 @@ def main() -> int:
     except Exception as exc:
         print(f"NUMERIC REFERENCE AUDIT FAILED: {type(exc).__name__}: {exc}")
         return 1
-    print("NUMERIC REFERENCE AUDIT PASSED: 100 SUMMIT cells and 25 Real references")
+    print("NUMERIC REFERENCE AUDIT PASSED: 75 S1-S3 SUMMIT cells and 25 Real references")
     return 0
 
 

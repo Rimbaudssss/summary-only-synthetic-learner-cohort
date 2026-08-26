@@ -1,4 +1,6 @@
 #!/bin/bash
+# LEGACY PROVENANCE ONLY: this dataset-only paper runner uses a retired output
+# layout and is intentionally inert. Use scripts/run_main_uci_oulad_mooc.sbatch.
 #SBATCH --job-name=summit_oulad
 #SBATCH --account=nn0000k
 #SBATCH --qos=nn0000k
@@ -13,6 +15,11 @@
 #SBATCH --error=outputs/slurm/%x_%j.err
 
 set -euo pipefail
+
+echo "[ERROR] Legacy OULAD-only runner is disabled; use scripts/run_main_uci_oulad_mooc.sbatch." >&2
+exit 2
+
+# Historical implementation retained below for provenance; it is unreachable by design.
 
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 

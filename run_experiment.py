@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -50,12 +51,27 @@ RAW_ORACLE_METHODS = frozenset(RAW_GENERATOR_METHODS)
 PUBLIC_METHODS = list(PUBLIC_GENERATION_METHODS)
 
 
+def reported_summary_level(method: str, reference_level: str) -> str:
+    """Separate a generator's access level from its card comparison slot."""
+
+    return reference_level if method.lower() in SUMMARY_ONLY_METHOD_SET else "RAW"
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Run SUMMIT-LA experiments.")
     p.add_argument("--dataset", choices=["toy", "uci", "oulad", "mooc"], required=True)
     p.add_argument("--raw_data_dir", default="data/raw")
     p.add_argument("--processed_data_dir", default="data/processed")
     p.add_argument("--output_dir", default="outputs/run")
+    p.add_argument(
+        "--card_reference_dir",
+        default=None,
+        help=(
+            "Optional canonical cards directory. When set, cards are verified "
+            "against this directory and only a SHA-256 manifest is written in "
+            "the current phase."
+        ),
+    )
     p.add_argument("--download", action="store_true")
     p.add_argument("--process", action="store_true")
     p.add_argument("--uci_subject", choices=["mat", "por", "both"], default="both")
@@ -190,7 +206,7 @@ def _split(
     return train, test, diagnostics
 
 
-def _prepare_output_dirs(output_dir: Path) -> Dict[str, Path]:
+def _prepare_output_dirs(output_dir: Path, *, create_card_dir: bool = True) -> Dict[str, Path]:
     dirs = {
         "root": output_dir,
         "cards": output_dir / "cards",
@@ -198,9 +214,81 @@ def _prepare_output_dirs(output_dir: Path) -> Dict[str, Path]:
         "tables": output_dir / "tables",
         "figures": output_dir / "figures",
     }
-    for d in dirs.values():
+    for name, d in dirs.items():
+        if name == "cards" and not create_card_dir:
+            continue
         d.mkdir(parents=True, exist_ok=True)
     return dirs
+
+
+def _record_card_reference(
+    output_root: Path,
+    reference_path: Path,
+    card,
+    dataset_instance: str,
+    seed: int,
+) -> None:
+    """Record a verified canonical card without copying it into this phase."""
+
+    if not reference_path.is_file():
+        raise FileNotFoundError(f"canonical card does not exist: {reference_path}")
+    referenced = type(card).load(reference_path)
+    if referenced.canonical_bytes() != card.canonical_bytes():
+        raise RuntimeError(
+            "canonical card differs from the card rebuilt for "
+            f"{dataset_instance}, seed={seed}, level={card.level}"
+        )
+
+    manifest_path = output_root / "card_references.json"
+    if manifest_path.exists():
+        entries = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if not isinstance(entries, list):
+            raise RuntimeError(f"invalid card-reference manifest: {manifest_path}")
+    else:
+        entries = []
+    entry = {
+        "dataset_instance": dataset_instance,
+        "split_seed": int(seed),
+        "summary_level": str(card.level),
+        "card_path": Path(
+            os.path.relpath(reference_path.resolve(), output_root.resolve())
+        ).as_posix(),
+        "card_sha256": card.canonical_sha256(),
+        "card_bytes": len(card.canonical_bytes()),
+    }
+    natural_key = (
+        entry["dataset_instance"],
+        entry["split_seed"],
+        entry["summary_level"],
+    )
+    retained = [
+        item
+        for item in entries
+        if (
+            item.get("dataset_instance"),
+            item.get("split_seed"),
+            item.get("summary_level"),
+        )
+        != natural_key
+    ]
+    retained.append(entry)
+    retained.sort(
+        key=lambda item: (
+            str(item["dataset_instance"]),
+            int(item["split_seed"]),
+            str(item["summary_level"]),
+        )
+    )
+    manifest_path.write_text(
+        json.dumps(
+            retained,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ),
+        encoding="utf-8",
+    )
 
 
 def _failed_model_row(
@@ -301,6 +389,7 @@ def run_one_dataset_instance(
                 "week": spec.week if spec.week is not None else dataset_instance,
                 "seed": seed,
                 "summary_level": "RAW",
+                "reference_summary_level": "RAW",
                 "method": "real",
                 "access": "raw_rows",
                 **seed_diagnostics,
@@ -312,7 +401,7 @@ def run_one_dataset_instance(
         )
         all_model_rows.append(real_metrics)
         fair_real = fairness_summary_and_fidelity(test_raw, real_y_score, None, spec, min_group_n=args.min_cell)
-        all_fairness_rows.extend(aggregate_records(fair_real, {"dataset_instance": dataset_instance, "week": spec.week if spec.week is not None else dataset_instance, "seed": seed, "summary_level": "RAW", "method": "real", "access": "raw_rows", **seed_diagnostics, "evaluation_status": "ok", "failure_reason": ""}))
+        all_fairness_rows.extend(aggregate_records(fair_real, {"dataset_instance": dataset_instance, "week": spec.week if spec.week is not None else dataset_instance, "seed": seed, "summary_level": "RAW", "reference_summary_level": "RAW", "method": "real", "access": "raw_rows", **seed_diagnostics, "evaluation_status": "ok", "failure_reason": ""}))
 
         for level in args.summary_levels:
             print(f"[INFO] {dataset_instance} seed={seed} level={level}", file=sys.stderr, flush=True)
@@ -322,8 +411,17 @@ def run_one_dataset_instance(
                 coarsen_low_frequency_categories=not args.no_coarsen,
             )
             card, train_released_frame = build_summary_card(train_raw, spec, level=level, policy=policy)
-            card_path = dirs["cards"] / f"{dataset_instance}_seed{seed}_{level}.json"
-            card.save(card_path)
+            card_name = f"{dataset_instance}_seed{seed}_{level}.json"
+            if args.card_reference_dir:
+                _record_card_reference(
+                    dirs["root"],
+                    Path(args.card_reference_dir) / card_name,
+                    card,
+                    dataset_instance,
+                    seed,
+                )
+            else:
+                card.save(dirs["cards"] / card_name)
             n_syn = max(1, int(round(len(train_raw) * args.n_synthetic_multiplier)))
 
             for method in args.methods:
@@ -333,11 +431,13 @@ def run_one_dataset_instance(
                     continue
 
                 access = "summary_only" if method in SUMMARY_ONLY_METHOD_SET else "raw_rows"
+                reported_level = reported_summary_level(method, level)
                 extra = {
                     "dataset_instance": dataset_instance,
                     "week": spec.week if spec.week is not None else dataset_instance,
                     "seed": seed,
-                    "summary_level": level,
+                    "summary_level": reported_level,
+                    "reference_summary_level": level,
                     "method": method,
                     "access": access,
                     **seed_diagnostics,
@@ -533,7 +633,10 @@ def _append_tables(tables_dir: Path, tables: Dict[str, pd.DataFrame]) -> None:
 def main() -> None:
     args = parse_args()
     output_dir = Path(args.output_dir)
-    dirs = _prepare_output_dirs(output_dir)
+    dirs = _prepare_output_dirs(
+        output_dir,
+        create_card_dir=not bool(args.card_reference_dir),
+    )
     config = ExperimentConfig(
         dataset=args.dataset,
         summary_levels=args.summary_levels,
@@ -569,6 +672,13 @@ def main() -> None:
             ),
             "split_candidate_search": 512,
             "seed_pairing": "split_seed_equals_synthesis_seed",
+            "card_storage": (
+                "verified_sha256_reference"
+                if args.card_reference_dir
+                else "canonical_compact_json"
+            ),
+            "card_reference_dir": args.card_reference_dir or "",
+            "privacy_batch_size": int(args.privacy_batch_size),
             "numeric_sampling": NUMERIC_SAMPLING,
             "numeric_feature_typing": NUMERIC_FEATURE_TYPING,
             "numeric_missingness": NUMERIC_MISSINGNESS,

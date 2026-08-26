@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "C:\Users\Administrator\Desktop\summary-only-synthetic-learner-cohort\tests\run_cross_family_frozen_c_gate.py", line 759, in <module>
-    run(parse_args())
-  File "C:\Users\Administrator\Desktop\summary-only-synthetic-learner-cohort\tests\run_cross_family_frozen_c_gate.py", line 551, in run
-    raise RuntimeError("component protocol changed across cells")
-RuntimeError: component protocol changed across cells

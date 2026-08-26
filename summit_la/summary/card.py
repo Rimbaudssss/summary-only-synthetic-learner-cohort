@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Tuple
+import hashlib
 import json
 
 import numpy as np
@@ -55,6 +56,20 @@ class SummaryCard:
         d["intersectional_pairs"] = [list(x) for x in self.intersectional_pairs]
         return d
 
+    def canonical_bytes(self) -> bytes:
+        """Serialize the public card deterministically without formatting bloat."""
+
+        return json.dumps(
+            self.to_dict(),
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+
+    def canonical_sha256(self) -> str:
+        return hashlib.sha256(self.canonical_bytes()).hexdigest()
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "SummaryCard":
         d = dict(data)
@@ -65,8 +80,7 @@ class SummaryCard:
     def save(self, path: str | Path) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("w", encoding="utf-8") as f:
-            json.dump(self.to_dict(), f, indent=2, ensure_ascii=False, allow_nan=False)
+        path.write_bytes(self.canonical_bytes())
 
     @classmethod
     def load(cls, path: str | Path) -> "SummaryCard":
@@ -248,8 +262,10 @@ def build_summary_card(
             if a in spec.categorical_cols and b in spec.categorical_cols:
                 _add_table(card, work, [a, b, spec.target_col], policy, f"intersection::{a}::{b}")
 
-    # S1--S3 release global moments only. S4 additionally releases target,
-    # protected-by-target, and intersection-by-target moments.
+    # S1--S3 release global moments only. S4 adds target-conditioned moments.
+    # The categorical S3 skeleton already carries protected/intersectional
+    # outcome structure; repeating the full numerical hierarchy made a public
+    # card scale with every group cell while adding little downstream utility.
     numeric_frames: List[pd.DataFrame] = []
     if level in SUMMARY_LEVEL_SET and spec.numeric_cols and include_global_numeric:
         _add_numeric_moments(
@@ -272,28 +288,6 @@ def build_summary_card(
             policy.min_cell,
             "numeric_moments::target",
         )
-        for col in spec.protected_cols:
-            if col in spec.categorical_cols:
-                _add_numeric_moments(
-                    card,
-                    numeric_frames,
-                    work,
-                    spec.numeric_cols,
-                    [col, spec.target_col],
-                    policy.min_cell,
-                    f"numeric_moments::protected::{col}::target",
-                )
-        for a, b in spec.intersectional_pairs:
-            if a in spec.categorical_cols and b in spec.categorical_cols:
-                _add_numeric_moments(
-                    card,
-                    numeric_frames,
-                    work,
-                    spec.numeric_cols,
-                    [a, b, spec.target_col],
-                    policy.min_cell,
-                    f"numeric_moments::intersection::{a}::{b}::target",
-                )
 
     if numeric_frames:
         # Keep records from different conditioning hierarchies sparse. Concatenating

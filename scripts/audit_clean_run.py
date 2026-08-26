@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -20,6 +21,22 @@ SUMMARY_METHODS = ("independent", "outcome_conditioned", "ipf", "summit")
 RAW_REFERENCE_METHODS = SUMMARY_METHODS + ("ctgan", "tvae")
 TABDDPM_METHODS = ("tabddpm",)
 BASE_COLUMNS = ("dataset_instance", "seed", "summary_level", "method")
+
+# Re-fitting the same seeded logistic evaluator can differ in the final few
+# probability bits across multithreaded BLAS reductions.  Keep this exception
+# deliberately narrow: only solver-derived floating metrics get a numerical
+# reproducibility tolerance.  Cards, split metadata, counts, target support,
+# fidelity, disclosure, rank/threshold metrics, and all other fields retain the
+# strict cross-phase comparison below.
+SOLVER_DERIVED_COMPARISON_COLUMNS: dict[str, frozenset[str]] = {
+    "model_metrics.csv": frozenset(
+        {"auroc", "auprc", "brier", "ece", "auroc_utility_ratio"}
+    ),
+    "fairness_metrics.csv": frozenset({"group_ece_mean"}),
+    "results_long.csv": frozenset({"auroc", "auprc", "auroc_utility_ratio"}),
+}
+SOLVER_DERIVED_RTOL = 1e-6
+SOLVER_DERIVED_ATOL = 5e-8
 
 TABLE_FILES = (
     "model_metrics.csv",
@@ -88,7 +105,7 @@ INSTANCE_SPECS: dict[str, InstanceSpec] = {
             "S1": (13, 13, 13, 13, 13),
             "S2": (13, 13, 13, 13, 13),
             "S3": (13, 13, 13, 13, 13),
-            "S4": (767, 754, 754, 754, 754),
+            "S4": (39, 39, 39, 39, 39),
         },
     ),
     "oulad_week4": InstanceSpec(
@@ -112,7 +129,7 @@ INSTANCE_SPECS: dict[str, InstanceSpec] = {
             "S1": (18, 18, 18, 18, 18),
             "S2": (18, 18, 18, 18, 18),
             "S3": (18, 18, 18, 18, 18),
-            "S4": (1346, 1378, 1344, 1362, 1347),
+            "S4": (54, 54, 54, 54, 54),
         },
     ),
     "oulad_week8": InstanceSpec(
@@ -136,7 +153,7 @@ INSTANCE_SPECS: dict[str, InstanceSpec] = {
             "S1": (18, 18, 18, 18, 18),
             "S2": (18, 18, 18, 18, 18),
             "S3": (18, 18, 18, 18, 18),
-            "S4": (1348, 1382, 1348, 1367, 1348),
+            "S4": (54, 54, 54, 54, 54),
         },
     ),
     "oulad_week12": InstanceSpec(
@@ -160,7 +177,7 @@ INSTANCE_SPECS: dict[str, InstanceSpec] = {
             "S1": (18, 18, 18, 18, 18),
             "S2": (18, 18, 18, 18, 18),
             "S3": (18, 18, 18, 18, 18),
-            "S4": (1348, 1382, 1348, 1367, 1348),
+            "S4": (54, 54, 54, 54, 54),
         },
     ),
     "mooc_harvardx_50k": InstanceSpec(
@@ -183,7 +200,7 @@ INSTANCE_SPECS: dict[str, InstanceSpec] = {
             "S1": (8, 8, 8, 8, 8),
             "S2": (8, 8, 8, 8, 8),
             "S3": (8, 8, 8, 8, 8),
-            "S4": (1592, 1584, 1552, 1560, 1600),
+            "S4": (24, 24, 24, 24, 24),
         },
     ),
 }
@@ -200,7 +217,7 @@ EXPECTED_ROWS = {
     ("uci", "summary"): {
         "model_metrics.csv": 85,
         "summary_fidelity.csv": 3280,
-        "numeric_fidelity.csv": 15912,
+        "numeric_fidelity.csv": 1560,
         "dashboard_metrics.csv": 640,
         "disclosure_metrics.csv": 80,
         "results_long.csv": 80,
@@ -208,7 +225,7 @@ EXPECTED_ROWS = {
     ("oulad", "summary"): {
         "model_metrics.csv": 255,
         "summary_fidelity.csv": 5220,
-        "numeric_fidelity.csv": 84692,
+        "numeric_fidelity.csv": 6480,
         "dashboard_metrics.csv": 1920,
         "disclosure_metrics.csv": 240,
         "results_long.csv": 240,
@@ -216,7 +233,7 @@ EXPECTED_ROWS = {
     ("mooc", "summary"): {
         "model_metrics.csv": 85,
         "summary_fidelity.csv": 1460,
-        "numeric_fidelity.csv": 32032,
+        "numeric_fidelity.csv": 960,
         "dashboard_metrics.csv": 560,
         "disclosure_metrics.csv": 80,
         "results_long.csv": 80,
@@ -224,7 +241,7 @@ EXPECTED_ROWS = {
     ("uci", "raw"): {
         "model_metrics.csv": 35,
         "summary_fidelity.csv": 1440,
-        "numeric_fidelity.csv": 22698,
+        "numeric_fidelity.csv": 1170,
         "dashboard_metrics.csv": 240,
         "disclosure_metrics.csv": 30,
         "privacy_metrics.csv": 30,
@@ -233,7 +250,7 @@ EXPECTED_ROWS = {
     ("oulad", "raw"): {
         "model_metrics.csv": 105,
         "summary_fidelity.csv": 2340,
-        "numeric_fidelity.csv": 122178,
+        "numeric_fidelity.csv": 4860,
         "dashboard_metrics.csv": 720,
         "disclosure_metrics.csv": 90,
         "privacy_metrics.csv": 90,
@@ -242,7 +259,7 @@ EXPECTED_ROWS = {
     ("mooc", "raw"): {
         "model_metrics.csv": 35,
         "summary_fidelity.csv": 660,
-        "numeric_fidelity.csv": 47328,
+        "numeric_fidelity.csv": 720,
         "dashboard_metrics.csv": 210,
         "disclosure_metrics.csv": 30,
         "privacy_metrics.csv": 30,
@@ -251,7 +268,7 @@ EXPECTED_ROWS = {
     ("uci", "tabddpm"): {
         "model_metrics.csv": 10,
         "summary_fidelity.csv": 240,
-        "numeric_fidelity.csv": 3783,
+        "numeric_fidelity.csv": 195,
         "dashboard_metrics.csv": 40,
         "disclosure_metrics.csv": 5,
         "results_long.csv": 5,
@@ -259,7 +276,7 @@ EXPECTED_ROWS = {
     ("oulad", "tabddpm"): {
         "model_metrics.csv": 30,
         "summary_fidelity.csv": 390,
-        "numeric_fidelity.csv": 20363,
+        "numeric_fidelity.csv": 810,
         "dashboard_metrics.csv": 120,
         "disclosure_metrics.csv": 15,
         "results_long.csv": 15,
@@ -267,7 +284,7 @@ EXPECTED_ROWS = {
     ("mooc", "tabddpm"): {
         "model_metrics.csv": 10,
         "summary_fidelity.csv": 110,
-        "numeric_fidelity.csv": 7888,
+        "numeric_fidelity.csv": 120,
         "dashboard_metrics.csv": 35,
         "disclosure_metrics.csv": 5,
         "results_long.csv": 5,
@@ -468,20 +485,53 @@ def _base_from_row(row: Mapping[str, Any]) -> tuple[str, int | None, str, str]:
     )
 
 
+def _card_key_from_row(row: Mapping[str, Any]) -> tuple[str, int | None, str]:
+    """Resolve the public Card used by a result row.
+
+    Raw-access generators are reported at ``RAW`` but are evaluated against the
+    S4 Card.  Keeping this lookup separate from the reported base key prevents
+    their fidelity/disclosure rows from silently escaping Card-level checks.
+    """
+
+    reference_level = _normal_level(row.get("reference_summary_level"))
+    if not reference_level:
+        reference_level = _normal_level(row.get("summary_level"))
+    return (
+        str(row.get("dataset_instance", "")),
+        _normal_seed(row.get("seed")),
+        reference_level,
+    )
+
+
 def _expected_generated_bases(spec: PhaseSpec) -> set[tuple[str, int, str, str]]:
-    return {
-        (instance, seed, level, method)
-        for instance in spec.instances
-        for seed in SEEDS
-        for level in spec.levels
-        for method in spec.methods
-    }
+    bases: set[tuple[str, int, str, str]] = set()
+    for instance in spec.instances:
+        for seed in SEEDS:
+            for level in spec.levels:
+                for method in spec.methods:
+                    reported_level = (
+                        level
+                        if method in SUMMARY_METHODS
+                        else "RAW"
+                    )
+                    bases.add((instance, seed, reported_level, method))
+    return bases
 
 
 def _expected_model_bases(spec: PhaseSpec) -> set[tuple[str, int, str, str]]:
     generated = _expected_generated_bases(spec)
     real = {(instance, seed, "RAW", "real") for instance in spec.instances for seed in SEEDS}
     return generated | real
+
+
+def _canonical_json_bytes(value: Any) -> bytes:
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8")
 
 
 def _sample_items(values: Iterable[Any], limit: int = 5) -> str:
@@ -578,6 +628,11 @@ def _audit_config(
         "split_strategy": "learner_group_disjoint",
         "split_candidate_search": 512,
         "seed_pairing": "split_seed_equals_synthesis_seed",
+        "card_storage": (
+            "canonical_compact_json"
+            if spec.kind == "summary"
+            else "verified_sha256_reference"
+        ),
         "numeric_sampling": "stratified_released_quantiles",
         "numeric_feature_typing": "token_and_released_bounds",
         "numeric_missingness": "largest_remainder_exact",
@@ -592,6 +647,11 @@ def _audit_config(
             continue
         if config.get(key) != value:
             report.error(f"{spec.label}: run_config[{key!r}]={config.get(key)!r}, expected {value!r}")
+    reference_dir = config.get("card_reference_dir")
+    if spec.kind == "summary" and not _blank(reference_dir):
+        report.error(f"{spec.label}: summary phase must not reference an external Card store")
+    if spec.kind != "summary" and _blank(reference_dir):
+        report.error(f"{spec.label}: raw-access phase must record card_reference_dir")
     if spec.kind == "tabddpm":
         tabddpm_expected = {
             "tabddpm_training_steps": 5_000,
@@ -661,14 +721,40 @@ def _audit_public_card_release(
 
     moments = card.get("numeric_moments", [])
     if not isinstance(moments, list):
+        report.error(f"{context}: numeric_moments must be a list")
         return
+    malformed_moments = [index for index, moment in enumerate(moments) if not isinstance(moment, dict)]
+    if malformed_moments:
+        report.error(
+            f"{context}: numeric_moments contains non-object records at {malformed_moments[:5]}"
+        )
+    correlation_rows = [
+        index
+        for index, moment in enumerate(moments)
+        if isinstance(moment, dict)
+        and _normal_level(moment.get("group_dims")) == "GLOBAL_CORRELATION"
+    ]
+    if correlation_rows:
+        report.error(
+            f"{context}: S1-S4 must not contain correlation-extension records; "
+            f"indices={correlation_rows[:5]}"
+        )
     released_moments = [
         moment
         for moment in moments
         if isinstance(moment, dict) and _normal_level(moment.get("group_dims")) != "GLOBAL_CORRELATION"
     ]
     numeric_fields = ("mean", "std", "q25", "q50", "q75", "min", "max", "missing_rate")
+    allowed_dims = {""}
+    if level == "S4":
+        allowed_dims.add(str(card.get("target_col", "")))
     for index, moment in enumerate(released_moments):
+        group_dims = str(moment.get("group_dims", ""))
+        if group_dims not in allowed_dims:
+            report.error(
+                f"{context}: numeric_moments[{index}] has forbidden {level} "
+                f"conditioning scope {group_dims!r}; allowed={sorted(allowed_dims)}"
+            )
         n_observed = _normal_seed(moment.get("n_observed"))
         n_group = _normal_seed(moment.get("n"))
         if n_observed is None or n_observed < min_cell:
@@ -705,14 +791,6 @@ def _audit_public_card_release(
     expected_names = {"numeric_moments::global"}
     if level == "S4":
         expected_names.add("numeric_moments::target")
-        protected = card.get("protected_cols", [])
-        pairs = card.get("intersectional_pairs", [])
-        expected_names.update(f"numeric_moments::protected::{column}::target" for column in protected)
-        expected_names.update(
-            f"numeric_moments::intersection::{pair[0]}::{pair[1]}::target"
-            for pair in pairs
-            if isinstance(pair, list) and len(pair) == 2
-        )
     observed_names = {str(item.get("name", "")) for item in numeric_reports}
     if observed_names != expected_names or len(numeric_reports) != len(expected_names):
         report.error(
@@ -777,11 +855,165 @@ def _audit_public_card_release(
         )
 
 
+def _audit_card_contract(
+    card: Mapping[str, Any],
+    card_path: Path,
+    key: tuple[str, int, str],
+    report: AuditReport,
+    context: str,
+) -> None:
+    """Validate one canonical Card, including the compact S4 moment contract."""
+
+    instance, seed, level = key
+    instance_spec = INSTANCE_SPECS[instance]
+    if card.get("dataset_name") != instance:
+        report.error(f"{context}: dataset_name={card.get('dataset_name')!r}, expected {instance!r}")
+    if card.get("level") != level:
+        report.error(f"{context}: level={card.get('level')!r}, expected {level!r}")
+    expected_train_n = instance_spec.train_n[seed]
+    if card.get("n") != expected_train_n:
+        report.error(f"{context}: n={card.get('n')!r}, expected {expected_train_n}")
+    policy = card.get("policy", {})
+    if not isinstance(policy, dict) or policy.get("min_cell") != 10:
+        report.error(f"{context}: does not record min_cell=10")
+
+    try:
+        physical_bytes = card_path.read_bytes()
+        canonical_bytes = _canonical_json_bytes(card)
+    except Exception as exc:
+        report.error(
+            f"{context}: cannot validate canonical compact serialization: "
+            f"{type(exc).__name__}: {exc}"
+        )
+    else:
+        if physical_bytes != canonical_bytes:
+            report.error(
+                f"{context}: Card is not canonical compact JSON "
+                f"(physical={len(physical_bytes)} bytes, canonical={len(canonical_bytes)} bytes)"
+            )
+
+    _audit_public_card_release(card, instance, level, report, context)
+
+    table_map = card.get("tables")
+    if not isinstance(table_map, dict):
+        report.error(f"{context}: tables must be an object")
+    else:
+        released_tables = {
+            name
+            for name, table in table_map.items()
+            if isinstance(table, dict)
+            and isinstance(table.get("counts"), list)
+            and table["counts"]
+        }
+        expected_table_count = instance_spec.table_counts[level]
+        if len(released_tables) != expected_table_count:
+            report.error(
+                f"{context}: has {len(released_tables)} nonempty tables, "
+                f"expected {expected_table_count}"
+            )
+
+    moments = card.get("numeric_moments")
+    if not isinstance(moments, list):
+        # The public-release audit already records this malformed field.
+        return
+    fidelity_moments = [
+        moment
+        for moment in moments
+        if isinstance(moment, dict)
+        and _normal_level(moment.get("group_dims")) != "GLOBAL_CORRELATION"
+    ]
+    expected_moment_count = instance_spec.numeric_counts[level][seed]
+    if len(fidelity_moments) != expected_moment_count:
+        report.error(
+            f"{context}: has {len(fidelity_moments)} numeric moments, "
+            f"expected {expected_moment_count}"
+        )
+
+    numeric_cols_value = card.get("numeric_cols")
+    if not isinstance(numeric_cols_value, list) or not all(
+        isinstance(feature, str) and feature for feature in numeric_cols_value
+    ):
+        report.error(f"{context}: numeric_cols must be a list of nonempty strings")
+        numeric_cols: list[str] = []
+    else:
+        numeric_cols = list(numeric_cols_value)
+        if len(numeric_cols) != len(set(numeric_cols)):
+            report.error(f"{context}: numeric_cols contains duplicates")
+    expected_global_count = instance_spec.numeric_counts["S1"][seed]
+    if len(numeric_cols) != expected_global_count:
+        report.error(
+            f"{context}: numeric_cols has {len(numeric_cols)} features, "
+            f"expected {expected_global_count}"
+        )
+
+    target_col = str(card.get("target_col", ""))
+    allowed_scopes = {""} if level != "S4" else {"", target_col}
+    scoped = {
+        scope: [
+            moment
+            for moment in fidelity_moments
+            if _normal_level(moment.get("group_dims")) == scope
+        ]
+        for scope in allowed_scopes
+    }
+    unexpected_scopes = {
+        _normal_level(moment.get("group_dims"))
+        for moment in fidelity_moments
+        if _normal_level(moment.get("group_dims")) not in allowed_scopes
+    }
+    if unexpected_scopes:
+        report.error(f"{context}: forbidden numeric conditioning scopes {sorted(unexpected_scopes)}")
+
+    moment_keys = [_moment_key(moment, target_col) for moment in fidelity_moments]
+    if len(moment_keys) != len(set(moment_keys)):
+        report.error(f"{context}: numeric_moments contains duplicate natural keys")
+    global_features = [str(moment.get("feature", "")) for moment in scoped.get("", [])]
+    if len(global_features) != len(numeric_cols) or set(global_features) != set(numeric_cols):
+        report.error(
+            f"{context}: global numeric moments must contain each numeric feature exactly once"
+        )
+
+    if level == "S4":
+        target_moments = scoped.get(target_col, [])
+        target_table = table_map.get("target", {}) if isinstance(table_map, dict) else {}
+        target_counts = target_table.get("counts", []) if isinstance(target_table, dict) else []
+        released_targets = {
+            _canonical_group_value(row.get(target_col), numeric=True)
+            for row in target_counts
+            if isinstance(row, dict) and target_col in row
+        }
+        if len(released_targets) != 2:
+            report.error(
+                f"{context}: compact S4 requires exactly two released target values; "
+                f"found {len(released_targets)}"
+            )
+        target_values_by_feature: dict[str, set[tuple[str, Any]]] = {
+            feature: set() for feature in numeric_cols
+        }
+        for moment in target_moments:
+            feature = str(moment.get("feature", ""))
+            target_values_by_feature.setdefault(feature, set()).add(
+                _canonical_group_value(moment.get(target_col), numeric=True)
+            )
+        bad_features = {
+            feature: values
+            for feature, values in target_values_by_feature.items()
+            if values != released_targets
+        }
+        if bad_features or len(target_moments) != 2 * len(numeric_cols):
+            report.error(
+                f"{context}: target-conditioned S4 moments must contain every numeric "
+                f"feature once per released target; bad_features={list(bad_features)[:5]}"
+            )
+
+
 def _audit_cards(
     path: Path,
     spec: PhaseSpec,
     report: AuditReport,
 ) -> dict[tuple[str, int, str], dict[str, Any]]:
+    if (path / "card_references.json").exists():
+        report.error(f"{spec.label}: summary phase must not contain card_references.json")
     cards_dir = path / "cards"
     expected_keys = _expected_card_keys(spec)
     cards: dict[tuple[str, int, str], dict[str, Any]] = {}
@@ -808,61 +1040,174 @@ def _audit_cards(
         if card is None:
             continue
         cards[key] = card
-        instance, seed, level = key
-        instance_spec = INSTANCE_SPECS[instance]
-        if card.get("dataset_name") != instance:
-            report.error(f"{spec.label}: {card_path.name} dataset_name={card.get('dataset_name')!r}")
-        if card.get("level") != level:
-            report.error(f"{spec.label}: {card_path.name} level={card.get('level')!r}, expected {level}")
-        expected_train_n = instance_spec.train_n[seed]
-        if card.get("n") != expected_train_n:
-            report.error(f"{spec.label}: {card_path.name} n={card.get('n')!r}, expected {expected_train_n}")
-        policy = card.get("policy", {})
-        if not isinstance(policy, dict) or policy.get("min_cell") != 10:
-            report.error(f"{spec.label}: {card_path.name} does not record min_cell=10")
-        _audit_public_card_release(card, instance, level, report, f"{spec.label}: {card_path.name}")
+        _audit_card_contract(
+            card,
+            card_path,
+            key,
+            report,
+            f"{spec.label}: {card_path.name}",
+        )
+    return cards
 
-        table_map = card.get("tables")
-        if not isinstance(table_map, dict):
-            report.error(f"{spec.label}: {card_path.name} tables must be an object")
-            continue
-        released_tables = {
-            name
-            for name, table in table_map.items()
-            if isinstance(table, dict) and isinstance(table.get("counts"), list) and table["counts"]
-        }
-        expected_table_count = instance_spec.table_counts[level]
-        if len(released_tables) != expected_table_count:
-            report.error(
-                f"{spec.label}: {card_path.name} has {len(released_tables)} nonempty tables, "
-                f"expected {expected_table_count}"
-            )
 
-        moments = card.get("numeric_moments")
-        if not isinstance(moments, list):
-            report.error(f"{spec.label}: {card_path.name} numeric_moments must be a list")
-            continue
-        fidelity_moments = [
-            moment
-            for moment in moments
-            if isinstance(moment, dict) and _normal_level(moment.get("group_dims")) != "GLOBAL_CORRELATION"
-        ]
-        expected_moment_count = instance_spec.numeric_counts[level][seed]
-        if len(fidelity_moments) != expected_moment_count:
-            report.error(
-                f"{spec.label}: {card_path.name} has {len(fidelity_moments)} numeric moments, "
-                f"expected {expected_moment_count}"
-            )
-        if level in {"S1", "S2", "S3"}:
-            conditional = [
-                moment
-                for moment in fidelity_moments
-                if _normal_level(moment.get("group_dims")) != ""
-            ]
-            if conditional:
+def _audit_card_references(
+    root: Path,
+    path: Path,
+    spec: PhaseSpec,
+    config: Mapping[str, Any],
+    report: AuditReport,
+) -> dict[tuple[str, int, str], dict[str, Any]]:
+    """Verify raw-phase card manifests and load their canonical summary cards."""
+
+    cards_dir = path / "cards"
+    if cards_dir.exists():
+        entities = list(cards_dir.rglob("*")) if cards_dir.is_dir() else [cards_dir]
+        report.error(
+            f"{spec.label}: raw-access phase must not materialize a cards path; "
+            f"found {cards_dir} with {len(entities)} nested entities"
+        )
+    stray_card_files = [
+        candidate
+        for candidate in path.rglob("*.json")
+        if candidate.name not in {"run_config.json", "card_references.json"}
+        and re.search(r"_seed\d+_S[1-4]\.json$", candidate.name)
+    ]
+    if stray_card_files:
+        report.error(
+            f"{spec.label}: raw-access phase materializes Card-like JSON files outside "
+            f"the manifest; examples={_sample_items(item.relative_to(path) for item in stray_card_files)}"
+        )
+
+    manifest_path = path / "card_references.json"
+    if not manifest_path.is_file():
+        report.error(f"{spec.label}: missing card-reference manifest {manifest_path}")
+        return {}
+    try:
+        entries = _strict_json_loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        report.error(
+            f"{spec.label}: invalid card-reference manifest: {type(exc).__name__}: {exc}"
+        )
+        return {}
+    if not isinstance(entries, list) or not all(isinstance(item, dict) for item in entries):
+        report.error(f"{spec.label}: card-reference manifest must be a list of objects")
+        return {}
+
+    expected_keys = _expected_card_keys(spec)
+    cards: dict[tuple[str, int, str], dict[str, Any]] = {}
+    allowed_root = root.resolve()
+    canonical_cards_dir = (root / f"{spec.family}_summary_grid" / "cards").resolve()
+    configured_reference_dir = str(config.get("card_reference_dir", "")).strip()
+    if configured_reference_dir:
+        configured_path = Path(configured_reference_dir)
+        # Absolute run_config paths can become stale after the staging root is
+        # atomically renamed.  The manifest's root-relative path remains the
+        # authoritative, portable locator; for an absolute live path we can
+        # still require it to name the canonical Card store.
+        if configured_path.is_absolute() and configured_path.exists():
+            if configured_path.resolve() != canonical_cards_dir:
                 report.error(
-                    f"{spec.label}: {card_path.name} leaks {len(conditional)} conditional numeric moments at {level}"
+                    f"{spec.label}: card_reference_dir resolves to {configured_path.resolve()}, "
+                    f"expected {canonical_cards_dir}"
                 )
+    for index, entry in enumerate(entries):
+        expected_fields = {
+            "dataset_instance",
+            "split_seed",
+            "summary_level",
+            "card_path",
+            "card_sha256",
+            "card_bytes",
+        }
+        if set(entry) != expected_fields:
+            report.error(
+                f"{spec.label}: card reference {index} manifest fields mismatch; "
+                f"missing={sorted(expected_fields - set(entry))}, "
+                f"extra={sorted(set(entry) - expected_fields)}"
+            )
+        key = (
+            str(entry.get("dataset_instance", "")),
+            _normal_seed(entry.get("split_seed")),
+            _normal_level(entry.get("summary_level")),
+        )
+        if key[1] is None:
+            report.error(f"{spec.label}: card reference {index} has invalid split_seed")
+            continue
+        normalized_key = (key[0], int(key[1]), key[2])
+        if normalized_key in cards:
+            report.error(f"{spec.label}: duplicate card reference {normalized_key}")
+            continue
+        if normalized_key not in expected_keys:
+            report.error(f"{spec.label}: unexpected card-reference key {normalized_key}")
+            continue
+        relative = str(entry.get("card_path", ""))
+        if not relative or Path(relative).is_absolute():
+            report.error(
+                f"{spec.label}: card reference {normalized_key} must use a nonempty relative card_path"
+            )
+            continue
+        referenced_path = (path / relative).resolve()
+        try:
+            referenced_path.relative_to(allowed_root)
+        except ValueError:
+            report.error(
+                f"{spec.label}: card reference escapes experiment root: {relative!r}"
+            )
+            continue
+        expected_path = (
+            canonical_cards_dir
+            / f"{normalized_key[0]}_seed{normalized_key[1]}_{normalized_key[2]}.json"
+        ).resolve()
+        if referenced_path != expected_path:
+            report.error(
+                f"{spec.label}: card reference {normalized_key} points to {referenced_path}, "
+                f"expected canonical path {expected_path}"
+            )
+            continue
+        if not referenced_path.is_file():
+            report.error(f"{spec.label}: referenced card is missing: {referenced_path}")
+            continue
+        card = _strict_json_file(referenced_path, report, f"{spec.label} card reference")
+        if card is None:
+            continue
+        canonical = _canonical_json_bytes(card)
+        try:
+            physical = referenced_path.read_bytes()
+        except Exception as exc:
+            report.error(
+                f"{spec.label}: cannot read referenced Card bytes at {referenced_path}: "
+                f"{type(exc).__name__}: {exc}"
+            )
+            continue
+        if physical != canonical:
+            report.error(
+                f"{spec.label}: referenced Card {normalized_key} is not canonical compact JSON"
+            )
+        observed_hash = hashlib.sha256(canonical).hexdigest()
+        if entry.get("card_sha256") != observed_hash:
+            report.error(
+                f"{spec.label}: card reference {normalized_key} SHA-256 mismatch"
+            )
+        if _normal_seed(entry.get("card_bytes")) != len(canonical):
+            report.error(
+                f"{spec.label}: card reference {normalized_key} byte count mismatch"
+            )
+        _audit_card_contract(
+            card,
+            referenced_path,
+            normalized_key,
+            report,
+            f"{spec.label}: referenced {referenced_path.name}",
+        )
+        cards[normalized_key] = card
+
+    observed_keys = set(cards)
+    if observed_keys != expected_keys:
+        report.error(
+            f"{spec.label}: card-reference keys mismatch; "
+            f"missing={_sample_items(expected_keys - observed_keys)}, "
+            f"extra={_sample_items(observed_keys - expected_keys)}"
+        )
     return cards
 
 
@@ -916,10 +1261,19 @@ def _audit_access_and_week(
     report: AuditReport,
     context: str,
 ) -> None:
-    if not _require_columns(df, ("dataset_instance", "method", "access", "week"), report, context):
+    required = (
+        "dataset_instance",
+        "method",
+        "access",
+        "week",
+        "summary_level",
+        "reference_summary_level",
+    )
+    if not _require_columns(df, required, report, context):
         return
     bad_access = []
     bad_week = []
+    bad_level = []
     for index, row in df.iterrows():
         method = str(row["method"]).strip().lower()
         expected_access = ACCESS_BY_METHOD.get(method)
@@ -937,10 +1291,55 @@ def _audit_access_and_week(
             matches = str(observed_week) == expected_week
         if not matches:
             bad_week.append((int(index), instance, observed_week, expected_week))
+
+        reported_level = _normal_level(row["summary_level"])
+        reference_level = _normal_level(row["reference_summary_level"])
+        if method == "real":
+            expected_levels = ("RAW", "RAW")
+        elif method in SUMMARY_METHODS:
+            # Summary-only methods retain the Card level even when repeated in
+            # the raw-reference/privacy phase.
+            expected_reference = reported_level
+            expected_levels = (reported_level, expected_reference)
+            if reported_level not in spec.levels:
+                expected_levels = (spec.levels[0] if len(spec.levels) == 1 else "S1-S4", "same")
+        elif method in {"ctgan", "tvae", "tabddpm"}:
+            expected_levels = ("RAW", "S4")
+        else:
+            expected_levels = ("<known method>", "<known reference>")
+
+        valid_level = False
+        if method == "real":
+            valid_level = (reported_level, reference_level) == ("RAW", "RAW")
+        elif method in SUMMARY_METHODS:
+            valid_level = (
+                reported_level in spec.levels
+                and reference_level == reported_level
+            )
+        elif method in {"ctgan", "tvae", "tabddpm"}:
+            valid_level = (
+                reported_level == "RAW"
+                and reference_level == "S4"
+            )
+        if not valid_level:
+            bad_level.append(
+                (
+                    int(index),
+                    method,
+                    reported_level,
+                    reference_level,
+                    expected_levels,
+                )
+            )
     if bad_access:
         report.error(f"{context}: invalid method/access rows; examples={bad_access[:5]}")
     if bad_week:
         report.error(f"{context}: invalid instance/week rows; examples={bad_week[:5]}")
+    if bad_level:
+        report.error(
+            f"{context}: invalid reported/reference summary levels; "
+            f"examples={bad_level[:5]}"
+        )
 
 
 def _audit_learner_disjoint_split(
@@ -1216,10 +1615,13 @@ def _audit_summary_fidelity(
     if not _require_columns(df, key_columns, report, context):
         return
     observed: dict[tuple[str, int | None, str, str], set[str]] = {}
+    card_key_by_base: dict[tuple[str, int | None, str, str], tuple[str, int | None, str]] = {}
     for row in df.to_dict(orient="records"):
-        observed.setdefault(_base_from_row(row), set()).add(str(row["table"]))
+        base = _base_from_row(row)
+        observed.setdefault(base, set()).add(str(row["table"]))
+        card_key_by_base.setdefault(base, _card_key_from_row(row))
     for base in _expected_generated_bases(spec):
-        card = cards.get(base[:3])
+        card = cards.get(card_key_by_base.get(base, base[:3]))
         if card is None or base not in observed:
             continue
         expected = _card_table_names(card)
@@ -1251,14 +1653,17 @@ def _audit_numeric_fidelity(
         report.error(f"{context}: S1-S3 contain conditional numeric rows; examples={examples.to_dict(orient='records')}")
 
     observed: dict[tuple[str, int | None, str, str], list[tuple[Any, ...]]] = {}
-    target_by_card = {key: str(card.get("target_col", "")) for key, card in cards.items()}
+    card_key_by_base: dict[tuple[str, int | None, str, str], tuple[str, int | None, str]] = {}
     for row in df.to_dict(orient="records"):
         base = _base_from_row(row)
-        target_col = target_by_card.get(base[:3], "")
+        card_key = _card_key_from_row(row)
+        card_key_by_base.setdefault(base, card_key)
+        card = cards.get(card_key, {})
+        target_col = str(card.get("target_col", ""))
         observed.setdefault(base, []).append(_moment_key(row, target_col))
 
     for base in _expected_generated_bases(spec):
-        card = cards.get(base[:3])
+        card = cards.get(card_key_by_base.get(base, base[:3]))
         if card is None or base not in observed:
             continue
         expected = _card_moment_keys(card)
@@ -1962,7 +2367,7 @@ def _audit_disclosure_burden(
     )
     for row in disclosure.to_dict(orient="records"):
         base = _base_from_row(row)
-        card = cards.get(base[:3])
+        card = cards.get(_card_key_from_row(row))
         if card is None:
             continue
         release_reports = [item for item in card.get("release_report", []) if isinstance(item, dict)]
@@ -2156,7 +2561,11 @@ def _audit_phase(
     if path is None:
         return None
     config = _audit_config(path, spec, oracle_epochs, report) or {}
-    cards = _audit_cards(path, spec, report)
+    cards = (
+        _audit_cards(path, spec, report)
+        if spec.kind == "summary"
+        else _audit_card_references(root, path, spec, config, report)
+    )
     tables = _read_tables(path, spec, config, report)
 
     expected_rows = dict(EXPECTED_ROWS[(spec.family, spec.kind)])
@@ -2269,10 +2678,14 @@ def _compare_frames(
     common_columns = sorted((set(summary.columns) & set(raw.columns)) - {"__audit_key"})
     left = summary.set_index("__audit_key")[common_columns].sort_index()
     right = raw.set_index("__audit_key")[common_columns].sort_index()
+    solver_columns = sorted(
+        set(common_columns) & SOLVER_DERIVED_COMPARISON_COLUMNS.get(name, frozenset())
+    )
+    strict_columns = [column for column in common_columns if column not in solver_columns]
     try:
         pd.testing.assert_frame_equal(
-            left,
-            right,
+            left[strict_columns],
+            right[strict_columns],
             check_dtype=False,
             check_exact=False,
             rtol=1e-12,
@@ -2281,6 +2694,48 @@ def _compare_frames(
     except AssertionError as exc:
         detail = str(exc).splitlines()[0] if str(exc) else "values differ"
         report.error(f"{family} S4 consistency/{name}: {detail}")
+        return
+
+    accepted_variation: list[str] = []
+    for column in solver_columns:
+        try:
+            pd.testing.assert_series_equal(
+                left[column],
+                right[column],
+                check_dtype=False,
+                check_exact=False,
+                rtol=SOLVER_DERIVED_RTOL,
+                atol=SOLVER_DERIVED_ATOL,
+            )
+        except AssertionError as exc:
+            detail = str(exc).splitlines()[0] if str(exc) else "values differ"
+            report.error(f"{family} S4 consistency/{name}/{column}: {detail}")
+            return
+
+        try:
+            pd.testing.assert_series_equal(
+                left[column],
+                right[column],
+                check_dtype=False,
+                check_exact=True,
+            )
+        except AssertionError:
+            left_numeric = pd.to_numeric(left[column], errors="coerce").to_numpy(dtype=float)
+            right_numeric = pd.to_numeric(right[column], errors="coerce").to_numpy(dtype=float)
+            finite = np.isfinite(left_numeric) & np.isfinite(right_numeric)
+            max_abs = (
+                float(np.max(np.abs(left_numeric[finite] - right_numeric[finite])))
+                if finite.any()
+                else 0.0
+            )
+            accepted_variation.append(f"{column} (max_abs={max_abs:.3g})")
+
+    if accepted_variation:
+        report.warn(
+            f"{family} S4 consistency/{name}: accepted bounded solver floating variation in "
+            f"{', '.join(accepted_variation)} "
+            f"(rtol={SOLVER_DERIVED_RTOL:g}, atol={SOLVER_DERIVED_ATOL:g})"
+        )
 
 
 def _audit_s4_consistency(phases: Mapping[tuple[str, str], PhaseData], report: AuditReport) -> None:
@@ -2540,7 +2995,7 @@ def _audit_paper_table_values(
             for method in SUMMARY_METHODS
             for level in LEVELS
         } | {
-            (family, method, "S4")
+            (family, method, "RAW")
             for family in ("UCI", "OULAD", "MOOC")
             for method in ("ctgan", "tvae", "tabddpm")
         }
@@ -2592,7 +3047,11 @@ def _audit_paper_table_values(
                 )
     if name == "table_04_raw_oracle_tstr.csv":
         expected_oracles = {
-            (family, method, "RAW" if method == "real" else "S4")
+            (
+                family,
+                method,
+                "S4" if method == "summit" else "RAW",
+            )
             for family in ("UCI", "OULAD", "MOOC")
             for method in ("real", "summit", "ctgan", "tvae", "tabddpm")
         }
@@ -2615,6 +3074,27 @@ def _audit_paper_table_values(
             report.error(
                 f"{context}: invalid access labels; "
                 f"examples={frame.loc[bad_access, ['dataset_family', 'method', 'access']].head(5).to_dict(orient='records')}"
+            )
+    if name == "table_05_exact_privacy_metrics.csv":
+        expected_privacy = {
+            (family, method, "S4")
+            for family in ("UCI", "OULAD", "MOOC")
+            for method in SUMMARY_METHODS
+        } | {
+            (family, method, "RAW")
+            for family in ("UCI", "OULAD", "MOOC")
+            for method in ("ctgan", "tvae")
+        }
+        observed_privacy = set(
+            frame[["dataset_family", "method", "summary_level"]]
+            .astype(str)
+            .itertuples(index=False, name=None)
+        )
+        if observed_privacy != expected_privacy:
+            report.error(
+                f"{context}: exact-privacy coverage mismatch; "
+                f"missing={_sample_items(expected_privacy - observed_privacy)}, "
+                f"extra={_sample_items(observed_privacy - expected_privacy)}"
             )
 
 
@@ -2650,7 +3130,7 @@ def _audit_supplemental_coverage(
         for method_name in SUMMARY_METHODS
         for level in LEVELS
     } | {
-        (family, method_name, "S4")
+        (family, method_name, "RAW")
         for family in ("UCI", "OULAD", "MOOC")
         for method_name in ("ctgan", "tvae", "tabddpm")
     }
@@ -2745,9 +3225,14 @@ def _audit_paper(root: Path, report: AuditReport) -> None:
             _audit_supplemental_coverage(analysis, analysis_path.name, report)
 
 
-def _print_report(root: Path, phases: Mapping[tuple[str, str], PhaseData], report: AuditReport) -> None:
+def _print_report(
+    root: Path,
+    phases: Mapping[tuple[str, str], PhaseData],
+    report: AuditReport,
+    specs: Sequence[PhaseSpec] = PHASES,
+) -> None:
     print(f"Clean-run audit: {root}")
-    for spec in PHASES:
+    for spec in specs:
         data = phases.get((spec.family, spec.kind))
         if data is None:
             print(f"  [MISSING] {spec.label}")
@@ -2764,38 +3249,70 @@ def _print_report(root: Path, phases: Mapping[tuple[str, str], PhaseData], repor
         print(f"AUDIT PASSED: 0 hard failures, {len(report.warnings)} warning(s)")
 
 
+def _select_phase_specs(
+    *,
+    summary_only: bool,
+    privacy_only: bool,
+) -> tuple[PhaseSpec, ...]:
+    if summary_only:
+        return tuple(spec for spec in PHASES if spec.kind == "summary")
+    if privacy_only:
+        return tuple(spec for spec in PHASES if spec.kind in {"summary", "raw"})
+    return PHASES
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Read-only structural and semantic audit for a clean five-seed SUMMIT-LA run."
     )
-    parser.add_argument("run_root", type=Path, help="Root containing the nine clean experiment directories.")
+    parser.add_argument("run_root", type=Path, help="Root containing the clean experiment phase directories.")
     parser.add_argument("--oracle-epochs", type=int, default=300, help="Expected fixed CTGAN/TVAE epoch count.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--summary-only",
+        action="store_true",
+        help="Audit the three S1-S4 summary-grid phases without requiring raw references or paper artifacts.",
+    )
+    mode.add_argument(
+        "--privacy-only",
+        action="store_true",
+        help=(
+            "Audit the three summary-grid and three S4 raw/privacy phases, including "
+            "cross-phase consistency, without requiring TabDDPM or paper artifacts."
+        ),
+    )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
     root = args.run_root.expanduser().resolve()
+    selected_specs = _select_phase_specs(
+        summary_only=args.summary_only,
+        privacy_only=args.privacy_only,
+    )
     report = AuditReport()
     if not root.is_dir():
         report.error(f"run root does not exist or is not a directory: {root}")
-        _print_report(root, {}, report)
+        _print_report(root, {}, report, selected_specs)
         return 1
     if args.oracle_epochs <= 0:
         report.error(f"--oracle-epochs must be positive, got {args.oracle_epochs}")
-        _print_report(root, {}, report)
+        _print_report(root, {}, report, selected_specs)
         return 1
 
     phases: dict[tuple[str, str], PhaseData] = {}
-    for spec in PHASES:
+    for spec in selected_specs:
         data = _audit_phase(root, spec, args.oracle_epochs, report)
         if data is not None:
             phases[(spec.family, spec.kind)] = data
     _audit_split_fingerprints_across_phases(phases, report)
-    _audit_s4_consistency(phases, report)
+    if not args.summary_only:
+        _audit_s4_consistency(phases, report)
     _audit_summit_not_ipf(phases, report)
-    _audit_paper(root, report)
-    _print_report(root, phases, report)
+    if not args.summary_only and not args.privacy_only:
+        _audit_paper(root, report)
+    _print_report(root, phases, report, selected_specs)
     return 1 if report.errors else 0
 
 

@@ -1,4 +1,7 @@
 #!/bin/bash
+# LEGACY PROVENANCE ONLY: this standalone oracle runner predates the compact
+# canonical-card reference contract and is intentionally inert. Use
+# scripts/run_main_uci_oulad_mooc.sbatch for an audited full recomputation.
 #SBATCH --job-name=summit_oracle
 #SBATCH --account=nn0000k
 #SBATCH --qos=nn0000k
@@ -13,6 +16,11 @@
 #SBATCH --error=outputs/slurm/%x_%j.err
 
 set -euo pipefail
+
+echo "[ERROR] Legacy raw-oracle runner is disabled; use scripts/run_main_uci_oulad_mooc.sbatch." >&2
+exit 2
+
+# Historical implementation retained below for provenance; it is unreachable by design.
 
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 

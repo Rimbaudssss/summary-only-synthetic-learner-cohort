@@ -342,8 +342,11 @@ def _analysis_source(df: pd.DataFrame) -> pd.DataFrame:
         return out
     method = out["method"].astype(str)
     level = out["summary_level"].astype(str)
-    keep = method.isin(SYNTHETIC_METHODS) & level.isin(SUMMARY_LEVELS)
-    keep &= method.isin(MAIN_METHODS) | level.eq("S4")
+    summary_rows = method.isin(MAIN_METHODS) & level.isin(SUMMARY_LEVELS)
+    raw_rows = method.isin(RAW_GENERATOR_METHODS) & level.eq("RAW")
+    if "reference_summary_level" in out.columns:
+        raw_rows &= out["reference_summary_level"].astype(str).eq("S4")
+    keep = summary_rows | raw_rows
     return out.loc[keep].copy()
 
 
@@ -525,7 +528,13 @@ def _oracle_model_frame(model: pd.DataFrame) -> pd.DataFrame:
     real["auroc_utility_ratio"] = 1.0
     real["top10_recall_ratio"] = 1.0
 
-    non_real = data[(data["method"] != "real") & (data["summary_level"] == "S4")].copy()
+    summary_s4 = data["method"].eq("summit") & data["summary_level"].eq("S4")
+    raw_generators = data["method"].isin(RAW_GENERATOR_METHODS) & data[
+        "summary_level"
+    ].eq("RAW")
+    if "reference_summary_level" in data.columns:
+        raw_generators &= data["reference_summary_level"].astype(str).eq("S4")
+    non_real = data[summary_s4 | raw_generators].copy()
     if non_real.empty:
         non_real = data[(data["method"] != "real") & (data["summary_level"] != "RAW")].copy()
 
@@ -610,8 +619,12 @@ def fig_exact_privacy(df: pd.DataFrame, out_dir: Path) -> None:
     needed = {"exact_train_match_rate", "dcr_train_p01", "mia_dcr_auc", "full_profile_rare_rate"}
     if data.empty or not needed.intersection(data.columns):
         return
-    if "summary_level" in data.columns and (data["summary_level"] == "S4").any():
-        data = data[(data["summary_level"] == "S4") | data["summary_level"].isna()].copy()
+    if "summary_level" in data.columns:
+        level = data["summary_level"].astype(str)
+        method = data["method"].astype(str)
+        keep = method.isin(MAIN_METHODS) & level.eq("S4")
+        keep |= method.isin(RAW_GENERATOR_METHODS) & level.eq("RAW")
+        data = data.loc[keep].copy()
     method_order = METHOD_ORDER + ["ctgan", "tvae"]
     methods = [m for m in method_order if m in set(data["method"])]
     datasets = sorted(data["dataset_family"].dropna().unique().tolist())

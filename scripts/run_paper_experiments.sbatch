@@ -1,4 +1,6 @@
 #!/bin/bash
+# LEGACY PROVENANCE ONLY: this partial paper runner omits required families and
+# phases and is intentionally inert. Use scripts/run_main_uci_oulad_mooc.sbatch.
 #SBATCH --job-name=summit_paper
 #SBATCH --account=nn0000k
 #SBATCH --qos=nn0000k
@@ -13,6 +15,11 @@
 #SBATCH --error=outputs/slurm/%x_%j.err
 
 set -euo pipefail
+
+echo "[ERROR] Legacy partial-paper runner is disabled; use scripts/run_main_uci_oulad_mooc.sbatch." >&2
+exit 2
+
+# Historical implementation retained below for provenance; it is unreachable by design.
 
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 

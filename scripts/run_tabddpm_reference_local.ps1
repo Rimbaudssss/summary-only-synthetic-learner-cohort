@@ -6,6 +6,10 @@ param(
     [int]$TabDDPMNumTimesteps = 1000
 )
 
+# LEGACY PROVENANCE ONLY: this standalone runner predates canonical card
+# references. The historical implementation remains below but must not run.
+throw "Legacy TabDDPM-only runner is disabled; use scripts/run_main_local.ps1."
+
 $ErrorActionPreference = "Stop"
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 Set-Location -LiteralPath $repoRoot

@@ -236,14 +236,30 @@ class ConditionalMomentSampler:
         # an externally supplied card contains records beyond that contract.
         if str(self.card.level).upper() in _GLOBAL_ONLY_LEVELS:
             return [[]]
+
+        available_dims = {
+            tuple(str(record.get("group_dims", "")).split("|"))
+            if str(record.get("group_dims", ""))
+            else tuple()
+            for record in self.card.numeric_moments
+            if str(record.get("group_dims", "")) != "GLOBAL_CORRELATION"
+        }
+
+        def released_only(hierarchy: Sequence[Sequence[str]]) -> List[List[str]]:
+            return [
+                dims
+                for dims in _deduplicate_hierarchy(hierarchy)
+                if tuple(dims) in available_dims
+            ]
+
         if self.hierarchy_mode == "global":
-            return [[]]
+            return released_only([[]])
         if self.hierarchy_mode == "target":
-            return [[target], []]
+            return released_only([[target], []])
         if self.hierarchy_mode == "protected_target":
             hierarchy = [[column, target] for column in self.card.protected_cols]
             hierarchy.extend(([target], []))
-            return _deduplicate_hierarchy(hierarchy)
+            return released_only(hierarchy)
 
         hierarchy = [
             [left, right, target]
@@ -251,7 +267,7 @@ class ConditionalMomentSampler:
         ]
         hierarchy.extend([column, target] for column in self.card.protected_cols)
         hierarchy.extend(([target], []))
-        return _deduplicate_hierarchy(hierarchy)
+        return released_only(hierarchy)
 
     def _project_record(self, raw: Mapping[str, Any]) -> _MomentRecord | None:
         dims_text = str(raw.get("group_dims", ""))

@@ -123,6 +123,7 @@ echo "[INFO] phase=s4_privacy dataset=uci"
   --seeds "${SEEDS[@]}" \
   --compute_privacy \
   --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
+  --card_reference_dir "${ROOT_OUT}/uci_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/uci_s4_raw_references"
 
 echo "[INFO] phase=s4_privacy dataset=oulad"
@@ -138,6 +139,7 @@ echo "[INFO] phase=s4_privacy dataset=oulad"
   --seeds "${SEEDS[@]}" \
   --compute_privacy \
   --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
+  --card_reference_dir "${ROOT_OUT}/oulad_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/oulad_s4_raw_references"
 
 echo "[INFO] phase=s4_privacy dataset=mooc"
@@ -154,6 +156,7 @@ echo "[INFO] phase=s4_privacy dataset=mooc"
   --seeds "${SEEDS[@]}" \
   --compute_privacy \
   --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
+  --card_reference_dir "${ROOT_OUT}/mooc_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/mooc_s4_raw_references"
 
 echo "[INFO] phase=s4_tabddpm_reference dataset=uci"
@@ -170,6 +173,7 @@ echo "[INFO] phase=s4_tabddpm_reference dataset=uci"
   --model logistic \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --card_reference_dir "${ROOT_OUT}/uci_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/uci_s4_tabddpm_reference"
 
 echo "[INFO] phase=s4_tabddpm_reference dataset=oulad"
@@ -185,6 +189,7 @@ echo "[INFO] phase=s4_tabddpm_reference dataset=oulad"
   --model logistic \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --card_reference_dir "${ROOT_OUT}/oulad_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/oulad_s4_tabddpm_reference"
 
 echo "[INFO] phase=s4_tabddpm_reference dataset=mooc"
@@ -201,6 +206,7 @@ echo "[INFO] phase=s4_tabddpm_reference dataset=mooc"
   --model logistic \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --card_reference_dir "${ROOT_OUT}/mooc_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/mooc_s4_tabddpm_reference"
 
 "${PYTHON}" scripts/build_paper_outputs.py --root "${ROOT_OUT}"

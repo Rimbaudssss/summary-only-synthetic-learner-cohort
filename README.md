@@ -12,14 +12,19 @@ Fairness, dashboard, disclosure, and empirical privacy metrics are supporting di
 
 | Component | Status |
 |---|---|
-| Learner-disjoint main experiment | Complete: all nine planned phases and five paired seeds |
-| Canonical paper bundle | [`outputs/main/paper`](outputs/main/paper) |
-| Verification | Strict audit: **0 hard failures, 28 explicit warnings**; test suite: **214 passed** |
+| Learner-disjoint S1--S4 summary-only experiment | Complete: five paired seeds, 400 successful synthetic cells and 25 Real references |
+| Compact S4 | Complete: target-conditioned numerical moments with `target → global` fallback |
+| Six-phase compact-S4 privacy artifact | Complete: three summary grids plus S4 privacy phases for all four summary-only methods, CTGAN, and TVAE |
+| TabDDPM and full paper bundle | Not included in this artifact; they must not be described as recomputed or complete |
+| Current verification | Privacy-only strict audit: **0 hard failures, 6 warnings**; current test suite: **49 passed** |
 | LLM summary-only generator | Protocol designed; not yet implemented or evaluated |
 
 `Learner-disjoint` means that every record belonging to one real person is assigned wholly to training or wholly to test. The same person may not appear on both sides through another subject, course, or presentation.
 
-The canonical matrix was built from fresh Summary Cards. Remaining method-specific weaknesses, such as incomplete numerical or ranking coverage, are reported outcomes rather than missing experiments.
+The current canonical artifact contains six audited phases built from fresh
+compact Summary Cards. It includes the summary-only matrix and exact empirical
+privacy for CTGAN/TVAE and the four summary-only methods at S4. It is not the
+complete nine-phase artifact because TabDDPM and the paper bundle are absent.
 
 ## Three research questions
 
@@ -70,7 +75,7 @@ The same preprocessing, learner model, and real test set are used for every meth
 | **S1** | Outcome counts, one-way categorical marginals, and global numerical moments |
 | **S2** | S1 plus each categorical feature × outcome count table |
 | **S3** | S2 plus selected categorical intersection × outcome tables |
-| **S4** | S3 plus numerical moments conditional on outcome, protected feature × outcome, and selected intersection × outcome |
+| **S4** | S3 plus outcome-conditioned numerical moments; every numerical feature has one global row and at most one row per outcome class |
 
 Cells or feature-group moments with fewer than `min_cell` observations are suppressed. Rare categories can be coarsened before release. This is disclosure-aware release control, not differential privacy.
 
@@ -97,27 +102,79 @@ All four summary-only methods use one deterministic numerical compiler while ret
 1. forms a piecewise inverse CDF from the already released `min`, `q25`, `q50`, `q75`, and `max`;
 2. evaluates it at stratified quantile positions, then aligns the generated values to the released mean and standard deviation while respecting released bounds and feature semantics;
 3. allocates missing values with exact largest-remainder rounding; and
-4. falls back through the conditioning hierarchy allowed by the selected Summary Card level.
+4. falls back through the conditioning hierarchy allowed by the selected Summary Card level (`outcome → global` at S4).
 
 This changes only the local generation algorithm: the institution releases no additional statistics. Named deterministic random streams and a canonical IPF constraint order make the result independent of incidental dictionary ordering.
 
 ## Learner-disjoint main results
 
-The canonical run covers pooled UCI early prediction, OULAD weeks 4/8/12, and a fixed HarvardX MOOC 50k sample with five paired split/synthesis seeds. All 650 stored model rows and all 575 stored synthetic result rows have `evaluation_status=ok`; every synthetic cohort preserves both target classes. After phase de-duplication, the paper analysis contains 475 synthetic cells. The strict audit reports **0 hard failures and 28 explicit coverage warnings**, and the test suite reports **214 passed tests**. OULAD first averages weeks within each seed, so every family-level confidence interval has `n=5`.
+The current run covers pooled UCI early prediction, OULAD weeks 4/8/12, and a
+fixed HarvardX MOOC 50k sample with five paired split/synthesis seeds. Across
+the six physical phases, all **600 model rows**, **550 synthetic result rows**,
+and **150 exact-privacy rows** are present; every evaluated synthetic cohort
+preserves both target classes. The summary grids contain 100 canonical one-line
+cards, while the privacy phases verify 25 S4 cards by SHA-256 without copying
+them. The strict privacy-only audit reports **0 hard failures and 6 warnings**,
+and the current test suite reports **49 passed tests**. OULAD first averages
+weeks within each seed, so every family-level comparison has `n=5`.
 
-### Raw-access comparison and SUMMIT-S4
+### Raw-access comparison status
 
-Because Synthyverse 0.2.6 constructs its TabDDPM loader with `shuffle=False`, the adapter applies and records a seeded pre-fit row permutation before every fit. This prevents OULAD's source course-block ordering from becoming the fixed mini-batch order while leaving the rows, configuration, and five-seed protocol unchanged.
+Exact empirical privacy has been recomputed at compact S4 for Independent,
+Y-conditioned, IPF, SUMMIT-LA, CTGAN, and TVAE. CTGAN and TVAE do not consume
+S4; they are labeled `summary_level=RAW`, while
+`reference_summary_level=S4` records the paired comparison card used by their
+fidelity and white-box diagnostics. TabDDPM and the paper bundle are not part
+of the six-phase artifact.
 
-Mean AUROC with normal-approximation 95% confidence intervals:
+Mean S4 downstream results follow. Numerical coverage is the fraction of
+released compact-S4 moments with an observed synthetic group and finite
+mean/std/missingness errors.
 
-| Dataset family | Real | SUMMIT-S4 | CTGAN | TVAE | TabDDPM |
-|---|---:|---:|---:|---:|---:|
-| UCI | .773 ± .017 | .730 ± .013 | .498 ± .101 | .657 ± .058 | .702 ± .059 |
-| OULAD | .868 ± .002 | .813 ± .003 | .834 ± .005 | .830 ± .006 | .853 ± .003 |
-| MOOC | .992 ± .0005 | .989 ± .001 | .985 ± .002 | .985 ± .005 | .958 ± .022 |
+| Dataset family | Method | AUROC | AUPRC | Numerical coverage |
+|---|---|---:|---:|---:|
+| UCI | SUMMIT-LA | .725778 | .441960 | 100.0% |
+| UCI | CTGAN | .497660 | .262123 | 100.0% |
+| UCI | TVAE | .657484 | .393212 | 100.0% |
+| OULAD | SUMMIT-LA | .813299 | .861120 | 100.0% |
+| OULAD | CTGAN | .833887 | .873976 | 100.0% |
+| OULAD | TVAE | .830143 | .864285 | 100.0% |
+| MOOC | SUMMIT-LA | .988778 | .999778 | 100.0% |
+| MOOC | CTGAN | .984971 | .999672 | 100.0% |
+| MOOC | TVAE | .984855 | .999674 | 100.0% |
 
-SUMMIT-S4 is the strongest synthetic method by mean AUROC on UCI and MOOC. OULAD shows the largest remaining access gap: SUMMIT-S4 reaches .813, while the full-row-access CTGAN, TVAE, and TabDDPM references reach .834, .830, and .853. SUMMIT-S4 nevertheless reaches a top-10% recall ratio of 1.005 relative to Real on OULAD. MOOC has about 98.1% positives, so its AUPRC and top-10 recall are nearly saturated; AUROC is the more informative comparison there. These are fixed-configuration access references, not claims that one generator family is universally superior.
+TVAE therefore has 100% numerical-moment coverage under the current compact,
+target-only S4. Lower percentages from the retired protected/intersection
+hierarchy are not applicable. The separate OULAD TVAE dashboard-rank coverage
+is 92.5%, 90.0%, and 87.5% at weeks 4, 8, and 12; those three coverage warnings
+remain visible in the audit.
+
+Mean empirical-privacy diagnostics follow. Lower exact-match/reproduction is
+better; higher DCR/NNDR generally means greater separation; membership-inference
+AUROC has a chance baseline of .5.
+
+| Dataset family | Method | Exact train match ↓ | Train reproduction ↓ | DCR p05 ↑ | NNDR p05 ↑ | DCR-MIA AUROC → .5 | White-box AUROC → .5 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| UCI | SUMMIT-LA | 0.000% | 0.000% | .1348 | .7905 | .5267 | .5311 |
+| UCI | CTGAN | 0.000% | 0.000% | .1322 | .7996 | .5219 | .5260 |
+| UCI | TVAE | 0.000% | 0.000% | .0635 | .6119 | .5506 | .5538 |
+| OULAD | SUMMIT-LA | 0.000% | 0.000% | .0750 | .7723 | .5012 | .5033 |
+| OULAD | CTGAN | 0.000% | 0.000% | .0334 | .6384 | .5032 | .5037 |
+| OULAD | TVAE | 0.000% | 0.000% | .0139 | .5445 | .5070 | .5054 |
+| MOOC | SUMMIT-LA | 0.135% | 1.623% | .0118 | .5512 | .5028 | .5043 |
+| MOOC | CTGAN | 12.126% | 23.576% | .0000 | .0000 | .5023 | .5028 |
+| MOOC | TVAE | 23.079% | 23.679% | .0000 | .0000 | .5040 | .5031 |
+
+MOOC's train/test exact-match baselines are 0.135%/0.108% for SUMMIT-LA,
+12.126%/10.342% for CTGAN, and 23.079%/18.838% for TVAE. Train/test record
+reproduction is 1.623%/1.569%, 23.576%/23.428%, and 23.679%/23.347%,
+respectively. Similar train and held-out rates show that repeated population
+profiles contribute materially; they do not erase the high matching rates.
+
+`full_profile_unsupported_rate` is a support/fidelity warning, not evidence of
+privacy. For SUMMIT-LA it is 99.97% on UCI, 98.04% on OULAD, and 89.10% on MOOC
+when the profile is target plus every categorical feature. This combinatorial
+diagnostic must be interpreted separately from record-level privacy attacks.
 
 ### Release-level evidence
 
@@ -125,22 +182,36 @@ Mean SUMMIT-LA AUROC across nested cards:
 
 | Dataset family | S1 | S2 | S3 | S4 |
 |---|---:|---:|---:|---:|
-| UCI | .530 | .644 | .691 | .730 |
+| UCI | .530 | .644 | .691 | .726 |
 | OULAD | .494 | .656 | .657 | .813 |
 | MOOC | .432 | .747 | .757 | .989 |
 
-S1 is near chance or unstable, S2 supplies a substantial categorical signal, S3 adds little consistently, and S4 supplies the largest predictive recovery. S4 is therefore the strongest observed release tier, but a formal claim that it is the *minimum sufficient* tier still requires the utility threshold in RQ2 to be fixed independently rather than chosen from these test results.
+S1 is near chance or unstable, S2 supplies a substantial categorical signal,
+S3 adds little consistently, and compact S4 supplies the largest predictive
+recovery. S4 is therefore the strongest observed release tier, but a formal
+claim that it is the *minimum sufficient* tier still requires a new,
+prespecified confirmatory run.
 
-Coverage warnings remain part of the result. Summary-only numerical coverage is at least 99.899%. TVAE numerical coverage is 91.1% on UCI, 68.3–70.7% across OULAD weeks, and 67.2% on MOOC; its OULAD dashboard-rank coverage is 87.5–92.5%. TabDDPM numerical coverage is 100% on UCI, 99.735–100% across OULAD weeks, and 99.797% on MOOC. One logical UCI S4 SUMMIT comparison has tied group FNRs in 1/40 subgroup rankings, making Spearman correlation mathematically undefined; it appears in two stored phases, has 97.5% rank coverage, and is not imputed.
+The retired full S4 conditioned numerical moments on protected and
+intersectional groups. Compact S4 retains only global and target-conditioned
+moments: 39 rows/card on UCI, 54 on OULAD, and 24 on MOOC. The paired
+development ablation reduced numerical records by 94.8%--98.5% while every
+AUROC point-estimate gate passed. One auxiliary gate did not pass: UCI top-10
+recall changed by -0.008696. This exception is reported rather than hidden.
 
-Main artifacts:
+Current artifacts:
 
-- [raw-access TSTR table](outputs/main/paper/main_tables/table_04_raw_oracle_tstr.csv);
-- [method × release-level table](outputs/main/paper/main_tables/table_02_main_results_by_method_level.csv);
-- [all analysis rows](outputs/main/paper/supp_tables/supp_table_01_all_analysis_rows.csv);
-- [main figures](outputs/main/paper/main_figures).
+- [result-root contract and summary](outputs/main/README.md);
+- [UCI tables](outputs/main/uci_summary_grid/tables);
+- [OULAD tables](outputs/main/oulad_summary_grid/tables);
+- [MOOC tables](outputs/main/mooc_summary_grid/tables);
+- [UCI S4 privacy tables](outputs/main/uci_s4_raw_references/tables);
+- [OULAD S4 privacy tables](outputs/main/oulad_s4_raw_references/tables);
+- [MOOC S4 privacy tables](outputs/main/mooc_s4_raw_references/tables).
 
-The CSVs under `paper/supp_tables`, including files named `raw_*`, contain experiment-level or group-level aggregate metric rows. They do **not** contain raw learner records. For collaborator sharing, use the paper bundle rather than the phase `run_config.json` files, which retain machine-local execution provenance.
+These are aggregate experiment/fidelity rows and contain no raw learner
+records. The current root is suitable for sharing the six-phase compact-S4
+privacy artifact, but it is not a TabDDPM result or a rebuilt paper bundle.
 
 ### Limitations that constrain the claims
 
@@ -148,7 +219,7 @@ The CSVs under `paper/supp_tables`, including files named `raw_*`, contain exper
 - OULAD is evaluated at three early-warning horizons using horizon-specific aggregate features. The unchanged Summary Card does not release cross-feature correlations or within-learner temporal autocorrelation, so the generator cannot claim to reproduce longitudinal trajectories that are absent from the card.
 - The pooled UCI files do not provide one universal person identifier. Cross-subject grouping uses the dataset's documented 13-attribute match key and therefore inherits the limitations of that linkage rule.
 - The minimum-cell and coarsening policy is disclosure-aware but not differential privacy; the empirical attacks are stress tests, not a formal privacy guarantee.
-- CTGAN, TVAE, and TabDDPM use fixed, untuned reference configurations. Their results measure the selected full-row-access reference runs, not each model family's best attainable performance.
+- CTGAN and TVAE use fixed, untuned reference configurations. Their results measure the selected full-row-access reference runs, not each model family's best attainable performance; TabDDPM is absent from this artifact.
 - MOOC's approximately 98.1% positive rate saturates AUPRC and intervention-recall metrics, and the reported normal-approximation confidence intervals are based on only five paired seeds.
 
 ## Metric taxonomy
@@ -166,7 +237,12 @@ The CSVs under `paper/supp_tables`, including files named `raw_*`, contain exper
 | Empirical privacy | exact matches, reproduction, DCR, NNDR, DCR-MIA, white-box MIA | Appendix stress test; not a formal privacy guarantee |
 | Validity/coverage | target support/rate, invalid targets, observed group counts, numerical and ranking coverage | Mandatory context for fidelity comparisons |
 
-The summary-only methods, CTGAN, and TVAE have exact empirical privacy diagnostics. TabDDPM was utility-only, so its privacy cells are unmeasured rather than zero.
+Exact empirical privacy is part of the current compact-S4 artifact for the four
+summary-only methods, CTGAN, and TVAE. The six audit warnings comprise three
+OULAD TVAE dashboard-rank coverage warnings and three accepted bounded
+cross-run solver variations (maximum absolute difference `2.75e-7`); none is
+an empirical-privacy failure. These diagnostics remain stress tests rather than
+a formal privacy guarantee, and no TabDDPM privacy result is implied.
 
 ## Proposed LLM summary-only generator
 
@@ -221,17 +297,42 @@ powershell -ExecutionPolicy Bypass -File scripts/run_main_local.ps1 `
   -Python ".venv\Scripts\python.exe"
 ```
 
-The corresponding Slurm runner is `scripts/run_main_uci_oulad_mooc.sbatch`. Both runners write a fresh isolated run under `outputs/.main.incomplete`, verify numerical-reference parity before starting the expensive raw-reference phases, rebuild paper outputs, and apply the final strict audit. Only a complete audited run is published as `outputs/main`; an existing canonical result is left untouched if any phase fails, and an incomplete directory is never reused or appended.
+The corresponding Slurm runner is `scripts/run_main_uci_oulad_mooc.sbatch`.
+Those are the full recomputation runners: they write a fresh isolated run under
+`outputs/.main.incomplete`, verify numerical-reference parity before the
+expensive raw-reference phases, rebuild paper outputs, and apply the full
+strict audit. Only a complete audited full run is published; failed staging is
+never appended to the current result.
 
-Rebuild and audit an existing result root:
+Audit the currently published six-phase compact-S4 privacy artifact:
 
 ```powershell
-.venv\Scripts\python.exe scripts/build_paper_outputs.py --root outputs/main
-.venv\Scripts\python.exe -B scripts/audit_clean_run.py outputs/main --oracle-epochs 300
+.venv\Scripts\python.exe -B scripts/audit_clean_run.py outputs/main --privacy-only --oracle-epochs 300
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-Each phase writes `run_config.json`, public cards, optional synthetic samples, and raw metric tables. The paper builder writes main tables/figures and supplemental analysis under `<run-root>/paper`.
+For a fresh six-phase staging run, publish only after that audit succeeds:
+
+```powershell
+.venv\Scripts\python.exe scripts/manage_main_output.py publish --privacy-only
+```
+
+This mode requires the three summary grids and three raw-reference privacy
+phases while rejecting TabDDPM or paper directories. The default publish mode
+continues to require the complete full matrix.
+
+After the separate TabDDPM phases have been recomputed, rebuild and audit a
+full paper root with:
+
+```powershell
+.venv\Scripts\python.exe scripts/build_paper_outputs.py --root outputs/.main.incomplete
+.venv\Scripts\python.exe -B scripts/audit_clean_run.py outputs/.main.incomplete --oracle-epochs 300
+```
+
+Summary phases store one canonical public card per dataset instance, seed, and
+level. Raw-reference phases verify those cards and store hash manifests rather
+than duplicate card files. The paper builder writes aggregate main tables,
+figures, and supplemental analysis under `<run-root>/paper`.
 
 ## Paper-final gate
 
