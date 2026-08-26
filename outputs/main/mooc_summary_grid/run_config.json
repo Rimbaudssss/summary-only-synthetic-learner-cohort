@@ -1,0 +1,50 @@
+{
+  "dataset": "mooc",
+  "summary_levels": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "methods": [
+    "independent",
+    "outcome_conditioned",
+    "ipf",
+    "summit"
+  ],
+  "model": "logistic",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "min_cell": 10,
+  "test_size": 0.3,
+  "n_synthetic_multiplier": 1.0,
+  "output_dir": "outputs\\main\\mooc_summary_grid",
+  "include_oracles": false,
+  "save_synthetic": false,
+  "compute_privacy": false,
+  "oracle_epochs": 300,
+  "oracle_batch_size": "auto",
+  "oracle_enable_gpu": true,
+  "tabddpm_training_steps": 5000,
+  "tabddpm_batch_size": 1024,
+  "tabddpm_num_timesteps": 1000,
+  "tabddpm_missing_imputation": "median",
+  "tabddpm_conditional_generation": true,
+  "tabddpm_full_determinism": true,
+  "tabddpm_training_row_order": "seeded_permutation_before_fit",
+  "tabddpm_require_gpu": true,
+  "split_strategy": "learner_group_disjoint",
+  "split_candidate_search": 512,
+  "seed_pairing": "split_seed_equals_synthesis_seed",
+  "card_storage": "canonical_compact_json",
+  "card_reference_dir": "",
+  "numeric_sampling": "stratified_released_quantiles",
+  "numeric_feature_typing": "token_and_released_bounds",
+  "numeric_missingness": "largest_remainder_exact",
+  "ipf_constraint_order": "arity_then_table_name_then_dimensions"
+}
