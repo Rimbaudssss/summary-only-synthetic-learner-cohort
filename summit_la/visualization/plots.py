@@ -40,7 +40,12 @@ def fig_problem_setting(out_dir: str | Path) -> None:
 
 def fig_summary_levels(out_dir: str | Path) -> None:
     levels = ["S1", "S2", "S3", "S4"]
-    labels = ["one-way\nmarginals", "+ group ×\noutcome", "+ selected\nintersections", "+ conditional\nnumeric moments"]
+    labels = [
+        "one-way\nmarginals",
+        "+ group ×\noutcome",
+        "+ conditional\nnumeric moments",
+        "+ selected\nintersections",
+    ]
     fig, ax = plt.subplots(figsize=(9, 4))
     ax.axis("off")
     xs = np.linspace(0.12, 0.88, len(levels))

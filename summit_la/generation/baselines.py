@@ -5,8 +5,20 @@ from typing import List, Optional
 import numpy as np
 import pandas as pd
 
-from summit_la.generation.ipf import run_ipf, sample_from_joint
-from summit_la.generation.numeric import ConditionalMomentSampler
+from summit_la.generation.ipf import (
+    run_censored_ipf,
+    run_ipf,
+    sample_from_joint,
+)
+from summit_la.generation.numeric import (
+    AdaptiveSparseMomentSampler,
+    ConditionalMomentSampler,
+)
+from summit_la.generation.outcome import (
+    OutcomeCompilerConfig,
+    SupportGatedOutcomeCompiler,
+)
+from summit_la.randomness import named_stream_seed
 from summit_la.summary.card import SummaryCard
 
 
@@ -63,8 +75,11 @@ class BaseGenerator:
 
     def __init__(self, card: SummaryCard, seed: int = 0):
         self.card = card
-        self.seed = seed
-        self.rng = np.random.default_rng(seed)
+        self.seed = int(seed)
+        self.rng = np.random.default_rng(self._stream_seed("categorical"))
+
+    def _stream_seed(self, stream: str) -> int:
+        return named_stream_seed(self.seed, stream)
 
     def generate(self, n: Optional[int] = None) -> pd.DataFrame:
         raise NotImplementedError
@@ -75,7 +90,11 @@ class BaseGenerator:
         return out
 
     def _add_numeric(self, df: pd.DataFrame, hierarchy_mode: str = "full") -> pd.DataFrame:
-        sampler = ConditionalMomentSampler(self.card, seed=self.seed + 101, hierarchy_mode=hierarchy_mode)
+        sampler = ConditionalMomentSampler(
+            self.card,
+            seed=self._stream_seed("numeric"),
+            hierarchy_mode=hierarchy_mode,
+        )
         return sampler.generate(df)
 
 
@@ -119,7 +138,11 @@ class IPFSampler(BaseGenerator):
     def generate(self, n: Optional[int] = None) -> pd.DataFrame:
         n = int(n or self.card.n)
         result = run_ipf(self.card, max_iter=100)
-        out = sample_from_joint(result.joint, n=n, seed=self.seed)
+        out = sample_from_joint(
+            result.joint,
+            n=n,
+            seed=self._stream_seed("joint-skeleton"),
+        )
         out[self.card.target_col] = out[self.card.target_col].astype(int)
         self._fill_non_joint_categoricals(out, result.joint_cols)
         out = self._add_numeric(out, hierarchy_mode="global")
@@ -133,17 +156,130 @@ class IPFSampler(BaseGenerator):
 
 
 class SummitLAGenerator(IPFSampler):
-    """Bounded-IPF categorical synthesis with conditional numerical moments."""
+    """Bounded projection with support-gated joint outcome compilation."""
 
     name = "summit"
+
+    def _outcome_config(self) -> OutcomeCompilerConfig | None:
+        return None
+
+    def generate(self, n: Optional[int] = None) -> pd.DataFrame:
+        n = int(n or self.card.n)
+        result = run_censored_ipf(self.card, max_iter=100)
+        out = sample_from_joint(
+            result.joint,
+            n=n,
+            seed=self._stream_seed("joint-skeleton"),
+        )
+        out[self.card.target_col] = out[self.card.target_col].astype(int)
+        self._fill_non_joint_categoricals(out, result.joint_cols)
+        outcome = SupportGatedOutcomeCompiler(
+            self.card,
+            seed=self._stream_seed("outcome"),
+            config=self._outcome_config(),
+        )
+        if outcome.is_active:
+            numeric = ConditionalMomentSampler(
+                self.card,
+                seed=self._stream_seed("numeric"),
+                hierarchy_mode="global",
+            )
+            out = numeric.generate(out)
+            out = outcome.compile(out)
+            outcome_details = out.attrs.get("outcome_compiler_diagnostics", {})
+            numeric_details = {
+                "summit_numeric_sampling": "global_skeleton_for_joint_outcome",
+                "summit_numeric_selected_features": outcome_details.get("active_numeric", ""),
+            }
+        else:
+            numeric = AdaptiveSparseMomentSampler(
+                self.card,
+                seed=self._stream_seed("numeric"),
+                hierarchy_mode="full",
+            )
+            out = numeric.generate(out)
+            outcome_details = {}
+            numeric_details = numeric.diagnostics()
+        out = self._add_id(out)
+        out.attrs["generator_diagnostics"] = {
+            "suppression_handling": "censored_cell_upper_bounds",
+            "numeric_hierarchy": (
+                "global_skeleton_plus_joint_outcome"
+                if outcome.is_active
+                else "adaptive_sparse_target_signal_gate"
+            ),
+            **numeric_details,
+            **outcome.diagnostics(),
+            **outcome_details,
+        }
+        return out
+
+
+class SummitNumericAblationGenerator(SummitLAGenerator):
+    """Controlled S3 ablation that keeps the joint compiler but removes
+    target-conditioned numeric evidence from both scoring and candidate
+    selection.
+
+    Eligibility is enforced by the experiment runner. Given the same Card and
+    seed as :class:`SummitLAGenerator`, this class constructs the identical
+    categorical/global-numeric skeleton and uses the same outcome random
+    stream; only the numeric-evidence switch differs.
+    """
+
+    name = "summit_numeric_ablation"
+
+    def _outcome_config(self) -> OutcomeCompilerConfig:
+        return OutcomeCompilerConfig(
+            numeric_weight=0.0,
+            numeric_constraint_weight=0.0,
+            use_numeric_evidence=False,
+        )
+
+    def generate(self, n: Optional[int] = None) -> pd.DataFrame:
+        out = super().generate(n=n)
+        out.attrs["generator_diagnostics"] = {
+            **out.attrs.get("generator_diagnostics", {}),
+            "method_role": "controlled_ablation",
+            "ablation_component": "target_conditioned_numeric_evidence",
+        }
+        return out
+
+
+class ConditionalMomentGenerator(IPFSampler):
+    """Original bounded IPF plus target-conditioned numerical moments."""
+
+    name = "conditional_moments"
 
     def generate(self, n: Optional[int] = None) -> pd.DataFrame:
         n = int(n or self.card.n)
         result = run_ipf(self.card, max_iter=100)
-        out = sample_from_joint(result.joint, n=n, seed=self.seed)
+        out = sample_from_joint(
+            result.joint,
+            n=n,
+            seed=self._stream_seed("joint-skeleton"),
+        )
         out[self.card.target_col] = out[self.card.target_col].astype(int)
         self._fill_non_joint_categoricals(out, result.joint_cols)
         out = self._add_numeric(out, hierarchy_mode="full")
+        return self._add_id(out)
+
+
+class CensoredEntropyGenerator(SummitLAGenerator):
+    """Categorical suppression-aware ablation with global numeric moments."""
+
+    name = "censored_entropy"
+
+    def generate(self, n: Optional[int] = None) -> pd.DataFrame:
+        n = int(n or self.card.n)
+        result = run_censored_ipf(self.card, max_iter=100)
+        out = sample_from_joint(
+            result.joint,
+            n=n,
+            seed=self._stream_seed("joint-skeleton"),
+        )
+        out[self.card.target_col] = out[self.card.target_col].astype(int)
+        self._fill_non_joint_categoricals(out, result.joint_cols)
+        out = self._add_numeric(out, hierarchy_mode="global")
         return self._add_id(out)
 
 
@@ -151,7 +287,10 @@ GENERATOR_REGISTRY = {
     "independent": IndependentMarginalSampler,
     "outcome_conditioned": OutcomeConditionedSampler,
     "ipf": IPFSampler,
+    "conditional_moments": ConditionalMomentGenerator,
+    "censored_entropy": CensoredEntropyGenerator,
     "summit": SummitLAGenerator,
+    "summit_numeric_ablation": SummitNumericAblationGenerator,
 }
 
 

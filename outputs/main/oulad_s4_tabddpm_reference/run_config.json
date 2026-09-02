@@ -1,0 +1,90 @@
+{
+  "dataset": "oulad",
+  "summary_levels": [
+    "S4"
+  ],
+  "methods": [
+    "tabddpm"
+  ],
+  "models": [
+    "logistic",
+    "mlp",
+    "lightgbm"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "min_cell": 10,
+  "test_size": 0.3,
+  "n_synthetic_multiplier": 1.0,
+  "output_dir": "outputs/main/oulad_s4_tabddpm_reference",
+  "include_oracles": true,
+  "save_synthetic": true,
+  "compute_privacy": true,
+  "oracle_epochs": 300,
+  "oracle_batch_size": "auto",
+  "oracle_enable_gpu": true,
+  "require_complete_oracles": true,
+  "tabddpm_training_steps": 5000,
+  "tabddpm_batch_size": 1024,
+  "tabddpm_num_timesteps": 1000,
+  "tabddpm_missing_imputation": "median",
+  "tabddpm_conditional_generation": true,
+  "tabddpm_full_determinism": true,
+  "tabddpm_training_row_order": "seeded_permutation_before_fit",
+  "tabddpm_require_gpu": true,
+  "split_strategy": "learner_group_disjoint",
+  "split_candidate_search": 512,
+  "seed_protocol": "prespecified_replicates_with_named_streams",
+  "replicate_seeds": [
+    0,
+    1,
+    2
+  ],
+  "split_seed_rule": "replicate_seed_identity",
+  "synthesis_stream": "synthesis",
+  "synthesis_stream_seeds": {
+    "0": 1913211127,
+    "1": 1675705765,
+    "2": 1783740298
+  },
+  "random_stream_derivation": "blake2s32:summit-la-rng-v1",
+  "card_storage": "verified_sha256_reference",
+  "card_reference_dir": "outputs/main/oulad_summary_grid/cards",
+  "downstream_reporting": "per_model_plus_unweighted_macro_average",
+  "synthetic_input_dir": "",
+  "synthetic_cache_dir": "",
+  "llm_root": "LLM/synthetic_data",
+  "privacy_batch_size": 1024,
+  "privacy_numeric_range_reference": "train_only",
+  "privacy_proximity_comparison": "deterministic_equal_row_pools",
+  "privacy_whitebox_cv": "stratified_group",
+  "privacy_exact_match_scope": "target_categorical_numeric_strict",
+  "privacy_categorical_match_scope": "target_and_categorical",
+  "runtime_clock": "time.perf_counter",
+  "runtime_cached_cohort_policy": "load_time_only_not_original_training_time",
+  "numeric_sampling": "stratified_released_quantiles",
+  "numeric_feature_typing": "token_and_released_bounds",
+  "numeric_missingness": "largest_remainder_exact",
+  "summit_numeric_sampling": "adaptive_sparse_conditioned_quantiles",
+  "summit_numeric_activation_effect": 0.5,
+  "summit_numeric_strong_effect": 0.7,
+  "summit_numeric_max_active_features": 3,
+  "summit_numeric_weak_mode_strength": 0.75,
+  "summit_outcome_compilation": "support_gated_additive_joint_outcome",
+  "summit_outcome_min_class_support": 1000,
+  "summit_outcome_numeric_weight": 3.0,
+  "summit_outcome_numeric_constraint_weight": 1.0,
+  "summit_outcome_sample_size_prior": 3000.0,
+  "summit_outcome_latent_anchor": 1.0,
+  "summit_outcome_category_c": 0.25,
+  "summit_outcome_candidate_draws": 16,
+  "ipf_constraint_order": "arity_then_table_name_then_dimensions",
+  "suppression_handling": "censored_cell_upper_bounds",
+  "oulad_weeks": [
+    8
+  ],
+  "mooc_followup_days": null
+}

@@ -35,4 +35,5 @@ if ($LASTEXITCODE -ne 0) {
     throw "Privacy finalizer failed with exit code $LASTEXITCODE; canonical rollback rules were preserved."
 }
 
-Write-Output "[COMPLETE] compact-S4 privacy result audited and published"
+Write-Output "[COMPLETE] compact-S4 privacy phases audited and staged"
+Write-Output "[NEXT] run scripts/run_tabddpm_reference_local.ps1 to complete, audit, and publish the full nine-phase main result"

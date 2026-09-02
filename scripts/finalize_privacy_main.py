@@ -15,11 +15,11 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.manage_main_output import prepare, publish
+from scripts.manage_main_output import prepare
 
 
 PRIVACY_STAGING_NAME = ".privacy_compact.incomplete"
-SEEDS = (0, 1, 2, 3, 4)
+SEEDS = (0, 1, 2)
 MANIFEST_FIELDS = {
     "dataset_instance",
     "split_seed",
@@ -37,12 +37,12 @@ FAMILY_LAYOUT = {
     "oulad": {
         "summary": "oulad_summary_grid",
         "raw": "oulad_s4_raw_references",
-        "instances": ("oulad_week4", "oulad_week8", "oulad_week12"),
+        "instances": ("oulad_week8",),
     },
     "mooc": {
         "summary": "mooc_summary_grid",
         "raw": "mooc_s4_raw_references",
-        "instances": ("mooc_harvardx_50k",),
+        "instances": ("mooc_harvardx_day28_50k",),
     },
 }
 
@@ -224,26 +224,25 @@ def _rewrite_phase_references(
 
 
 def _update_result_readme(path: Path) -> None:
-    """Describe the privacy-only artifact without inventing post-run metrics."""
+    """Describe the six-phase staging tree without presenting it as canonical."""
 
     text = path.read_text(encoding="utf-8")
     marker = "## Downstream tasks"
-    if not text.startswith("# Current summary-only main results") or marker not in text:
+    if marker not in text:
         return
     _, retained = text.split(marker, 1)
-    introduction = """# Current compact-S4 summary and privacy results
+    introduction = """# Full main-experiment candidate (TabDDPM pending)
 
-This root contains the complete learner-disjoint S1--S4 summary-only matrix
-and the freshly recomputed S4 empirical-privacy phases for Independent,
-Y-conditioned, IPF, SUMMIT-LA, CTGAN, and TVAE. The raw-access generators are
-reported at `summary_level=RAW` with `reference_summary_level=S4`; their phases
-reference the canonical compact cards by verified SHA-256 rather than copying
-card files.
+This unpublished staging root contains the learner-disjoint S1--S4 summary
+matrix and freshly recomputed S4 exact-privacy phases for the six local
+summary-only methods, three external LLM cohorts, CTGAN, and TVAE, evaluated
+with logistic regression, MLP, and LightGBM plus macro averages. Raw-access
+generators are reported at `summary_level=RAW` with
+`reference_summary_level=S4`; every phase uses verified preserved Cards.
 
-The privacy-only publication is accepted only after the six phases pass the
-strict card, split, result, exact-privacy, cross-phase consistency, and
-post-publication audits. TabDDPM and the full paper bundle remain outside this
-privacy-only artifact and must not be described as recomputed here.
+This six-phase tree is not publishable as `outputs/main`. The three TabDDPM
+reference phases, exact privacy, paper bundle, and full nine-phase audit must
+complete before atomic publication.
 
 """
     updated = introduction + marker + retained
@@ -269,6 +268,9 @@ def assemble_privacy_root(repo_root: Path) -> Path:
 
     assembled_root = prepare(outputs_root)
     shutil.copy2(source_main / "README.md", assembled_root / "README.md")
+    for manifest_name in ("preserved_cards.json", "llm_validation_manifest.json"):
+        _require_plain_file(source_main / manifest_name, f"canonical {manifest_name}")
+        shutil.copy2(source_main / manifest_name, assembled_root / manifest_name)
     _update_result_readme(assembled_root / "README.md")
     for layout in FAMILY_LAYOUT.values():
         summary_name = str(layout["summary"])
@@ -330,26 +332,14 @@ def finalize_privacy_main(
     )
     _run_checked([python, "-m", "pytest", "-q"], cwd=repo)
 
-    def validate_published(published_root: Path) -> None:
-        _run_privacy_audit(
-            repo,
-            published_root,
-            python=python,
-            oracle_epochs=oracle_epochs,
-        )
-
-    return publish(
-        repo / "outputs",
-        privacy_only=True,
-        post_publish_validator=validate_published,
-    )
+    return assembled_root
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Safely assemble and publish the completed compact-S4 privacy run "
-            "without mutating its source phases."
+            "Safely assemble and audit the compact-S4 privacy phases as an "
+            "unpublished six-phase staging tree for the TabDDPM completion step."
         )
     )
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
@@ -360,12 +350,12 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    published = finalize_privacy_main(
+    staged = finalize_privacy_main(
         args.repo_root,
         python=args.python,
         oracle_epochs=args.oracle_epochs,
     )
-    print(f"[INFO] privacy-only main published at {published}")
+    print(f"[INFO] six-phase main candidate staged at {staged}; TabDDPM completion is required before publication")
     return 0
 
 

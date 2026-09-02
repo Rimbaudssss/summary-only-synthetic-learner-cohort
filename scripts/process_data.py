@@ -19,7 +19,14 @@ def main() -> None:
     p.add_argument("--processed_data_dir", default="data/processed")
     p.add_argument("--uci_subject", choices=["mat", "por", "both"], default="both")
     p.add_argument("--uci_task", choices=["early", "gradeinformed"], default="early")
-    p.add_argument("--oulad_weeks", nargs="+", type=int, default=[4, 8, 12])
+    p.add_argument(
+        "--oulad_weeks",
+        nargs="+",
+        type=int,
+        choices=[8],
+        default=[8],
+        help="Fixed prospective OULAD landmark; only week 8 is maintained.",
+    )
     p.add_argument("--sample_max_rows", type=int, default=None)
     p.add_argument("--mooc_sample_n", type=int, default=50_000)
     p.add_argument("--mooc_seed", type=int, default=42)

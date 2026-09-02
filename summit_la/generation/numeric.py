@@ -15,6 +15,11 @@ from summit_la.summary.card import SummaryCard
 NUMERIC_SAMPLING = "stratified_released_quantiles"
 NUMERIC_FEATURE_TYPING = "token_and_released_bounds"
 NUMERIC_MISSINGNESS = "largest_remainder_exact"
+SUMMIT_NUMERIC_SAMPLING = "adaptive_sparse_conditioned_quantiles"
+SUMMIT_NUMERIC_ACTIVATION_EFFECT = 0.50
+SUMMIT_NUMERIC_STRONG_EFFECT = 0.70
+SUMMIT_NUMERIC_MAX_ACTIVE_FEATURES = 3
+SUMMIT_NUMERIC_WEAK_MODE_STRENGTH = 0.75
 
 _RATE_TOKENS = frozenset({"rate", "ratio", "proportion"})
 _COUNT_TOKENS = frozenset(
@@ -47,7 +52,7 @@ _NUMERIC_FIELDS = (
     "min",
     "max",
 )
-_GLOBAL_ONLY_LEVELS = frozenset({"S1", "S2", "S3"})
+_GLOBAL_ONLY_LEVELS = frozenset({"S1", "S2"})
 
 
 def _finite_float(value: Any, default: float = 0.0) -> float:
@@ -232,7 +237,7 @@ class ConditionalMomentSampler:
             options = ", ".join(sorted(valid_modes))
             raise ValueError(f"hierarchy_mode must be one of: {options}")
 
-        # S1--S3 do not release conditional numeric information. Fail closed if
+        # S1 and S2 do not release conditional numeric information. Fail closed if
         # an externally supplied card contains records beyond that contract.
         if str(self.card.level).upper() in _GLOBAL_ONLY_LEVELS:
             return [[]]
@@ -450,6 +455,207 @@ class ConditionalMomentSampler:
                 value_order = self._named_rng(record, "value-permutation").permutation(
                     observed_count
                 )
+                values[observed_positions] = sampled[value_order]
+            out[feature] = values
+        return out
+
+
+class AdaptiveSparseMomentSampler(ConditionalMomentSampler):
+    """Compile only reliable released target signals into SUMMIT-LA numerics.
+
+    Feature selection and every generated value use the Summary Card only. A
+    weak-card mode retains diffuse target conditioning without target-specific
+    support boundaries; a strong-card mode injects at most the three largest
+    standardized released target effects. Unselected features use global
+    released moments.
+    """
+
+    def __init__(
+        self,
+        card: SummaryCard,
+        seed: int = 0,
+        hierarchy_mode: str = "full",
+        *,
+        activation_effect: float = SUMMIT_NUMERIC_ACTIVATION_EFFECT,
+        strong_effect: float = SUMMIT_NUMERIC_STRONG_EFFECT,
+        max_active_features: int = SUMMIT_NUMERIC_MAX_ACTIVE_FEATURES,
+        weak_mode_strength: float = SUMMIT_NUMERIC_WEAK_MODE_STRENGTH,
+    ) -> None:
+        super().__init__(card, seed=seed, hierarchy_mode=hierarchy_mode)
+        if activation_effect < 0.0 or strong_effect < 0.0:
+            raise ValueError("effect thresholds must be non-negative")
+        if max_active_features <= 0:
+            raise ValueError("max_active_features must be positive")
+        if not 0.0 <= weak_mode_strength <= 1.0:
+            raise ValueError("weak_mode_strength must be in [0, 1]")
+
+        self.activation_effect = float(activation_effect)
+        self.strong_effect = float(strong_effect)
+        self.max_active_features = int(max_active_features)
+        self.weak_mode_strength = float(weak_mode_strength)
+        self._global_records = {
+            record.feature: record
+            for record in self.records.values()
+            if not record.dims
+        }
+        self.feature_effects = self._released_feature_effects()
+        ranked = sorted(
+            self.feature_effects.items(),
+            key=lambda item: (-item[1], item[0]),
+        )
+        maximum = ranked[0][1] if ranked else 0.0
+        if maximum < self.activation_effect:
+            self.gate_mode = "weak_diffuse"
+            self.base_strength = self.weak_mode_strength
+            self.correction_strength = 0.5
+            self.use_global_bounds = True
+            active_count = len(ranked)
+        else:
+            self.gate_mode = "strong_sparse"
+            self.base_strength = 1.0
+            self.correction_strength = 1.0
+            self.use_global_bounds = False
+            strong_count = sum(effect >= self.strong_effect for _, effect in ranked)
+            active_count = min(
+                self.max_active_features,
+                max(1, strong_count),
+            )
+        self.selected_features = frozenset(
+            feature for feature, _ in ranked[:active_count]
+        )
+
+    def _released_feature_effects(self) -> dict[str, float]:
+        target = self.card.target_col
+        effects: dict[str, float] = {}
+        for feature in self.card.numeric_cols:
+            records = [
+                record
+                for record in self.records.values()
+                if record.feature == feature and record.dims == (target,)
+            ]
+            if len(records) != 2:
+                continue
+            means = [float(record.values["mean"]) for record in records]
+            variances = [float(record.values["std"]) ** 2 for record in records]
+            pooled = float(np.sqrt(max(np.mean(variances), 1e-12)))
+            effects[feature] = abs(means[1] - means[0]) / pooled
+        return effects
+
+    def _strength(self, record: _MomentRecord) -> float:
+        if not record.dims or record.feature not in self.selected_features:
+            return 0.0
+        return self.base_strength
+
+    def _blended_moment(self, record: _MomentRecord) -> dict[str, float]:
+        conditional = self._moment_values(record)
+        if not record.dims:
+            return conditional
+        global_record = self._global_records.get(record.feature)
+        if global_record is None:
+            return conditional
+        global_moment = self._moment_values(global_record)
+        strength = self._strength(record)
+        blended = dict(conditional)
+        for field in ("mean", "std", "q25", "q50", "q75", "missing_rate"):
+            blended[field] = global_moment[field] + strength * (
+                conditional[field] - global_moment[field]
+            )
+        if self.use_global_bounds:
+            blended["min"] = global_moment["min"]
+            blended["max"] = global_moment["max"]
+        else:
+            for field in ("min", "max"):
+                blended[field] = global_moment[field] + strength * (
+                    conditional[field] - global_moment[field]
+                )
+        blended["std"] = max(float(blended["std"]), 0.0)
+        blended["missing_rate"] = float(
+            np.clip(blended["missing_rate"], 0.0, 1.0)
+        )
+        return blended
+
+    def _smooth_values(
+        self,
+        record: _MomentRecord,
+        moment: Mapping[str, float],
+        size: int,
+    ) -> np.ndarray:
+        if size <= 0:
+            return np.empty(0, dtype=float)
+        anchors = np.asarray(
+            [
+                moment["min"],
+                moment["q25"],
+                moment["q50"],
+                moment["q75"],
+                moment["max"],
+            ],
+            dtype=float,
+        )
+        anchors = np.maximum.accumulate(anchors)
+        rng = self._named_rng(record, "adaptive_sparse-smooth-quantiles")
+        uniforms = (np.arange(size, dtype=float) + rng.random(size)) / size
+        values = np.interp(uniforms, _QUANTILE_PROBABILITIES, anchors)
+        target_mean = float(moment["mean"])
+        target_std = max(float(moment["std"]), 0.0)
+        current_std = float(values.std(ddof=1)) if size > 1 else 0.0
+        if current_std > 1e-12 and target_std > 0.0:
+            corrected = (values - values.mean()) * (target_std / current_std) + target_mean
+        else:
+            corrected = values - values.mean() + target_mean
+        values = values + self.correction_strength * (corrected - values)
+        feature_type = _feature_type(record.feature, moment)
+        values = _clip_values(values, feature_type, moment)
+        return np.round(values) if feature_type == "count" else values.astype(float)
+
+    def diagnostics(self) -> dict[str, Any]:
+        return {
+            "summit_numeric_sampling": SUMMIT_NUMERIC_SAMPLING,
+            "summit_numeric_gate_mode": self.gate_mode,
+            "summit_numeric_activation_effect": self.activation_effect,
+            "summit_numeric_strong_effect": self.strong_effect,
+            "summit_numeric_max_active_features": self.max_active_features,
+            "summit_numeric_weak_mode_strength": self.weak_mode_strength,
+            "summit_numeric_selected_features": "|".join(sorted(self.selected_features)),
+        }
+
+    def generate(self, df: pd.DataFrame) -> pd.DataFrame:
+        out = df.reset_index(drop=True).copy()
+        for feature in self.card.numeric_cols:
+            if feature not in self.selected_features:
+                global_record = self._global_records.get(feature)
+                groups = [] if global_record is None else [
+                    (
+                        global_record,
+                        np.arange(len(out), dtype=int),
+                        self._moment_values(global_record),
+                    )
+                ]
+            else:
+                assignments = self._assignments(out, feature)
+                groups = [
+                    (
+                        self.records[key],
+                        positions,
+                        self._blended_moment(self.records[key]),
+                    )
+                    for key, positions in assignments.items()
+                ]
+            values = np.full(len(out), np.nan, dtype=float)
+            missing_counts = self._missing_counts(groups)
+            for record, positions, moment in groups:
+                missing_count = missing_counts[record.index_key]
+                observed_count = len(positions) - missing_count
+                sampled = self._smooth_values(record, moment, observed_count)
+                row_order = self._named_rng(
+                    record,
+                    "adaptive_sparse-row-permutation",
+                ).permutation(positions)
+                observed_positions = row_order[missing_count:]
+                value_order = self._named_rng(
+                    record,
+                    "adaptive_sparse-value-permutation",
+                ).permutation(observed_count)
                 values[observed_positions] = sampled[value_order]
             out[feature] = values
         return out

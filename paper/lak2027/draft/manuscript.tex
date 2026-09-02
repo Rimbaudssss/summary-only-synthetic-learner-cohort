@@ -1,0 +1,383 @@
+\documentclass[fleqn,10pt]{JLA_article}
+
+\usepackage[english]{babel}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{placeins}
+\hypersetup{
+  hidelinks,
+  colorlinks,
+  breaklinks=true,
+  urlcolor=color2,
+  citecolor=color1,
+  linkcolor=color1,
+  bookmarksopen=false,
+  pdftitle={When Learner Records Cannot Be Shared},
+  pdfauthor={Anonymous Author(s)}
+}
+
+\newcommand{\summit}{SUMMIT-LA}
+\newcommand{\card}{Summary Card}
+\newcommand{\tstr}{TSTR}
+\newcommand{\auc}{AUROC}
+\newcommand{\auprc}{AUPRC}
+
+\PaperTitle{When Learner Records Cannot Be Shared: How Much Aggregate Information Is Enough for Early-Warning Prototyping?}
+
+\Authors{Anonymous Author(s)}
+\affiliation{\textit{Anonymous institution(s) for double-blind review}}
+
+\Keywords{learning analytics, early warning, aggregate statistics, synthetic data, privacy, data governance, model prototyping}
+
+\Submitted{Under review}
+\Accepted{}
+\Published{}
+\Volume{0}
+\Number{0}
+\Pages{1---14}
+\Doi{00.0000/under-review}
+
+\Notesname{Notes for Practice}
+\note{When learner rows cannot be shared, a versioned aggregate release can still support external construction and testing of an early-warning pipeline; real-holdout evaluation and deployment decisions should remain inside the institution.}
+\note{One-way summaries were insufficient. Feature-by-outcome counts supported coarse exploration, while S3---the first tier containing target-conditioned numeric moments---was the smallest evaluated release that transferred robustly across logistic regression, a multilayer perceptron, and LightGBM. A same-card, same-compiler check separately isolates the contribution of using that numeric evidence.}
+\note{Minimum-cell suppression and favorable empirical attacks are not a formal privacy guarantee. Institutions must audit complementary inference, repeated releases, recipients, target legitimacy, and intervention consequences before publishing a card.}
+
+\Abstract{When learner records cannot be shared, can aggregate releases still support early-warning prototyping, and what is the smallest useful release? We evaluate four nested, minimum-cell-controlled Summary Cards by compiling synthetic training cohorts and testing their pipelines on protected learner-disjoint holdouts. \summit{} uses suppression-aware projection, sparse numeric signal gating, and support-gated joint-outcome assignment. Across UCI, OULAD, and MOOC tasks and logistic, neural, and tree models, S1 one-way summaries remained near chance. S2 feature-by-outcome counts supported coarse discrimination. S3, which adds target-conditioned numeric moments, achieved macro AUROC .735, .783, and .739 and retained .854, .956, and .960 of Real-trained top-decile recall. A same-card, same-compiler check attributed eligible-route gains to using numeric evidence rather than merely changing the compilation route. S4 intersections changed AUROC by about .005 or less while improving selected group-error and support diagnostics. Prompted LLM cohorts were task-dependent despite close marginal fidelity. The evidence supports S3 as the smallest evaluated bundle with robust cross-task and cross-model transfer, not as a universal minimum or a deployment-ready substitute for institutional data. Empirical attacks do not provide a formal privacy guarantee.}
+
+\begin{document}
+
+\flushbottom
+\maketitle
+\thispagestyle{fancy}
+
+\section{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Learning analytics (LA) uses educational traces to support learners and institutions \cite{greller2012translating}. Early-warning systems apply historical records to identify learners who may benefit from timely assistance \cite{arnold2012course,wolff2013improving,jayaprakash2014early}. Before deployment, collaborators must define the cohort and target, implement transformations, compare models and capacity rules, and inspect group and privacy diagnostics. Yet these records combine outcomes, participation, context, and demographics. De-identification does not remove linkage risk, and institutions retain duties of purpose limitation, transparency, and consequence \cite{slade2013learning,pardo2014ethical,drachsler2016delicate,kitto2019practical}. Formal data-use agreements or enclaves may also be costly before feasibility is established.
+
+Synthetic data can exercise infrastructure while reducing direct exposure \cite{berg2016reference,liu2024scaling}, but most tabular generators are fitted to learner rows. CTGAN, TVAE, TabDDPM, and language-model fine-tuning therefore assume raw access before producing an artifact \cite{xu2019ctgan,kotelnikov2023tabddpm,borisov2023language}. They do not answer what an external developer can build when raw access is prohibited, nor are their outputs automatically anonymous \cite{stadler2022synthetic,giomi2023unified}.
+
+We instead keep all learner rows institutional. Only a compact, inspectable \emph{\card}---schema, target counts, disclosure-filtered tables, and numeric summaries---is released. An external developer compiles a synthetic training cohort; evaluation remains inside the institution on a learner-disjoint holdout. Synthetic rows are engineering artifacts, not learner substitutes.
+
+This distinction separates three objects that are often conflated. The \emph{card} is the governed release and determines what information crosses the boundary. The \emph{synthetic cohort} is one compilation of that information and is useful only insofar as it supports engineering. The \emph{candidate pipeline} is the object evaluated against protected real learners. Released-statistic fidelity describes the second object's adherence to the first; train-synthetic/test-real performance describes whether the third transfers; neither establishes the safety of the release or the benefit of an intervention. Organizing the study around these objects keeps the privacy, utility, and deployment claims attached to the evidence that can actually support them.
+
+This boundary creates an empirical data-minimization question: how much aggregate information is sufficient? We evaluate four fixed nested cards, S1--S4, and ask:
+
+\begin{description}[leftmargin=1.3cm,style=nextline]
+\item[RQ1] Can aggregate-only synthetic cohorts train useful early-warning prototypes that transfer to real, learner-disjoint test cohorts across linear, neural, and tree-based downstream models?
+\item[RQ2] Which increments in a nested release ladder supply the predictive and ranking signal, and what is the smallest evaluated bundle that performs robustly across tasks and model families?
+\item[RQ3] How do the resulting cohorts compare with access-matched prompted LLM generators and full-row institutional references, and how do fidelity, group, runtime, and empirical privacy diagnostics qualify their use?
+\end{description}
+
+We contribute (1) an explicit aggregate-release/real-holdout protocol; (2) \summit{}, a deterministic compiler combining suppression-aware projection, released-quantile numeric synthesis, sparse signal selection, and coherent outcome assignment without adding card fields; and (3) a three-task, three-model evaluation against local ablations, an exact numeric-evidence attribution check, prompted LLMs, and fixed raw-row references. The resulting frontier distinguishes the smallest evaluated robust predictive bundle (S3) from the additional group/support value of S4.
+
+\section{Background and Related Work}
+
+\subsection{Early warning as a governed LA workflow}
+
+Early-warning research is not only a model-selection problem. A useful system must define an actionable target, a prediction point, an eligible cohort, and a route from risk scores to support \cite{arnold2012course,wolff2013improving,jayaprakash2014early}. These choices determine which information is legitimately available at prediction time and which errors matter under limited intervention capacity. They also make governance part of the technical design: educational records combine behavior, performance, context, and demographics, while a high-performing score does not by itself establish an appropriate target, a fair intervention, or institutional legitimacy \cite{pardo2014ethical,drachsler2016delicate,kitto2019practical}. We therefore treat learner-disjoint real-holdout evaluation and capacity-based ranking as components of a governed prototyping workflow, rather than evidence that a synthetic cohort can replace institutional validation.
+
+\subsection{Synthetic learner data and access classes}
+
+Synthetic learner data have been studied as development inputs and evaluated across fidelity, utility, and privacy \cite{berg2016reference,liu2024scaling}. Most current generators nevertheless address a different access problem. CTGAN, TVAE, TabDDPM, and related tabular models are fitted to learner-level rows before producing a shareable artifact \cite{xu2019ctgan,kotelnikov2023tabddpm}. They may learn dependencies absent from a low-order release, but their training presupposes the access that is unavailable in our motivating setting. Synthetic outputs can also reproduce records or leak membership signal and are not anonymous merely because identifiers have been removed \cite{stadler2022synthetic,giomi2023unified}.
+
+We therefore distinguish \emph{raw-row generators}, which must be fitted institutionally, from \emph{summary-only generators}, which are access-matched to an external collaborator. Real-trained models and raw-row generators provide useful context for the cost of the access boundary, but are not access-matched competitors. Prompted language models offer another compiler once aggregates exist \cite{borisov2023language}. Sending a card to an external service, however, introduces another authorized recipient and does not guarantee reproducible joint allocation. We evaluate prompted services under the same released S4 information, quotas, and schema checks as \summit{} while keeping their governance and provenance limitations explicit.
+
+\subsection{Aggregate reconstruction and disclosure}
+
+Aggregate population synthesis offers a closer methodological starting point. Iterative proportional fitting (IPF) can construct an inspectable maximum-entropy table consistent with released margins \cite{deming1940least,beckman1996creating}. Yet a practical educational release must also handle suppression, bounded support, numerical moments, and an otherwise unobserved outcome assignment. Naive IPF implementations can mistake suppressed cells for structural zeros or require an impractical Cartesian grid; our compiler instead bounds suppressed cells, orders constraints deterministically, and caps the core grid.
+
+Minimum-cell rules do not provide differential privacy: overlapping tables, repeated releases, and auxiliary information can expose relationships not visible in any single cell \cite{hundepool2012statistical,dwork2014algorithmic}. The gap addressed here is consequently neither a new raw-row synthesizer nor a privacy guarantee. It is an empirical release-design question: under a fixed aggregate-only boundary, which nested information bundle is sufficient for externally constructing an early-warning prototype that transfers to a protected real cohort?
+
+\section{Aggregate-Only Prototyping Framework}
+
+\subsection{Institutional release boundary}
+
+The steward defines the cohort, prediction window, target, features, groups, and disclosure policy; the publisher versions approved training-partition aggregates; the external developer compiles a cohort and pipeline; and the institution evaluates it on a protected learner-disjoint holdout. No learner row or identifier enters external generation.
+
+\subsection{Release semantics and threat boundary}
+
+The unit of publication is a versioned card constructed from the institutional training partition only. In the frozen audited rerun, held-out learners do not contribute to card construction or per-candidate selection; exploratory benchmark feedback used during prior method development is disclosed below. The external recipient may know the schema, compiler, disclosure rule, and public benchmark context, but receives neither row-level examples nor a query interface to the holdout. This is stricter than releasing synthetic data from a model previously fitted to private rows: the compiler itself must operate on the released artifact and public code alone.
+
+The boundary does not assume that aggregates are harmless. A recipient can inspect every released value, combine overlapping tables, retain successive card versions, and apply arbitrary computation. Minimum-cell suppression limits direct display of small groups but does not address all differencing, reconstruction, linkage, or composition attacks. For that reason, card release requires its own institutional disclosure review, independently of whether generated rows pass empirical privacy tests. Conversely, the institution is trusted to construct the approved aggregates correctly and to keep the training rows and real holdout under its existing controls; protecting records from a malicious data custodian is outside the threat model.
+
+Each card therefore carries both statistical and administrative semantics: task and cohort definitions, feature support and missingness conventions, target quotas, approved aggregate rows, suppression status, generator-relevant bounds, a version identifier, and a canonical hash. A compiler may transform these fields but may not fill omitted relationships from private data. Any added correlation, cross-feature table, or trajectory summary would be a new release tier requiring a new disclosure decision and utility ablation, not an implementation detail.
+
+Figure~\ref{fig:workflow} shows the access contract; Table~\ref{tab:tiers} separately defines the nested release ladder.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_01_governed_workflow.pdf}
+\caption{Governed aggregate-only prototyping workflow. Learner rows and the real holdout remain institutional. Only an approved Summary Card crosses the boundary; a candidate pipeline returns for learner-disjoint evaluation and any deployment decision remains internal.}
+\label{fig:workflow}
+\end{figure}
+
+Each card records the task, schema/support, training size, target counts, approved tables and moments, suppression report, and canonical hash. Low-support categories are coarsened; count cells and numeric groups below $k=10$ are suppressed. Synthetic size matches training size and retains both target classes.
+
+\subsection{Nested Summary Cards}
+
+Table~\ref{tab:tiers} defines the release ladder. S1 publishes no predictor--target relationship. S2 adds one two-way count table per categorical predictor. S3 adds a global and at most one row per target class for each numerical predictor. S4 adds only selected categorical intersections by target. No card contains learner IDs, learner rows, covariance matrices, cross-numeric correlations, protected-group-conditioned numeric moments, or time-series autocorrelations.
+
+\input{tables/table_01_release_contract}
+\FloatBarrier
+
+Table~\ref{tab:tiers} counts aggregate rows, not learner records; the largest rounded mean is 335 entries, keeping the release inspectable.
+
+\subsection{What the nested tiers make available}
+
+The tiers are informationally different rather than merely larger files. S1 exposes class prevalence and univariate predictor distributions. A compiler can reproduce schema, support, missingness, scale, and marginal shape, but no released constraint associates a predictor with the target. Under a maximum-entropy construction, a near-chance risk model is therefore the expected outcome rather than a generator failure. S1 remains useful for software integration: collaborators can implement parsing, preprocessing, serialization, and model APIs without accessing learner rows.
+
+S2 is the first tier that makes predictor--outcome association visible. A categorical feature-by-target table reveals how the class mix varies across each released category, so a compiler can express low-order categorical risk while preserving target quota. The tables still do not say how two predictors co-occur within a learner, nor how numerical distributions shift with outcome. Many incompatible joint cohorts consequently satisfy exactly the same S2 card.
+
+S3 adds target-conditioned means, standard deviations, missingness, and quantile support for numerical predictors. These summaries expose whether, for example, lower assessment accumulation or reduced activity is associated with the later target without revealing a sequence of learner events. They still leave cross-numeric covariance and numeric-by-category dependence unspecified. The compiler must decide how strongly and how sparsely to combine the released effects; this is the algorithmic uncertainty addressed by signal gating and one coherent outcome assignment.
+
+S4 adds a bounded set of selected categorical intersections by target. Such cells can support subgroup and high-order-profile audits that no collection of independent one-way tables can recover. They also increase overlap among released constraints and may enlarge inferential surface. Nestedness thus supports an explicit stop rule: predictive or audit value must justify each additional class of information. More entries are not presumed to improve either downstream utility or privacy.
+
+\subsection{The \summit{} compiler}
+
+\summit{} is a card-only stochastic compiler conditional on a versioned card $C$, requested size $n$, and replicate seed $r$. It returns the declared target, categorical and numerical fields, and a generated identifier; it never consumes learner rows, unreleased correlations, or holdout feedback. Given the same $(C,n,r)$ it is reproducible. Values stay within card-declared categorical support and applicable numerical bounds, missingness uses deterministic largest-remainder allocation, and the joint route preserves the rounded target quota exactly. All thresholds, weights, and candidate counts are shared across datasets and replicates.
+
+\subsubsection{Suppression-aware categorical skeleton}
+
+The compiler begins from a target-inclusive uniform Cartesian grid. Because the full grid may be intractable, columns enter in a fixed priority: protected categorical attributes, variables in approved intersection pairs, course/presentation identifiers, and remaining categorical fields. Addition stops before the grid exceeds 200,000 cells. Grid selection and constraint updates are distinct deterministic orderings: iterative projections sort released tables by arity, table name, and dimension tuple.
+
+Bounded IPF projects released counts toward their card probabilities. A combination absent from a disclosure-filtered table is not a structural zero; it receives the upper bound $(k-1)/N_C$, where $k$ is the minimum-cell threshold and $N_C$ the card population. Projection stops at convergence or 100 cycles. The resulting distribution supplies the categorical skeleton; fields outside the core grid use the most specific available feature-by-target table and otherwise their released marginal.
+
+\subsubsection{Released-quantile synthesis and sparse signal gating}
+
+Numerical values are stratified draws interpolated over released minimum, quartiles, and maximum, followed by bounded mean/standard-deviation correction. Counts are rounded and observed values are clipped to their applicable released support.
+
+For every numeric feature $j$, the compiler computes a standardized released target effect
+
+\begin{equation}
+e_j = \frac{|\mu_{j,1}-\mu_{j,0}|}
+{\sqrt{(\sigma_{j,1}^{2}+\sigma_{j,0}^{2})/2}}.
+\label{eq:effect}
+\end{equation}
+
+If $\max_j e_j<.50$, the gate enters a weak diffuse mode: available target moments shrink with strength .75 toward global moments, retain global bounds, and receive damped correction. Otherwise features are ranked by $e_j$ with lexical tie-breaking and the active count is
+
+\begin{equation}
+a=\min\{3,\max(1,\#\{j:e_j\geq .70\})\}.
+\label{eq:active}
+\end{equation}
+
+Thus activation always retains the strongest feature, even when its effect lies between .50 and .70, while no more than three features transmit target-conditioned evidence. Other numerical features use global moments. The gate is computed entirely from $C$ and limits the artificial separability created when many conditionals encode the same target.
+
+\subsubsection{Support-gated joint-outcome compilation}
+
+Independent feature-wise conditioning can reproduce each low-order table yet create a synthetic-only label rule that a flexible model exploits. A joint compiler is therefore eligible only when target-conditioned moments exist and each released target class contains at least 1,000 records. On this route, numerical fields first use global moments so that target evidence is assigned once rather than independently per feature.
+
+A regularized additive logistic model ($C=.25$) distills categorical evidence by predicting the latent target already sampled with the categorical skeleton. The active numerical fields contribute signed, standardized evidence; individual released effects are capped at 1.5 and standardized values at $\pm4$. Let $n_{\min}$ be the smaller released class count and
+
+\begin{equation}
+r = \frac{n_{\min}}{n_{\min}+3000}.
+\label{eq:reliability}
+\end{equation}
+
+The row score is categorical logit $+3r$ times numerical evidence $+(1-r)$ times the latent projected-target direction. After intercept calibration, 16 named-stream candidates add logistic perturbations and assign the exact positive quota to their highest scores. Candidate $q$ minimizes
+
+\begin{equation}
+L_q=L_{\mathrm{cat},q}+L_{\mathrm{num},q},
+\label{eq:candidate-loss}
+\end{equation}
+
+where $L_{\mathrm{cat}}$ averages squared standardized residuals over released positive-class feature/intersection cells and $L_{\mathrm{num}}$ averages active positive-class mean errors standardized by global released standard deviations. The skeleton and quota are fixed, so positive-cell allocation determines the corresponding negative allocation. Ties retain the earliest candidate.
+
+Every term in Equation~\ref{eq:candidate-loss} is public in $C$; no real learner, unreleased relationship, or downstream score enters candidate selection. If target-conditioned moments are absent or $n_{\min}<1000$, the projected latent target remains and the adaptive sparse numerical sampler is applied directly. OULAD and MOOC use the joint route at S3/S4; UCI's minority count of 161 triggers this fixed fallback.
+
+\paragraph{Deterministic protocol.} The compiler (1) derives an isolated \texttt{synthesis} child from replicate $r$; (2) builds and samples the bounded categorical grid; (3) fills excluded categoricals and generates numerical fields; (4) invokes either joint outcome allocation or the support fallback; and (5) adds generated identifiers and validates schema, support, bounds, size, and quota. BLAKE2s further derives \texttt{joint-skeleton}, \texttt{numeric}, \texttt{outcome}, \texttt{numeric-gate}, and candidate streams, so no subsystem continues another subsystem's mutable RNG state.
+
+\subsection{Alternative generators and controlled attribution}
+
+The fixed-S4 local matrix changes only the compiler: independent marginals; independent categorical draws by target; ordinary IPF plus global moments; ordinary IPF plus target moments; suppression-aware projection plus global moments; and full \summit{}. This factors marginal, categorical, numerical, suppression, and joint-outcome choices without changing released information.
+
+The S2--S3 ladder is not by itself a clean mechanism test because OULAD and MOOC also become eligible for joint compilation. We therefore add an exact S3 contrast: card, global-numeric/categorical skeleton, quota, compiler, 16 candidates, and named stream/index are identical, while numerical evidence is zeroed in outcome scoring and candidate loss. Its paired difference isolates use of target-conditioned numerical evidence. It applies only where the gate is active (OULAD/MOOC); UCI is N.A. because S2 and S3 both use the fallback. This condition is neither a release tier nor a proposed generator.
+
+ChatGPT, DeepSeek, and Grok each receive only the three S4 cards per dataset plus a common prompt, quotas, feature order/support, and bounds. One CSV is bound to each replicate; provider sampling controls are provenance, not a second seed axis. All 27 files pass the defined schema, size, quota, support, finiteness, and bounds checks before evaluation. Missing provider model/version metadata limit inference to these artifacts.
+
+Full-row references are Real, CTGAN, TVAE, and TabDDPM. CTGAN/TVAE use SDV for 300 epochs (batches 500; TVAE uses 128 on UCI) \cite{patki2016sdv,xu2019ctgan}; TabDDPM uses Synthyverse 0.2.6, 5,000 updates, batch 1,024, 1,000 diffusion steps, conditional generation, median imputation, seeded row order, and GPU execution \cite{kotelnikov2023tabddpm}. They are fixed references, not tuned optima.
+
+\section{Experimental Design}
+
+\subsection{Datasets and prospective tasks}
+
+Table~\ref{tab:data} summarizes three binary tasks with learner-group-disjoint test cohorts.
+
+\input{tables/table_02_task_contracts}
+\FloatBarrier
+
+\textbf{UCI Student Performance.} We pool Mathematics and Portuguese records \cite{cortez2008using,cortez2008studentdata} and hash the documented 13-attribute cross-subject match into a split-only person key. The target is final grade below 10; G1/G2 are excluded. The remaining 22 categorical and 13 numeric attributes lack complete acquisition times, so this is not a strict landmark task.
+
+\textbf{OULAD.} From registrations, demographics, VLE use, assessments, and outcomes \cite{kuzilek2017oulad}, we form one cumulative day-56 snapshot. Eligible learners registered by day 56 and had not yet withdrawn; undated withdrawals are excluded. The target is later Fail/Withdrawn. Predictors summarize demographics, context, clicks/activity, and assessments; outcome/withdrawal fields are forbidden. All presentations of an \texttt{id\_student} share a split.
+
+\textbf{HarvardX MOOC.} The person-course release has dates but no event log \cite{harvardx2014personcourse}, precluding weekly behavioral prefixes. At registration, we predict no recorded interaction after day 28. Records with inadequate follow-up or inconsistent dates are excluded before deterministic sampling of 50,000 rows. Predictors are registration-time course/demographic fields; certification, grade, viewed/explored flags, last-event date, and full-course totals are forbidden.
+
+\subsection{Splits, seeds, and evaluation units}
+
+We use public replicate seeds $r\in\{0,1,2\}$. Each determines a 70/30 learner-group-disjoint split selected from 512 candidates by row/class-quota closeness rather than model performance; audited overlap is zero and each card uses only its training partition. The split seed is $r$; a versioned BLAKE2s mapping derives a separate 32-bit \texttt{synthesis} child and downstream named children, so the processes never share mutable RNG state. With no second handwritten seed list or crossing, the three paired replicates---not rows or retries---are the descriptive units.
+
+\subsection{Comparison matrix and claim logic}
+
+The release question is evaluated as a nested within-method comparison: the same \summit{} implementation receives S1, S2, S3, or S4 for each task and replicate, and every resulting cohort is evaluated by the same three downstream pipelines on the paired real holdout. This design makes S1--S4 the evidence for the minimum-information claim. Local generator ablations and the numeric-off condition explain mechanism; they are not alternative release tiers. Likewise, prompted LLMs receive S4 because their role is to test a different compiler under the same richest summary-only input, not to redefine the ladder.
+
+The access-class benchmark answers a different question. Real-trained pipelines estimate a practical upper context for each fixed model and split. CTGAN, TVAE, and TabDDPM show what fixed generators can achieve after institutional raw-row fitting. They cannot establish what an external summary-only recipient could build, so comparisons with them are descriptive boundary checks rather than a fair generator tournament. We consequently avoid ranks or pooled winner counts across access classes.
+
+Pairing is preserved throughout: card, synthetic cohort, downstream model, and real holdout share the replicate index, while random processes use independent named streams. Macro values average LR, MLP, and LightGBM only after their separate results are retained. This prevents a favorable linear model from hiding a tree failure and ensures that apparent sample size is not inflated by treating learners, synthetic rows, models, or provider files as independent experimental replicates.
+
+\subsection{Downstream models and metrics}
+
+Each cohort trains identical preprocessing and three pipelines: balanced LR (2,000 iterations), a balanced 128--64 ReLU MLP (Adam, early stopping, 300 iterations), and balanced LightGBM (300 trees, rate .03, 31 leaves) \cite{ke2017lightgbm}. Categorical fields use constant imputation/one-hot encoding and numeric fields median imputation/scaling. The primary estimate is \tstr{} on the paired real holdout; we report each model and their unweighted macro-average.
+
+Primary metrics are AUROC and AUPRC, with AUPRC interpreted alongside prevalence \cite{saito2015precision}. Operational metrics include recall and precision in the top 10\% and 20\% of risk scores. We also report balanced accuracy, macro-F1, Brier score, and 10-bin expected calibration error (ECE). The above-chance utility ratio is
+
+\begin{equation}
+R_{\mathrm{AUC}}=
+\frac{\mathrm{AUC}_{\mathrm{synthetic}}-.5}
+     {\mathrm{AUC}_{\mathrm{real}}-.5}.
+\label{eq:ratio}
+\end{equation}
+
+Fidelity covers released-cell normalized $L_1$; numeric mean, standard-deviation, missingness, and coverage; group-risk MAE/rank; protected-group FNR-gap error relative to Real; suppression; and rare/unsupported target--categorical profiles.
+
+At S4 we compute exact training matches/reproduction, all-row Gower distance to closest training record (DCR), nearest-neighbor distance ratio, DCR membership AUROC, and a five-fold group-aware white-box attack using neighbor, density, and public-card features. Batching affects only memory; these are stress tests, not guarantees.
+
+We report means and nominal $1.96s/\sqrt{3}$ intervals over three splits. They are descriptive, not significance or non-inferiority tests. Within the frozen final rerun, holdout results did not select splits, files, retries, or reported replicates.
+
+\paragraph{Evidence standard for meaningful prototyping.}
+Meaningful prototyping denotes transfer of an executable pipeline, not resemblance of synthetic individuals. We require protected-holdout AUROC/AUPRC above the S1 control, consistency across LR/MLP/LightGBM, useful top-10\%/20\% capacity ranking, and separate fidelity, group, support, empirical-privacy, and runtime qualification. None of the diagnostics substitutes for real-holdout transfer.
+
+We set no post hoc pass threshold and infer no non-inferiority from three replicates. A candidate minimum must transfer across tasks/model families; a richer tier must add predictive or audit value. The same-card numeric-off condition handles the S2--S3 route change. This standard does not imply deployment validity, drift stability, or intervention benefit.
+
+\subsection{Protected evaluation and the return channel}
+
+The external deliverable is a versioned pipeline specification containing transformations, model code and fixed hyperparameters, capacity-based reporting code, dependency metadata, and the card/compiler hashes. It contains no learner score and is not granted interactive access to institutional data. The institution executes that artifact in a controlled environment, verifies that its feature interface matches the card, trains it on the bound synthetic cohort, and evaluates it once on the paired protected holdout. This preserves the practical object a collaborator needs to debug while keeping record access and learner-level predictions inside the institution.
+
+The return channel is fixed in advance and aggregate: approved metrics, sample/prevalence context, card/compiler identifiers, and execution status. Group results follow the card's reporting policy; learner scores, residuals, neighbors, and error cases are not returned. Schema failures remain engineering errors rather than invitations to select another synthetic file after seeing performance.
+
+Operationally, submissions should be capped and audited so that holdout metrics do not support unbounded search over models, prompts, or retries. Here, exploratory benchmark feedback informed compiler development; splits, settings, LLM files, and model configurations were then frozen for a complete audited rerun. No final replicate was excluded by result, but the study is not untouched external validation. Real-trained pipelines only contextualize the access cost and are never inputs to the external generator.
+
+\subsection{Ethical scope and generative-AI disclosure}
+
+The study uses released, de-identified benchmarks, contacts no learner, and delivers no intervention. Licenses, local ethics, and stakeholder processes still apply; group results are diagnostic, not fairness certification.
+
+ChatGPT, DeepSeek, and Grok generated the experimental LLM cohorts from the fixed S4 prompt protocol. OpenAI Codex assisted code maintenance, experiment orchestration, audit scripting, exploratory result analysis during method development, organization of this initial draft, language editing, and transcription of values from audited aggregate tables. The authors remain responsible for the design, source code, citations, analyses, and claims. After settings were frozen, the complete audited grid was reported; no replicate or provider artifact was excluded on the basis of its final result.
+
+\section{Results}
+
+\subsection{RQ1: Feasibility of aggregate-only prototyping}
+
+Table~\ref{tab:core-utility} gives the exact train-synthetic/test-real (\tstr{}) results; Figure~\ref{fig:minimum-release} shows their replicate uncertainty and release trajectory. S1 contains no predictor--outcome relationship. Its macro AUROC remained .447, .490, and .488 on UCI, OULAD, and MOOC, while AUPRC (.215, .430, and .656) tracked the corresponding training prevalences (.220, .418, and .667). Reproducing marginal shape is therefore sufficient for interface testing but not for predictive prototyping.
+
+The first substantial transfer appeared at S2, where categorical feature-by-outcome tables raised macro AUROC to .683, .643, and .723. S3 then reached .735, .783, and .739, compared with .771, .825, and .792 for Real training. The remaining AUROC gaps were .036, .042, and .053. Macro AUPRC reached .446, .743, and .851 versus Real .512, .797, and .886. Thus, the aggregate boundary did not erase usable warning signal, although it did not recover the Real-trained reference.
+
+\input{tables/table_03_core_utility}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_02_minimum_release_frontier.pdf}
+\caption{Evidence for feasibility and the minimum release. The main panel shows LR, MLP, and LightGBM \tstr{} AUROC across S1--S4; diamonds are unweighted model means, whiskers are nominal 95\% replicate intervals, and the gray band is Real-trained performance. The lower strip reports S3 top-decile recall relative to the paired Real-trained model.}
+\label{fig:minimum-release}
+\end{figure}
+
+The S3 result was not produced by one convenient model. AUROC ranged only .717--.748 across LR, MLP, and LightGBM on UCI, .782--.786 on OULAD, and .737--.741 on MOOC. Top-decile recall retained .854, .956, and .960 of Real, respectively. UCI was the least stable case: its released minority support of 161 activated the global fallback, LightGBM reached .717, and replicate intervals were wider than on the two larger tasks. Even so, all three model families remained above the S2 macro result. This supports ranking-oriented prototyping under the evaluated contract; it does not establish calibration, future stability, deployment safety, or intervention benefit.
+\FloatBarrier
+
+\subsection{RQ2: The smallest evaluated release and controlled attribution}
+
+The nested contrast separates what each new information class contributes. Moving from S1 to S2 exposes categorical predictor--target association and produced gains of $+.236$, $+.153$, and $+.235$ AUROC. Adding target-conditioned numerical moments at S3 produced a further $+.052$, $+.141$, and $+.016$. OULAD depended most strongly on this increment; MOOC already carried most of its predictive signal in S2. S3 was nevertheless the first tier with robust transfer across every task and all three model families. We therefore identify it as the smallest \emph{evaluated} predictive bundle, not a universal or information-theoretic minimum.
+
+S4 asks whether selected categorical intersections justify a larger release. It changed macro AUROC by only $+.0052$, $-.0015$, and $+.0006$, but UCI top-decile recall relative to Real increased from .854 to .919 and selected audit errors improved (Table~\ref{tab:operational-boundary}). The release cost was uneven: mean aggregate entries rose from 212 to 243 on UCI, 254 to 298 on OULAD, and 146 to 335 on MOOC. S4 is therefore unnecessary for the cross-task discrimination claim, but it can be justified when the stated prototyping purpose includes the affected capacity, group-error, or rare-support audit. This is why the release decision cannot be based on AUROC alone.
+
+The ladder contrast is not itself a clean mechanism attribution because S2--S3 also activates the eligible joint compiler on the two larger tasks. Figure~\ref{fig:ablation} therefore fixes the S3 card, categorical skeleton, target quota, joint compiler, candidate set, and named streams, and disables only numeric outcome evidence. OULAD macro AUROC decreased from .783 to .645 (paired $\Delta=.138\pm.027$) and MOOC from .739 to .721 ($\Delta=.018\pm.001$). The intervals are nominal 95\% intervals over three paired replicate differences. UCI is not eligible because its support gate leaves the joint compiler inactive; there, S2 and S3 already share the fallback route and differ by $+.052$. Thus, for eligible tasks, the comparison attributes the gains to use of released numeric target evidence rather than merely switching outcome-assignment mechanisms.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_03_numeric_evidence_attribution.pdf}
+\caption{Same-card, same-compiler attribution. Full S3 \summit{} is paired with numeric evidence off while the card, categorical skeleton, target quota, compiler, candidates, and named streams remain fixed. Faint linked points are paired replicate estimates; prominent markers are means with nominal 95\% intervals. UCI is not eligible because its support gate leaves joint compilation inactive.}
+\label{fig:ablation}
+\end{figure}
+
+The fixed-S4 compiler ablations in Figure~\ref{fig:same-card} test a second mechanism question: whether target conditioning alone is enough. Independent marginals remained near chance. Outcome-conditioned independent sampling and direct target-moment forcing improved LR/MLP but left marked LightGBM failures---for example .581 and .572 on OULAD---consistent with a synthetic-only joint label rule. IPF plus global moments was cross-model stable but weaker where numerical target signal mattered. Suppression-aware projection plus global moments reached macro AUROC .686, .645, and .724; full \summit{} reached .740, .782, and .739. The OULAD gain and the disappearance of the tree-specific collapse support the combination of bounded projection, sparse numerical evidence, and one coherent outcome assignment rather than any single low-order constraint.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_04_same_card_generator_comparison.pdf}
+\caption{Compiler ablation under an identical S4 Summary Card. Cells are three-replicate mean \tstr{} AUROC. Rows vary only the local summary-only compilation rule; columns retain LR, MLP, and LightGBM separately.}
+\label{fig:same-card}
+\end{figure}
+\FloatBarrier
+
+\subsection{RQ3: Access-matched alternatives and boundary checks}
+
+Figure~\ref{fig:access} separates methods by what records they may consume; Table~\ref{tab:access-benchmark} supplies the exact AUROC/AUPRC/capacity values. Within the summary-only class, \summit{} S4 achieved macro AUROC .740, .782, and .739. Prompted LLMs were close on UCI (.731--.742), consistently lower on OULAD (.704--.724), and heterogeneous on MOOC (.622--.738). DeepSeek nearly matched released categorical cells and had scaled numeric-mean error .0005, .0032, and less than .0001, yet remained .058 below \summit{} on OULAD. Accurate released marginals therefore did not determine how a provider allocated unreported joint relationships.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_05_access_class_benchmark.pdf}
+\caption{Access-aware benchmark. Points show macro AUROC, thick segments span LR/MLP/LightGBM means, and whiskers are nominal 95\% replicate intervals. \summit{} and prompted LLMs are summary-only; Real and raw-row generators require institutional learner rows and form a separate contextual band.}
+\label{fig:access}
+\end{figure}
+
+\input{tables/table_04_access_benchmark}
+
+Real training and the raw-row generators are contextual, not access-matched. Real AUROC was .771, .825, and .792. CTGAN, TVAE, and TabDDPM spanned .496--.705 on UCI, .763--.786 on OULAD, and .727--.765 on MOOC. \summit{} S4 fell within or above those fixed ranges on UCI/OULAD and below TabDDPM on MOOC, but these observations do not establish generator superiority: the reference methods require institutional rows and were run under fixed, untuned budgets.
+
+Table~\ref{tab:operational-boundary} keeps the qualifying evidence beside the utility result. \summit{} covered all released numerical moments at S4. Categorical normalized $L_1$ error was .0437, .0159, and .0147, while scaled numerical-mean error was .0785, .1097, and .0044. The larger OULAD moment error coexists with consistent three-model transfer, whereas DeepSeek's closer marginals coexist with weaker transfer; neither low-order fidelity nor any synthetic row should be interpreted as record realism.
+
+\input{tables/table_05_operational_boundary}
+
+Exact training-row matches were 0, 0, and .0143\%. DCR/white-box membership AUROC stayed near chance (.509/.517, .498/.505, and .499/.503); UCI TabDDPM's .757/.783 provides a positive control showing that these attacks detect signal in this protocol. They characterize generated cohorts, not inferability from the card, and are not a formal privacy guarantee. In-process synthesis took 2.87--6.56 seconds and the complete local path 5.26--10.84 seconds. Provider generation time is unavailable, so LLM artifact-loading time is not compared with local generation. Full replicate, fidelity, group, privacy, and runtime rows remain supplementary.
+\FloatBarrier
+
+\section{Discussion}
+
+\subsection{Interpretation and release decision}
+
+The evidence supports a specific form of aggregate-only prototyping. An S3 cohort carried enough released association to implement and compare linear, neural, and tree pipelines, exercise score interfaces, and evaluate capacity-based ranking on a protected learner-disjoint cohort. S3 is therefore the smallest evaluated tier with robust transfer in this study, not a universal minimum, an information-theoretic threshold, or a substitute for local validation. S1 remains useful for software engineering; S2 can support coarse exploration where categorical signal is adequate; and S4 is justified only when its capacity, group-error, or rare-support diagnostics are part of the stated purpose.
+
+The ladder should consequently operate as an institutional stop rule rather than a sequence of public downloads. The steward fixes the target, landmark, cohort, approved predictors/groups, disclosure policy, recipient, and protected evaluation before comparing tiers internally. It then releases only the least audited card that supports the purpose, or declines release if none does. S3 denotes the complete contract in Table~\ref{tab:tiers}---definitions, codebook, transformations, missingness, support, quota, version, and hash---rather than an unlabeled list of moments.
+
+The product of this stage is a reproducible pipeline specification, not a learner-risk file. The institution retains learner scores, controls the return channel, and determines whether refitting, recalibration, prospective validation, threshold-capacity analysis, and intervention evaluation are required. Repeated submissions must be capped and logged so that aggregate holdout feedback does not become an adaptive query interface. A change in purpose, cohort, target, horizon, recipient, or card version requires a new authorization decision even when the numeric payload appears similar.
+
+\subsection{Compiler and access implications}
+
+The mechanism results expose a common aggregate-synthesis failure: separately enforcing many target-conditioned features can reproduce one-feature summaries while creating an unrealistically separable joint label rule. \summit{} instead expresses a small card-selected signal set through one outcome allocation. This is not reconstruction of the omitted learner joint distribution. It is selective trust in low-order evidence, and the fidelity--utility tension remains visible: released-statistic error, cross-model transfer, support, and empirical privacy answer different questions and should not be collapsed into one quality score.
+
+Access conditions remain equally important. LLM providers introduce another recipient and require versioned prompts, model/version metadata, artifact validation, and a prohibition on choosing retries from holdout performance. Real, CTGAN, TVAE, and TabDDPM can be competitive only after learner-row access. Low exact matching and near-chance attacks for \summit{} are favorable stress tests, not differential privacy or proof that the card is safe. Educational purpose, disclosure composition, provenance, and stakeholder legitimacy remain institutional decisions.
+
+\section{Limitations and Future Work}
+
+First, three paired learner-disjoint replicates provide descriptive stability, not powered significance or non-inferiority; split and synthesis variation are not crossed. These benchmarks also informed exploratory compiler development before final settings were frozen. The complete audited rerun prevents omission of unfavorable final cells, but it is not untouched validation on new institutions or tasks.
+
+Second, task validity differs. OULAD is a prospective day-56 cohort; UCI lacks complete acquisition times and uses a documented linkage rule rather than a universal person identifier; HarvardX supplies a registration-time proxy because its public release has no event log. Ranking metrics do not establish intervention benefit, and group-error diagnostics are not fairness certification.
+
+Third, the three cards omit cross-numeric dependence, numeric-by-category moments, and longitudinal autocorrelation. The findings do not extend to sequence models, causal questions, individual explanations, or settings whose decisive signal lies in those omitted relationships. S3 is the smallest evaluated robust tier, not a universal minimum; every new card field changes the disclosure claim and requires a new audit and ablation.
+
+Finally, comparison and privacy validity are bounded. Raw-row references use fixed, untuned budgets, and LLM model/version and API-runtime provenance are incomplete. Exact matching and membership attacks cover specified adversaries against generated cohorts; they do not audit all inference from the card. Minimum-cell suppression has no compositional privacy budget and remains vulnerable to overlapping releases, differencing, linkage, and auxiliary information. New-site/time validation and formal release accounting are therefore the principal next steps.
+
+\section{Conclusion}
+
+When learner records cannot be shared, a compact aggregate contract can support meaningful early-warning prototyping if real evaluation remains institutional. Across three learner-disjoint tasks and LR, MLP, and LightGBM, S1 supported engineering but not prediction, S2 exposed coarse categorical risk, and S3 added the target-conditioned numerical evidence needed for robust transfer. S3 is the smallest evaluated bundle supported here; S4 is an optional audit extension. \summit{} shows that suppression-aware projection, sparse evidence selection, and coherent outcome allocation can strengthen transfer without adding card fields. Prompted LLMs were provider- and task-dependent, while raw-row generators operate under a different access condition. The resulting workflow is therefore: audit nested cards internally, release the least adequate contract, develop externally, and evaluate and decide internally. Neither marginal fidelity nor empirical attacks establish deployment readiness, intervention benefit, or a formal privacy guarantee.
+
+\section*{Data and Materials Availability}
+\addcontentsline{toc}{section}{Data and Materials Availability}
+
+The source datasets are available from the repositories cited in the paper under their respective terms. A blinded supplementary bundle is prepared to contain the compact Summary Cards, code, prompts, validation manifests, replicate-level aggregate results, and table/figure inputs. It excludes source learner records. Any public repository URL will be anonymized for review and restored after acceptance.
+
+\section*{Declaration of Conflicting Interest}
+\addcontentsline{toc}{section}{Declaration of Conflicting Interest}
+
+The author(s) declare no potential conflicts of interest with respect to the research, authorship, or publication of this article. This statement must be confirmed by all authors before submission.
+
+\section*{Funding}
+\addcontentsline{toc}{section}{Funding}
+
+Funding information is withheld for double-blind review and must be restored in the accepted manuscript.
+
+\phantomsection
+\bibliography{references}
+
+\end{document}

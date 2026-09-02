@@ -60,7 +60,7 @@ class ExperimentConfig:
     dataset: str
     summary_levels: List[str]
     methods: List[str]
-    model: str
+    models: List[str]
     seeds: List[int]
     min_cell: int
     test_size: float

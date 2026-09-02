@@ -1,0 +1,10 @@
+dataset: mooc
+mooc_sample_n: 50000
+mooc_seed: 42
+followup_days: 28
+summary_levels: [S1, S2, S3, S4]
+methods: [independent, outcome_conditioned, ipf, conditional_moments, censored_entropy, summit]
+models: [logistic, mlp, lightgbm]
+split_strategy: learner_group_disjoint
+min_cell: 10
+seeds: [0, 1, 2]

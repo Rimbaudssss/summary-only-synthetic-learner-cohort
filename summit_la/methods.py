@@ -11,11 +11,29 @@ from __future__ import annotations
 SUMMARY_LEVELS = ("S1", "S2", "S3", "S4")
 
 
-SUMMARY_ONLY_METHODS = (
+LOCAL_SUMMARY_ONLY_METHODS = (
     "independent",
     "outcome_conditioned",
     "ipf",
+    "conditional_moments",
+    "censored_entropy",
     "summit",
+)
+
+CONTROLLED_ABLATION_METHODS = (
+    "summit_numeric_ablation",
+)
+
+EXTERNAL_SUMMARY_ONLY_METHODS = (
+    "llm_chatgpt",
+    "llm_deepseek",
+    "llm_grok",
+)
+
+SUMMARY_ONLY_METHODS = (
+    LOCAL_SUMMARY_ONLY_METHODS
+    + CONTROLLED_ABLATION_METHODS
+    + EXTERNAL_SUMMARY_ONLY_METHODS
 )
 
 RAW_GENERATOR_METHODS = (
@@ -37,7 +55,13 @@ METHOD_LABELS = {
     "independent": "Independent",
     "outcome_conditioned": "Y-conditioned",
     "ipf": "IPF",
+    "conditional_moments": "Conditional moments",
+    "censored_entropy": "Censored entropy",
     "summit": "SUMMIT-LA",
+    "summit_numeric_ablation": "S3 joint compiler, numeric evidence off",
+    "llm_chatgpt": "ChatGPT",
+    "llm_deepseek": "DeepSeek",
+    "llm_grok": "Grok",
     "ctgan": "CTGAN",
     "tvae": "TVAE",
     "tabddpm": "TabDDPM",

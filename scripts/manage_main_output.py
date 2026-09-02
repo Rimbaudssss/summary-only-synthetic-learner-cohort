@@ -3,12 +3,19 @@ from __future__ import annotations
 import argparse
 import shutil
 from pathlib import Path
+from time import monotonic as _monotonic
+from time import sleep as _sleep
 from typing import Callable
 
 
 CANONICAL_NAME = "main"
 INCOMPLETE_NAME = ".main.incomplete"
 PREVIOUS_NAME = ".main.previous"
+
+_RETRYABLE_RENAME_WINERRORS = frozenset({5, 32})
+_RENAME_RETRY_TIMEOUT_SECONDS = 30.0
+_RENAME_RETRY_INITIAL_DELAY_SECONDS = 0.1
+_RENAME_RETRY_MAX_DELAY_SECONDS = 2.0
 
 SUMMARY_CHILDREN = (
     "uci_summary_grid",
@@ -56,6 +63,24 @@ def _assert_managed_path(path: Path, outputs_root: Path) -> None:
         raise RuntimeError(f"Refusing to manage output path outside {root}: {path}")
 
 
+def _rename_with_windows_retry(source: Path, target: Path) -> Path:
+    """Rename once Windows releases transient access/sharing locks."""
+
+    deadline = _monotonic() + _RENAME_RETRY_TIMEOUT_SECONDS
+    delay = _RENAME_RETRY_INITIAL_DELAY_SECONDS
+    while True:
+        try:
+            return source.rename(target)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in _RETRYABLE_RENAME_WINERRORS:
+                raise
+            remaining = deadline - _monotonic()
+            if remaining <= 0:
+                raise
+            _sleep(min(delay, remaining))
+            delay = min(delay * 2.0, _RENAME_RETRY_MAX_DELAY_SECONDS)
+
+
 def prepare(outputs_root: Path) -> Path:
     root = outputs_root.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -76,17 +101,34 @@ def prepare(outputs_root: Path) -> Path:
     return incomplete
 
 
+def discard_incomplete(outputs_root: Path) -> Path:
+    """Remove only the isolated unpublished staging root after a failed run."""
+
+    root = outputs_root.resolve()
+    canonical, incomplete, previous = _paths(root)
+    for path in (canonical, incomplete, previous):
+        _assert_managed_path(path, root)
+    if previous.exists():
+        raise RuntimeError(
+            f"Refusing to discard staging while a publication backup exists: {previous}"
+        )
+    if incomplete.exists():
+        if not incomplete.is_dir():
+            raise RuntimeError(f"Incomplete output is not a directory: {incomplete}")
+        shutil.rmtree(incomplete)
+    return incomplete
+
+
 def _publication_scope(
     *,
     summary_only: bool,
     privacy_only: bool,
 ) -> tuple[tuple[str, ...], str, bool]:
-    if summary_only and privacy_only:
-        raise ValueError("summary-only and privacy-only publication modes are mutually exclusive")
-    if summary_only:
-        return SUMMARY_CHILDREN, "summary-only", True
-    if privacy_only:
-        return PRIVACY_CHILDREN, "privacy-only", True
+    if summary_only or privacy_only:
+        raise ValueError(
+            "Partial canonical publication is no longer supported; outputs/main must "
+            "contain all nine phases and the paper bundle."
+        )
     return FULL_CHILDREN, "full", False
 
 
@@ -144,20 +186,20 @@ def publish(
     if canonical.exists():
         if not canonical.is_dir():
             raise RuntimeError(f"Canonical output is not a directory: {canonical}")
-        canonical.rename(previous)
+        _rename_with_windows_retry(canonical, previous)
         moved_previous = True
 
     published = False
     try:
-        incomplete.rename(canonical)
+        _rename_with_windows_retry(incomplete, canonical)
         published = True
         if post_publish_validator is not None:
             post_publish_validator(canonical)
     except BaseException:
         if published and canonical.exists() and not incomplete.exists():
-            canonical.rename(incomplete)
+            _rename_with_windows_retry(canonical, incomplete)
         if moved_previous and previous.exists() and not canonical.exists():
-            previous.rename(canonical)
+            _rename_with_windows_retry(previous, canonical)
         raise
 
     if moved_previous:
@@ -169,22 +211,20 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Prepare or publish the isolated canonical main-experiment output directory."
     )
-    parser.add_argument("action", choices=("prepare", "publish"))
+    parser.add_argument("action", choices=("prepare", "publish", "discard-incomplete"))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--summary-only",
         action="store_true",
         help=(
-            "On publish, require exactly the three audited summary-grid "
-            "directories instead of the full raw/privacy/paper matrix."
+            "Deprecated and rejected: partial trees cannot be published as outputs/main."
         ),
     )
     mode.add_argument(
         "--privacy-only",
         action="store_true",
         help=(
-            "On publish, require exactly the three audited summary-grid and "
-            "three S4 raw/privacy directories."
+            "Deprecated and rejected: partial trees cannot be published as outputs/main."
         ),
     )
     return parser.parse_args()
@@ -194,15 +234,16 @@ def main() -> int:
     args = parse_args()
     repo_root = Path(__file__).resolve().parents[1]
     outputs_root = repo_root / "outputs"
-    result = (
-        prepare(outputs_root)
-        if args.action == "prepare"
-        else publish(
+    if args.action == "prepare":
+        result = prepare(outputs_root)
+    elif args.action == "discard-incomplete":
+        result = discard_incomplete(outputs_root)
+    else:
+        result = publish(
             outputs_root,
             summary_only=args.summary_only,
             privacy_only=args.privacy_only,
         )
-    )
     print(result)
     return 0
 

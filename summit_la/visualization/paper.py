@@ -9,6 +9,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from summit_la.methods import (
+    CONTROLLED_ABLATION_METHODS as CANONICAL_CONTROLLED_ABLATION_METHODS,
+    EXTERNAL_SUMMARY_ONLY_METHODS as CANONICAL_EXTERNAL_SUMMARY_ONLY_METHODS,
     METHOD_LABELS,
     RAW_GENERATOR_METHODS as CANONICAL_RAW_GENERATOR_METHODS,
     SUMMARY_LEVELS as CANONICAL_SUMMARY_LEVELS,
@@ -17,11 +19,18 @@ from summit_la.methods import (
 
 
 SUMMARY_LEVELS = list(CANONICAL_SUMMARY_LEVELS)
-METHOD_ORDER = list(CANONICAL_SUMMARY_ONLY_METHODS)
-MAIN_METHODS = list(CANONICAL_SUMMARY_ONLY_METHODS)
+CONTROLLED_ABLATION_METHODS = list(CANONICAL_CONTROLLED_ABLATION_METHODS)
+MAIN_METHODS = [
+    method
+    for method in CANONICAL_SUMMARY_ONLY_METHODS
+    if method not in CONTROLLED_ABLATION_METHODS
+]
+ANALYSIS_METHODS = MAIN_METHODS + CONTROLLED_ABLATION_METHODS
+METHOD_ORDER = list(MAIN_METHODS)
 RAW_GENERATOR_METHODS = list(CANONICAL_RAW_GENERATOR_METHODS)
-SYNTHETIC_METHODS = MAIN_METHODS + RAW_GENERATOR_METHODS
-ORACLE_METHODS = ["real", "summit"] + RAW_GENERATOR_METHODS
+EXTERNAL_SUMMARY_ONLY_METHODS = list(CANONICAL_EXTERNAL_SUMMARY_ONLY_METHODS)
+SYNTHETIC_METHODS = ANALYSIS_METHODS + RAW_GENERATOR_METHODS
+ORACLE_METHODS = ["real", "summit"] + EXTERNAL_SUMMARY_ONLY_METHODS + RAW_GENERATOR_METHODS
 DATASET_COLORS = {
     "UCI": "#4C78A8",
     "OULAD": "#F58518",
@@ -37,7 +46,13 @@ METHOD_MARKERS = {
     "independent": "o",
     "outcome_conditioned": "s",
     "ipf": "^",
+    "conditional_moments": "<",
+    "censored_entropy": ">",
     "summit": "D",
+    "summit_numeric_ablation": "d",
+    "llm_chatgpt": "h",
+    "llm_deepseek": "H",
+    "llm_grok": "p",
     "real": "*",
     "ctgan": "X",
     "tvae": "v",
@@ -100,6 +115,8 @@ def _deduplicate_collected_real_rows(df: pd.DataFrame, table_name: str) -> pd.Da
         return df
 
     keys = ["dataset_family", "dataset_instance", "week", "seed", "summary_level", "method"]
+    if "downstream_model" in df.columns:
+        keys.append("downstream_model")
     if table_name in {"dashboard_metrics.csv", "fairness_metrics.csv"} and "grouping" in df.columns:
         keys.append("grouping")
     if table_name == "summary_fidelity.csv" and "table" in df.columns:
@@ -139,6 +156,7 @@ def load_paper_bundle(root: str | Path) -> PaperBundle:
         "fairness_metrics.csv",
         "disclosure_metrics.csv",
         "privacy_metrics.csv",
+        "runtime_metrics.csv",
         "results_long.csv",
     ]
     tables = {name: _read_table(root, name) for name in names}
@@ -329,7 +347,7 @@ def _prefer_summary_grid(df: pd.DataFrame) -> pd.DataFrame:
     duplicate = (
         ~is_grid
         & df["dataset_family"].isin(grid_families)
-        & df["method"].isin(MAIN_METHODS)
+        & df["method"].isin(ANALYSIS_METHODS)
         & df["summary_level"].isin(SUMMARY_LEVELS)
     )
     return df.loc[~duplicate].copy()
@@ -342,7 +360,7 @@ def _analysis_source(df: pd.DataFrame) -> pd.DataFrame:
         return out
     method = out["method"].astype(str)
     level = out["summary_level"].astype(str)
-    summary_rows = method.isin(MAIN_METHODS) & level.isin(SUMMARY_LEVELS)
+    summary_rows = method.isin(ANALYSIS_METHODS) & level.isin(SUMMARY_LEVELS)
     raw_rows = method.isin(RAW_GENERATOR_METHODS) & level.eq("RAW")
     if "reference_summary_level" in out.columns:
         raw_rows &= out["reference_summary_level"].astype(str).eq("S4")
@@ -355,6 +373,10 @@ def make_analysis_frame(bundle: PaperBundle) -> pd.DataFrame:
 
     model = _analysis_source(bundle.tables["model_metrics.csv"])
     if not model.empty:
+        if "downstream_model" in model.columns:
+            macro = model["downstream_model"].astype(str).eq("macro_average")
+            if macro.any():
+                model = model.loc[macro].copy()
         model = _collapse_metric(
             model,
             keys,
@@ -382,6 +404,8 @@ def make_analysis_frame(bundle: PaperBundle) -> pd.DataFrame:
         [
             "exact_train_match_rate",
             "train_record_reproduction_rate",
+            "categorical_train_match_rate",
+            "categorical_train_reproduction_rate",
             "full_profile_rare_rate",
             "full_profile_unsupported_rate",
             "dcr_train_p01",
@@ -389,6 +413,7 @@ def make_analysis_frame(bundle: PaperBundle) -> pd.DataFrame:
             "dcr_train_median",
             "dcr_privacy_gap_mean",
             "train_closer_rate",
+            "raw_train_closer_rate",
             "nndr_train_median",
             "mia_dcr_auc",
             "mia_dcr_advantage",
@@ -492,10 +517,9 @@ def _summary_stats(df: pd.DataFrame, group_cols: List[str], metrics: List[str]) 
         for metric in metrics:
             if metric not in g.columns:
                 continue
-            # OULAD weeks are repeated measurements under the same split seed,
-            # not independent replicates.  For dataset-level summaries, first
-            # average instances within each seed and then estimate uncertainty
-            # across paired seeds.  Instance-level tables retain their own CI.
+            # For any family with multiple task instances, average instances
+            # within each split seed before estimating uncertainty. OULAD now
+            # has one fixed week-8 instance, so this reduces to three seed values.
             if "seed" in g.columns and not {"dataset_instance", "week"}.intersection(group_cols):
                 values = _paired_seed_metric_values(g, metric)
             else:
@@ -516,6 +540,10 @@ def _oracle_model_frame(model: pd.DataFrame) -> pd.DataFrame:
     data = data[data["method"].isin(ORACLE_METHODS)].copy()
     if data.empty:
         return data
+    if "downstream_model" in data.columns:
+        macro = data["downstream_model"].astype(str).eq("macro_average")
+        if macro.any():
+            data = data.loc[macro].copy()
 
     real = data[(data["method"] == "real") & (data["summary_level"] == "RAW")].copy()
     real_keys = [
@@ -528,7 +556,9 @@ def _oracle_model_frame(model: pd.DataFrame) -> pd.DataFrame:
     real["auroc_utility_ratio"] = 1.0
     real["top10_recall_ratio"] = 1.0
 
-    summary_s4 = data["method"].eq("summit") & data["summary_level"].eq("S4")
+    summary_s4 = data["method"].isin(
+        ["summit", *EXTERNAL_SUMMARY_ONLY_METHODS]
+    ) & data["summary_level"].eq("S4")
     raw_generators = data["method"].isin(RAW_GENERATOR_METHODS) & data[
         "summary_level"
     ].eq("RAW")
@@ -541,7 +571,14 @@ def _oracle_model_frame(model: pd.DataFrame) -> pd.DataFrame:
     out = pd.concat([real, non_real], ignore_index=True)
     if out.empty:
         return out
-    default_access = pd.Series(np.where(out["method"].eq("summit"), "summary_only", "raw_rows"), index=out.index)
+    default_access = pd.Series(
+        np.where(
+            out["method"].isin(["summit", *EXTERNAL_SUMMARY_ONLY_METHODS]),
+            "summary_only",
+            "raw_rows",
+        ),
+        index=out.index,
+    )
     if "access" not in out:
         out["access"] = default_access
     else:
@@ -711,7 +748,12 @@ def fig_problem_and_card(out_dir: Path) -> None:
 
     ax2 = fig.add_subplot(gs[0, 1])
     levels = ["S1", "S2", "S3", "S4"]
-    parts = ["one-way\nmarginals", "+ group x\noutcome", "+ selected\nintersections", "+ conditional\nmoments"]
+    parts = [
+        "one-way\nmarginals",
+        "+ group x\noutcome",
+        "+ conditional\nnumeric moments",
+        "+ selected\nintersections",
+    ]
     ax2.axis("off")
     for i, (lvl, part) in enumerate(zip(levels, parts)):
         y = 0.82 - i * 0.22
@@ -922,12 +964,12 @@ def fig_fairness_dashboard(df: pd.DataFrame, out_dir: Path) -> None:
     _save(fig, out_dir / "fig_05_dashboard_fairness_fidelity.png")
 
 
-def fig_oulad_weeks(df: pd.DataFrame, out_dir: Path) -> None:
-    data = df[(df["dataset_family"] == "OULAD") & (df["method"].isin(["summit", "ipf", "independent"]))].copy()
-    if data.empty or "week" not in data or "top10_recall_ratio" not in data:
-        return
-    data["week_num"] = pd.to_numeric(data["week"], errors="coerce")
-    data = data[data["week_num"].notna()]
+def fig_oulad_week8(df: pd.DataFrame, out_dir: Path) -> None:
+    data = df[
+        (df["dataset_instance"] == "oulad_week8")
+        & (df["method"].isin(["independent", "outcome_conditioned", "ipf", "summit"]))
+        & (df["summary_level"].isin(SUMMARY_LEVELS))
+    ].copy()
     if data.empty:
         return
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), sharex=True)
@@ -935,23 +977,41 @@ def fig_oulad_weeks(df: pd.DataFrame, out_dir: Path) -> None:
         (axes[0], "top10_recall_ratio", "Top-10 recall utility ratio"),
         (axes[1], "auroc_utility_ratio", "AUROC utility ratio"),
     ]:
-        for method in ["independent", "ipf", "summit"]:
-            for lvl in SUMMARY_LEVELS:
-                sub = data[(data["method"] == method) & (data["summary_level"] == lvl)]
-                if sub.empty or metric not in sub:
-                    continue
-                g = sub.groupby("week_num", dropna=False)[metric].mean(numeric_only=True).reset_index().sort_values("week_num")
-                if method == "summit":
-                    ax.plot(g["week_num"], g[metric], marker="o", lw=2.2, color=LEVEL_COLORS[lvl], label=f"SUMMIT-LA {lvl}")
-                elif lvl == "S4":
-                    ax.plot(g["week_num"], g[metric], marker=METHOD_MARKERS.get(method, "o"), lw=1.2, color="#777777", alpha=0.7, label=f"{METHOD_LABELS[method]} S4")
+        if metric not in data:
+            continue
+        means = (
+            data.groupby(["summary_level", "method"], dropna=False)[metric]
+            .mean(numeric_only=True)
+            .reset_index()
+        )
+        for method in ["independent", "outcome_conditioned", "ipf", "summit"]:
+            values = [
+                means.loc[
+                    (means["summary_level"] == level) & (means["method"] == method),
+                    metric,
+                ].mean()
+                for level in SUMMARY_LEVELS
+            ]
+            ax.plot(
+                np.arange(len(SUMMARY_LEVELS)),
+                values,
+                marker=METHOD_MARKERS.get(method, "o"),
+                lw=2.2 if method == "summit" else 1.4,
+                label=METHOD_LABELS[method],
+            )
         ax.axhline(1.0, color="#555555", ls="--", lw=1, alpha=0.7)
-        ax.set_xlabel("Prediction week")
+        ax.set_xlabel("Summary release level")
         ax.set_ylabel(ylabel)
+        ax.set_xticks(np.arange(len(SUMMARY_LEVELS)))
+        ax.set_xticklabels(SUMMARY_LEVELS)
         ax.grid(alpha=0.25)
     axes[0].legend(frameon=False, fontsize=8)
-    fig.suptitle("OULAD early-warning prototype transfer across prediction weeks", fontsize=12, fontweight="bold")
-    _save(fig, out_dir / "fig_06_oulad_early_warning_weeks.png")
+    fig.suptitle(
+        "OULAD week-8 early-warning utility across summary levels",
+        fontsize=12,
+        fontweight="bold",
+    )
+    _save(fig, out_dir / "fig_06_oulad_week8_utility.png")
 
 
 def supp_figures(df: pd.DataFrame, out_dir: Path) -> None:
@@ -1016,6 +1076,8 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "mean_suppression_rate",
         "exact_train_match_rate",
         "train_record_reproduction_rate",
+        "categorical_train_match_rate",
+        "categorical_train_reproduction_rate",
         "full_profile_rare_rate",
         "full_profile_unsupported_rate",
         "dcr_train_p01",
@@ -1023,6 +1085,7 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "dcr_train_median",
         "dcr_privacy_gap_mean",
         "train_closer_rate",
+        "raw_train_closer_rate",
         "nndr_train_median",
         "mia_dcr_auc",
         "mia_dcr_advantage",
@@ -1058,6 +1121,8 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
     privacy_metrics = [
         "exact_train_match_rate",
         "train_record_reproduction_rate",
+        "categorical_train_match_rate",
+        "categorical_train_reproduction_rate",
         "full_profile_rare_rate",
         "full_profile_unsupported_rate",
         "dcr_train_p01",
@@ -1065,6 +1130,7 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "dcr_train_median",
         "dcr_privacy_gap_mean",
         "train_closer_rate",
+        "raw_train_closer_rate",
         "nndr_train_median",
         "mia_dcr_auc",
         "mia_dcr_advantage",
@@ -1086,6 +1152,63 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         )
         table5.to_csv(main_dir / "table_05_exact_privacy_metrics.csv", index=False)
         _write_markdown_table(table5, main_dir / "table_05_exact_privacy_metrics.md")
+
+    if not model.empty and "downstream_model" in model.columns:
+        per_model = _paper_main(_prefer_summary_grid(model))
+        per_model = per_model[
+            ~per_model["downstream_model"].astype(str).eq("macro_average")
+        ].copy()
+        if "evaluation_status" in per_model.columns:
+            per_model = per_model[
+                per_model["evaluation_status"].astype(str).eq("ok")
+            ]
+        if not per_model.empty:
+            table6 = _summary_stats(
+                per_model,
+                [
+                    "dataset_family",
+                    "method",
+                    "summary_level",
+                    "downstream_model",
+                ],
+                [
+                    "auroc",
+                    "auprc",
+                    "top10_recall",
+                    "auroc_utility_ratio",
+                    "top10_recall_ratio",
+                    "ece",
+                ],
+            )
+            table6.to_csv(
+                main_dir / "table_06_downstream_model_robustness.csv",
+                index=False,
+            )
+            _write_markdown_table(
+                table6,
+                main_dir / "table_06_downstream_model_robustness.md",
+            )
+
+    runtime = bundle.tables["runtime_metrics.csv"]
+    if not runtime.empty:
+        runtime = runtime.copy()
+        if "dataset_family" not in runtime.columns:
+            runtime["dataset_family"] = runtime["dataset_instance"].map(_dataset_family)
+        runtime_metrics = [
+            "synthetic_acquisition_seconds",
+            "synthetic_serialization_seconds",
+            "fidelity_seconds",
+            "privacy_seconds",
+            "downstream_seconds",
+            "total_seconds",
+        ]
+        table7 = _summary_stats(
+            runtime,
+            ["dataset_family", "run", "method", "summary_level", "runtime_scope"],
+            runtime_metrics,
+        )
+        table7.to_csv(main_dir / "table_07_runtime_metrics.csv", index=False)
+        _write_markdown_table(table7, main_dir / "table_07_runtime_metrics.md")
 
     df.to_csv(supp_dir / "supp_table_01_all_analysis_rows.csv", index=False)
     _summary_stats(df, ["dataset_family", "method", "summary_level"], metrics).to_csv(
@@ -1113,7 +1236,7 @@ def build_paper_outputs(root: str | Path, output_dir: str | Path | None = None) 
     fig_evidence_matrix(df, main_fig_dir, out_dir / "supp_tables")
     fig_utility_risk_frontier(df, main_fig_dir)
     fig_fairness_dashboard(df, main_fig_dir)
-    fig_oulad_weeks(df, main_fig_dir)
+    fig_oulad_week8(df, main_fig_dir)
     fig_raw_oracle_tstr(bundle.tables["model_metrics.csv"], main_fig_dir)
     fig_exact_privacy(df, main_fig_dir)
     supp_figures(df, supp_fig_dir)

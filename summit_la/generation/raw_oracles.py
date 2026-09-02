@@ -21,6 +21,7 @@ TABDDPM_UPSTREAM_COMMIT = "23f322f"
 TABDDPM_ALGORITHM_REFERENCE = "https://github.com/yandex-research/tab-ddpm"
 TABDDPM_IMPUTATION = "median"
 TABDDPM_TRAINING_ROW_ORDER = "seeded_permutation_before_fit"
+SDV_TRANSFORM_EXECUTION = "joblib_sequential_in_process"
 
 
 def _seed_everything(seed: int) -> None:
@@ -263,7 +264,22 @@ def _fit_sample_sdv(
     except Exception as exc:
         raise OracleUnavailable(f"Could not import SDV synthesizer for {kind}") from exc
     _seed_everything(seed)
-    synth.fit(data)
+    # CTGAN 0.12.x dispatches every column transform through
+    # ``joblib.Parallel(n_jobs=-1)`` once a table has at least 500 rows. On
+    # Windows, loky starts one fresh Python process per logical CPU; every
+    # child then imports the parent module graph (including PyTorch/CUDA). A
+    # medium-width OULAD cohort can consequently exhaust the system commit
+    # limit before model fitting starts. Joblib's public sequential backend
+    # preserves the exact ordered transform calls in the current process and
+    # leaves all CTGAN/TVAE model and training hyperparameters unchanged.
+    try:
+        from joblib import parallel_backend
+    except Exception as exc:
+        raise OracleUnavailable(
+            "joblib is required by the SDV neural synthesizers"
+        ) from exc
+    with parallel_backend("sequential"):
+        synth.fit(data)
     # The underlying ctgan package also maintains private NumPy/Torch RNG
     # snapshots. Seed those before sampling when the installed version exposes
     # the API, in addition to seeding the process-wide CPU/CUDA RNGs.
@@ -285,6 +301,7 @@ def _fit_sample_sdv(
         "oracle_batch_size": resolved_batch_size,
         "oracle_device": device,
         "oracle_gpu_used": device.startswith("cuda"),
+        "oracle_transform_execution": SDV_TRANSFORM_EXECUTION,
         **target_support_diagnostics(data, out, spec),
     }
     return out

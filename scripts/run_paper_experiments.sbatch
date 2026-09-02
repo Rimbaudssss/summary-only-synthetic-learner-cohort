@@ -50,19 +50,19 @@ echo "[INFO] python=${PYTHON}"
   --methods independent outcome_conditioned ipf summit \
   --model logistic \
   --min_cell 10 \
-  --seeds 0 1 2 3 4 \
+  --seeds 0 1 2 \
   --output_dir "${ROOT_OUT}/uci_early" \
   --make_plots
 
 "${PYTHON}" run_experiment.py \
   --dataset oulad \
   --download --process \
-  --oulad_weeks 4 8 12 \
+  --oulad_weeks 8 \
   --summary_levels S1 S2 S3 S4 \
   --methods independent outcome_conditioned ipf summit \
   --model logistic \
   --min_cell 10 \
-  --seeds 0 1 2 3 4 \
+  --seeds 0 1 2 \
   --output_dir "${ROOT_OUT}/oulad_main" \
   --make_plots
 

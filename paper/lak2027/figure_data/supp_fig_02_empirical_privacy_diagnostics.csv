@@ -1,0 +1,109 @@
+dataset_family,method,summary_level,metric,mean,ci95,n,method_label
+MOOC,censored_entropy,S4,exact_train_match_rate,0.0001333352381496,8.136911142771379e-05,3.0,Censored entropy
+MOOC,censored_entropy,S4,mia_dcr_auc,0.5000647505053678,0.0037790891387255,3.0,Censored entropy
+MOOC,censored_entropy,S4,whitebox_mia_auc,0.5024655225971174,0.0027918298458896,3.0,Censored entropy
+MOOC,conditional_moments,S4,exact_train_match_rate,0.0003333368708493,4.93925992722184e-05,3.0,Conditional moments
+MOOC,conditional_moments,S4,mia_dcr_auc,0.498983563350274,0.0041849584589956,3.0,Conditional moments
+MOOC,conditional_moments,S4,whitebox_mia_auc,0.5045659252778306,0.0035158921674871,3.0,Conditional moments
+MOOC,ctgan,RAW,exact_train_match_rate,0.0134382367387367,0.0014397814301181,3.0,CTGAN
+MOOC,ctgan,RAW,mia_dcr_auc,0.500122189711152,0.0030273770887192,3.0,CTGAN
+MOOC,ctgan,RAW,whitebox_mia_auc,0.5031970873388623,0.000516931441174,3.0,CTGAN
+MOOC,independent,S4,exact_train_match_rate,9.523809523809525e-06,1.866666666666667e-05,3.0,Independent
+MOOC,independent,S4,mia_dcr_auc,0.4979496202060958,0.0038636466846115,3.0,Independent
+MOOC,independent,S4,whitebox_mia_auc,0.5025288027808367,0.002805602764153,3.0,Independent
+MOOC,ipf,S4,exact_train_match_rate,0.0001904778231758,6.730273633319838e-05,3.0,IPF
+MOOC,ipf,S4,mia_dcr_auc,0.4985559784728972,0.0030770414926489,3.0,IPF
+MOOC,ipf,S4,whitebox_mia_auc,0.5043897283396199,0.0035368772166897,3.0,IPF
+MOOC,llm_chatgpt,S4,exact_train_match_rate,9.523809523809525e-06,1.866666666666667e-05,3.0,ChatGPT
+MOOC,llm_chatgpt,S4,mia_dcr_auc,0.4993920099925286,0.0034298155740217,3.0,ChatGPT
+MOOC,llm_chatgpt,S4,whitebox_mia_auc,0.5039674408933431,0.0024525095387166,3.0,ChatGPT
+MOOC,llm_deepseek,S4,exact_train_match_rate,6.666721089990326e-05,1.8666133340953907e-05,3.0,DeepSeek
+MOOC,llm_deepseek,S4,mia_dcr_auc,0.5004333699508491,0.0026631355170568,3.0,DeepSeek
+MOOC,llm_deepseek,S4,whitebox_mia_auc,0.5033564200538713,0.0031499116069165,3.0,DeepSeek
+MOOC,llm_grok,S4,exact_train_match_rate,0.0039047959193391,0.0007974130415009,3.0,Grok
+MOOC,llm_grok,S4,mia_dcr_auc,0.4996321612696562,0.0037401020266786,3.0,Grok
+MOOC,llm_grok,S4,whitebox_mia_auc,0.5023025604752287,0.003393670432622,3.0,Grok
+MOOC,outcome_conditioned,S4,exact_train_match_rate,0.0,0.0,3.0,Y-conditioned
+MOOC,outcome_conditioned,S4,mia_dcr_auc,0.4981769643445235,0.0051209861024946,3.0,Y-conditioned
+MOOC,outcome_conditioned,S4,whitebox_mia_auc,0.5043463324232662,0.0050253603727022,3.0,Y-conditioned
+MOOC,summit,S4,exact_train_match_rate,0.0001428587755568,8.554246050175338e-05,3.0,SUMMIT-LA
+MOOC,summit,S4,mia_dcr_auc,0.4993752314949896,0.0020920828446412,3.0,SUMMIT-LA
+MOOC,summit,S4,whitebox_mia_auc,0.502687558801194,0.0044271043427815,3.0,SUMMIT-LA
+MOOC,tabddpm,RAW,exact_train_match_rate,0.0436670756579439,0.0012274292313685,3.0,TabDDPM
+MOOC,tabddpm,RAW,mia_dcr_auc,0.5011681695975923,0.0034161379934426,3.0,TabDDPM
+MOOC,tabddpm,RAW,whitebox_mia_auc,0.5016802683604895,0.0013560919926884,3.0,TabDDPM
+MOOC,tvae,RAW,exact_train_match_rate,0.0212287485764899,0.0028967555347973,3.0,TVAE
+MOOC,tvae,RAW,mia_dcr_auc,0.5015136769907717,0.0031806249228757,3.0,TVAE
+MOOC,tvae,RAW,whitebox_mia_auc,0.5019888713035303,0.0028886401902085,3.0,TVAE
+OULAD,censored_entropy,S4,exact_train_match_rate,0.0,0.0,3.0,Censored entropy
+OULAD,censored_entropy,S4,mia_dcr_auc,0.4993117584647702,0.0040574016243836,3.0,Censored entropy
+OULAD,censored_entropy,S4,whitebox_mia_auc,0.5085336590989846,0.0047339676526511,3.0,Censored entropy
+OULAD,conditional_moments,S4,exact_train_match_rate,0.0,0.0,3.0,Conditional moments
+OULAD,conditional_moments,S4,mia_dcr_auc,0.5004118262017477,0.0018248539240139,3.0,Conditional moments
+OULAD,conditional_moments,S4,whitebox_mia_auc,0.5014174601033909,0.0009603785205956,3.0,Conditional moments
+OULAD,ctgan,RAW,exact_train_match_rate,0.0,0.0,3.0,CTGAN
+OULAD,ctgan,RAW,mia_dcr_auc,0.4999675128539653,0.003297924816858,3.0,CTGAN
+OULAD,ctgan,RAW,whitebox_mia_auc,0.5043754684582571,0.0029905388977656,3.0,CTGAN
+OULAD,independent,S4,exact_train_match_rate,0.0,0.0,3.0,Independent
+OULAD,independent,S4,mia_dcr_auc,0.4998308105176454,0.0017925674951709,3.0,Independent
+OULAD,independent,S4,whitebox_mia_auc,0.502791699180861,0.001729554232206,3.0,Independent
+OULAD,ipf,S4,exact_train_match_rate,0.0,0.0,3.0,IPF
+OULAD,ipf,S4,mia_dcr_auc,0.4982465811732526,0.0011369644179416,3.0,IPF
+OULAD,ipf,S4,whitebox_mia_auc,0.5036490446084049,0.0047762330598856,3.0,IPF
+OULAD,llm_chatgpt,S4,exact_train_match_rate,0.0,0.0,3.0,ChatGPT
+OULAD,llm_chatgpt,S4,mia_dcr_auc,0.4981717199893074,0.0033513450962544,3.0,ChatGPT
+OULAD,llm_chatgpt,S4,whitebox_mia_auc,0.5017352070483341,0.0011754222009073,3.0,ChatGPT
+OULAD,llm_deepseek,S4,exact_train_match_rate,0.0,0.0,3.0,DeepSeek
+OULAD,llm_deepseek,S4,mia_dcr_auc,0.4980218552749102,0.0028794894317336,3.0,DeepSeek
+OULAD,llm_deepseek,S4,whitebox_mia_auc,0.5032559098226747,0.0018870030219034,3.0,DeepSeek
+OULAD,llm_grok,S4,exact_train_match_rate,0.0,0.0,3.0,Grok
+OULAD,llm_grok,S4,mia_dcr_auc,0.5020967992547756,0.0031436981699647,3.0,Grok
+OULAD,llm_grok,S4,whitebox_mia_auc,0.5071527454220707,0.0081966840062926,3.0,Grok
+OULAD,outcome_conditioned,S4,exact_train_match_rate,0.0,0.0,3.0,Y-conditioned
+OULAD,outcome_conditioned,S4,mia_dcr_auc,0.5001424964184459,0.0011153349005496,3.0,Y-conditioned
+OULAD,outcome_conditioned,S4,whitebox_mia_auc,0.5092554839706862,0.007028844992237,3.0,Y-conditioned
+OULAD,summit,S4,exact_train_match_rate,0.0,0.0,3.0,SUMMIT-LA
+OULAD,summit,S4,mia_dcr_auc,0.4978736708483049,0.0041948605338385,3.0,SUMMIT-LA
+OULAD,summit,S4,whitebox_mia_auc,0.5050386486914359,0.0051441563393452,3.0,SUMMIT-LA
+OULAD,tabddpm,RAW,exact_train_match_rate,0.0,0.0,3.0,TabDDPM
+OULAD,tabddpm,RAW,mia_dcr_auc,0.498813486608838,0.0013141833686685,3.0,TabDDPM
+OULAD,tabddpm,RAW,whitebox_mia_auc,0.5025264033792032,0.0030402178413613,3.0,TabDDPM
+OULAD,tvae,RAW,exact_train_match_rate,0.0,0.0,3.0,TVAE
+OULAD,tvae,RAW,mia_dcr_auc,0.5015715868870486,0.0028729524560067,3.0,TVAE
+OULAD,tvae,RAW,whitebox_mia_auc,0.5058877913316074,0.0062307769429664,3.0,TVAE
+UCI,censored_entropy,S4,exact_train_match_rate,0.0,0.0,3.0,Censored entropy
+UCI,censored_entropy,S4,mia_dcr_auc,0.5180686733419871,0.0035648741261378,3.0,Censored entropy
+UCI,censored_entropy,S4,whitebox_mia_auc,0.5081664139019156,0.0098199650370516,3.0,Censored entropy
+UCI,conditional_moments,S4,exact_train_match_rate,0.0,0.0,3.0,Conditional moments
+UCI,conditional_moments,S4,mia_dcr_auc,0.5278390871914558,0.0126384562868298,3.0,Conditional moments
+UCI,conditional_moments,S4,whitebox_mia_auc,0.5148344500144958,0.0138083716379824,3.0,Conditional moments
+UCI,ctgan,RAW,exact_train_match_rate,0.0,0.0,3.0,CTGAN
+UCI,ctgan,RAW,mia_dcr_auc,0.5175595016965104,0.012128918278756,3.0,CTGAN
+UCI,ctgan,RAW,whitebox_mia_auc,0.5165418868342345,0.0152284251445727,3.0,CTGAN
+UCI,independent,S4,exact_train_match_rate,0.0,0.0,3.0,Independent
+UCI,independent,S4,mia_dcr_auc,0.5161004590557525,0.0196016400974582,3.0,Independent
+UCI,independent,S4,whitebox_mia_auc,0.5144396416713651,0.0154208767470361,3.0,Independent
+UCI,ipf,S4,exact_train_match_rate,0.0,0.0,3.0,IPF
+UCI,ipf,S4,mia_dcr_auc,0.5199924534789025,0.0125984979885697,3.0,IPF
+UCI,ipf,S4,whitebox_mia_auc,0.5272206512443747,0.0173678174632913,3.0,IPF
+UCI,llm_chatgpt,S4,exact_train_match_rate,0.0,0.0,3.0,ChatGPT
+UCI,llm_chatgpt,S4,mia_dcr_auc,0.515989009468116,0.0287371032896519,3.0,ChatGPT
+UCI,llm_chatgpt,S4,whitebox_mia_auc,0.534467059726781,0.0400541653127267,3.0,ChatGPT
+UCI,llm_deepseek,S4,exact_train_match_rate,0.0,0.0,3.0,DeepSeek
+UCI,llm_deepseek,S4,mia_dcr_auc,0.511848620865985,0.0051398784099713,3.0,DeepSeek
+UCI,llm_deepseek,S4,whitebox_mia_auc,0.5187781628737386,0.0119345918731239,3.0,DeepSeek
+UCI,llm_grok,S4,exact_train_match_rate,0.0,0.0,3.0,Grok
+UCI,llm_grok,S4,mia_dcr_auc,0.5225732762827993,0.0139954374136,3.0,Grok
+UCI,llm_grok,S4,whitebox_mia_auc,0.5189602700430792,0.0074371035104141,3.0,Grok
+UCI,outcome_conditioned,S4,exact_train_match_rate,0.0,0.0,3.0,Y-conditioned
+UCI,outcome_conditioned,S4,mia_dcr_auc,0.5157886915818412,0.0160223285761498,3.0,Y-conditioned
+UCI,outcome_conditioned,S4,whitebox_mia_auc,0.5302902496907821,0.0345797681212435,3.0,Y-conditioned
+UCI,summit,S4,exact_train_match_rate,0.0,0.0,3.0,SUMMIT-LA
+UCI,summit,S4,mia_dcr_auc,0.5091060868957139,0.0162151757361648,3.0,SUMMIT-LA
+UCI,summit,S4,whitebox_mia_auc,0.5174465952515191,0.0039278002302781,3.0,SUMMIT-LA
+UCI,tabddpm,RAW,exact_train_match_rate,0.0004559963520291,0.0008937528499771,3.0,TabDDPM
+UCI,tabddpm,RAW,mia_dcr_auc,0.756632707321728,0.0144123236573873,3.0,TabDDPM
+UCI,tabddpm,RAW,whitebox_mia_auc,0.7831380416049324,0.0300004067942192,3.0,TabDDPM
+UCI,tvae,RAW,exact_train_match_rate,0.0,0.0,3.0,TVAE
+UCI,tvae,RAW,mia_dcr_auc,0.5634847445182101,0.013842895726589,3.0,TVAE
+UCI,tvae,RAW,whitebox_mia_auc,0.5566695658128026,0.0362946281223776,3.0,TVAE

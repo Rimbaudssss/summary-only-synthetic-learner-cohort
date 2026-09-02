@@ -2,8 +2,8 @@ dataset: uci
 uci_subject: both
 uci_task: early
 summary_levels: [S1, S2, S3, S4]
-methods: [independent, outcome_conditioned, ipf, summit]
-model: logistic
+methods: [independent, outcome_conditioned, ipf, conditional_moments, censored_entropy, summit]
+models: [logistic, mlp, lightgbm]
 split_strategy: learner_group_disjoint
 min_cell: 10
-seeds: [0, 1, 2, 3, 4]
+seeds: [0, 1, 2]

@@ -30,10 +30,15 @@ TABDDPM_TRAINING_STEPS="${TABDDPM_TRAINING_STEPS:-5000}"
 TABDDPM_BATCH_SIZE="${TABDDPM_BATCH_SIZE:-1024}"
 TABDDPM_NUM_TIMESTEPS="${TABDDPM_NUM_TIMESTEPS:-1000}"
 PRIVACY_BATCH_SIZE="${PRIVACY_BATCH_SIZE:-1024}"
-SEEDS=(0 1 2 3 4)
-SUMMARY_METHODS=(independent outcome_conditioned ipf summit)
-RAW_REFERENCE_METHODS=(ctgan tvae tabddpm)
-S4_PRIVACY_METHODS=(independent outcome_conditioned ipf summit ctgan tvae)
+SEEDS=(0 1 2)
+MODELS=(logistic mlp lightgbm)
+LOCAL_SUMMARY_METHODS=(independent outcome_conditioned ipf conditional_moments censored_entropy summit)
+NUMERIC_ATTRIBUTION_METHOD=summit_numeric_ablation
+LLM_METHODS=(llm_chatgpt llm_deepseek llm_grok)
+SUMMARY_METHODS=("${LOCAL_SUMMARY_METHODS[@]}" "${LLM_METHODS[@]}")
+ATTRIBUTION_SUMMARY_METHODS=("${LOCAL_SUMMARY_METHODS[@]}" "${NUMERIC_ATTRIBUTION_METHOD}" "${LLM_METHODS[@]}")
+S4_PRIVACY_METHODS=("${SUMMARY_METHODS[@]}" ctgan tvae)
+LLM_ROOT="LLM/synthetic_data"
 
 export ROOT_OUT
 mkdir -p outputs/slurm
@@ -44,9 +49,10 @@ echo "[INFO] gpu=${CUDA_VISIBLE_DEVICES:-none}"
 echo "[INFO] staging_output_root=${ROOT_OUT}"
 echo "[INFO] canonical_output_root=${CANONICAL_OUT}"
 echo "[INFO] python=${PYTHON}"
-echo "[INFO] seeds=${SEEDS[*]}"
+echo "[INFO] replicate_seeds=${SEEDS[*]}"
+echo "[INFO] downstream_models=${MODELS[*]}"
 echo "[INFO] summary_methods=${SUMMARY_METHODS[*]}"
-echo "[INFO] raw_reference_methods=${RAW_REFERENCE_METHODS[*]}"
+echo "[INFO] numeric_attribution_method=${NUMERIC_ATTRIBUTION_METHOD} (OULAD/MOOC S3 only)"
 echo "[INFO] s4_privacy_methods=${S4_PRIVACY_METHODS[*]}"
 echo "[INFO] oracle_epochs=${ORACLE_EPOCHS}"
 echo "[INFO] tabddpm_training_steps=${TABDDPM_TRAINING_STEPS}"
@@ -67,7 +73,16 @@ if not torch.cuda.is_available():
     raise SystemExit("CUDA is required for the clean CTGAN/TVAE/TabDDPM main run")
 PY
 
+"${PYTHON}" scripts/validate_llm_synthetic.py \
+  --experiment_root "${CANONICAL_OUT}" \
+  --llm_root "${LLM_ROOT}"
 "${PYTHON}" scripts/manage_main_output.py prepare
+"${PYTHON}" scripts/stage_preserved_cards.py
+"${PYTHON}" scripts/validate_llm_synthetic.py \
+  --experiment_root "${ROOT_OUT}" \
+  --llm_root "${LLM_ROOT}" \
+  --manifest "${ROOT_OUT}/llm_validation_manifest.json"
+cp docs/RESULTS_README.md "${ROOT_OUT}/README.md"
 
 echo "[INFO] phase=summary_grid dataset=uci"
 "${PYTHON}" run_experiment.py \
@@ -77,21 +92,27 @@ echo "[INFO] phase=summary_grid dataset=uci"
   --uci_task early \
   --summary_levels S1 S2 S3 S4 \
   --methods "${SUMMARY_METHODS[@]}" \
-  --model logistic \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --llm_root "${LLM_ROOT}" \
+  --card_reference_dir "${ROOT_OUT}/uci_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/uci_summary_grid"
 
 echo "[INFO] phase=summary_grid dataset=oulad"
 "${PYTHON}" run_experiment.py \
   --dataset oulad \
   --download --process \
-  --oulad_weeks 4 8 12 \
+  --oulad_weeks 8 \
   --summary_levels S1 S2 S3 S4 \
-  --methods "${SUMMARY_METHODS[@]}" \
-  --model logistic \
+  --methods "${ATTRIBUTION_SUMMARY_METHODS[@]}" \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --llm_root "${LLM_ROOT}" \
+  --card_reference_dir "${ROOT_OUT}/oulad_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/oulad_summary_grid"
 
 echo "[INFO] phase=summary_grid dataset=mooc"
@@ -101,13 +122,14 @@ echo "[INFO] phase=summary_grid dataset=mooc"
   --mooc_sample_n 50000 \
   --mooc_seed 42 \
   --summary_levels S1 S2 S3 S4 \
-  --methods "${SUMMARY_METHODS[@]}" \
-  --model logistic \
+  --methods "${ATTRIBUTION_SUMMARY_METHODS[@]}" \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --llm_root "${LLM_ROOT}" \
+  --card_reference_dir "${ROOT_OUT}/mooc_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/mooc_summary_grid"
-
-"${PYTHON}" scripts/audit_numeric_reference_parity.py "${ROOT_OUT}"
 
 echo "[INFO] phase=s4_privacy dataset=uci"
 "${PYTHON}" run_experiment.py \
@@ -118,9 +140,11 @@ echo "[INFO] phase=s4_privacy dataset=uci"
   --methods "${S4_PRIVACY_METHODS[@]}" \
   --include_oracles \
   --oracle_epochs "${ORACLE_EPOCHS}" \
-  --model logistic \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --llm_root "${LLM_ROOT}" \
   --compute_privacy \
   --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
   --card_reference_dir "${ROOT_OUT}/uci_summary_grid/cards" \
@@ -129,14 +153,16 @@ echo "[INFO] phase=s4_privacy dataset=uci"
 echo "[INFO] phase=s4_privacy dataset=oulad"
 "${PYTHON}" run_experiment.py \
   --dataset oulad \
-  --oulad_weeks 4 8 12 \
+  --oulad_weeks 8 \
   --summary_levels S4 \
   --methods "${S4_PRIVACY_METHODS[@]}" \
   --include_oracles \
   --oracle_epochs "${ORACLE_EPOCHS}" \
-  --model logistic \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --llm_root "${LLM_ROOT}" \
   --compute_privacy \
   --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
   --card_reference_dir "${ROOT_OUT}/oulad_summary_grid/cards" \
@@ -151,9 +177,11 @@ echo "[INFO] phase=s4_privacy dataset=mooc"
   --methods "${S4_PRIVACY_METHODS[@]}" \
   --include_oracles \
   --oracle_epochs "${ORACLE_EPOCHS}" \
-  --model logistic \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --llm_root "${LLM_ROOT}" \
   --compute_privacy \
   --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
   --card_reference_dir "${ROOT_OUT}/mooc_summary_grid/cards" \
@@ -170,25 +198,31 @@ echo "[INFO] phase=s4_tabddpm_reference dataset=uci"
   --tabddpm_training_steps "${TABDDPM_TRAINING_STEPS}" \
   --tabddpm_batch_size "${TABDDPM_BATCH_SIZE}" \
   --tabddpm_num_timesteps "${TABDDPM_NUM_TIMESTEPS}" \
-  --model logistic \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --compute_privacy \
+  --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
   --card_reference_dir "${ROOT_OUT}/uci_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/uci_s4_tabddpm_reference"
 
 echo "[INFO] phase=s4_tabddpm_reference dataset=oulad"
 "${PYTHON}" run_experiment.py \
   --dataset oulad \
-  --oulad_weeks 4 8 12 \
+  --oulad_weeks 8 \
   --summary_levels S4 \
   --methods tabddpm \
   --include_oracles \
   --tabddpm_training_steps "${TABDDPM_TRAINING_STEPS}" \
   --tabddpm_batch_size "${TABDDPM_BATCH_SIZE}" \
   --tabddpm_num_timesteps "${TABDDPM_NUM_TIMESTEPS}" \
-  --model logistic \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --compute_privacy \
+  --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
   --card_reference_dir "${ROOT_OUT}/oulad_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/oulad_s4_tabddpm_reference"
 
@@ -203,15 +237,18 @@ echo "[INFO] phase=s4_tabddpm_reference dataset=mooc"
   --tabddpm_training_steps "${TABDDPM_TRAINING_STEPS}" \
   --tabddpm_batch_size "${TABDDPM_BATCH_SIZE}" \
   --tabddpm_num_timesteps "${TABDDPM_NUM_TIMESTEPS}" \
-  --model logistic \
+  --models "${MODELS[@]}" \
   --min_cell 10 \
   --seeds "${SEEDS[@]}" \
+  --save_synthetic \
+  --compute_privacy \
+  --privacy_batch_size "${PRIVACY_BATCH_SIZE}" \
   --card_reference_dir "${ROOT_OUT}/mooc_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/mooc_s4_tabddpm_reference"
 
 "${PYTHON}" scripts/build_paper_outputs.py --root "${ROOT_OUT}"
-"${PYTHON}" -B scripts/audit_clean_run.py "${ROOT_OUT}" --oracle-epochs "${ORACLE_EPOCHS}"
+"${PYTHON}" -B scripts/audit_multimodel_run.py "${ROOT_OUT}"
 "${PYTHON}" scripts/manage_main_output.py publish
 
 echo "[INFO] output_root=${CANONICAL_OUT}"
-echo "[INFO] learner-disjoint five-seed main experiment completed"
+echo "[INFO] learner-disjoint three-replicate multimodel main experiment completed"

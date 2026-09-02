@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import product
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -11,6 +11,7 @@ from summit_la.summary.card import SummaryCard
 
 
 IPF_CONSTRAINT_ORDER = "arity_then_table_name_then_dimensions"
+SUPPRESSION_HANDLING = "censored_cell_upper_bounds"
 
 
 @dataclass
@@ -96,6 +97,136 @@ def _constraint_tables(card: SummaryCard, joint_cols: List[str]) -> List[Tuple[s
     # order from an in-memory builder or JSON parser.
     constraints.sort(key=lambda item: (len(item[1]), item[0], tuple(item[1])))
     return constraints
+
+
+def _full_key_frame(card: SummaryCard, dims: List[str]) -> pd.DataFrame:
+    levels: List[List[object]] = []
+    target_values = sorted(
+        int(value)
+        for value in card.get_table("target")[card.target_col].unique().tolist()
+    )
+    for column in dims:
+        if column == card.target_col:
+            levels.append(target_values)
+        else:
+            levels.append(list(card.categorical_levels[column]))
+    frame = pd.DataFrame(product(*levels), columns=dims)
+    for column in dims:
+        if column == card.target_col:
+            frame[column] = frame[column].astype(int)
+        else:
+            frame[column] = frame[column].astype(str)
+    return frame
+
+
+def _apply_released_projection(
+    joint: pd.DataFrame,
+    dims: List[str],
+    table: pd.DataFrame,
+    card_n: int,
+    strength: float,
+    smoothing: float,
+) -> pd.DataFrame:
+    current = joint.groupby(dims, dropna=False)["weight"].sum().reset_index(name="current")
+    adjustment = table[dims + ["count"]].merge(current, on=dims, how="left")
+    adjustment["current"] = adjustment["current"].fillna(0.0)
+    adjustment["target_prob"] = adjustment["count"] / float(card_n)
+    ratio = adjustment["target_prob"] / (adjustment["current"] + smoothing)
+    adjustment["factor"] = (
+        ratio.replace([np.inf, -np.inf], 1.0)
+        .clip(0.0, 1e6)
+        .pow(float(np.clip(strength, 0.0, 1.0)))
+    )
+    out = joint.merge(adjustment[dims + ["factor"]], on=dims, how="left")
+    out["factor"] = out["factor"].fillna(1.0)
+    out["weight"] = out["weight"] * out["factor"]
+    return out.drop(columns=["factor"])
+
+
+def _apply_censored_projection(
+    joint: pd.DataFrame,
+    card: SummaryCard,
+    dims: List[str],
+    table: pd.DataFrame,
+    strength: float,
+    smoothing: float,
+) -> pd.DataFrame:
+    min_cell = int(card.policy.get("min_cell", 0))
+    if min_cell <= 0:
+        return joint
+    full_keys = _full_key_frame(card, dims)
+    released_keys = table[dims].drop_duplicates()
+    missing = full_keys.merge(released_keys.assign(__released__=True), on=dims, how="left")
+    missing = missing[missing["__released__"].isna()].drop(columns=["__released__"])
+    if missing.empty:
+        return joint
+    current = joint.groupby(dims, dropna=False)["weight"].sum().reset_index(name="current")
+    adjustment = missing.merge(current, on=dims, how="left")
+    adjustment["current"] = adjustment["current"].fillna(0.0)
+    upper = max(min_cell - 1, 0) / float(max(card.n, 1))
+    ratio = np.where(
+        adjustment["current"].to_numpy(dtype=float) > upper,
+        upper / (adjustment["current"].to_numpy(dtype=float) + smoothing),
+        1.0,
+    )
+    adjustment["factor"] = np.power(
+        np.clip(ratio, 0.0, 1.0),
+        float(np.clip(strength, 0.0, 1.0)),
+    )
+    out = joint.merge(adjustment[dims + ["factor"]], on=dims, how="left")
+    out["factor"] = out["factor"].fillna(1.0)
+    out["weight"] = out["weight"] * out["factor"]
+    return out.drop(columns=["factor"])
+
+
+def run_censored_ipf(
+    card: SummaryCard,
+    *,
+    max_iter: int = 100,
+    tol: float = 1e-6,
+    smoothing: float = 1e-9,
+    max_cells: int = 200_000,
+) -> IPFResult:
+    """Fit a maximum-entropy joint with suppressed cells as upper bounds."""
+
+    joint_cols = select_joint_columns(card, max_cells=max_cells)
+    joint = _full_grid(card, joint_cols=joint_cols)
+    constraints = _constraint_tables(card, joint_cols=joint_cols)
+    convergence: List[float] = []
+    if joint.empty:
+        return IPFResult(joint=joint, convergence=[], joint_cols=joint_cols)
+
+    for _ in range(max_iter):
+        before_cycle = joint["weight"].to_numpy(copy=True)
+        for _, dims, table in constraints:
+            if table.empty:
+                continue
+            joint = _apply_released_projection(
+                joint,
+                dims,
+                table,
+                card.n,
+                1.0,
+                smoothing,
+            )
+            joint = _apply_censored_projection(
+                joint,
+                card,
+                dims,
+                table,
+                1.0,
+                smoothing,
+            )
+            total = float(joint["weight"].sum())
+            if total > 0.0:
+                joint["weight"] = joint["weight"] / total
+        change = float(
+            np.nanmax(np.abs(joint["weight"].to_numpy() - before_cycle))
+        )
+        convergence.append(change)
+        if change < tol:
+            break
+    return IPFResult(joint=joint, convergence=convergence, joint_cols=joint_cols)
 
 
 def run_ipf(

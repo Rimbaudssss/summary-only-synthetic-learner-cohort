@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -14,6 +15,7 @@ from sklearn.model_selection import train_test_split
 
 from summit_la.config import DisclosurePolicy, ExperimentConfig
 from summit_la.data.loaders import load_processed, maybe_prepare_dataset
+from summit_la.data.process_mooc import FOLLOWUP_DAYS
 from summit_la.data.splitting import binary_group_train_test_split
 from summit_la.evaluation.metrics import (
     aggregate_records,
@@ -26,11 +28,27 @@ from summit_la.evaluation.metrics import (
 from summit_la.evaluation.modeling import train_and_evaluate
 from summit_la.evaluation.privacy import exact_privacy_metrics
 from summit_la.generation.baselines import make_generator
-from summit_la.generation.ipf import IPF_CONSTRAINT_ORDER
+from summit_la.generation.external import load_llm_synthetic
+from summit_la.generation.ipf import IPF_CONSTRAINT_ORDER, SUPPRESSION_HANDLING
 from summit_la.generation.numeric import (
     NUMERIC_FEATURE_TYPING,
     NUMERIC_MISSINGNESS,
     NUMERIC_SAMPLING,
+    SUMMIT_NUMERIC_ACTIVATION_EFFECT,
+    SUMMIT_NUMERIC_MAX_ACTIVE_FEATURES,
+    SUMMIT_NUMERIC_SAMPLING,
+    SUMMIT_NUMERIC_STRONG_EFFECT,
+    SUMMIT_NUMERIC_WEAK_MODE_STRENGTH,
+)
+from summit_la.generation.outcome import (
+    SUMMIT_OUTCOME_CANDIDATE_DRAWS,
+    SUMMIT_OUTCOME_CATEGORY_C,
+    SUMMIT_OUTCOME_COMPILATION,
+    SUMMIT_OUTCOME_LATENT_ANCHOR,
+    SUMMIT_OUTCOME_MIN_CLASS_SUPPORT,
+    SUMMIT_OUTCOME_NUMERIC_CONSTRAINT_WEIGHT,
+    SUMMIT_OUTCOME_NUMERIC_WEIGHT,
+    SUMMIT_OUTCOME_SAMPLE_SIZE_PRIOR,
 )
 from summit_la.generation.raw_oracles import (
     OracleUnavailable,
@@ -38,23 +56,109 @@ from summit_la.generation.raw_oracles import (
     target_support_diagnostics,
 )
 from summit_la.methods import (
+    CONTROLLED_ABLATION_METHODS,
+    EXTERNAL_SUMMARY_ONLY_METHODS,
+    LOCAL_SUMMARY_ONLY_METHODS,
     PUBLIC_GENERATION_METHODS,
     RAW_GENERATOR_METHODS,
     SUMMARY_LEVELS,
     SUMMARY_ONLY_METHODS,
 )
+from summit_la.randomness import (
+    STREAM_DERIVATION,
+    SYNTHESIS_STREAM,
+    synthesis_stream_seed,
+)
 from summit_la.summary.card import build_summary_card
 from summit_la.visualization.plots import make_all_figures
 
 SUMMARY_ONLY_METHOD_SET = frozenset(SUMMARY_ONLY_METHODS)
+CONTROLLED_ABLATION_METHOD_SET = frozenset(CONTROLLED_ABLATION_METHODS)
+LOCAL_SUMMARY_ONLY_METHOD_SET = frozenset(
+    (*LOCAL_SUMMARY_ONLY_METHODS, *CONTROLLED_ABLATION_METHODS)
+)
+EXTERNAL_SUMMARY_ONLY_METHOD_SET = frozenset(EXTERNAL_SUMMARY_ONLY_METHODS)
 RAW_ORACLE_METHODS = frozenset(RAW_GENERATOR_METHODS)
 PUBLIC_METHODS = list(PUBLIC_GENERATION_METHODS)
+DEFAULT_DOWNSTREAM_MODELS = ("logistic", "mlp", "lightgbm")
+MODEL_METRIC_KEYS = (
+    "auroc",
+    "auprc",
+    "balanced_accuracy",
+    "macro_f1",
+    "recall",
+    "precision",
+    "top10_recall",
+    "top20_recall",
+    "precision_at_10pct",
+    "precision_at_20pct",
+    "brier",
+    "ece",
+    "auroc_utility_ratio",
+    "top10_recall_ratio",
+)
 
 
 def reported_summary_level(method: str, reference_level: str) -> str:
     """Separate a generator's access level from its card comparison slot."""
 
     return reference_level if method.lower() in SUMMARY_ONLY_METHOD_SET else "RAW"
+
+
+def _method_is_eligible(method: str, dataset_instance: str, level: str) -> bool:
+    """Return whether a requested method belongs in this prespecified cell."""
+
+    method_key = method.lower()
+    if method_key in CONTROLLED_ABLATION_METHOD_SET:
+        return level == "S3" and str(dataset_instance).startswith(("oulad_", "mooc_"))
+    if method_key in EXTERNAL_SUMMARY_ONLY_METHOD_SET:
+        return level == "S4"
+    return True
+
+
+def _raise_required_oracle_failure(
+    method: str,
+    require_complete_oracles: bool,
+    exc: BaseException,
+) -> None:
+    """Abort a publication run as soon as a required raw oracle fails."""
+
+    if require_complete_oracles and method.lower() in RAW_ORACLE_METHODS:
+        raise RuntimeError(
+            f"Required raw oracle {method.lower()!r} failed; refusing to continue "
+            "with an incomplete raw-reference grid."
+        ) from exc
+
+
+def _replicate_stream_metadata(replicate_seed: int) -> Dict[str, object]:
+    """Describe the public replicate and its isolated synthesis child stream."""
+
+    child_seed = synthesis_stream_seed(replicate_seed)
+    replicate = int(replicate_seed)
+    return {
+        "replicate_seed": replicate,
+        # Retain the established learner partitions and their Summary Cards.
+        "split_seed": replicate,
+        "synthesis_stream": SYNTHESIS_STREAM,
+        "synthesis_stream_seed": int(child_seed),
+        "random_stream_derivation": STREAM_DERIVATION,
+    }
+
+
+def _random_stream_config(replicate_seeds: List[int]) -> Dict[str, object]:
+    """Return the versioned random-stream contract stored with every run."""
+
+    replicates = [int(seed) for seed in replicate_seeds]
+    return {
+        "seed_protocol": "prespecified_replicates_with_named_streams",
+        "replicate_seeds": replicates,
+        "split_seed_rule": "replicate_seed_identity",
+        "synthesis_stream": SYNTHESIS_STREAM,
+        "synthesis_stream_seeds": {
+            str(seed): int(synthesis_stream_seed(seed)) for seed in replicates
+        },
+        "random_stream_derivation": STREAM_DERIVATION,
+    }
 
 
 def parse_args() -> argparse.Namespace:
@@ -76,7 +180,14 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--process", action="store_true")
     p.add_argument("--uci_subject", choices=["mat", "por", "both"], default="both")
     p.add_argument("--uci_task", choices=["early", "gradeinformed"], default="early")
-    p.add_argument("--oulad_weeks", nargs="+", type=int, default=[4, 8, 12])
+    p.add_argument(
+        "--oulad_weeks",
+        nargs="+",
+        type=int,
+        choices=[8],
+        default=[8],
+        help="Fixed prospective OULAD landmark; only week 8 is maintained.",
+    )
     p.add_argument("--mooc_sample_n", type=int, default=50_000)
     p.add_argument("--mooc_seed", type=int, default=42)
     p.add_argument("--sample_max_rows", type=int, default=None, help="Optional row cap during OULAD processing/debugging.")
@@ -90,12 +201,20 @@ def parse_args() -> argparse.Namespace:
         "--methods",
         nargs="+",
         choices=PUBLIC_METHODS,
-        default=["independent", "outcome_conditioned", "ipf", "summit"],
+        default=list(LOCAL_SUMMARY_ONLY_METHODS),
     )
     p.add_argument(
         "--include_oracles",
         action="store_true",
         help="Allow raw-row CTGAN/TVAE/TabDDPM references when their packages are installed.",
+    )
+    p.add_argument(
+        "--require_complete_oracles",
+        action="store_true",
+        help=(
+            "Fail immediately if a requested CTGAN, TVAE, or TabDDPM cohort cannot "
+            "be generated or loaded. Use for publication runs."
+        ),
     )
     p.add_argument("--oracle_epochs", type=int, default=300)
     p.add_argument(
@@ -107,12 +226,57 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--tabddpm_training_steps", type=int, default=5_000)
     p.add_argument("--tabddpm_batch_size", type=int, default=1_024)
     p.add_argument("--tabddpm_num_timesteps", type=int, default=1_000)
-    p.add_argument("--model", choices=["logistic", "rf", "hgb", "lightgbm"], default="logistic")
-    p.add_argument("--seeds", nargs="+", type=int, default=[0])
+    p.add_argument(
+        "--models",
+        nargs="+",
+        choices=["logistic", "mlp", "lightgbm", "xgboost", "rf", "hgb"],
+        default=list(DEFAULT_DOWNSTREAM_MODELS),
+        help=(
+            "Downstream learners evaluated independently. The canonical design "
+            "uses logistic, mlp, and lightgbm and also reports their macro-average."
+        ),
+    )
+    p.add_argument(
+        "--model",
+        choices=["logistic", "mlp", "lightgbm", "xgboost", "rf", "hgb"],
+        default=None,
+        help="Deprecated single-model alias; when supplied it overrides --models.",
+    )
+    p.add_argument(
+        "--seeds",
+        nargs="+",
+        type=int,
+        default=[0],
+        help=(
+            "Replicate seeds. Each seed fixes the learner split and deterministically "
+            "derives an isolated named synthesis stream."
+        ),
+    )
     p.add_argument("--test_size", type=float, default=0.30)
     p.add_argument("--min_cell", type=int, default=10)
     p.add_argument("--n_synthetic_multiplier", type=float, default=1.0)
     p.add_argument("--save_synthetic", action="store_true")
+    p.add_argument(
+        "--synthetic_input_dir",
+        default=None,
+        help=(
+            "Load previously saved synthetic CSV.GZ cohorts instead of fitting or "
+            "generating them. Missing files are reported as failed_generation."
+        ),
+    )
+    p.add_argument(
+        "--synthetic_cache_dir",
+        default=None,
+        help=(
+            "Reuse a saved cohort when its canonical CSV.GZ exists, otherwise "
+            "generate normally. Unlike --synthetic_input_dir, cache misses are allowed."
+        ),
+    )
+    p.add_argument(
+        "--llm_root",
+        default="LLM/synthetic_data",
+        help="Root containing validated ChatGPT, DeepSeek, and Grok S4 cohorts.",
+    )
     p.add_argument("--make_plots", action="store_true")
     p.add_argument("--no_coarsen", action="store_true")
     p.add_argument("--compute_privacy", action="store_true", help="Compute exact full-data empirical privacy metrics.")
@@ -132,7 +296,7 @@ def _coerce_to_spec_columns(df: pd.DataFrame, spec) -> pd.DataFrame:
         out[col] = pd.to_numeric(out[col], errors="coerce")
     target = pd.to_numeric(out[spec.target_col], errors="coerce").round()
     out[spec.target_col] = target.astype(int) if target.notna().all() else target.astype("Int64")
-    return out
+    return out[[spec.target_col, *spec.categorical_cols, *spec.numeric_cols]].copy()
 
 
 def _group_fingerprint(values: pd.Series) -> str:
@@ -347,6 +511,49 @@ def _compact_result_row(
     }
 
 
+def _selected_downstream_models(args: argparse.Namespace) -> List[str]:
+    requested = [args.model] if args.model else list(args.models)
+    models = list(dict.fromkeys(str(name).lower() for name in requested))
+    if not models:
+        raise ValueError("at least one downstream model is required")
+    return models
+
+
+def _macro_model_row(
+    rows: List[Dict],
+    extra: Dict,
+    *,
+    n_train: int,
+    n_test: int,
+) -> Dict:
+    """Macro-average downstream metrics while retaining per-model source rows."""
+
+    out = {
+        **extra,
+        "downstream_model": "macro_average",
+        "n_downstream_models": int(len(rows)),
+        "n_train": int(n_train),
+        "n_test": int(n_test),
+        "evaluation_status": "ok",
+        "failure_reason": "",
+    }
+    for key in MODEL_METRIC_KEYS:
+        values = np.asarray([row.get(key, np.nan) for row in rows], dtype=float)
+        finite = values[np.isfinite(values)]
+        out[key] = float(finite.mean()) if len(finite) else np.nan
+    return out
+
+
+def _synthetic_path(
+    root: str | Path,
+    dataset_instance: str,
+    seed: int,
+    level: str,
+    method: str,
+) -> Path:
+    return Path(root) / f"{dataset_instance}_seed{seed}_{level}_{method}.csv.gz"
+
+
 def run_one_dataset_instance(
     df: pd.DataFrame,
     spec,
@@ -362,9 +569,13 @@ def run_one_dataset_instance(
     all_disclosure_rows: List[Dict] = []
     all_privacy_rows: List[Dict] = []
     all_result_rows: List[Dict] = []
+    all_runtime_rows: List[Dict] = []
 
-    # Write/append helper at the end of this dataset instance.
-    for seed in args.seeds:
+    downstream_models = _selected_downstream_models(args)
+    for replicate_seed in args.seeds:
+        seed = int(replicate_seed)
+        stream_metadata = _replicate_stream_metadata(seed)
+        synthesis_child_seed = int(stream_metadata["synthesis_stream_seed"])
         train_raw, test_raw, split_diagnostics = _split(
             df,
             spec,
@@ -375,33 +586,87 @@ def run_one_dataset_instance(
         test_raw = _coerce_to_spec_columns(test_raw, spec)
         seed_diagnostics = {
             **split_diagnostics,
-            # The canonical five-run design pairs the two roles one-to-one.
-            # Separate columns keep the estimands explicit and allow a future
-            # crossed split/synthesis-seed design without changing table keys.
-            "synthesis_seed": int(seed),
+            **stream_metadata,
         }
 
-        # Real upper-bound model: always fit once per split for utility ratios and fairness fidelity.
-        real_model, real_metrics, real_y_score = train_and_evaluate(train_raw, test_raw, spec, args.model, random_state=seed)
-        real_metrics.update(
+        # Each downstream learner gets its own raw-data reference on the exact
+        # same learner-disjoint split. Macro rows are descriptive averages, not
+        # a fourth trained learner.
+        real_by_model: Dict[str, Tuple[Dict, np.ndarray]] = {}
+        real_metric_rows: List[Dict] = []
+        real_runtime_start = time.perf_counter()
+        real_base = {
+            "dataset_instance": dataset_instance,
+            "week": spec.week if spec.week is not None else dataset_instance,
+            "seed": seed,
+            "summary_level": "RAW",
+            "reference_summary_level": "RAW",
+            "method": "real",
+            "access": "raw_rows",
+            **seed_diagnostics,
+        }
+        for downstream_model in downstream_models:
+            _, real_metrics, real_y_score = train_and_evaluate(
+                train_raw,
+                test_raw,
+                spec,
+                downstream_model,
+                random_state=seed,
+            )
+            real_by_model[downstream_model] = (dict(real_metrics), real_y_score)
+            real_metrics.update(
+                {
+                    **real_base,
+                    "downstream_model": downstream_model,
+                    "n_downstream_models": 1,
+                    "n_train": len(train_raw),
+                    "n_test": len(test_raw),
+                    "evaluation_status": "ok",
+                    "failure_reason": "",
+                }
+            )
+            real_metric_rows.append(real_metrics)
+            all_model_rows.append(real_metrics)
+            fair_real = fairness_summary_and_fidelity(
+                test_raw,
+                real_y_score,
+                None,
+                spec,
+                min_group_n=args.min_cell,
+            )
+            all_fairness_rows.extend(
+                aggregate_records(
+                    fair_real,
+                    {
+                        **real_base,
+                        "downstream_model": downstream_model,
+                        "evaluation_status": "ok",
+                        "failure_reason": "",
+                    },
+                )
+            )
+        all_model_rows.append(
+            _macro_model_row(
+                real_metric_rows,
+                real_base,
+                n_train=len(train_raw),
+                n_test=len(test_raw),
+            )
+        )
+        all_runtime_rows.append(
             {
-                "dataset_instance": dataset_instance,
-                "week": spec.week if spec.week is not None else dataset_instance,
-                "seed": seed,
-                "summary_level": "RAW",
-                "reference_summary_level": "RAW",
-                "method": "real",
-                "access": "raw_rows",
-                **seed_diagnostics,
-                "n_train": len(train_raw),
-                "n_test": len(test_raw),
-                "evaluation_status": "ok",
-                "failure_reason": "",
+                **real_base,
+                "runtime_scope": "real_downstream_reference",
+                "synthetic_acquisition_seconds": np.nan,
+                "synthetic_serialization_seconds": np.nan,
+                "fidelity_seconds": np.nan,
+                "privacy_seconds": np.nan,
+                "downstream_seconds": float(time.perf_counter() - real_runtime_start),
+                "total_seconds": float(time.perf_counter() - real_runtime_start),
+                "n_synthetic": np.nan,
+                "runtime_status": "ok",
             }
         )
-        all_model_rows.append(real_metrics)
-        fair_real = fairness_summary_and_fidelity(test_raw, real_y_score, None, spec, min_group_n=args.min_cell)
-        all_fairness_rows.extend(aggregate_records(fair_real, {"dataset_instance": dataset_instance, "week": spec.week if spec.week is not None else dataset_instance, "seed": seed, "summary_level": "RAW", "reference_summary_level": "RAW", "method": "real", "access": "raw_rows", **seed_diagnostics, "evaluation_status": "ok", "failure_reason": ""}))
 
         for level in args.summary_levels:
             print(f"[INFO] {dataset_instance} seed={seed} level={level}", file=sys.stderr, flush=True)
@@ -426,6 +691,8 @@ def run_one_dataset_instance(
 
             for method in args.methods:
                 method = method.lower()
+                if not _method_is_eligible(method, dataset_instance, level):
+                    continue
                 print(f"[INFO] running method={method} level={level} seed={seed}", file=sys.stderr, flush=True)
                 if method in RAW_ORACLE_METHODS and not args.include_oracles:
                     continue
@@ -442,77 +709,202 @@ def run_one_dataset_instance(
                     "access": access,
                     **seed_diagnostics,
                 }
+                method_runtime_start = time.perf_counter()
+                acquisition_start = time.perf_counter()
+                runtime_scope = "unknown"
                 try:
-                    if method in SUMMARY_ONLY_METHOD_SET:
-                        gen = make_generator(method, card, seed=seed)
+                    cache_root = args.synthetic_input_dir or args.synthetic_cache_dir
+                    cached_path = (
+                        _synthetic_path(
+                            cache_root,
+                            dataset_instance,
+                            seed,
+                            level,
+                            method,
+                        )
+                        if cache_root
+                        else None
+                    )
+                    if method in EXTERNAL_SUMMARY_ONLY_METHOD_SET:
+                        runtime_scope = "external_artifact_load"
+                        syn = load_llm_synthetic(
+                            args.llm_root,
+                            dataset_instance,
+                            method.removeprefix("llm_"),
+                            seed,
+                            card,
+                        )
+                    elif cached_path is not None and cached_path.is_file():
+                        runtime_scope = "saved_cohort_load"
+                        syn = pd.read_csv(cached_path)
+                        syn.attrs["cache_diagnostics"] = {
+                            "synthetic_source": "saved_cohort",
+                            "synthetic_input_file": cached_path.name,
+                            "synthetic_input_sha256": hashlib.sha256(
+                                cached_path.read_bytes()
+                            ).hexdigest(),
+                        }
+                    elif args.synthetic_input_dir:
+                        if cached_path is None:
+                            raise RuntimeError("synthetic input path resolution failed")
+                        if not cached_path.is_file():
+                            raise FileNotFoundError(
+                                f"missing cached synthetic cohort: {cached_path}"
+                            )
+                    elif method in LOCAL_SUMMARY_ONLY_METHOD_SET:
+                        runtime_scope = "in_process_summary_synthesis"
+                        gen = make_generator(method, card, seed=synthesis_child_seed)
                         syn = gen.generate(n=n_syn)
                     elif method == "tabddpm":
+                        runtime_scope = "in_process_raw_training_and_synthesis"
                         syn = generate_raw_oracle(
                             method,
                             train_raw,
                             spec,
                             n=n_syn,
-                            seed=seed,
+                            seed=synthesis_child_seed,
                             tabddpm_training_steps=args.tabddpm_training_steps,
                             tabddpm_batch_size=args.tabddpm_batch_size,
                             tabddpm_num_timesteps=args.tabddpm_num_timesteps,
                         )
                     elif method in RAW_ORACLE_METHODS:
+                        runtime_scope = "in_process_raw_training_and_synthesis"
                         syn = generate_raw_oracle(
                             method,
                             train_raw,
                             spec,
                             n=n_syn,
-                            seed=seed,
+                            seed=synthesis_child_seed,
                             epochs=args.oracle_epochs,
                             batch_size=args.oracle_batch_size,
                         )
                     else:
                         print(f"[WARN] Unknown method '{method}', skipping.", file=sys.stderr)
                         continue
+                    synthetic_acquisition_seconds = float(time.perf_counter() - acquisition_start)
                 except OracleUnavailable as exc:
+                    _raise_required_oracle_failure(
+                        method,
+                        args.require_complete_oracles,
+                        exc,
+                    )
                     print(f"[WARN] Oracle {method} unavailable: {exc}", file=sys.stderr)
                     reason = f"{type(exc).__name__}: {exc}"
-                    all_model_rows.append(
-                        _failed_model_row(extra, 0, len(test_raw), "failed_generation", reason)
-                    )
-                    all_fairness_rows.append(
-                        _failed_fairness_row(extra, "failed_generation", reason)
-                    )
-                    all_result_rows.append(
-                        _compact_result_row(extra, {}, [], {}, "failed_generation", reason)
-                    )
+                    for downstream_model in [*downstream_models, "macro_average"]:
+                        failure_extra = {
+                            **extra,
+                            "downstream_model": downstream_model,
+                            "n_downstream_models": (
+                                len(downstream_models)
+                                if downstream_model == "macro_average"
+                                else 1
+                            ),
+                        }
+                        all_model_rows.append(
+                            _failed_model_row(
+                                failure_extra,
+                                0,
+                                len(test_raw),
+                                "failed_generation",
+                                reason,
+                            )
+                        )
+                        all_fairness_rows.append(
+                            _failed_fairness_row(
+                                failure_extra,
+                                "failed_generation",
+                                reason,
+                            )
+                        )
+                        all_result_rows.append(
+                            _compact_result_row(
+                                failure_extra,
+                                {},
+                                [],
+                                {},
+                                "failed_generation",
+                                reason,
+                            )
+                        )
                     continue
                 except Exception as exc:
+                    _raise_required_oracle_failure(
+                        method,
+                        args.require_complete_oracles,
+                        exc,
+                    )
                     print(f"[WARN] Method {method} failed for {dataset_instance}, seed={seed}, level={level}: {exc}", file=sys.stderr)
                     reason = f"{type(exc).__name__}: {exc}"
-                    all_model_rows.append(
-                        _failed_model_row(extra, 0, len(test_raw), "failed_generation", reason)
-                    )
-                    all_fairness_rows.append(
-                        _failed_fairness_row(extra, "failed_generation", reason)
-                    )
-                    all_result_rows.append(
-                        _compact_result_row(extra, {}, [], {}, "failed_generation", reason)
-                    )
+                    for downstream_model in [*downstream_models, "macro_average"]:
+                        failure_extra = {
+                            **extra,
+                            "downstream_model": downstream_model,
+                            "n_downstream_models": (
+                                len(downstream_models)
+                                if downstream_model == "macro_average"
+                                else 1
+                            ),
+                        }
+                        all_model_rows.append(
+                            _failed_model_row(
+                                failure_extra,
+                                0,
+                                len(test_raw),
+                                "failed_generation",
+                                reason,
+                            )
+                        )
+                        all_fairness_rows.append(
+                            _failed_fairness_row(
+                                failure_extra,
+                                "failed_generation",
+                                reason,
+                            )
+                        )
+                        all_result_rows.append(
+                            _compact_result_row(
+                                failure_extra,
+                                {},
+                                [],
+                                {},
+                                "failed_generation",
+                                reason,
+                            )
+                        )
                     continue
 
-                oracle_diagnostics = {
+                source_diagnostics = {
                     key: value
-                    for key, value in syn.attrs.get("oracle_diagnostics", {}).items()
-                    if key.startswith("oracle_")
+                    for attr_name in (
+                        "oracle_diagnostics",
+                        "external_diagnostics",
+                        "cache_diagnostics",
+                        "generator_diagnostics",
+                    )
+                    for key, value in syn.attrs.get(attr_name, {}).items()
                 }
                 syn = _coerce_to_spec_columns(syn, spec)
                 quality_extra = {
                     **extra,
                     **target_support_diagnostics(train_raw, syn, spec),
-                    **oracle_diagnostics,
+                    **source_diagnostics,
                 }
                 if args.save_synthetic:
-                    syn_path = dirs["synthetic"] / f"{dataset_instance}_seed{seed}_{level}_{method}.csv.gz"
+                    serialization_start = time.perf_counter()
+                    syn_path = _synthetic_path(
+                        dirs["synthetic"],
+                        dataset_instance,
+                        seed,
+                        level,
+                        method,
+                    )
                     syn.to_csv(syn_path, index=False, compression="gzip")
+                    synthetic_serialization_seconds = float(time.perf_counter() - serialization_start)
+                else:
+                    synthetic_serialization_seconds = 0.0
 
                 # Summary and numerical fidelity.
+                fidelity_start = time.perf_counter()
                 all_summary_rows.extend(aggregate_records(summary_fidelity(syn, card), extra))
                 all_numeric_rows.extend(aggregate_records(numeric_moment_fidelity(syn, card), extra))
 
@@ -524,8 +916,11 @@ def run_one_dataset_instance(
                 disc = disclosure_metrics(train_raw, syn, card, spec, min_cell=args.min_cell)
                 disc.update(quality_extra)
                 all_disclosure_rows.append(disc)
+                fidelity_seconds = float(time.perf_counter() - fidelity_start)
 
+                privacy_seconds = 0.0
                 if args.compute_privacy:
+                    privacy_start = time.perf_counter()
                     privacy = exact_privacy_metrics(
                         train_raw,
                         test_raw,
@@ -534,9 +929,11 @@ def run_one_dataset_instance(
                         card=card,
                         min_cell=args.min_cell,
                         batch_size=args.privacy_batch_size,
+                        seed=seed,
                     )
                     privacy.update(quality_extra)
                     all_privacy_rows.append(privacy)
+                    privacy_seconds = float(time.perf_counter() - privacy_start)
 
                 # TSTR/prototype-to-real utility.
                 if quality_extra["generated_target_nunique"] < 2:
@@ -551,57 +948,228 @@ def run_one_dataset_instance(
                 else:
                     status = "ok"
                     reason = ""
+
+                if status != "ok":
+                    print(f"[WARN] Model training not evaluated for {method} {level}: {reason}", file=sys.stderr)
+                    for downstream_model in [*downstream_models, "macro_average"]:
+                        failure_extra = {
+                            **quality_extra,
+                            "downstream_model": downstream_model,
+                            "n_downstream_models": (
+                                len(downstream_models)
+                                if downstream_model == "macro_average"
+                                else 1
+                            ),
+                        }
+                        all_model_rows.append(
+                            _failed_model_row(
+                                failure_extra,
+                                len(syn),
+                                len(test_raw),
+                                status,
+                                reason,
+                            )
+                        )
+                        all_fairness_rows.append(
+                            _failed_fairness_row(failure_extra, status, reason)
+                        )
+                        all_result_rows.append(
+                            _compact_result_row(
+                                failure_extra,
+                                {},
+                                dash,
+                                disc,
+                                status,
+                                reason,
+                            )
+                        )
+                    all_runtime_rows.append(
+                        {
+                            **quality_extra,
+                            "runtime_scope": runtime_scope,
+                            "synthetic_acquisition_seconds": synthetic_acquisition_seconds,
+                            "synthetic_serialization_seconds": synthetic_serialization_seconds,
+                            "fidelity_seconds": fidelity_seconds,
+                            "privacy_seconds": privacy_seconds,
+                            "downstream_seconds": 0.0,
+                            "total_seconds": float(time.perf_counter() - method_runtime_start),
+                            "n_synthetic": int(len(syn)),
+                            "runtime_status": status,
+                        }
+                    )
+                    continue
+
+                successful_model_rows: List[Dict] = []
+                downstream_start = time.perf_counter()
+                for downstream_model in downstream_models:
+                    model_extra = {
+                        **quality_extra,
+                        "downstream_model": downstream_model,
+                        "n_downstream_models": 1,
+                    }
                     try:
                         _, model_metrics, y_score = train_and_evaluate(
                             syn,
                             test_raw,
                             spec,
-                            args.model,
+                            downstream_model,
                             random_state=seed,
                         )
                     except Exception as exc:
-                        status = "failed_model_training"
-                        reason = f"{type(exc).__name__}: {exc}"
+                        model_reason = f"{type(exc).__name__}: {exc}"
+                        print(
+                            f"[WARN] {downstream_model} failed for {method} {level}: "
+                            f"{model_reason}",
+                            file=sys.stderr,
+                        )
+                        all_model_rows.append(
+                            _failed_model_row(
+                                model_extra,
+                                len(syn),
+                                len(test_raw),
+                                "failed_model_training",
+                                model_reason,
+                            )
+                        )
+                        all_fairness_rows.append(
+                            _failed_fairness_row(
+                                model_extra,
+                                "failed_model_training",
+                                model_reason,
+                            )
+                        )
+                        all_result_rows.append(
+                            _compact_result_row(
+                                model_extra,
+                                {},
+                                dash,
+                                disc,
+                                "failed_model_training",
+                                model_reason,
+                            )
+                        )
+                        continue
 
-                if status != "ok":
-                    print(f"[WARN] Model training not evaluated for {method} {level}: {reason}", file=sys.stderr)
-                    all_model_rows.append(
-                        _failed_model_row(quality_extra, len(syn), len(test_raw), status, reason)
+                    real_metrics, real_y_score = real_by_model[downstream_model]
+                    if (
+                        np.isfinite(real_metrics.get("auroc", np.nan))
+                        and real_metrics.get("auroc", 0) > 0.5
+                    ):
+                        model_metrics["auroc_utility_ratio"] = (
+                            model_metrics.get("auroc", np.nan) - 0.5
+                        ) / (real_metrics["auroc"] - 0.5)
+                    else:
+                        model_metrics["auroc_utility_ratio"] = np.nan
+                    if (
+                        np.isfinite(real_metrics.get("top10_recall", np.nan))
+                        and real_metrics.get("top10_recall", 0) > 0
+                    ):
+                        model_metrics["top10_recall_ratio"] = (
+                            model_metrics.get("top10_recall", np.nan)
+                            / real_metrics["top10_recall"]
+                        )
+                    else:
+                        model_metrics["top10_recall_ratio"] = np.nan
+                    model_metrics.update(model_extra)
+                    model_metrics["n_train"] = len(syn)
+                    model_metrics["n_test"] = len(test_raw)
+                    model_metrics["evaluation_status"] = "ok"
+                    model_metrics["failure_reason"] = ""
+                    successful_model_rows.append(model_metrics)
+                    all_model_rows.append(model_metrics)
+
+                    fair = fairness_summary_and_fidelity(
+                        test_raw,
+                        y_score,
+                        real_y_score,
+                        spec,
+                        min_group_n=args.min_cell,
                     )
-                    all_fairness_rows.append(_failed_fairness_row(quality_extra, status, reason))
+                    all_fairness_rows.extend(
+                        aggregate_records(
+                            fair,
+                            {
+                                **model_extra,
+                                "evaluation_status": "ok",
+                                "failure_reason": "",
+                            },
+                        )
+                    )
                     all_result_rows.append(
-                        _compact_result_row(quality_extra, {}, dash, disc, status, reason)
+                        _compact_result_row(
+                            model_extra,
+                            model_metrics,
+                            dash,
+                            disc,
+                            "ok",
+                        )
                     )
-                    continue
-                # Utility ratios versus raw upper bound.
-                if np.isfinite(real_metrics.get("auroc", np.nan)) and real_metrics.get("auroc", 0) > 0.5:
-                    model_metrics["auroc_utility_ratio"] = (model_metrics.get("auroc", np.nan) - 0.5) / (real_metrics["auroc"] - 0.5)
-                else:
-                    model_metrics["auroc_utility_ratio"] = np.nan
-                if np.isfinite(real_metrics.get("top10_recall", np.nan)) and real_metrics.get("top10_recall", 0) > 0:
-                    model_metrics["top10_recall_ratio"] = model_metrics.get("top10_recall", np.nan) / real_metrics["top10_recall"]
-                else:
-                    model_metrics["top10_recall_ratio"] = np.nan
-                model_metrics.update(quality_extra)
-                model_metrics["n_train"] = len(syn)
-                model_metrics["n_test"] = len(test_raw)
-                model_metrics["evaluation_status"] = "ok"
-                model_metrics["failure_reason"] = ""
-                all_model_rows.append(model_metrics)
-
-                # Fairness fidelity against real-data model on the same held-out test set.
-                fair = fairness_summary_and_fidelity(test_raw, y_score, real_y_score, spec, min_group_n=args.min_cell)
-                all_fairness_rows.extend(
-                    aggregate_records(
-                        fair,
-                        {**quality_extra, "evaluation_status": "ok", "failure_reason": ""},
-                    )
+                downstream_seconds = float(time.perf_counter() - downstream_start)
+                all_runtime_rows.append(
+                    {
+                        **quality_extra,
+                        "runtime_scope": runtime_scope,
+                        "synthetic_acquisition_seconds": synthetic_acquisition_seconds,
+                        "synthetic_serialization_seconds": synthetic_serialization_seconds,
+                        "fidelity_seconds": fidelity_seconds,
+                        "privacy_seconds": privacy_seconds,
+                        "downstream_seconds": downstream_seconds,
+                        "total_seconds": float(time.perf_counter() - method_runtime_start),
+                        "n_synthetic": int(len(syn)),
+                        "runtime_status": (
+                            "ok"
+                            if len(successful_model_rows) == len(downstream_models)
+                            else "failed_incomplete_downstream"
+                        ),
+                    }
                 )
 
-                # Compact all-results row for quick inspection.
-                all_result_rows.append(
-                    _compact_result_row(quality_extra, model_metrics, dash, disc, "ok")
-                )
+                macro_extra = {
+                    **quality_extra,
+                    "downstream_model": "macro_average",
+                    "n_downstream_models": len(downstream_models),
+                }
+                if len(successful_model_rows) == len(downstream_models):
+                    macro_model = _macro_model_row(
+                        successful_model_rows,
+                        quality_extra,
+                        n_train=len(syn),
+                        n_test=len(test_raw),
+                    )
+                    all_model_rows.append(macro_model)
+                    all_result_rows.append(
+                        _compact_result_row(
+                            macro_extra,
+                            macro_model,
+                            dash,
+                            disc,
+                            "ok",
+                        )
+                    )
+                else:
+                    macro_reason = (
+                        "macro-average requires every requested downstream learner; "
+                        f"successful={len(successful_model_rows)}/{len(downstream_models)}"
+                    )
+                    all_model_rows.append(
+                        _failed_model_row(
+                            macro_extra,
+                            len(syn),
+                            len(test_raw),
+                            "failed_incomplete_macro_average",
+                            macro_reason,
+                        )
+                    )
+                    all_result_rows.append(
+                        _compact_result_row(
+                            macro_extra,
+                            {},
+                            dash,
+                            disc,
+                            "failed_incomplete_macro_average",
+                            macro_reason,
+                        )
+                    )
 
     _append_tables(dirs["tables"], {
         "model_metrics.csv": pd.DataFrame(all_model_rows),
@@ -611,6 +1179,7 @@ def run_one_dataset_instance(
         "fairness_metrics.csv": pd.DataFrame(all_fairness_rows),
         "disclosure_metrics.csv": pd.DataFrame(all_disclosure_rows),
         "privacy_metrics.csv": pd.DataFrame(all_privacy_rows),
+        "runtime_metrics.csv": pd.DataFrame(all_runtime_rows),
         "results_long.csv": pd.DataFrame(all_result_rows),
     })
 
@@ -632,6 +1201,7 @@ def _append_tables(tables_dir: Path, tables: Dict[str, pd.DataFrame]) -> None:
 
 def main() -> None:
     args = parse_args()
+    downstream_models = _selected_downstream_models(args)
     output_dir = Path(args.output_dir)
     dirs = _prepare_output_dirs(
         output_dir,
@@ -641,7 +1211,7 @@ def main() -> None:
         dataset=args.dataset,
         summary_levels=args.summary_levels,
         methods=args.methods,
-        model=args.model,
+        models=downstream_models,
         seeds=args.seeds,
         min_cell=args.min_cell,
         test_size=args.test_size,
@@ -657,6 +1227,7 @@ def main() -> None:
             "oracle_epochs": args.oracle_epochs,
             "oracle_batch_size": args.oracle_batch_size if args.oracle_batch_size is not None else "auto",
             "oracle_enable_gpu": True,
+            "require_complete_oracles": bool(args.require_complete_oracles),
             "tabddpm_training_steps": args.tabddpm_training_steps,
             "tabddpm_batch_size": args.tabddpm_batch_size,
             "tabddpm_num_timesteps": args.tabddpm_num_timesteps,
@@ -671,18 +1242,45 @@ def main() -> None:
                 else "row_stratified"
             ),
             "split_candidate_search": 512,
-            "seed_pairing": "split_seed_equals_synthesis_seed",
+            **_random_stream_config(args.seeds),
             "card_storage": (
                 "verified_sha256_reference"
                 if args.card_reference_dir
                 else "canonical_compact_json"
             ),
             "card_reference_dir": args.card_reference_dir or "",
+            "downstream_reporting": "per_model_plus_unweighted_macro_average",
+            "synthetic_input_dir": args.synthetic_input_dir or "",
+            "synthetic_cache_dir": args.synthetic_cache_dir or "",
+            "llm_root": args.llm_root,
             "privacy_batch_size": int(args.privacy_batch_size),
+            "privacy_numeric_range_reference": "train_only",
+            "privacy_proximity_comparison": "deterministic_equal_row_pools",
+            "privacy_whitebox_cv": "stratified_group",
+            "privacy_exact_match_scope": "target_categorical_numeric_strict",
+            "privacy_categorical_match_scope": "target_and_categorical",
+            "runtime_clock": "time.perf_counter",
+            "runtime_cached_cohort_policy": "load_time_only_not_original_training_time",
             "numeric_sampling": NUMERIC_SAMPLING,
             "numeric_feature_typing": NUMERIC_FEATURE_TYPING,
             "numeric_missingness": NUMERIC_MISSINGNESS,
+            "summit_numeric_sampling": SUMMIT_NUMERIC_SAMPLING,
+            "summit_numeric_activation_effect": SUMMIT_NUMERIC_ACTIVATION_EFFECT,
+            "summit_numeric_strong_effect": SUMMIT_NUMERIC_STRONG_EFFECT,
+            "summit_numeric_max_active_features": SUMMIT_NUMERIC_MAX_ACTIVE_FEATURES,
+            "summit_numeric_weak_mode_strength": SUMMIT_NUMERIC_WEAK_MODE_STRENGTH,
+            "summit_outcome_compilation": SUMMIT_OUTCOME_COMPILATION,
+            "summit_outcome_min_class_support": SUMMIT_OUTCOME_MIN_CLASS_SUPPORT,
+            "summit_outcome_numeric_weight": SUMMIT_OUTCOME_NUMERIC_WEIGHT,
+            "summit_outcome_numeric_constraint_weight": SUMMIT_OUTCOME_NUMERIC_CONSTRAINT_WEIGHT,
+            "summit_outcome_sample_size_prior": SUMMIT_OUTCOME_SAMPLE_SIZE_PRIOR,
+            "summit_outcome_latent_anchor": SUMMIT_OUTCOME_LATENT_ANCHOR,
+            "summit_outcome_category_c": SUMMIT_OUTCOME_CATEGORY_C,
+            "summit_outcome_candidate_draws": SUMMIT_OUTCOME_CANDIDATE_DRAWS,
             "ipf_constraint_order": IPF_CONSTRAINT_ORDER,
+            "suppression_handling": SUPPRESSION_HANDLING,
+            "oulad_weeks": [int(week) for week in args.oulad_weeks] if args.dataset == "oulad" else [],
+            "mooc_followup_days": FOLLOWUP_DAYS if args.dataset == "mooc" else None,
         }
     )
     with (output_dir / "run_config.json").open("w", encoding="utf-8") as f:

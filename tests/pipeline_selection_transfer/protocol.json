@@ -1,0 +1,167 @@
+{
+  "protocol_version": "pipeline-selection-transfer-v1",
+  "status": "frozen-before-complete-run",
+  "selection_metric": "auroc",
+  "synthetic_validation": {
+    "strategy": "three-fold-stratified-group-cross-validation",
+    "folds": 3,
+    "shuffle": true,
+    "group_key": "predictor-row-hash"
+  },
+  "protected_evaluation": {
+    "strategy": "fit-full-synthetic-test-real",
+    "real_partition": "canonical-learner-group-disjoint-holdout"
+  },
+  "selection_metrics": [
+    "spearman_rank_correlation",
+    "selection_regret",
+    "top3_pipeline_agreement"
+  ],
+  "tie_break": "protocol candidate order",
+  "candidates": [
+    {
+      "candidate_id": "lr_l2_c003_balanced",
+      "family": "logistic",
+      "description": "L2 logistic regression; C=0.03; balanced classes",
+      "parameters": {
+        "model__C": 0.03,
+        "model__class_weight": "balanced",
+        "model__solver": "lbfgs"
+      }
+    },
+    {
+      "candidate_id": "lr_l2_c030_balanced",
+      "family": "logistic",
+      "description": "L2 logistic regression; C=0.30; balanced classes",
+      "parameters": {
+        "model__C": 0.3,
+        "model__class_weight": "balanced",
+        "model__solver": "lbfgs"
+      }
+    },
+    {
+      "candidate_id": "lr_l2_c300_balanced",
+      "family": "logistic",
+      "description": "L2 logistic regression; C=3.00; balanced classes",
+      "parameters": {
+        "model__C": 3.0,
+        "model__class_weight": "balanced",
+        "model__solver": "lbfgs"
+      }
+    },
+    {
+      "candidate_id": "lr_l2_c030_unweighted",
+      "family": "logistic",
+      "description": "L2 logistic regression; C=0.30; unweighted classes",
+      "parameters": {
+        "model__C": 0.3,
+        "model__class_weight": null,
+        "model__solver": "lbfgs"
+      }
+    },
+    {
+      "candidate_id": "mlp_64_a0001",
+      "family": "mlp",
+      "description": "One hidden layer (64); alpha=0.0001",
+      "parameters": {
+        "model__hidden_layer_sizes": [64],
+        "model__alpha": 0.0001,
+        "model__batch_size": 256,
+        "model__max_iter": 300
+      }
+    },
+    {
+      "candidate_id": "mlp_128_a0001",
+      "family": "mlp",
+      "description": "One hidden layer (128); alpha=0.0001",
+      "parameters": {
+        "model__hidden_layer_sizes": [128],
+        "model__alpha": 0.0001,
+        "model__batch_size": 256,
+        "model__max_iter": 300
+      }
+    },
+    {
+      "candidate_id": "mlp_64x32_a0001",
+      "family": "mlp",
+      "description": "Two hidden layers (64,32); alpha=0.0001",
+      "parameters": {
+        "model__hidden_layer_sizes": [64, 32],
+        "model__alpha": 0.0001,
+        "model__batch_size": 256,
+        "model__max_iter": 300
+      }
+    },
+    {
+      "candidate_id": "mlp_128x64_a0010",
+      "family": "mlp",
+      "description": "Two hidden layers (128,64); alpha=0.0010",
+      "parameters": {
+        "model__hidden_layer_sizes": [128, 64],
+        "model__alpha": 0.001,
+        "model__batch_size": 256,
+        "model__max_iter": 300
+      }
+    },
+    {
+      "candidate_id": "lgbm_shallow",
+      "family": "lightgbm",
+      "description": "Shallow boosted trees; 15 leaves; depth 4",
+      "parameters": {
+        "model__n_estimators": 200,
+        "model__learning_rate": 0.05,
+        "model__num_leaves": 15,
+        "model__max_depth": 4,
+        "model__min_child_samples": 20,
+        "model__reg_lambda": 0.0,
+        "model__class_weight": "balanced",
+        "model__n_jobs": 4
+      }
+    },
+    {
+      "candidate_id": "lgbm_default",
+      "family": "lightgbm",
+      "description": "Default-capacity boosted trees; 31 leaves",
+      "parameters": {
+        "model__n_estimators": 300,
+        "model__learning_rate": 0.03,
+        "model__num_leaves": 31,
+        "model__max_depth": -1,
+        "model__min_child_samples": 20,
+        "model__reg_lambda": 0.0,
+        "model__class_weight": "balanced",
+        "model__n_jobs": 4
+      }
+    },
+    {
+      "candidate_id": "lgbm_regularized",
+      "family": "lightgbm",
+      "description": "Regularized boosted trees; 15 leaves; depth 6",
+      "parameters": {
+        "model__n_estimators": 300,
+        "model__learning_rate": 0.03,
+        "model__num_leaves": 15,
+        "model__max_depth": 6,
+        "model__min_child_samples": 50,
+        "model__reg_lambda": 1.0,
+        "model__class_weight": "balanced",
+        "model__n_jobs": 4
+      }
+    },
+    {
+      "candidate_id": "lgbm_deep",
+      "family": "lightgbm",
+      "description": "Higher-capacity boosted trees; 63 leaves; depth 8",
+      "parameters": {
+        "model__n_estimators": 400,
+        "model__learning_rate": 0.02,
+        "model__num_leaves": 63,
+        "model__max_depth": 8,
+        "model__min_child_samples": 20,
+        "model__reg_lambda": 0.0,
+        "model__class_weight": "balanced",
+        "model__n_jobs": 4
+      }
+    }
+  ]
+}

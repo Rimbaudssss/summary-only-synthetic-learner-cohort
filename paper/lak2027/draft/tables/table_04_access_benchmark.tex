@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\caption{Access-aware benchmark. Each dataset cell reports macro AUROC/AUPRC/$R_{10}$, where $R_{10}$ is top-decile recall relative to paired Real training. Values are three-replicate means. Prompted LLMs and \summit{} S4 receive the same S4 card; S3 is shown as the evaluated predictive minimum. Raw-row methods require institutional learner records and are contextual references, not access-matched competitors.}
+\label{tab:access-benchmark}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Access & Method & UCI & OULAD & MOOC \\
+ & & \multicolumn{3}{c}{AUROC/AUPRC/$R_{10}$} \\
+\cmidrule(lr){3-5}
+\midrule
+\multirow{5}{*}{Summary}
+ & \summit{} S3 & .735/.446/.854 & .783/.743/.956 & .739/.851/.960 \\
+ & \summit{} S4 & .740/.481/.919 & .782/.742/.957 & .739/.852/.963 \\
+ & ChatGPT S4 & .738/.475/.917 & .704/.652/.877 & .622/.759/.810 \\
+ & DeepSeek S4 & .742/.468/.890 & .724/.662/.864 & .738/.850/.962 \\
+ & Grok S4 & .731/.470/.890 & .712/.648/.834 & .642/.779/.876 \\
+\addlinespace
+\multirow{4}{*}{Raw rows}
+ & CTGAN & .496/.254/.421 & .763/.719/.930 & .731/.840/.932 \\
+ & TVAE & .654/.387/.768 & .781/.746/.960 & .727/.847/.992 \\
+ & TabDDPM & .705/.429/.848 & .786/.745/.959 & .765/.867/.986 \\
+ & Real training & .771/.512/1.000 & .825/.797/1.000 & .792/.886/1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

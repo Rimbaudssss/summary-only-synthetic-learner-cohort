@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\caption{Canonical task contracts. Train/test record counts are three-replicate means rounded to the nearest row; the positive rate is in the training cohorts. Split units are stated separately and their keys are never released in a card.}
+\centering
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}rr}
+\toprule
+Data & Prediction point and positive target & Eligibility and split unit & Train/test records & Positive \\
+\midrule
+UCI & Background/early attributes; final grade $<10$ & Documented 13-field linkage key; not a strict landmark & 731/313 & 22.0\% \\
+OULAD & End of day 56; later Fail or Withdrawn & Still enrolled at day 56; \texttt{id\_student} & 18,489/7,924 & 41.8\% \\
+MOOC & Registration time; no recorded interaction after day 28 & Sufficient observable follow-up; person key & 35,000/15,000 & 66.7\% \\
+\bottomrule
+\end{tabular}
+\label{tab:data}
+\end{table}

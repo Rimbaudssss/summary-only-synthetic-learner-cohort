@@ -35,7 +35,7 @@ RUN_TAG="${RUN_TAG:-$(date +%Y%m%d_%H%M%S)_exact_privacy}"
 ROOT_OUT="outputs/${RUN_TAG}"
 ORACLE_EPOCHS="${ORACLE_EPOCHS:-100}"
 PRIVACY_BATCH_SIZE="${PRIVACY_BATCH_SIZE:-128}"
-SEEDS="${SEEDS:-0 1 2 3 4}"
+SEEDS="${SEEDS:-0 1 2}"
 METHODS="${METHODS:-independent outcome_conditioned ipf summit ctgan tvae}"
 read -r -a SEED_ARGS <<< "${SEEDS}"
 read -r -a METHOD_ARGS <<< "${METHODS}"
@@ -78,7 +78,7 @@ PY
 "${PYTHON}" run_experiment.py \
   --dataset oulad \
   --download --process \
-  --oulad_weeks 4 8 12 \
+  --oulad_weeks 8 \
   --summary_levels S4 \
   --methods "${METHOD_ARGS[@]}" \
   --include_oracles \

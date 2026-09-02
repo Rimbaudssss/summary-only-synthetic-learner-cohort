@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import warnings
 from typing import Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
@@ -18,8 +19,10 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.utils.class_weight import compute_sample_weight
 
 from summit_la.config import DatasetSpec
 
@@ -38,6 +41,20 @@ def make_model(model_name: str, random_state: int = 0):
         )
     if model_name in {"hgb", "histgb"}:
         return HistGradientBoostingClassifier(random_state=random_state)
+    if model_name == "mlp":
+        return MLPClassifier(
+            hidden_layer_sizes=(128, 64),
+            activation="relu",
+            solver="adam",
+            alpha=1e-4,
+            batch_size=256,
+            learning_rate_init=1e-3,
+            max_iter=300,
+            early_stopping=True,
+            validation_fraction=0.15,
+            n_iter_no_change=20,
+            random_state=random_state,
+        )
     if model_name == "lightgbm":
         try:
             from lightgbm import LGBMClassifier
@@ -49,7 +66,27 @@ def make_model(model_name: str, random_state: int = 0):
             num_leaves=31,
             class_weight="balanced",
             random_state=random_state,
+            n_jobs=8,
             verbosity=-1,
+        )
+    if model_name in {"xgboost", "xgb"}:
+        try:
+            from xgboost import XGBClassifier
+        except Exception as exc:
+            raise RuntimeError("xgboost is not installed. Install xgboost or use --model hgb.") from exc
+        return XGBClassifier(
+            n_estimators=300,
+            learning_rate=0.03,
+            max_depth=5,
+            min_child_weight=1.0,
+            subsample=1.0,
+            colsample_bytree=1.0,
+            reg_lambda=1.0,
+            objective="binary:logistic",
+            eval_metric="logloss",
+            tree_method="hist",
+            random_state=random_state,
+            n_jobs=8,
         )
     raise ValueError(f"Unknown model: {model_name}")
 
@@ -82,7 +119,16 @@ def make_pipeline(spec: DatasetSpec, model_name: str = "logistic", random_state:
 
 def _proba(model: Pipeline, X: pd.DataFrame) -> np.ndarray:
     if hasattr(model, "predict_proba"):
-        return model.predict_proba(X)[:, 1]
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message=(
+                    "X does not have valid feature names, but LGBMClassifier "
+                    "was fitted with feature names"
+                ),
+                category=UserWarning,
+            )
+            return model.predict_proba(X)[:, 1]
     if hasattr(model, "decision_function"):
         scores = model.decision_function(X)
         return 1.0 / (1.0 + np.exp(-scores))
@@ -163,7 +209,11 @@ def train_and_evaluate(
     X_test = test_df[features].copy()
     y_test = test_df[spec.target_col].astype(int).values
     pipe = make_pipeline(spec, model_name=model_name, random_state=random_state)
-    pipe.fit(X_train, y_train)
+    if model_name.lower() in {"mlp", "xgboost", "xgb"}:
+        sample_weight = compute_sample_weight(class_weight="balanced", y=y_train)
+        pipe.fit(X_train, y_train, model__sample_weight=sample_weight)
+    else:
+        pipe.fit(X_train, y_train)
     y_score = _proba(pipe, X_test)
     metrics = evaluate_predictions(y_test, y_score)
     return pipe, metrics, y_score

@@ -1,6 +1,6 @@
 #!/bin/bash
 # LEGACY PROVENANCE ONLY: this obsolete three-seed matrix is intentionally inert.
-# Use scripts/run_main_uci_oulad_mooc.sbatch for the maintained five-seed,
+# Use scripts/run_main_uci_oulad_mooc.sbatch for the maintained three-seed,
 # learner-disjoint main experiment.
 #SBATCH --job-name=summit_all3
 #SBATCH --account=nn0000k
@@ -79,7 +79,7 @@ echo "[INFO] phase=summary_grid dataset=oulad"
 "${PYTHON}" run_experiment.py \
   --dataset oulad \
   --download --process \
-  --oulad_weeks 4 8 12 \
+  --oulad_weeks 8 \
   --summary_levels S1 S2 S3 S4 \
   --methods "${SUMMARY_METHODS[@]}" \
   --model logistic \
@@ -121,7 +121,7 @@ echo "[INFO] phase=s4_all_baselines_privacy dataset=oulad"
 "${PYTHON}" run_experiment.py \
   --dataset oulad \
   --download --process \
-  --oulad_weeks 4 8 12 \
+  --oulad_weeks 8 \
   --summary_levels S4 \
   --methods "${ALL_BASELINES[@]}" \
   --include_oracles \

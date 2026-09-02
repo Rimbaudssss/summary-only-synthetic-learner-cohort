@@ -7,7 +7,7 @@ import pandas as pd
 
 from summit_la.config import DatasetSpec
 from summit_la.data.download import download_mooc_harvardx, download_oulad, download_uci_student
-from summit_la.data.process_mooc import process_mooc_harvardx
+from summit_la.data.process_mooc import FOLLOWUP_DAYS, process_mooc_harvardx
 from summit_la.data.process_oulad import process_oulad
 from summit_la.data.process_uci import process_uci_student
 from summit_la.data.toy import save_toy
@@ -21,7 +21,7 @@ def maybe_prepare_dataset(
     process: bool = False,
     uci_subject: str = "both",
     uci_task: str = "early",
-    oulad_weeks: Iterable[int] = (4, 8, 12),
+    oulad_weeks: Iterable[int] = (8,),
     sample_max_rows: int | None = None,
     mooc_sample_n: int = 50_000,
     mooc_seed: int = 42,
@@ -47,6 +47,11 @@ def maybe_prepare_dataset(
         return [(csv_path, meta_path)]
 
     if dataset == "oulad":
+        oulad_weeks = tuple(int(week) for week in oulad_weeks)
+        if oulad_weeks != (8,):
+            raise ValueError(
+                "The maintained OULAD task uses one fixed prospective landmark: week 8."
+            )
         outputs: List[Tuple[Path, Path]] = []
         missing = False
         for w in oulad_weeks:
@@ -60,7 +65,7 @@ def maybe_prepare_dataset(
         return outputs
 
     if dataset == "mooc":
-        name = f"mooc_harvardx_{mooc_sample_n // 1000}k"
+        name = f"mooc_harvardx_day{FOLLOWUP_DAYS}_{mooc_sample_n // 1000}k"
         csv_path = processed_dir / f"{name}.csv"
         meta_path = processed_dir / f"{name}.meta.json"
         if process or not csv_path.exists() or not meta_path.exists():

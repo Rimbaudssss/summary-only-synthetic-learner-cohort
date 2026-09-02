@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\caption{Nested release tiers. Mean released-entry counts (rounded to the nearest row) and serialized sizes are computed over the three replicate-specific cards.}
+\centering
+\small
+\begin{tabular}{lp{0.45\linewidth}rrr}
+\toprule
+Tier & Incremental information & UCI & OULAD & MOOC \\
+\midrule
+S1 & Target counts, categorical marginals, global numeric moments & 73 & 86 & 50 \\
+S2 & S1 + categorical feature $\times$ target counts & 186 & 218 & 142 \\
+S3 & S2 + target-conditioned numeric moments & 212 & 254 & 146 \\
+S4 & S3 + selected categorical intersections $\times$ target & 243 & 298 & 335 \\
+\midrule
+\multicolumn{2}{l}{Mean S4 serialized size (KiB)} & 45.4 & 42.0 & 34.8 \\
+\bottomrule
+\end{tabular}
+\label{tab:tiers}
+\end{table}

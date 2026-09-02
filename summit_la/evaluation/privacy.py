@@ -8,7 +8,7 @@ import pandas as pd
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import roc_auc_score, roc_curve
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.model_selection import StratifiedGroupKFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 
 from summit_la.config import DatasetSpec
@@ -42,7 +42,8 @@ def _prepare_frame(df: pd.DataFrame, spec: DatasetSpec) -> pd.DataFrame:
         if col not in out:
             out[col] = np.nan
     for col in _categorical_columns(spec):
-        out[col] = out[col].astype(str).fillna("__MISSING__")
+        values = out[col]
+        out[col] = values.where(values.notna(), "__MISSING__").astype(str)
     for col in spec.numeric_cols:
         out[col] = pd.to_numeric(out[col], errors="coerce").astype("float64")
     return out[cols].copy()
@@ -97,7 +98,9 @@ def _encode_frames(frames: List[pd.DataFrame], spec: DatasetSpec) -> tuple[List[
         levels = sorted(values.unique().tolist())
         cat_maps[col] = {value: i for i, value in enumerate(levels)}
 
-    real = pd.concat(prepared[:-1], ignore_index=True) if len(prepared) > 1 else prepared[0]
+    # Privacy distances must not use held-out extrema.  The first frame is the
+    # institutional training cohort and is the sole range reference.
+    real = prepared[0]
     ranges = []
     for col in num_cols:
         x = pd.to_numeric(real[col], errors="coerce")
@@ -474,6 +477,8 @@ def _whitebox_mia_metrics(
     train_features: pd.DataFrame,
     test_features: pd.DataFrame,
     card: SummaryCard | None,
+    train_groups: np.ndarray,
+    test_groups: np.ndarray,
     seed: int = 0,
 ) -> Dict[str, Any]:
     train_card = _summary_card_attack_features(train_candidates, card)
@@ -482,10 +487,18 @@ def _whitebox_mia_metrics(
     x_test = pd.concat([test_features.reset_index(drop=True), test_card.reset_index(drop=True)], axis=1)
     x = pd.concat([x_train, x_test], ignore_index=True)
     labels = np.concatenate([np.ones(len(x_train), dtype=int), np.zeros(len(x_test), dtype=int)])
+    groups = np.concatenate(
+        [
+            np.char.add("train::", np.asarray(train_groups, dtype=str)),
+            np.char.add("test::", np.asarray(test_groups, dtype=str)),
+        ]
+    )
 
     out: Dict[str, Any] = {
         "whitebox_mia_n_candidates": int(len(labels)),
         "whitebox_mia_n_features": int(x.shape[1]),
+        "whitebox_mia_n_groups": int(len(np.unique(groups))),
+        "whitebox_mia_cv": "stratified_group",
     }
     if len(np.unique(labels)) < 2 or x.empty:
         out.update(
@@ -510,8 +523,8 @@ def _whitebox_mia_metrics(
             best_feature = col
             best_inverted = inverted
 
-    min_class = int(min(np.bincount(labels)))
-    n_splits = min(5, min_class)
+    groups_per_class = [len(np.unique(groups[labels == label])) for label in (0, 1)]
+    n_splits = min(5, *groups_per_class)
     if n_splits < 2:
         clf_auc, clf_adv = np.nan, np.nan
     else:
@@ -525,9 +538,16 @@ def _whitebox_mia_metrics(
                 n_jobs=1,
             ),
         )
-        cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+        cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
         try:
-            scores = cross_val_predict(clf, x, labels, cv=cv, method="predict_proba")[:, 1]
+            scores = cross_val_predict(
+                clf,
+                x,
+                labels,
+                groups=groups,
+                cv=cv,
+                method="predict_proba",
+            )[:, 1]
             clf_auc, clf_adv, _ = _auc_advantage_from_scores(labels, scores, allow_invert=True)
         except Exception:
             clf_auc, clf_adv = np.nan, np.nan
@@ -553,6 +573,7 @@ def exact_privacy_metrics(
     card: SummaryCard | None = None,
     min_cell: int = 10,
     batch_size: int = 128,
+    seed: int = 0,
 ) -> Dict[str, Any]:
     """Compute full-data empirical privacy metrics without sampling or approximate neighbors.
 
@@ -564,6 +585,15 @@ def exact_privacy_metrics(
     test_p = _prepare_frame(test, spec)
     syn_p = _prepare_frame(syn, spec)
     cols = _feature_columns(spec)
+    categorical_cols = _categorical_columns(spec)
+
+    group_col = getattr(spec, "split_group_col", None)
+    if group_col and group_col in train.columns and group_col in test.columns:
+        train_groups = train[group_col].where(train[group_col].notna(), "__MISSING__").astype(str).to_numpy()
+        test_groups = test[group_col].where(test[group_col].notna(), "__MISSING__").astype(str).to_numpy()
+    else:
+        train_groups = np.asarray([f"row_{i}" for i in range(len(train_p))], dtype=str)
+        test_groups = np.asarray([f"row_{i}" for i in range(len(test_p))], dtype=str)
 
     out: Dict[str, Any] = {
         "n_train_privacy": int(len(train_p)),
@@ -573,18 +603,63 @@ def exact_privacy_metrics(
         "exact_test_match_rate": _record_presence_rate(syn_p, test_p, cols),
         "train_record_reproduction_rate": _record_presence_rate(train_p, syn_p, cols),
         "test_record_reproduction_rate": _record_presence_rate(test_p, syn_p, cols),
+        "categorical_train_match_rate": _record_presence_rate(syn_p, train_p, categorical_cols),
+        "categorical_test_match_rate": _record_presence_rate(syn_p, test_p, categorical_cols),
+        "categorical_train_reproduction_rate": _record_presence_rate(train_p, syn_p, categorical_cols),
+        "categorical_test_reproduction_rate": _record_presence_rate(test_p, syn_p, categorical_cols),
+        "exact_match_scope": "target_categorical_numeric_strict",
+        "categorical_match_scope": "target_and_categorical",
+        "numeric_range_reference": "train_only",
     }
     out.update(_full_profile_exposure(train_p, syn_p, spec, min_cell=min_cell))
 
     (train_e, test_e, syn_e), ranges = _encode_frames([train_p, test_p, syn_p], spec)
     syn_to_train_top2 = _nearest_gower(syn_e, train_e, ranges, batch_size=batch_size, top_k=2)
     syn_to_test = _nearest_gower(syn_e, test_e, ranges, batch_size=batch_size, top_k=1)[:, 0]
+
+    # The raw 70/30 pools mechanically favor the larger training set.  Retain
+    # that diagnostic explicitly, but make the headline proximity comparison
+    # on deterministic equal-sized row pools.
+    matched_n = min(train_e.n_rows, test_e.n_rows)
+    rng = np.random.default_rng(int(seed))
+    train_idx = np.sort(rng.choice(train_e.n_rows, size=matched_n, replace=False))
+    test_idx = np.sort(rng.choice(test_e.n_rows, size=matched_n, replace=False))
+
+    def _take(encoded: _EncodedFrame, indices: np.ndarray) -> _EncodedFrame:
+        return _EncodedFrame(
+            cat=encoded.cat[indices],
+            num=encoded.num[indices],
+            num_missing=encoded.num_missing[indices],
+        )
+
+    syn_train_min = syn_to_train_top2[:, 0]
+    syn_to_train_matched = (
+        syn_train_min
+        if matched_n == train_e.n_rows
+        else _nearest_gower(
+            syn_e,
+            _take(train_e, train_idx),
+            ranges,
+            batch_size=batch_size,
+            top_k=1,
+        )[:, 0]
+    )
+    syn_to_test_matched = (
+        syn_to_test
+        if matched_n == test_e.n_rows
+        else _nearest_gower(
+            syn_e,
+            _take(test_e, test_idx),
+            ranges,
+            batch_size=batch_size,
+            top_k=1,
+        )[:, 0]
+    )
     train_attack_features = _neighbor_attack_features(train_e, syn_e, ranges, batch_size=batch_size, top_k=10)
     test_attack_features = _neighbor_attack_features(test_e, syn_e, ranges, batch_size=batch_size, top_k=10)
     train_to_syn = train_attack_features["syn_dcr_1"].to_numpy(dtype=np.float64)
     test_to_syn = test_attack_features["syn_dcr_1"].to_numpy(dtype=np.float64)
 
-    syn_train_min = syn_to_train_top2[:, 0]
     syn_train_second = syn_to_train_top2[:, 1] if syn_to_train_top2.shape[1] > 1 else np.full_like(syn_train_min, np.nan)
     with np.errstate(divide="ignore", invalid="ignore"):
         nndr = np.divide(
@@ -609,10 +684,16 @@ def exact_privacy_metrics(
             "dcr_test_median": _percentile(syn_to_test, 50),
             "dcr_train_zero_rate": float(np.mean(syn_train_min == 0)),
             "dcr_test_zero_rate": float(np.mean(syn_to_test == 0)),
-            "dcr_privacy_gap_mean": float(np.nanmean(syn_to_test - syn_train_min)),
-            "train_closer_rate": float(np.mean(syn_train_min < syn_to_test)),
-            "test_closer_rate": float(np.mean(syn_to_test < syn_train_min)),
-            "train_test_distance_tie_rate": float(np.mean(syn_to_test == syn_train_min)),
+            "dcr_privacy_gap_mean": float(np.nanmean(syn_to_test_matched - syn_to_train_matched)),
+            "train_closer_rate": float(np.mean(syn_to_train_matched < syn_to_test_matched)),
+            "test_closer_rate": float(np.mean(syn_to_test_matched < syn_to_train_matched)),
+            "train_test_distance_tie_rate": float(np.mean(syn_to_test_matched == syn_to_train_matched)),
+            "proximity_comparison_scope": "deterministic_equal_row_pools",
+            "proximity_comparison_n_per_pool": int(matched_n),
+            "raw_train_closer_rate": float(np.mean(syn_train_min < syn_to_test)),
+            "raw_test_closer_rate": float(np.mean(syn_to_test < syn_train_min)),
+            "raw_train_test_distance_tie_rate": float(np.mean(syn_to_test == syn_train_min)),
+            "raw_dcr_privacy_gap_mean": float(np.nanmean(syn_to_test - syn_train_min)),
             "nndr_train_median": _percentile(nndr, 50),
             "nndr_train_p05": _percentile(nndr, 5),
             "mia_dcr_auc": mia_auc,
@@ -621,5 +702,16 @@ def exact_privacy_metrics(
             "test_to_syn_dcr_mean": float(np.nanmean(test_to_syn)),
         }
     )
-    out.update(_whitebox_mia_metrics(train_p, test_p, train_attack_features, test_attack_features, card=card))
+    out.update(
+        _whitebox_mia_metrics(
+            train_p,
+            test_p,
+            train_attack_features,
+            test_attack_features,
+            card=card,
+            train_groups=train_groups,
+            test_groups=test_groups,
+            seed=seed,
+        )
+    )
     return out

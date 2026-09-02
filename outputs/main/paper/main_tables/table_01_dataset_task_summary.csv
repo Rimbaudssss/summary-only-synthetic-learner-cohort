@@ -1,0 +1,4 @@
+dataset_family,dataset_instance,week,n_train,n_test,auroc_raw,top10_recall_raw
+MOOC,mooc_harvardx_day28_50k,mooc_harvardx_day28_50k,34999.666666666664,15000.333333333334,0.7915532923050542,0.14810248147950544
+OULAD,oulad_week8,8,18489.0,7924.0,0.8245481544469908,0.22792868759796747
+UCI,uci_both_early,uci_both_early,731.0,313.0,0.7712441593410945,0.28180354267310787

@@ -90,16 +90,36 @@ def _base_student_table(tables: dict) -> pd.DataFrame:
         + info["id_student"].astype(str)
     )
     info["course_id"] = info["code_module"].astype(str) + "_" + info["code_presentation"].astype(str)
-    info["at_risk"] = info["final_result"].isin(["Fail", "Withdrawn"]).astype(int)
     info["imd_band3"] = info["imd_band"].map(_coarsen_imd)
     info["highest_education3"] = info["highest_education"].map(_coarsen_education)
     info["studied_credits_bin"] = info["studied_credits"].map(_coarsen_credits)
     info["prev_attempts_bin"] = info["num_of_prev_attempts"].map(_coarsen_prev_attempts)
 
     reg = tables["studentRegistration"].copy()
-    reg_small = reg[KEYS + ["date_registration"]].copy()
+    reg_small = reg[KEYS + ["date_registration", "date_unregistration"]].copy()
     info = info.merge(reg_small, on=KEYS, how="left")
+    for column in ["date_registration", "date_unregistration"]:
+        info[column] = pd.to_numeric(info[column], errors="coerce")
     return info
+
+
+def _prospective_landmark_cohort(base: pd.DataFrame, cutoff: int) -> pd.DataFrame:
+    """Return learners whose outcome is still unknown at the landmark.
+
+    Registration and withdrawal dates are expressed as days relative to the
+    module-presentation start. A learner must have registered by the end of the
+    landmark day and must not have withdrawn on or before it. Withdrawn records
+    without a recorded withdrawal date are excluded because their prospective
+    eligibility cannot be established.
+    """
+
+    work = base.copy()
+    registered = work["date_registration"].notna() & work["date_registration"].le(cutoff)
+    still_enrolled = work["date_unregistration"].isna() | work["date_unregistration"].gt(cutoff)
+    withdrawal_time_known = ~work["final_result"].eq("Withdrawn") | work["date_unregistration"].notna()
+    work = work.loc[registered & still_enrolled & withdrawal_time_known].copy()
+    work["at_risk"] = work["final_result"].isin(["Fail", "Withdrawn"]).astype(int)
+    return work
 
 
 def _vle_features(tables: dict, week: int) -> pd.DataFrame:
@@ -197,18 +217,23 @@ def _assessment_features(tables: dict, week: int) -> pd.DataFrame:
 def process_oulad(
     extracted_dir: str | Path,
     processed_dir: str | Path = "data/processed",
-    weeks: Iterable[int] = (4, 8, 12),
+    weeks: Iterable[int] = (8,),
     sample_max_rows: int | None = None,
 ) -> List[Tuple[Path, Path]]:
     extracted_dir = Path(extracted_dir)
     processed_dir = Path(processed_dir)
     processed_dir.mkdir(parents=True, exist_ok=True)
+    weeks = tuple(int(week) for week in weeks)
+    if weeks != (8,):
+        raise ValueError("The maintained OULAD task uses one fixed prospective landmark: week 8.")
+
     tables = _load_oulad_tables(extracted_dir)
     base = _base_student_table(tables)
 
     outputs: List[Tuple[Path, Path]] = []
     for week in weeks:
-        df = base.copy()
+        cutoff = week * 7
+        df = _prospective_landmark_cohort(base, cutoff)
         vle = _vle_features(tables, week)
         assess = _assessment_features(tables, week)
         if not vle.empty:

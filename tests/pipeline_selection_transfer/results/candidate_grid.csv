@@ -1,0 +1,13 @@
+candidate_id,model_family,description,candidate_order
+lr_l2_c003_balanced,logistic,L2 logistic regression; C=0.03; balanced classes,0
+lr_l2_c030_balanced,logistic,L2 logistic regression; C=0.30; balanced classes,1
+lr_l2_c300_balanced,logistic,L2 logistic regression; C=3.00; balanced classes,2
+lr_l2_c030_unweighted,logistic,L2 logistic regression; C=0.30; unweighted classes,3
+mlp_64_a0001,mlp,One hidden layer (64); alpha=0.0001,4
+mlp_128_a0001,mlp,One hidden layer (128); alpha=0.0001,5
+mlp_64x32_a0001,mlp,"Two hidden layers (64,32); alpha=0.0001",6
+mlp_128x64_a0010,mlp,"Two hidden layers (128,64); alpha=0.0010",7
+lgbm_shallow,lightgbm,Shallow boosted trees; 15 leaves; depth 4,8
+lgbm_default,lightgbm,Default-capacity boosted trees; 31 leaves,9
+lgbm_regularized,lightgbm,Regularized boosted trees; 15 leaves; depth 6,10
+lgbm_deep,lightgbm,Higher-capacity boosted trees; 63 leaves; depth 8,11

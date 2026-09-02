@@ -15,12 +15,37 @@ import numpy as np
 import pandas as pd
 
 
-SEEDS = (0, 1, 2, 3, 4)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from summit_la.randomness import (  # noqa: E402
+    STREAM_DERIVATION,
+    synthesis_stream_seed,
+)
+from summit_la.methods import (  # noqa: E402
+    CONTROLLED_ABLATION_METHODS,
+    EXTERNAL_SUMMARY_ONLY_METHODS,
+    LOCAL_SUMMARY_ONLY_METHODS,
+    METHOD_ACCESS,
+    METHOD_LABELS,
+)
+from summit_la.generation.external import LEGACY_API_ARTIFACT_SEEDS  # noqa: E402
+
+
+SEEDS = (0, 1, 2)
 LEVELS = ("S1", "S2", "S3", "S4")
-SUMMARY_METHODS = ("independent", "outcome_conditioned", "ipf", "summit")
-RAW_REFERENCE_METHODS = SUMMARY_METHODS + ("ctgan", "tvae")
+DOWNSTREAM_MODELS = ("logistic", "mlp", "lightgbm")
+DOWNSTREAM_MODEL_ROWS = (*DOWNSTREAM_MODELS, "macro_average")
+LOCAL_METHODS = tuple(LOCAL_SUMMARY_ONLY_METHODS)
+CONTROLLED_METHODS = tuple(CONTROLLED_ABLATION_METHODS)
+EXTERNAL_METHODS = tuple(EXTERNAL_SUMMARY_ONLY_METHODS)
+REPEATED_SUMMARY_METHODS = LOCAL_METHODS + EXTERNAL_METHODS
+ALL_SUMMARY_METHODS = LOCAL_METHODS + CONTROLLED_METHODS + EXTERNAL_METHODS
+RAW_REFERENCE_METHODS = REPEATED_SUMMARY_METHODS + ("ctgan", "tvae")
 TABDDPM_METHODS = ("tabddpm",)
 BASE_COLUMNS = ("dataset_instance", "seed", "summary_level", "method")
+MODEL_KEY_COLUMNS = (*BASE_COLUMNS, "downstream_model")
 
 # Re-fitting the same seeded logistic evaluator can differ in the final few
 # probability bits across multithreaded BLAS reductions.  Keep this exception
@@ -47,18 +72,10 @@ TABLE_FILES = (
     "disclosure_metrics.csv",
     "privacy_metrics.csv",
     "results_long.csv",
+    "runtime_metrics.csv",
 )
 
-ACCESS_BY_METHOD = {
-    "independent": "summary_only",
-    "outcome_conditioned": "summary_only",
-    "ipf": "summary_only",
-    "summit": "summary_only",
-    "ctgan": "raw_rows",
-    "tvae": "raw_rows",
-    "tabddpm": "raw_rows",
-    "real": "raw_rows",
-}
+ACCESS_BY_METHOD = dict(METHOD_ACCESS)
 
 ALLOWED_STATUSES = {
     "ok",
@@ -69,6 +86,22 @@ ALLOWED_STATUSES = {
 }
 RECORDED_ORACLE_FAILURES = {"failed_single_class", "failed_target_support"}
 HARD_FAILURE_STATUSES = {"failed_generation", "failed_model_training"}
+MODEL_METRICS = (
+    "auroc",
+    "auprc",
+    "balanced_accuracy",
+    "macro_f1",
+    "recall",
+    "precision",
+    "top10_recall",
+    "top20_recall",
+    "precision_at_10pct",
+    "precision_at_20pct",
+    "brier",
+    "ece",
+    "auroc_utility_ratio",
+    "top10_recall_ratio",
+)
 
 
 @dataclass(frozen=True)
@@ -86,8 +119,8 @@ class InstanceSpec:
 INSTANCE_SPECS: dict[str, InstanceSpec] = {
     "uci_both_early": InstanceSpec(
         week="uci_both_early",
-        train_n=(731, 731, 731, 731, 731),
-        test_n=(313, 313, 313, 313, 313),
+        train_n=(731, 731, 731),
+        test_n=(313, 313, 313),
         train_group_n=463,
         test_group_n=199,
         groupings=(
@@ -100,44 +133,20 @@ INSTANCE_SPECS: dict[str, InstanceSpec] = {
             "sex::Medu_band",
             "address::Medu_band",
         ),
-        table_counts={"S1": 23, "S2": 45, "S3": 48, "S4": 48},
+        table_counts={"S1": 23, "S2": 45, "S3": 45, "S4": 48},
         numeric_counts={
-            "S1": (13, 13, 13, 13, 13),
-            "S2": (13, 13, 13, 13, 13),
-            "S3": (13, 13, 13, 13, 13),
-            "S4": (39, 39, 39, 39, 39),
-        },
-    ),
-    "oulad_week4": InstanceSpec(
-        week=4,
-        train_n=(22_814, 22_815, 22_813, 22_813, 22_815),
-        test_n=(9_779, 9_778, 9_780, 9_780, 9_778),
-        train_group_n=20_149,
-        test_group_n=8_636,
-        groupings=(
-            "gender",
-            "disability",
-            "highest_education3",
-            "imd_band3",
-            "age_band",
-            "disability::highest_education3",
-            "gender::age_band",
-            "imd_band3::highest_education3",
-        ),
-        table_counts={"S1": 12, "S2": 23, "S3": 26, "S4": 26},
-        numeric_counts={
-            "S1": (18, 18, 18, 18, 18),
-            "S2": (18, 18, 18, 18, 18),
-            "S3": (18, 18, 18, 18, 18),
-            "S4": (54, 54, 54, 54, 54),
+            "S1": (13, 13, 13),
+            "S2": (13, 13, 13),
+            "S3": (39, 39, 39),
+            "S4": (39, 39, 39),
         },
     ),
     "oulad_week8": InstanceSpec(
         week=8,
-        train_n=(22_814, 22_815, 22_813, 22_813, 22_815),
-        test_n=(9_779, 9_778, 9_780, 9_780, 9_778),
-        train_group_n=20_149,
-        test_group_n=8_636,
+        train_n=(18_488, 18_490, 18_489),
+        test_n=(7_925, 7_923, 7_924),
+        train_group_n=16_818,
+        test_group_n=7_209,
         groupings=(
             "gender",
             "disability",
@@ -148,44 +157,20 @@ INSTANCE_SPECS: dict[str, InstanceSpec] = {
             "gender::age_band",
             "imd_band3::highest_education3",
         ),
-        table_counts={"S1": 12, "S2": 23, "S3": 26, "S4": 26},
+        table_counts={"S1": 12, "S2": 23, "S3": 23, "S4": 26},
         numeric_counts={
-            "S1": (18, 18, 18, 18, 18),
-            "S2": (18, 18, 18, 18, 18),
-            "S3": (18, 18, 18, 18, 18),
-            "S4": (54, 54, 54, 54, 54),
+            "S1": (18, 18, 18),
+            "S2": (18, 18, 18),
+            "S3": (54, 54, 54),
+            "S4": (54, 54, 54),
         },
     ),
-    "oulad_week12": InstanceSpec(
-        week=12,
-        train_n=(22_814, 22_815, 22_813, 22_813, 22_815),
-        test_n=(9_779, 9_778, 9_780, 9_780, 9_778),
-        train_group_n=20_149,
-        test_group_n=8_636,
-        groupings=(
-            "gender",
-            "disability",
-            "highest_education3",
-            "imd_band3",
-            "age_band",
-            "disability::highest_education3",
-            "gender::age_band",
-            "imd_band3::highest_education3",
-        ),
-        table_counts={"S1": 12, "S2": 23, "S3": 26, "S4": 26},
-        numeric_counts={
-            "S1": (18, 18, 18, 18, 18),
-            "S2": (18, 18, 18, 18, 18),
-            "S3": (18, 18, 18, 18, 18),
-            "S4": (54, 54, 54, 54, 54),
-        },
-    ),
-    "mooc_harvardx_50k": InstanceSpec(
-        week="mooc_harvardx_50k",
-        train_n=(34_999, 35_003, 34_999, 35_000, 35_000),
-        test_n=(15_001, 14_997, 15_001, 15_000, 15_000),
-        train_group_n=34_359,
-        test_group_n=14_726,
+    "mooc_harvardx_day28_50k": InstanceSpec(
+        week="mooc_harvardx_day28_50k",
+        train_n=(35_000, 35_000, 34_999),
+        test_n=(15_000, 15_000, 15_001),
+        train_group_n=34_363,
+        test_group_n=14_728,
         groupings=(
             "gender",
             "education_level",
@@ -195,105 +180,128 @@ INSTANCE_SPECS: dict[str, InstanceSpec] = {
             "country_group::education_level",
             "gender::age_band",
         ),
-        table_counts={"S1": 10, "S2": 19, "S3": 22, "S4": 22},
+        table_counts={"S1": 7, "S2": 13, "S3": 13, "S4": 16},
         numeric_counts={
-            "S1": (8, 8, 8, 8, 8),
-            "S2": (8, 8, 8, 8, 8),
-            "S3": (8, 8, 8, 8, 8),
-            "S4": (24, 24, 24, 24, 24),
+            "S1": (2, 2, 2),
+            "S2": (2, 2, 2),
+            "S3": (6, 6, 6),
+            "S4": (6, 6, 6),
         },
     ),
 }
 
 FAMILY_INSTANCES = {
     "uci": ("uci_both_early",),
-    "oulad": ("oulad_week4", "oulad_week8", "oulad_week12"),
-    "mooc": ("mooc_harvardx_50k",),
+    "oulad": ("oulad_week8",),
+    "mooc": ("mooc_harvardx_day28_50k",),
 }
 
 # Counts are deliberately fixed to the clean, current processed datasets. Card-level
 # checks below independently verify every released table and numeric-moment key.
 EXPECTED_ROWS = {
     ("uci", "summary"): {
-        "model_metrics.csv": 85,
-        "summary_fidelity.csv": 3280,
-        "numeric_fidelity.csv": 1560,
-        "dashboard_metrics.csv": 640,
-        "disclosure_metrics.csv": 80,
-        "results_long.csv": 80,
+        "model_metrics.csv": 336,
+        "summary_fidelity.csv": 3330,
+        "numeric_fidelity.csv": 2223,
+        "dashboard_metrics.csv": 648,
+        "fairness_metrics.csv": 2016,
+        "disclosure_metrics.csv": 81,
+        "results_long.csv": 324,
+        "runtime_metrics.csv": 84,
     },
     ("oulad", "summary"): {
-        "model_metrics.csv": 255,
-        "summary_fidelity.csv": 5220,
-        "numeric_fidelity.csv": 6480,
-        "dashboard_metrics.csv": 1920,
-        "disclosure_metrics.csv": 240,
-        "results_long.csv": 240,
+        "model_metrics.csv": 348,
+        "summary_fidelity.csv": 1815,
+        "numeric_fidelity.csv": 3240,
+        "dashboard_metrics.csv": 672,
+        "fairness_metrics.csv": 2088,
+        "disclosure_metrics.csv": 84,
+        "results_long.csv": 336,
+        "runtime_metrics.csv": 87,
     },
     ("mooc", "summary"): {
-        "model_metrics.csv": 85,
-        "summary_fidelity.csv": 1460,
-        "numeric_fidelity.csv": 960,
-        "dashboard_metrics.csv": 560,
-        "disclosure_metrics.csv": 80,
-        "results_long.csv": 80,
+        "model_metrics.csv": 348,
+        "summary_fidelity.csv": 1065,
+        "numeric_fidelity.csv": 360,
+        "dashboard_metrics.csv": 588,
+        "fairness_metrics.csv": 1827,
+        "disclosure_metrics.csv": 84,
+        "results_long.csv": 336,
+        "runtime_metrics.csv": 87,
     },
     ("uci", "raw"): {
-        "model_metrics.csv": 35,
-        "summary_fidelity.csv": 1440,
-        "numeric_fidelity.csv": 1170,
-        "dashboard_metrics.csv": 240,
-        "disclosure_metrics.csv": 30,
-        "privacy_metrics.csv": 30,
-        "results_long.csv": 30,
+        "model_metrics.csv": 144,
+        "summary_fidelity.csv": 1584,
+        "numeric_fidelity.csv": 1287,
+        "dashboard_metrics.csv": 264,
+        "fairness_metrics.csv": 864,
+        "disclosure_metrics.csv": 33,
+        "privacy_metrics.csv": 33,
+        "results_long.csv": 132,
+        "runtime_metrics.csv": 36,
     },
     ("oulad", "raw"): {
-        "model_metrics.csv": 105,
-        "summary_fidelity.csv": 2340,
-        "numeric_fidelity.csv": 4860,
-        "dashboard_metrics.csv": 720,
-        "disclosure_metrics.csv": 90,
-        "privacy_metrics.csv": 90,
-        "results_long.csv": 90,
+        "model_metrics.csv": 144,
+        "summary_fidelity.csv": 858,
+        "numeric_fidelity.csv": 1782,
+        "dashboard_metrics.csv": 264,
+        "fairness_metrics.csv": 864,
+        "disclosure_metrics.csv": 33,
+        "privacy_metrics.csv": 33,
+        "results_long.csv": 132,
+        "runtime_metrics.csv": 36,
     },
     ("mooc", "raw"): {
-        "model_metrics.csv": 35,
-        "summary_fidelity.csv": 660,
-        "numeric_fidelity.csv": 720,
-        "dashboard_metrics.csv": 210,
-        "disclosure_metrics.csv": 30,
-        "privacy_metrics.csv": 30,
-        "results_long.csv": 30,
+        "model_metrics.csv": 144,
+        "summary_fidelity.csv": 528,
+        "numeric_fidelity.csv": 198,
+        "dashboard_metrics.csv": 231,
+        "fairness_metrics.csv": 756,
+        "disclosure_metrics.csv": 33,
+        "privacy_metrics.csv": 33,
+        "results_long.csv": 132,
+        "runtime_metrics.csv": 36,
     },
     ("uci", "tabddpm"): {
-        "model_metrics.csv": 10,
-        "summary_fidelity.csv": 240,
-        "numeric_fidelity.csv": 195,
-        "dashboard_metrics.csv": 40,
-        "disclosure_metrics.csv": 5,
-        "results_long.csv": 5,
+        "model_metrics.csv": 24,
+        "summary_fidelity.csv": 144,
+        "numeric_fidelity.csv": 117,
+        "dashboard_metrics.csv": 24,
+        "fairness_metrics.csv": 144,
+        "disclosure_metrics.csv": 3,
+        "privacy_metrics.csv": 3,
+        "results_long.csv": 12,
+        "runtime_metrics.csv": 6,
     },
     ("oulad", "tabddpm"): {
-        "model_metrics.csv": 30,
-        "summary_fidelity.csv": 390,
-        "numeric_fidelity.csv": 810,
-        "dashboard_metrics.csv": 120,
-        "disclosure_metrics.csv": 15,
-        "results_long.csv": 15,
+        "model_metrics.csv": 24,
+        "summary_fidelity.csv": 78,
+        "numeric_fidelity.csv": 162,
+        "dashboard_metrics.csv": 24,
+        "fairness_metrics.csv": 144,
+        "disclosure_metrics.csv": 3,
+        "privacy_metrics.csv": 3,
+        "results_long.csv": 12,
+        "runtime_metrics.csv": 6,
     },
     ("mooc", "tabddpm"): {
-        "model_metrics.csv": 10,
-        "summary_fidelity.csv": 110,
-        "numeric_fidelity.csv": 120,
-        "dashboard_metrics.csv": 35,
-        "disclosure_metrics.csv": 5,
-        "results_long.csv": 5,
+        "model_metrics.csv": 24,
+        "summary_fidelity.csv": 48,
+        "numeric_fidelity.csv": 18,
+        "dashboard_metrics.csv": 21,
+        "fairness_metrics.csv": 126,
+        "disclosure_metrics.csv": 3,
+        "privacy_metrics.csv": 3,
+        "results_long.csv": 12,
+        "runtime_metrics.csv": 6,
     },
 }
 
 PRIVACY_NUMERIC_COLUMNS = (
     "exact_train_match_rate",
     "train_record_reproduction_rate",
+    "categorical_train_match_rate",
+    "categorical_train_reproduction_rate",
     "full_profile_rare_rate",
     "full_profile_unsupported_rate",
     "dcr_train_p01",
@@ -301,6 +309,7 @@ PRIVACY_NUMERIC_COLUMNS = (
     "dcr_train_median",
     "dcr_privacy_gap_mean",
     "train_closer_rate",
+    "raw_train_closer_rate",
     "nndr_train_median",
     "mia_dcr_auc",
     "mia_dcr_advantage",
@@ -316,6 +325,8 @@ PAPER_MAIN_TABLES = (
     "table_03_summit_release_frontier.csv",
     "table_04_raw_oracle_tstr.csv",
     "table_05_exact_privacy_metrics.csv",
+    "table_06_downstream_model_robustness.csv",
+    "table_07_runtime_metrics.csv",
 )
 
 PAPER_MAIN_FIGURES = (
@@ -324,7 +335,7 @@ PAPER_MAIN_FIGURES = (
     "fig_03_method_evidence_matrix.png",
     "fig_04_utility_risk_frontier.png",
     "fig_05_dashboard_fairness_fidelity.png",
-    "fig_06_oulad_early_warning_weeks.png",
+    "fig_06_oulad_week8_utility.png",
     "fig_07_raw_oracle_tstr.png",
     "fig_08_exact_empirical_privacy.png",
 )
@@ -343,7 +354,8 @@ class PhaseSpec:
     @property
     def methods(self) -> tuple[str, ...]:
         if self.kind == "summary":
-            return SUMMARY_METHODS
+            controlled = CONTROLLED_METHODS if self.family in {"oulad", "mooc"} else ()
+            return LOCAL_METHODS + controlled + EXTERNAL_METHODS
         if self.kind == "tabddpm":
             return TABDDPM_METHODS
         return RAW_REFERENCE_METHODS
@@ -364,7 +376,7 @@ PHASES = tuple(
     PhaseSpec(
         family,
         "raw",
-        (f"{family}_s4_raw_references", f"{family}_s4_privacy"),
+        (f"{family}_s4_raw_references",),
     )
     for family in ("uci", "oulad", "mooc")
 ) + tuple(
@@ -396,6 +408,88 @@ class PhaseData:
     config: dict[str, Any]
     cards: dict[tuple[str, int, str], dict[str, Any]]
     tables: dict[str, pd.DataFrame]
+
+
+def _audit_llm_validation_manifest(root: Path, report: AuditReport) -> None:
+    path = root / "llm_validation_manifest.json"
+    if not path.is_file():
+        report.error(f"LLM provenance: missing validation manifest {path}")
+        return
+    manifest = _strict_json_file(path, report, "LLM provenance")
+    if manifest is None:
+        return
+    expected_header = {
+        "schema_version": 2,
+        "replicate_seeds": list(SEEDS),
+        "statistical_unit": "learner_disjoint_replicate",
+        "api_artifact_seed_role": "legacy_external_generation_provenance_only",
+        "expected_files": 27,
+        "accepted_files": 27,
+    }
+    for key, expected in expected_header.items():
+        if manifest.get(key) != expected:
+            report.error(
+                f"LLM provenance: manifest[{key!r}]={manifest.get(key)!r}, "
+                f"expected {expected!r}"
+            )
+    records = manifest.get("records")
+    if not isinstance(records, list) or not all(isinstance(item, dict) for item in records):
+        report.error("LLM provenance: records must be a list of objects")
+        return
+    expected_records = {
+        (instance, provider, seed)
+        for instances in FAMILY_INSTANCES.values()
+        for instance in instances
+        for provider in ("chatgpt", "deepseek", "grok")
+        for seed in SEEDS
+    }
+    observed_records: set[tuple[str, str, int]] = set()
+    for index, record in enumerate(records):
+        seed = _normal_seed(record.get("replicate_seed"))
+        key = (
+            str(record.get("dataset_instance", "")),
+            str(record.get("provider", "")).strip().lower(),
+            -1 if seed is None else seed,
+        )
+        if key in observed_records:
+            report.error(f"LLM provenance: duplicate record {key}")
+        observed_records.add(key)
+        expected_file = f"{key[0]}_replicate{key[2]}_S4.csv"
+        invalid = []
+        if key not in expected_records:
+            invalid.append("record key")
+        if record.get("api_artifact_seed") != LEGACY_API_ARTIFACT_SEEDS.get(key[2]):
+            invalid.append("API-artifact seed")
+        if record.get("api_artifact_seed_role") != "legacy_external_generation_provenance_only":
+            invalid.append("API-artifact seed role")
+        if Path(str(record.get("file", ""))).name != expected_file:
+            invalid.append("filename")
+        if record.get("status") != "accepted":
+            invalid.append("status")
+        if not re.fullmatch(r"[0-9a-f]{64}", str(record.get("sha256", "")).lower()):
+            invalid.append("SHA-256")
+        card_path = (
+            root
+            / next(
+                (spec.directory_names[0] for spec in PHASES if spec.kind == "summary" and key[0] in spec.instances),
+                "",
+            )
+            / "cards"
+            / f"{key[0]}_seed{key[2]}_S4.json"
+        )
+        if card_path.is_file() and record.get("card_sha256") != hashlib.sha256(card_path.read_bytes()).hexdigest():
+            invalid.append("Card SHA-256")
+        if invalid:
+            report.error(
+                f"LLM provenance: record {index}/{key} has invalid {', '.join(invalid)}; "
+                "the 101/202/303 field is provenance only, never an experimental RNG stream"
+            )
+    if observed_records != expected_records:
+        report.error(
+            "LLM provenance: record coverage mismatch; "
+            f"missing={_sample_items(expected_records - observed_records)}, "
+            f"extra={_sample_items(observed_records - expected_records)}"
+        )
 
 
 def _strict_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -485,6 +579,12 @@ def _base_from_row(row: Mapping[str, Any]) -> tuple[str, int | None, str, str]:
     )
 
 
+def _model_key_from_row(
+    row: Mapping[str, Any],
+) -> tuple[str, int | None, str, str, str]:
+    return (*_base_from_row(row), str(row.get("downstream_model", "")).strip().lower())
+
+
 def _card_key_from_row(row: Mapping[str, Any]) -> tuple[str, int | None, str]:
     """Resolve the public Card used by a result row.
 
@@ -509,11 +609,12 @@ def _expected_generated_bases(spec: PhaseSpec) -> set[tuple[str, int, str, str]]
         for seed in SEEDS:
             for level in spec.levels:
                 for method in spec.methods:
-                    reported_level = (
-                        level
-                        if method in SUMMARY_METHODS
-                        else "RAW"
-                    )
+                    if spec.kind == "summary":
+                        if method in EXTERNAL_METHODS and level != "S4":
+                            continue
+                        if method in CONTROLLED_METHODS and level != "S3":
+                            continue
+                    reported_level = level if method in ALL_SUMMARY_METHODS else "RAW"
                     bases.add((instance, seed, reported_level, method))
     return bases
 
@@ -522,6 +623,13 @@ def _expected_model_bases(spec: PhaseSpec) -> set[tuple[str, int, str, str]]:
     generated = _expected_generated_bases(spec)
     real = {(instance, seed, "RAW", "real") for instance in spec.instances for seed in SEEDS}
     return generated | real
+
+
+def _expected_model_keys(
+    bases: Iterable[tuple[str, int, str, str]],
+    models: Sequence[str] = DOWNSTREAM_MODEL_ROWS,
+) -> set[tuple[str, int, str, str, str]]:
+    return {(*base, model) for base in bases for model in models}
 
 
 def _canonical_json_bytes(value: Any) -> bytes:
@@ -614,44 +722,57 @@ def _audit_config(
         "dataset": spec.family,
         "summary_levels": list(spec.levels),
         "methods": list(spec.methods),
-        "model": "logistic",
+        "models": list(DOWNSTREAM_MODELS),
         "seeds": list(SEEDS),
         "min_cell": 10,
         "test_size": 0.30,
         "n_synthetic_multiplier": 1.0,
         "include_oracles": spec.kind in {"raw", "tabddpm"},
-        "save_synthetic": False,
-        "compute_privacy": spec.kind == "raw",
+        "save_synthetic": True,
+        "compute_privacy": spec.kind in {"raw", "tabddpm"},
         "oracle_epochs": oracle_epochs,
         "oracle_batch_size": "auto",
         "oracle_enable_gpu": True,
         "split_strategy": "learner_group_disjoint",
         "split_candidate_search": 512,
-        "seed_pairing": "split_seed_equals_synthesis_seed",
-        "card_storage": (
-            "canonical_compact_json"
-            if spec.kind == "summary"
-            else "verified_sha256_reference"
-        ),
+        "seed_protocol": "prespecified_replicates_with_named_streams",
+        "replicate_seeds": list(SEEDS),
+        "split_seed_rule": "replicate_seed_identity",
+        "synthesis_stream": "synthesis",
+        "synthesis_stream_seeds": {
+            str(seed): int(synthesis_stream_seed(seed)) for seed in SEEDS
+        },
+        "random_stream_derivation": STREAM_DERIVATION,
+        "card_storage": "verified_sha256_reference",
+        "downstream_reporting": "per_model_plus_unweighted_macro_average",
+        "privacy_numeric_range_reference": "train_only",
+        "privacy_proximity_comparison": "deterministic_equal_row_pools",
+        "privacy_whitebox_cv": "stratified_group",
+        "privacy_exact_match_scope": "target_categorical_numeric_strict",
+        "privacy_categorical_match_scope": "target_and_categorical",
+        "runtime_clock": "time.perf_counter",
+        "runtime_cached_cohort_policy": "load_time_only_not_original_training_time",
         "numeric_sampling": "stratified_released_quantiles",
         "numeric_feature_typing": "token_and_released_bounds",
         "numeric_missingness": "largest_remainder_exact",
         "ipf_constraint_order": "arity_then_table_name_then_dimensions",
     }
     for key, value in expected.items():
-        if spec.kind == "tabddpm" and key == "compute_privacy":
-            # The immediate utility-only supplement omits privacy.  A future
-            # full reference run may enable it without changing the protocol.
-            if not isinstance(config.get(key), bool):
-                report.error(f"{spec.label}: run_config[{key!r}] must be boolean")
-            continue
         if config.get(key) != value:
             report.error(f"{spec.label}: run_config[{key!r}]={config.get(key)!r}, expected {value!r}")
+    if spec.family == "oulad" and config.get("oulad_weeks") != [8]:
+        report.error(
+            f"{spec.label}: run_config['oulad_weeks']={config.get('oulad_weeks')!r}, "
+            "expected [8]"
+        )
+    if spec.family == "mooc" and config.get("mooc_followup_days") != 28:
+        report.error(
+            f"{spec.label}: run_config['mooc_followup_days']="
+            f"{config.get('mooc_followup_days')!r}, expected 28"
+        )
     reference_dir = config.get("card_reference_dir")
-    if spec.kind == "summary" and not _blank(reference_dir):
-        report.error(f"{spec.label}: summary phase must not reference an external Card store")
-    if spec.kind != "summary" and _blank(reference_dir):
-        report.error(f"{spec.label}: raw-access phase must record card_reference_dir")
+    if _blank(reference_dir):
+        report.error(f"{spec.label}: phase must record card_reference_dir for preserved Cards")
     if spec.kind == "tabddpm":
         tabddpm_expected = {
             "tabddpm_training_steps": 5_000,
@@ -746,7 +867,7 @@ def _audit_public_card_release(
     ]
     numeric_fields = ("mean", "std", "q25", "q50", "q75", "min", "max", "missing_rate")
     allowed_dims = {""}
-    if level == "S4":
+    if level in {"S3", "S4"}:
         allowed_dims.add(str(card.get("target_col", "")))
     for index, moment in enumerate(released_moments):
         group_dims = str(moment.get("group_dims", ""))
@@ -789,7 +910,7 @@ def _audit_public_card_release(
         return
     numeric_reports = [item for item in release_report if item.get("release_type") == "numeric_moment"]
     expected_names = {"numeric_moments::global"}
-    if level == "S4":
+    if level in {"S3", "S4"}:
         expected_names.add("numeric_moments::target")
     observed_names = {str(item.get("name", "")) for item in numeric_reports}
     if observed_names != expected_names or len(numeric_reports) != len(expected_names):
@@ -862,7 +983,7 @@ def _audit_card_contract(
     report: AuditReport,
     context: str,
 ) -> None:
-    """Validate one canonical Card, including the compact S4 moment contract."""
+    """Validate one canonical Card, including the S3/S4 numeric contract."""
 
     instance, seed, level = key
     instance_spec = INSTANCE_SPECS[instance]
@@ -947,7 +1068,7 @@ def _audit_card_contract(
         )
 
     target_col = str(card.get("target_col", ""))
-    allowed_scopes = {""} if level != "S4" else {"", target_col}
+    allowed_scopes = {""} if level in {"S1", "S2"} else {"", target_col}
     scoped = {
         scope: [
             moment
@@ -973,7 +1094,7 @@ def _audit_card_contract(
             f"{context}: global numeric moments must contain each numeric feature exactly once"
         )
 
-    if level == "S4":
+    if level in {"S3", "S4"}:
         target_moments = scoped.get(target_col, [])
         target_table = table_map.get("target", {}) if isinstance(table_map, dict) else {}
         target_counts = target_table.get("counts", []) if isinstance(target_table, dict) else []
@@ -984,7 +1105,7 @@ def _audit_card_contract(
         }
         if len(released_targets) != 2:
             report.error(
-                f"{context}: compact S4 requires exactly two released target values; "
+                f"{context}: {level} requires exactly two released target values; "
                 f"found {len(released_targets)}"
             )
         target_values_by_feature: dict[str, set[tuple[str, Any]]] = {
@@ -1002,7 +1123,7 @@ def _audit_card_contract(
         }
         if bad_features or len(target_moments) != 2 * len(numeric_cols):
             report.error(
-                f"{context}: target-conditioned S4 moments must contain every numeric "
+                f"{context}: target-conditioned {level} moments must contain every numeric "
                 f"feature once per released target; bad_features={list(bad_features)[:5]}"
             )
 
@@ -1012,8 +1133,6 @@ def _audit_cards(
     spec: PhaseSpec,
     report: AuditReport,
 ) -> dict[tuple[str, int, str], dict[str, Any]]:
-    if (path / "card_references.json").exists():
-        report.error(f"{spec.label}: summary phase must not contain card_references.json")
     cards_dir = path / "cards"
     expected_keys = _expected_card_keys(spec)
     cards: dict[tuple[str, int, str], dict[str, Any]] = {}
@@ -1033,6 +1152,52 @@ def _audit_cards(
     if extra_paths:
         report.error(f"{spec.label}: unexpected cards: {_sample_items(path.name for path in extra_paths)}")
 
+    manifest_path = path / "card_references.json"
+    manifest_by_key: dict[tuple[str, int, str], dict[str, Any]] = {}
+    if not manifest_path.is_file():
+        report.error(f"{spec.label}: missing preserved-Card manifest {manifest_path}")
+    else:
+        try:
+            entries = _strict_json_loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            report.error(
+                f"{spec.label}: invalid preserved-Card manifest: {type(exc).__name__}: {exc}"
+            )
+            entries = []
+        if not isinstance(entries, list) or not all(isinstance(item, dict) for item in entries):
+            report.error(f"{spec.label}: preserved-Card manifest must be a list of objects")
+            entries = []
+        expected_fields = {
+            "dataset_instance",
+            "split_seed",
+            "summary_level",
+            "card_path",
+            "card_sha256",
+            "card_bytes",
+        }
+        for index, entry in enumerate(entries):
+            if set(entry) != expected_fields:
+                report.error(
+                    f"{spec.label}: preserved-Card entry {index} fields mismatch; "
+                    f"missing={sorted(expected_fields - set(entry))}, "
+                    f"extra={sorted(set(entry) - expected_fields)}"
+                )
+            seed = _normal_seed(entry.get("split_seed"))
+            key = (
+                str(entry.get("dataset_instance", "")),
+                -1 if seed is None else seed,
+                _normal_level(entry.get("summary_level")),
+            )
+            if key in manifest_by_key:
+                report.error(f"{spec.label}: duplicate preserved-Card entry {key}")
+            manifest_by_key[key] = entry
+        if set(manifest_by_key) != expected_keys:
+            report.error(
+                f"{spec.label}: preserved-Card manifest keys mismatch; "
+                f"missing={_sample_items(expected_keys - set(manifest_by_key))}, "
+                f"extra={_sample_items(set(manifest_by_key) - expected_keys)}"
+            )
+
     for card_path, key in expected_paths.items():
         if not card_path.is_file():
             continue
@@ -1040,6 +1205,29 @@ def _audit_cards(
         if card is None:
             continue
         cards[key] = card
+        canonical = _canonical_json_bytes(card)
+        try:
+            physical = card_path.read_bytes()
+        except Exception as exc:
+            report.error(
+                f"{spec.label}: cannot read preserved Card bytes at {card_path}: "
+                f"{type(exc).__name__}: {exc}"
+            )
+            continue
+        if physical != canonical:
+            report.error(f"{spec.label}: preserved Card {key} is not canonical compact JSON")
+        entry = manifest_by_key.get(key)
+        if entry is not None:
+            expected_relative = f"cards/{card_path.name}"
+            if str(entry.get("card_path", "")).replace("\\", "/") != expected_relative:
+                report.error(
+                    f"{spec.label}: preserved-Card entry {key} points to "
+                    f"{entry.get('card_path')!r}, expected {expected_relative!r}"
+                )
+            if entry.get("card_sha256") != hashlib.sha256(canonical).hexdigest():
+                report.error(f"{spec.label}: preserved-Card entry {key} SHA-256 mismatch")
+            if _normal_seed(entry.get("card_bytes")) != len(canonical):
+                report.error(f"{spec.label}: preserved-Card entry {key} byte count mismatch")
         _audit_card_contract(
             card,
             card_path,
@@ -1296,7 +1484,7 @@ def _audit_access_and_week(
         reference_level = _normal_level(row["reference_summary_level"])
         if method == "real":
             expected_levels = ("RAW", "RAW")
-        elif method in SUMMARY_METHODS:
+        elif method in ALL_SUMMARY_METHODS:
             # Summary-only methods retain the Card level even when repeated in
             # the raw-reference/privacy phase.
             expected_reference = reported_level
@@ -1311,7 +1499,7 @@ def _audit_access_and_week(
         valid_level = False
         if method == "real":
             valid_level = (reported_level, reference_level) == ("RAW", "RAW")
-        elif method in SUMMARY_METHODS:
+        elif method in ALL_SUMMARY_METHODS:
             valid_level = (
                 reported_level in spec.levels
                 and reference_level == reported_level
@@ -1353,8 +1541,11 @@ def _audit_learner_disjoint_split(
         "seed",
         "split_strategy",
         "split_group_col",
+        "replicate_seed",
         "split_seed",
-        "synthesis_seed",
+        "synthesis_stream",
+        "synthesis_stream_seed",
+        "random_stream_derivation",
         "n_train_groups",
         "n_test_groups",
         "group_overlap_count",
@@ -1381,9 +1572,18 @@ def _audit_learner_disjoint_split(
             report.error(f"{context}: row {index} is not learner_group_disjoint")
         if str(row["split_group_col"]).strip() != "person_id":
             report.error(f"{context}: row {index} split_group_col={row['split_group_col']!r}, expected 'person_id'")
-        if _normal_seed(row["split_seed"]) != seed or _normal_seed(row["synthesis_seed"]) != seed:
+        if (
+            _normal_seed(row["replicate_seed"]) != seed
+            or _normal_seed(row["split_seed"]) != seed
+            or str(row["synthesis_stream"]).strip() != "synthesis"
+            or _normal_seed(row["synthesis_stream_seed"])
+            != synthesis_stream_seed(seed)
+            or str(row["random_stream_derivation"]).strip()
+            != STREAM_DERIVATION
+        ):
             report.error(
-                f"{context}: row {index} seed roles do not match canonical paired seed {seed}"
+                f"{context}: row {index} does not match the canonical named-stream "
+                f"contract for replicate={seed}"
             )
         if _normal_seed(row["group_overlap_count"]) != 0:
             report.error(f"{context}: row {index} has nonzero learner overlap")
@@ -1421,17 +1621,6 @@ def _audit_learner_disjoint_split(
             value = pd.to_numeric(pd.Series([row[column]]), errors="coerce").iloc[0]
             if not np.isfinite(value) or not 0 <= float(value) <= 1:
                 report.error(f"{context}: row {index} has invalid {column}={row[column]!r}")
-
-    # OULAD weeks are repeated measurements of the same learner assignment.
-    if spec.family == "oulad":
-        fingerprints = df.groupby("seed", dropna=False)[
-            ["train_group_fingerprint", "test_group_fingerprint"]
-        ].nunique(dropna=False)
-        if (fingerprints > 1).any().any():
-            report.error(
-                f"{context}: OULAD week 4/8/12 do not share one learner assignment per seed"
-            )
-
 
 def _audit_split_fingerprints_across_phases(
     phases: Mapping[tuple[str, str], PhaseData],
@@ -1497,59 +1686,144 @@ def _audit_one_row_table(
     _audit_access_and_week(df, spec, report, context)
 
 
+def _audit_model_table(
+    df: pd.DataFrame,
+    expected_bases: set[tuple[str, int, str, str]],
+    spec: PhaseSpec,
+    report: AuditReport,
+    name: str,
+) -> None:
+    context = f"{spec.label}/{name}"
+    required = (*MODEL_KEY_COLUMNS, "n_downstream_models")
+    if not _require_columns(df, required, report, context):
+        return
+    _check_no_duplicate_keys(df, MODEL_KEY_COLUMNS, report, context)
+    _check_base_set(df, expected_bases, report, context)
+    _audit_access_and_week(df, spec, report, context)
+
+    expected_keys = _expected_model_keys(expected_bases)
+    observed_keys = {
+        _model_key_from_row(row)
+        for row in df[list(MODEL_KEY_COLUMNS)].to_dict(orient="records")
+    }
+    missing = expected_keys - observed_keys
+    extra = observed_keys - expected_keys
+    if missing:
+        report.error(f"{context}: missing downstream-model rows: {_sample_items(missing)}")
+    if extra:
+        report.error(f"{context}: unexpected downstream-model rows: {_sample_items(extra)}")
+
+    for index, row in df.iterrows():
+        model = str(row["downstream_model"]).strip().lower()
+        observed_n = _normal_seed(row["n_downstream_models"])
+        expected_n = len(DOWNSTREAM_MODELS) if model == "macro_average" else 1
+        if observed_n != expected_n:
+            report.error(
+                f"{context}: row {index} n_downstream_models={row['n_downstream_models']!r}, "
+                f"expected {expected_n} for {model!r}"
+            )
+
+
+def _audit_macro_rows(
+    df: pd.DataFrame,
+    spec: PhaseSpec,
+    report: AuditReport,
+    name: str,
+) -> None:
+    context = f"{spec.label}/{name}"
+    if not _require_columns(df, MODEL_KEY_COLUMNS, report, context):
+        return
+    for base_values, rows in df.groupby(list(BASE_COLUMNS), dropna=False):
+        names = set(rows["downstream_model"].astype(str).str.lower())
+        if names != set(DOWNSTREAM_MODEL_ROWS):
+            report.error(
+                f"{context}: downstream model set mismatch at {base_values}: {sorted(names)}"
+            )
+            continue
+        macro = rows.loc[rows["downstream_model"].astype(str).str.lower().eq("macro_average")]
+        sources = rows.loc[rows["downstream_model"].astype(str).str.lower().isin(DOWNSTREAM_MODELS)]
+        if len(macro) != 1 or len(sources) != len(DOWNSTREAM_MODELS):
+            continue
+        for metric in MODEL_METRICS:
+            if metric not in rows.columns:
+                continue
+            expected = pd.to_numeric(sources[metric], errors="coerce").mean()
+            observed = pd.to_numeric(macro[metric], errors="coerce").iloc[0]
+            if np.isfinite(expected) or np.isfinite(observed):
+                if not np.isclose(
+                    observed,
+                    expected,
+                    rtol=1e-10,
+                    atol=1e-12,
+                    equal_nan=True,
+                ):
+                    report.error(
+                        f"{context}: incorrect unweighted macro {metric} at {base_values}: "
+                        f"observed={observed!r}, expected={expected!r}"
+                    )
+
+
 def _status_map(
     model: pd.DataFrame,
     results: pd.DataFrame,
     spec: PhaseSpec,
     report: AuditReport,
-) -> dict[tuple[str, int | None, str, str], str]:
-    status_by_base: dict[tuple[str, int | None, str, str], str] = {}
-    if not _require_columns(model, (*BASE_COLUMNS, "evaluation_status", "failure_reason"), report, f"{spec.label}/model_metrics.csv"):
-        return status_by_base
-    if not _require_columns(results, (*BASE_COLUMNS, "evaluation_status", "failure_reason"), report, f"{spec.label}/results_long.csv"):
-        return status_by_base
+) -> dict[tuple[Any, ...], str]:
+    status_by_key: dict[tuple[Any, ...], str] = {}
+    required = (*MODEL_KEY_COLUMNS, "evaluation_status", "failure_reason")
+    if not _require_columns(model, required, report, f"{spec.label}/model_metrics.csv"):
+        return status_by_key
+    if not _require_columns(results, required, report, f"{spec.label}/results_long.csv"):
+        return status_by_key
 
-    model_rows = {_base_from_row(row): row for row in model.to_dict(orient="records")}
-    result_rows = {_base_from_row(row): row for row in results.to_dict(orient="records")}
-    generated_bases = _expected_generated_bases(spec)
+    model_rows = {
+        _model_key_from_row(row): row for row in model.to_dict(orient="records")
+    }
+    result_rows = {
+        _model_key_from_row(row): row for row in results.to_dict(orient="records")
+    }
+    generated_keys = _expected_model_keys(_expected_generated_bases(spec))
 
-    for base in _expected_model_bases(spec):
-        row = model_rows.get(base)
+    for key in _expected_model_keys(_expected_model_bases(spec)):
+        row = model_rows.get(key)
         if row is None:
             continue
         status = str(row.get("evaluation_status", "")).strip()
-        status_by_base[base] = status
+        status_by_key[key] = status
+        base = key[:4]
+        if key[4] == "macro_average":
+            status_by_key[base] = status
         reason = row.get("failure_reason")
         if status not in ALLOWED_STATUSES:
-            report.error(f"{spec.label}: {base} has unknown evaluation_status={status!r}")
+            report.error(f"{spec.label}: {key} has unknown evaluation_status={status!r}")
         if status == "ok" and not _blank(reason):
-            report.error(f"{spec.label}: {base} is ok but has failure_reason={reason!r}")
+            report.error(f"{spec.label}: {key} is ok but has failure_reason={reason!r}")
         if status != "ok" and _blank(reason):
-            report.error(f"{spec.label}: {base} has status={status!r} without failure_reason")
+            report.error(f"{spec.label}: {key} has status={status!r} without failure_reason")
         if base[3] == "real" and status != "ok":
-            report.error(f"{spec.label}: raw real upper bound failed at {base}: {reason!r}")
+            report.error(f"{spec.label}: raw real upper bound failed at {key}: {reason!r}")
         elif status in HARD_FAILURE_STATUSES:
-            report.error(f"{spec.label}: hard experiment failure at {base}: {status}: {reason}")
+            report.error(f"{spec.label}: hard experiment failure at {key}: {status}: {reason}")
         elif status in RECORDED_ORACLE_FAILURES:
             if spec.kind not in {"raw", "tabddpm"} or base[3] not in {"ctgan", "tvae", "tabddpm"}:
-                report.error(f"{spec.label}: unexpected target-support failure at {base}: {status}: {reason}")
+                report.error(f"{spec.label}: unexpected target-support failure at {key}: {status}: {reason}")
             else:
-                report.warn(f"{spec.label}: recorded raw-oracle outcome at {base}: {status}: {reason}")
+                report.warn(f"{spec.label}: recorded raw-oracle outcome at {key}: {status}: {reason}")
 
-    for base in generated_bases:
-        model_row = model_rows.get(base)
-        result_row = result_rows.get(base)
+    for key in generated_keys:
+        model_row = model_rows.get(key)
+        result_row = result_rows.get(key)
         if model_row is None or result_row is None:
             continue
         model_status = str(model_row.get("evaluation_status", "")).strip()
         result_status = str(result_row.get("evaluation_status", "")).strip()
         if model_status != result_status:
-            report.error(f"{spec.label}: model/results status mismatch at {base}: {model_status!r} != {result_status!r}")
+            report.error(f"{spec.label}: model/results status mismatch at {key}: {model_status!r} != {result_status!r}")
         model_reason = "" if _blank(model_row.get("failure_reason")) else str(model_row.get("failure_reason")).strip()
         result_reason = "" if _blank(result_row.get("failure_reason")) else str(result_row.get("failure_reason")).strip()
         if model_reason != result_reason:
-            report.error(f"{spec.label}: model/results failure_reason mismatch at {base}")
-    return status_by_base
+            report.error(f"{spec.label}: model/results failure_reason mismatch at {key}")
+    return status_by_key
 
 
 def _canonical_group_value(value: Any, numeric: bool) -> tuple[str, Any]:
@@ -1646,11 +1920,14 @@ def _audit_numeric_fidelity(
     if not _require_columns(df, required, report, context):
         return
 
-    bad_level = df["summary_level"].astype(str).isin(["S1", "S2", "S3"])
+    bad_level = df["summary_level"].astype(str).isin(["S1", "S2"])
     conditional = df["group_dims"].fillna("").astype(str).ne("")
     if (bad_level & conditional).any():
         examples = df.loc[bad_level & conditional, list(BASE_COLUMNS) + ["feature", "group_dims"]].head(5)
-        report.error(f"{context}: S1-S3 contain conditional numeric rows; examples={examples.to_dict(orient='records')}")
+        report.error(
+            f"{context}: S1-S2 contain conditional numeric rows; "
+            f"examples={examples.to_dict(orient='records')}"
+        )
 
     observed: dict[tuple[str, int | None, str, str], list[tuple[Any, ...]]] = {}
     card_key_by_base: dict[tuple[str, int | None, str, str], tuple[str, int | None, str]] = {}
@@ -1709,46 +1986,51 @@ def _audit_grouped_table(
 def _audit_fairness(
     df: pd.DataFrame,
     spec: PhaseSpec,
-    status_by_base: Mapping[tuple[str, int | None, str, str], str],
+    status_by_base: Mapping[tuple[Any, ...], str],
     report: AuditReport,
 ) -> None:
     context = f"{spec.label}/fairness_metrics.csv"
-    key_columns = (*BASE_COLUMNS, "grouping")
+    key_columns = (*MODEL_KEY_COLUMNS, "grouping")
     _check_no_duplicate_keys(df, key_columns, report, context)
     _check_base_set(df, _expected_model_bases(spec), report, context)
     _audit_access_and_week(df, spec, report, context)
     if not _require_columns(df, (*key_columns, "evaluation_status", "failure_reason"), report, context):
         return
-    records: dict[tuple[str, int | None, str, str], list[dict[str, Any]]] = {}
+    records: dict[tuple[str, int | None, str, str, str], list[dict[str, Any]]] = {}
     for row in df.to_dict(orient="records"):
-        records.setdefault(_base_from_row(row), []).append(row)
+        records.setdefault(_model_key_from_row(row), []).append(row)
 
     expected_total = 0
     for base in _expected_model_bases(spec):
-        status = status_by_base.get(base)
-        if status is None:
-            continue
-        rows = records.get(base, [])
-        expected_groups = (
-            set(INSTANCE_SPECS[base[0]].groupings)
-            if status == "ok"
-            else {"__not_evaluated__"}
-        )
-        expected_total += len(expected_groups)
-        actual_groups = {str(row.get("grouping", "")) for row in rows}
-        if actual_groups != expected_groups or len(rows) != len(expected_groups):
-            report.error(
-                f"{context}: status/grouping mismatch at {base}; status={status!r}, "
-                f"expected={sorted(expected_groups)}, actual={sorted(actual_groups)}"
+        for model_name in DOWNSTREAM_MODELS:
+            key = (*base, model_name)
+            status = status_by_base.get(key)
+            if status is None:
+                continue
+            rows = records.get(key, [])
+            expected_groups = (
+                set(INSTANCE_SPECS[base[0]].groupings)
+                if status == "ok"
+                else {"__not_evaluated__"}
             )
-        for row in rows:
-            row_status = str(row.get("evaluation_status", "")).strip()
-            if row_status != status:
-                report.error(f"{context}: fairness/model status mismatch at {base}: {row_status!r} != {status!r}")
-            if status == "ok" and not _blank(row.get("failure_reason")):
-                report.error(f"{context}: ok fairness row has failure_reason at {base}")
-            if status != "ok" and _blank(row.get("failure_reason")):
-                report.error(f"{context}: failed fairness sentinel lacks failure_reason at {base}")
+            expected_total += len(expected_groups)
+            actual_groups = {str(row.get("grouping", "")) for row in rows}
+            if actual_groups != expected_groups or len(rows) != len(expected_groups):
+                report.error(
+                    f"{context}: status/grouping mismatch at {key}; status={status!r}, "
+                    f"expected={sorted(expected_groups)}, actual={sorted(actual_groups)}"
+                )
+            for row in rows:
+                row_status = str(row.get("evaluation_status", "")).strip()
+                if row_status != status:
+                    report.error(
+                        f"{context}: fairness/model status mismatch at {key}: "
+                        f"{row_status!r} != {status!r}"
+                    )
+                if status == "ok" and not _blank(row.get("failure_reason")):
+                    report.error(f"{context}: ok fairness row has failure_reason at {key}")
+                if status != "ok" and _blank(row.get("failure_reason")):
+                    report.error(f"{context}: failed fairness sentinel lacks failure_reason at {key}")
     if len(df) != expected_total:
         report.error(f"{context}: row count {len(df)}, expected {expected_total} from statuses")
 
@@ -1878,10 +2160,19 @@ def _audit_sizes(df: pd.DataFrame, spec: PhaseSpec, report: AuditReport, name: s
 
 def _mask_for_success(
     df: pd.DataFrame,
-    status_by_base: Mapping[tuple[str, int | None, str, str], str],
+    status_by_base: Mapping[tuple[Any, ...], str],
 ) -> pd.Series:
+    has_models = "downstream_model" in df.columns
     return pd.Series(
-        [status_by_base.get(_base_from_row(row)) == "ok" for row in df.to_dict(orient="records")],
+        [
+            status_by_base.get(
+                _model_key_from_row(row)
+                if has_models and not _blank(row.get("downstream_model"))
+                else _base_from_row(row)
+            )
+            == "ok"
+            for row in df.to_dict(orient="records")
+        ],
         index=df.index,
         dtype=bool,
     )
@@ -1928,7 +2219,7 @@ def _audit_finite_ranges(
 def _audit_successful_metrics(
     tables: Mapping[str, pd.DataFrame],
     spec: PhaseSpec,
-    status_by_base: Mapping[tuple[str, int | None, str, str], str],
+    status_by_base: Mapping[tuple[Any, ...], str],
     report: AuditReport,
 ) -> None:
     probability_rules = {
@@ -2510,10 +2801,14 @@ def _audit_oracle_diagnostics(
                     f"{context}: {base} oracle_conditional_generation="
                     f"{row['oracle_conditional_generation']!r}, expected true"
                 )
-            if _normal_seed(row["oracle_training_row_shuffle_seed"]) != base[1]:
+            expected_stream_seed = (
+                synthesis_stream_seed(base[1]) if base[1] is not None else None
+            )
+            if _normal_seed(row["oracle_training_row_shuffle_seed"]) != expected_stream_seed:
                 report.error(
                     f"{context}: {base} oracle_training_row_shuffle_seed="
-                    f"{row['oracle_training_row_shuffle_seed']!r}, expected synthesis seed {base[1]}"
+                    f"{row['oracle_training_row_shuffle_seed']!r}, "
+                    f"expected synthesis stream seed {expected_stream_seed}"
                 )
             _strict_json_cell(row["generated_target_support"], report, f"{context} {base} support")
             _strict_json_cell(row["generated_target_counts"], report, f"{context} {base} counts")
@@ -2534,6 +2829,143 @@ def _audit_privacy(df: pd.DataFrame, spec: PhaseSpec, report: AuditReport) -> No
         report.error(f"{context}: non-finite required privacy metrics; examples={examples}")
     if "whitebox_mia_best_feature" not in df.columns or df["whitebox_mia_best_feature"].map(_blank).any():
         report.error(f"{context}: whitebox_mia_best_feature must be present for every row")
+    protocol = {
+        "exact_match_scope": "target_categorical_numeric_strict",
+        "categorical_match_scope": "target_and_categorical",
+        "numeric_range_reference": "train_only",
+        "proximity_comparison_scope": "deterministic_equal_row_pools",
+        "whitebox_mia_cv": "stratified_group",
+    }
+    if _require_columns(df, tuple(protocol), report, context):
+        for column, expected in protocol.items():
+            bad = ~df[column].astype(str).eq(expected)
+            if bad.any():
+                report.error(
+                    f"{context}: {int(bad.sum())} rows have noncanonical {column}; "
+                    f"expected {expected!r}"
+                )
+
+
+def _audit_runtime(df: pd.DataFrame, spec: PhaseSpec, report: AuditReport) -> None:
+    context = f"{spec.label}/runtime_metrics.csv"
+    timing_columns = (
+        "synthetic_acquisition_seconds",
+        "synthetic_serialization_seconds",
+        "fidelity_seconds",
+        "privacy_seconds",
+        "downstream_seconds",
+        "total_seconds",
+    )
+    required = (*BASE_COLUMNS, "runtime_scope", "runtime_status", *timing_columns)
+    if not _require_columns(df, required, report, context):
+        return
+    allowed_scopes = {
+        "real_downstream_reference",
+        "in_process_summary_synthesis",
+        "external_artifact_load",
+        "in_process_raw_training_and_synthesis",
+        "saved_cohort_load",
+    }
+    bad_scopes = ~df["runtime_scope"].astype(str).isin(allowed_scopes)
+    if bad_scopes.any():
+        report.error(
+            f"{context}: unknown runtime_scope values "
+            f"{sorted(df.loc[bad_scopes, 'runtime_scope'].astype(str).unique())}"
+        )
+    bad_status = ~df["runtime_status"].astype(str).eq("ok")
+    if bad_status.any():
+        report.error(f"{context}: {int(bad_status.sum())} runtime rows are not ok")
+    generated = df["method"].astype(str).str.lower().ne("real")
+    for column in timing_columns:
+        values = pd.to_numeric(df.loc[generated, column], errors="coerce")
+        invalid = ~np.isfinite(values) | values.lt(0)
+        if invalid.any():
+            report.error(
+                f"{context}: {column} is missing, non-finite, or negative on "
+                f"{int(invalid.sum())} generated cohorts"
+            )
+
+
+def _audit_external_provenance(
+    tables: Mapping[str, pd.DataFrame],
+    spec: PhaseSpec,
+    report: AuditReport,
+) -> None:
+    provenance_columns = (
+        "external_provider",
+        "external_replicate_seed",
+        "external_api_artifact_seed",
+        "external_api_artifact_seed_role",
+        "external_file",
+        "external_sha256",
+    )
+    for name, df in tables.items():
+        if "method" not in df.columns or not any(
+            column in df.columns for column in provenance_columns
+        ):
+            continue
+        context = f"{spec.label}/{name} external artifact provenance"
+        if not _require_columns(df, provenance_columns, report, context):
+            continue
+        methods = df["method"].astype(str).str.lower()
+        external = methods.isin(EXTERNAL_METHODS)
+        for index, row in df.loc[external].iterrows():
+            method = str(row["method"]).strip().lower()
+            replicate = _normal_seed(row.get("seed"))
+            provider = method.removeprefix("llm_")
+            expected_file = (
+                f"{row.get('dataset_instance')}_replicate{replicate}_S4.csv"
+                if replicate is not None
+                else ""
+            )
+            errors = []
+            if str(row.get("external_provider", "")).strip().lower() != provider:
+                errors.append("provider")
+            if _normal_seed(row.get("external_replicate_seed")) != replicate:
+                errors.append("replicate_seed")
+            if (
+                replicate not in LEGACY_API_ARTIFACT_SEEDS
+                or _normal_seed(row.get("external_api_artifact_seed"))
+                != LEGACY_API_ARTIFACT_SEEDS.get(replicate)
+            ):
+                errors.append("api_artifact_seed")
+            if str(row.get("external_api_artifact_seed_role", "")).strip() != "legacy_provenance_only":
+                errors.append("api_artifact_seed_role")
+            if Path(str(row.get("external_file", ""))).name != expected_file:
+                errors.append("file")
+            if not re.fullmatch(r"[0-9a-f]{64}", str(row.get("external_sha256", "")).strip().lower()):
+                errors.append("sha256")
+            if errors:
+                report.error(
+                    f"{context}: row {index} has invalid {', '.join(errors)}; "
+                    "101/202/303 are allowed only as legacy external API-artifact provenance"
+                )
+
+        non_external = ~external
+        for column in provenance_columns:
+            populated = non_external & ~df[column].map(_blank)
+            if populated.any():
+                report.error(
+                    f"{context}: {int(populated.sum())} non-LLM rows populate {column}"
+                )
+
+
+def _audit_saved_samples(path: Path, spec: PhaseSpec, report: AuditReport) -> None:
+    sample_root = path / "synthetic_samples"
+    expected = {
+        f"{instance}_seed{seed}_{'S4' if level == 'RAW' else level}_{method}.csv.gz"
+        for instance, seed, level, method in _expected_generated_bases(spec)
+    }
+    if not sample_root.is_dir():
+        report.error(f"{spec.label}: missing saved-synthetic directory {sample_root}")
+        return
+    observed = {item.name for item in sample_root.glob("*.csv.gz") if item.is_file()}
+    if observed != expected:
+        report.error(
+            f"{spec.label}: saved synthetic cohort set mismatch; "
+            f"missing={_sample_items(expected - observed)}, "
+            f"extra={_sample_items(observed - expected)}"
+        )
 
 
 def _audit_json_cells(tables: Mapping[str, pd.DataFrame], spec: PhaseSpec, report: AuditReport) -> None:
@@ -2567,10 +2999,9 @@ def _audit_phase(
         else _audit_card_references(root, path, spec, config, report)
     )
     tables = _read_tables(path, spec, config, report)
+    _audit_saved_samples(path, spec, report)
 
     expected_rows = dict(EXPECTED_ROWS[(spec.family, spec.kind)])
-    if spec.kind == "tabddpm" and config.get("compute_privacy") is True:
-        expected_rows["privacy_metrics.csv"] = len(spec.instances) * len(SEEDS)
     for name, expected in expected_rows.items():
         df = tables.get(name)
         if df is not None and len(df) != expected:
@@ -2580,14 +3011,16 @@ def _audit_phase(
     results = tables.get("results_long.csv")
     generated_bases = _expected_generated_bases(spec)
     model_bases = _expected_model_bases(spec)
-    status_by_base: dict[tuple[str, int | None, str, str], str] = {}
+    status_by_base: dict[tuple[Any, ...], str] = {}
     if model is not None:
-        _audit_one_row_table(model, model_bases, spec, report, "model_metrics.csv")
+        _audit_model_table(model, model_bases, spec, report, "model_metrics.csv")
+        _audit_macro_rows(model, spec, report, "model_metrics.csv")
         _audit_sizes(model, spec, report, "model_metrics.csv")
         _audit_learner_disjoint_split(model, spec, report)
         _audit_target_support(model, spec, report)
     if results is not None:
-        _audit_one_row_table(results, generated_bases, spec, report, "results_long.csv")
+        _audit_model_table(results, generated_bases, spec, report, "results_long.csv")
+        _audit_macro_rows(results, spec, report, "results_long.csv")
     if model is not None and results is not None:
         status_by_base = _status_map(model, results, spec, report)
 
@@ -2595,6 +3028,10 @@ def _audit_phase(
         df = tables.get(name)
         if df is not None:
             _audit_one_row_table(df, generated_bases, spec, report, name)
+    runtime = tables.get("runtime_metrics.csv")
+    if runtime is not None:
+        _audit_one_row_table(runtime, model_bases, spec, report, "runtime_metrics.csv")
+        _audit_runtime(runtime, spec, report)
     disclosure = tables.get("disclosure_metrics.csv")
     if disclosure is not None:
         _audit_disclosure_burden(disclosure, spec, cards, report)
@@ -2616,6 +3053,7 @@ def _audit_phase(
         _audit_fairness(fairness, spec, status_by_base, report)
 
     _audit_oracle_diagnostics(tables, spec, oracle_epochs, report)
+    _audit_external_provenance(tables, spec, report)
     _audit_json_cells(tables, spec, report)
     if status_by_base:
         _audit_successful_metrics(tables, spec, status_by_base, report)
@@ -2624,6 +3062,11 @@ def _audit_phase(
 
 def _key_for_comparison(row: Mapping[str, Any], name: str, target_col: str = "") -> str:
     base = _base_from_row(row)
+    downstream_model = (
+        str(row.get("downstream_model", "")).strip().lower()
+        if name in {"model_metrics.csv", "results_long.csv", "fairness_metrics.csv"}
+        else ""
+    )
     if name == "summary_fidelity.csv":
         extra: Any = str(row.get("table", ""))
     elif name in {"dashboard_metrics.csv", "fairness_metrics.csv"}:
@@ -2632,7 +3075,7 @@ def _key_for_comparison(row: Mapping[str, Any], name: str, target_col: str = "")
         extra = _moment_key(row, target_col)
     else:
         extra = None
-    return repr((base, extra))
+    return repr((base, downstream_model, extra))
 
 
 def _compare_frames(
@@ -2644,11 +3087,11 @@ def _compare_frames(
     report: AuditReport,
 ) -> None:
     summary = summary.loc[
-        summary["method"].astype(str).str.lower().isin(SUMMARY_METHODS)
+        summary["method"].astype(str).str.lower().isin(REPEATED_SUMMARY_METHODS)
         & summary["summary_level"].astype(str).eq("S4")
     ].copy()
     raw = raw.loc[
-        raw["method"].astype(str).str.lower().isin(SUMMARY_METHODS)
+        raw["method"].astype(str).str.lower().isin(REPEATED_SUMMARY_METHODS)
         & raw["summary_level"].astype(str).eq("S4")
     ].copy()
 
@@ -2832,7 +3275,12 @@ def _method_free_core_key(
         extra = _moment_key(row, target_col)
     else:
         extra = None
-    return (instance, seed, level, extra)
+    downstream_model = (
+        str(row.get("downstream_model", "")).strip().lower()
+        if name in {"model_metrics.csv", "fairness_metrics.csv"}
+        else ""
+    )
+    return (instance, seed, level, downstream_model, extra)
 
 
 def _audit_summit_not_ipf(phases: Mapping[tuple[str, str], PhaseData], report: AuditReport) -> None:
@@ -2911,6 +3359,28 @@ def _audit_png(path: Path, report: AuditReport, context: str) -> None:
         report.error(f"{context}: implausible PNG dimensions {width}x{height}")
 
 
+def _expected_paper_synthetic_combinations() -> set[tuple[str, str, str]]:
+    combinations: set[tuple[str, str, str]] = set()
+    for family in ("UCI", "OULAD", "MOOC"):
+        combinations.update(
+            (family, method, level)
+            for method in LOCAL_METHODS
+            for level in LEVELS
+        )
+        combinations.update(
+            (family, method, "S4") for method in EXTERNAL_METHODS
+        )
+        if family in {"OULAD", "MOOC"}:
+            combinations.update(
+                (family, method, "S3") for method in CONTROLLED_METHODS
+            )
+        combinations.update(
+            (family, method, "RAW")
+            for method in ("ctgan", "tvae", "tabddpm")
+        )
+    return combinations
+
+
 def _audit_paper_table_values(
     frame: pd.DataFrame,
     name: str,
@@ -2958,6 +3428,21 @@ def _audit_paper_table_values(
             "metric",
         ),
         "table_05_exact_privacy_metrics.csv": ("dataset_family", "method", "summary_level", "metric"),
+        "table_06_downstream_model_robustness.csv": (
+            "dataset_family",
+            "method",
+            "summary_level",
+            "downstream_model",
+            "metric",
+        ),
+        "table_07_runtime_metrics.csv": (
+            "dataset_family",
+            "run",
+            "method",
+            "summary_level",
+            "runtime_scope",
+            "metric",
+        ),
     }
     key_columns = keys_by_name[name]
     required = (*key_columns, "mean", "ci95", "n")
@@ -2975,30 +3460,21 @@ def _audit_paper_table_values(
     invalid_positive = positive & (~np.isfinite(means) | ~np.isfinite(cis) | (cis < 0))
     if invalid_positive.any():
         report.error(f"{context}: {int(invalid_positive.sum())} rows with n>0 have invalid mean/ci95")
-    invalid_n = ~np.isfinite(n_values) | (n_values < 0) | (n_values > 5) | (np.floor(n_values) != n_values)
+    invalid_n = ~np.isfinite(n_values) | (n_values < 0) | (n_values > 3) | (np.floor(n_values) != n_values)
     if invalid_n.any():
         report.error(f"{context}: {int(invalid_n.sum())} rows have invalid replicate n")
     rank_metric = frame["metric"].astype(str).isin({"risk_spearman", "risk_kendall"})
     oulad_published = frame["dataset_family"].astype(str).eq("OULAD") & positive & ~rank_metric
     if not oulad_published.any():
         report.error(f"{context}: no published OULAD aggregate rows")
-    elif n_values.loc[oulad_published].ne(5).any():
-        bad = frame.loc[oulad_published & n_values.ne(5), list(key_columns) + ["n"]].head(5)
+    elif n_values.loc[oulad_published].ne(3).any():
+        bad = frame.loc[oulad_published & n_values.ne(3), list(key_columns) + ["n"]].head(5)
         report.error(
-            f"{context}: OULAD family aggregates must use five paired seeds (n=5); "
+            f"{context}: OULAD family aggregates must use three paired seeds (n=3); "
             f"examples={bad.to_dict(orient='records')}"
         )
     if name == "table_02_main_results_by_method_level.csv":
-        expected_coverage = {
-            (family, method, level)
-            for family in ("UCI", "OULAD", "MOOC")
-            for method in SUMMARY_METHODS
-            for level in LEVELS
-        } | {
-            (family, method, "RAW")
-            for family in ("UCI", "OULAD", "MOOC")
-            for method in ("ctgan", "tvae", "tabddpm")
-        }
+        expected_coverage = _expected_paper_synthetic_combinations()
         observed_combinations = set(
             frame[["dataset_family", "method", "summary_level"]]
             .astype(str)
@@ -3006,7 +3482,8 @@ def _audit_paper_table_values(
         )
         if observed_combinations != expected_coverage:
             report.error(
-                f"{context}: must contain only the 57 synthetic family/method/level combinations; "
+                f"{context}: must contain exactly {len(expected_coverage)} synthetic "
+                "family/method/level combinations; "
                 f"missing={_sample_items(expected_coverage - observed_combinations)}, "
                 f"extra={_sample_items(observed_combinations - expected_coverage)}"
             )
@@ -3033,7 +3510,7 @@ def _audit_paper_table_values(
                 ~np.isfinite(coverage_mean)
                 | coverage_mean.lt(-1e-12)
                 | coverage_mean.gt(1 + 1e-12)
-                | coverage_n.ne(5)
+                | coverage_n.ne(3)
             )
             if bad_coverage.any():
                 examples = coverage.loc[
@@ -3042,18 +3519,19 @@ def _audit_paper_table_values(
                 ].head(5)
                 report.error(
                     f"{context}: synthetic {coverage_metric} must be finite, within [0,1], "
-                    f"and aggregate five seeds; "
+                    f"and aggregate three seeds; "
                     f"examples={examples.to_dict(orient='records')}"
                 )
     if name == "table_04_raw_oracle_tstr.csv":
+        oracle_methods = ("real", "summit", *EXTERNAL_METHODS, "ctgan", "tvae", "tabddpm")
         expected_oracles = {
             (
                 family,
                 method,
-                "S4" if method == "summit" else "RAW",
+                "S4" if method in ("summit", *EXTERNAL_METHODS) else "RAW",
             )
             for family in ("UCI", "OULAD", "MOOC")
-            for method in ("real", "summit", "ctgan", "tvae", "tabddpm")
+            for method in oracle_methods
         }
         observed_oracles = set(
             frame[["dataset_family", "method", "summary_level"]]
@@ -3066,24 +3544,29 @@ def _audit_paper_table_values(
                 f"missing={_sample_items(expected_oracles - observed_oracles)}, "
                 f"extra={_sample_items(observed_oracles - expected_oracles)}"
             )
-        expected_access = frame["method"].astype(str).map(
-            {"summit": "summary_only", "real": "raw_rows", "ctgan": "raw_rows", "tvae": "raw_rows", "tabddpm": "raw_rows"}
-        )
+        expected_access = frame["method"].astype(str).map(ACCESS_BY_METHOD)
         bad_access = frame["access"].astype(str).ne(expected_access)
         if bad_access.any():
             report.error(
                 f"{context}: invalid access labels; "
                 f"examples={frame.loc[bad_access, ['dataset_family', 'method', 'access']].head(5).to_dict(orient='records')}"
             )
+        expected_labels = frame["method"].astype(str).map(METHOD_LABELS)
+        bad_labels = frame["method_label"].astype(str).ne(expected_labels)
+        if bad_labels.any():
+            report.error(
+                f"{context}: invalid method labels; "
+                f"examples={frame.loc[bad_labels, ['method', 'method_label']].head(5).to_dict(orient='records')}"
+            )
     if name == "table_05_exact_privacy_metrics.csv":
         expected_privacy = {
             (family, method, "S4")
             for family in ("UCI", "OULAD", "MOOC")
-            for method in SUMMARY_METHODS
+            for method in REPEATED_SUMMARY_METHODS
         } | {
             (family, method, "RAW")
             for family in ("UCI", "OULAD", "MOOC")
-            for method in ("ctgan", "tvae")
+            for method in ("ctgan", "tvae", "tabddpm")
         }
         observed_privacy = set(
             frame[["dataset_family", "method", "summary_level"]]
@@ -3095,6 +3578,40 @@ def _audit_paper_table_values(
                 f"{context}: exact-privacy coverage mismatch; "
                 f"missing={_sample_items(expected_privacy - observed_privacy)}, "
                 f"extra={_sample_items(observed_privacy - expected_privacy)}"
+            )
+    if name == "table_06_downstream_model_robustness.csv":
+        expected_base = _expected_paper_synthetic_combinations() | {
+            (family, "real", "RAW") for family in ("UCI", "OULAD", "MOOC")
+        }
+        expected_rows = {
+            (*base, model_name)
+            for base in expected_base
+            for model_name in DOWNSTREAM_MODELS
+        }
+        observed_rows = set(
+            frame[["dataset_family", "method", "summary_level", "downstream_model"]]
+            .astype(str)
+            .itertuples(index=False, name=None)
+        )
+        if observed_rows != expected_rows:
+            report.error(
+                f"{context}: downstream-model coverage mismatch; "
+                f"missing={_sample_items(expected_rows - observed_rows)}, "
+                f"extra={_sample_items(observed_rows - expected_rows)}"
+            )
+    if name == "table_07_runtime_metrics.csv":
+        allowed_scopes = {
+            "real_downstream_reference",
+            "in_process_summary_synthesis",
+            "external_artifact_load",
+            "in_process_raw_training_and_synthesis",
+            "saved_cohort_load",
+        }
+        scopes = set(frame["runtime_scope"].dropna().astype(str))
+        if not scopes or not scopes.issubset(allowed_scopes):
+            report.error(
+                f"{context}: invalid runtime scopes; observed={sorted(scopes)}, "
+                f"allowed={sorted(allowed_scopes)}"
             )
 
 
@@ -3113,8 +3630,13 @@ def _audit_supplemental_coverage(
         return
 
     natural_key = ("dataset_family", "dataset_instance", "week", "seed", "summary_level", "method")
-    if len(analysis) != 475:
-        report.error(f"{context}: expected exactly 475 synthetic base rows, found {len(analysis)}")
+    expected_combinations = _expected_paper_synthetic_combinations()
+    expected_rows = len(expected_combinations) * len(SEEDS)
+    if len(analysis) != expected_rows:
+        report.error(
+            f"{context}: expected exactly {expected_rows} synthetic base rows, "
+            f"found {len(analysis)}"
+        )
     _check_no_duplicate_keys(analysis, natural_key, report, context)
     if "run" in analysis.columns:
         report.error(f"{context}: run must not be part of the merged synthetic analysis frame")
@@ -3124,16 +3646,6 @@ def _audit_supplemental_coverage(
     if real.any():
         report.error(f"{context}: real/RAW rows must not appear in the synthetic analysis frame")
 
-    expected_combinations = {
-        (family, method_name, level)
-        for family in ("UCI", "OULAD", "MOOC")
-        for method_name in SUMMARY_METHODS
-        for level in LEVELS
-    } | {
-        (family, method_name, "RAW")
-        for family in ("UCI", "OULAD", "MOOC")
-        for method_name in ("ctgan", "tvae", "tabddpm")
-    }
     observed_combinations = set(
         analysis[["dataset_family", "method", "summary_level"]]
         .astype(str)
@@ -3146,15 +3658,21 @@ def _audit_supplemental_coverage(
             f"extra={_sample_items(observed_combinations - expected_combinations)}"
         )
 
-    main_s4 = method.isin(SUMMARY_METHODS) & analysis["summary_level"].astype(str).eq("S4")
+    main_s4 = method.isin(REPEATED_SUMMARY_METHODS) & analysis["summary_level"].astype(str).eq("S4")
+    expected_main_s4_rows = (
+        len(("UCI", "OULAD", "MOOC"))
+        * len(REPEATED_SUMMARY_METHODS)
+        * len(SEEDS)
+    )
     for metric in ("auroc_utility_ratio", "normalized_l1", "exact_train_match_rate"):
         if metric not in analysis.columns:
             report.error(f"{context} lacks required merged S4 metric {metric}")
             continue
         values = pd.to_numeric(analysis.loc[main_s4, metric], errors="coerce")
-        if len(values) != 100 or not np.isfinite(values).all():
+        if len(values) != expected_main_s4_rows or not np.isfinite(values).all():
             report.error(
-                f"{context}: all 100 main-method S4 rows must have finite {metric}; "
+                f"{context}: all {expected_main_s4_rows} main-method S4 rows must have "
+                f"finite {metric}; "
                 f"rows={len(values)}, finite={int(np.isfinite(values).sum())}"
             )
 
@@ -3263,7 +3781,7 @@ def _select_phase_specs(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Read-only structural and semantic audit for a clean five-seed SUMMIT-LA run."
+        description="Read-only structural and semantic audit for a clean three-seed SUMMIT-LA run."
     )
     parser.add_argument("run_root", type=Path, help="Root containing the clean experiment phase directories.")
     parser.add_argument("--oracle-epochs", type=int, default=300, help="Expected fixed CTGAN/TVAE epoch count.")
@@ -3301,6 +3819,7 @@ def main() -> int:
         _print_report(root, {}, report, selected_specs)
         return 1
 
+    _audit_llm_validation_manifest(root, report)
     phases: dict[tuple[str, str], PhaseData] = {}
     for spec in selected_specs:
         data = _audit_phase(root, spec, args.oracle_epochs, report)

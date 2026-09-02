@@ -257,15 +257,14 @@ def build_summary_card(
         for col in spec.categorical_cols:
             _add_table(card, work, [col, spec.target_col], policy, f"group_outcome::{col}")
 
-    if level in {"S3", "S4"}:
+    if level == "S4":
         for a, b in spec.intersectional_pairs:
             if a in spec.categorical_cols and b in spec.categorical_cols:
                 _add_table(card, work, [a, b, spec.target_col], policy, f"intersection::{a}::{b}")
 
-    # S1--S3 release global moments only. S4 adds target-conditioned moments.
-    # The categorical S3 skeleton already carries protected/intersectional
-    # outcome structure; repeating the full numerical hierarchy made a public
-    # card scale with every group cell while adding little downstream utility.
+    # S1 and S2 release global moments only. S3 adds target-conditioned
+    # numerical moments, isolating their utility from the selected
+    # intersection-by-target tables that are added only at S4.
     numeric_frames: List[pd.DataFrame] = []
     if level in SUMMARY_LEVEL_SET and spec.numeric_cols and include_global_numeric:
         _add_numeric_moments(
@@ -278,7 +277,7 @@ def build_summary_card(
             "numeric_moments::global",
         )
 
-    if level == "S4" and spec.numeric_cols:
+    if level in {"S3", "S4"} and spec.numeric_cols:
         _add_numeric_moments(
             card,
             numeric_frames,

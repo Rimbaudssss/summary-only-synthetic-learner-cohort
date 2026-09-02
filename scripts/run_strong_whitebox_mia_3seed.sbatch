@@ -1,6 +1,6 @@
 #!/bin/bash
 # LEGACY PROVENANCE ONLY: this obsolete three-seed appendix runner is intentionally inert.
-# Use scripts/run_main_uci_oulad_mooc.sbatch for the maintained five-seed,
+# Use scripts/run_main_uci_oulad_mooc.sbatch for the maintained three-seed,
 # learner-disjoint main experiment and its audited privacy phase.
 #SBATCH --job-name=summit_wbmia
 #SBATCH --account=nn0000k
@@ -80,7 +80,7 @@ echo "[INFO] dataset=oulad"
 "${PYTHON}" run_experiment.py \
   --dataset oulad \
   --download --process \
-  --oulad_weeks 4 8 12 \
+  --oulad_weeks 8 \
   --summary_levels S4 \
   --methods "${ALL_BASELINES[@]}" \
   --include_oracles \
