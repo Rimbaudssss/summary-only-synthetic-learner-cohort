@@ -15,44 +15,44 @@ Reallocating 'wiz_functions' (item size: 4) to 9000 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Database file #1: references.bib
 apacite.bst [2013/07/21 v6.03 APA bibliography style]
-You've used 26 entries,
+You've used 31 entries,
             6951 wiz_defined-function locations,
-            1453 strings with 16904 characters,
-and the built_in function-call counts, 56639 in all, are:
-= -- 7106
-> -- 545
-< -- 2522
-+ -- 2642
-- -- 54
-* -- 3610
-:= -- 9684
-add.period$ -- 126
-call.type$ -- 26
-change.case$ -- 453
+            1480 strings with 17758 characters,
+and the built_in function-call counts, 65603 in all, are:
+= -- 8191
+> -- 621
+< -- 2957
++ -- 3052
+- -- 64
+* -- 4184
+:= -- 11311
+add.period$ -- 150
+call.type$ -- 31
+change.case$ -- 538
 chr.to.int$ -- 0
-cite$ -- 52
-duplicate$ -- 1653
-empty$ -- 2232
-format.name$ -- 882
-if$ -- 10936
+cite$ -- 62
+duplicate$ -- 1897
+empty$ -- 2611
+format.name$ -- 1007
+if$ -- 12668
 int.to.chr$ -- 0
-int.to.str$ -- 78
+int.to.str$ -- 93
 missing$ -- 0
-newline$ -- 759
-num.names$ -- 212
-pop$ -- 1217
+newline$ -- 894
+num.names$ -- 252
+pop$ -- 1533
 preamble$ -- 1
-purify$ -- 104
+purify$ -- 124
 quote$ -- 0
-skip$ -- 3571
+skip$ -- 4004
 stack$ -- 0
-substring$ -- 2979
-swap$ -- 1003
-text.length$ -- 125
+substring$ -- 3419
+swap$ -- 1129
+text.length$ -- 135
 text.prefix$ -- 0
 top$ -- 1
-type$ -- 2784
+type$ -- 3184
 warning$ -- 0
-while$ -- 312
+while$ -- 355
 width$ -- 0
-write$ -- 970
+write$ -- 1135

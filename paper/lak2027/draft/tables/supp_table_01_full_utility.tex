@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\caption{Predictive and capacity-constrained transfer across the nested learner-information profiles. Entries are three-replicate means. Macro AUROC and AUPRC are unweighted averages over LR, MLP, and LightGBM; $R_q/R_q^{\mathrm{Real}}$ is recall at review capacity $q$ relative to the paired Real-trained pipeline. Capability is evaluated rather than defined by tier.}
+\label{tab:core-utility}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Data & Tier & LR & MLP & LGBM & Macro & Macro & $R_{10}/R_{10}^{\mathrm{Real}}$ & $R_{20}/R_{20}^{\mathrm{Real}}$ \\
+ & & \multicolumn{4}{c}{AUROC} & AUPRC & & \\
+\cmidrule(lr){3-6}
+\midrule
+\multirow{4}{*}{UCI}
+ & S1 & .436 & .451 & .455 & .447 & .215 & .310 & .378 \\
+ & S2 & .695 & .689 & .666 & .683 & .365 & .657 & .749 \\
+ & S3 & .740 & .748 & .717 & .735 & .446 & .854 & .917 \\
+ & S4 & .746 & .748 & .728 & .740 & .481 & .919 & .983 \\
+\addlinespace
+\multirow{4}{*}{OULAD}
+ & S1 & .485 & .519 & .465 & .490 & .430 & .484 & .495 \\
+ & S2 & .649 & .638 & .640 & .643 & .556 & .678 & .683 \\
+ & S3 & .787 & .785 & .782 & .785 & .743 & .954 & .921 \\
+ & S4 & .786 & .783 & .779 & .783 & .741 & .955 & .916 \\
+\addlinespace
+\multirow{4}{*}{MOOC}
+ & S1 & .476 & .494 & .494 & .488 & .656 & .642 & .660 \\
+ & S2 & .726 & .721 & .722 & .723 & .850 & .996 & .971 \\
+ & S3 & .739 & .738 & .735 & .737 & .845 & .935 & .959 \\
+ & S4 & .739 & .738 & .736 & .738 & .846 & .936 & .959 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

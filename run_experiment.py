@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -14,7 +15,11 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from summit_la.config import DisclosurePolicy, ExperimentConfig
-from summit_la.data.loaders import load_processed, maybe_prepare_dataset
+from summit_la.data.loaders import (
+    load_processed,
+    maybe_prepare_dataset,
+    read_synthetic_cohort,
+)
 from summit_la.data.process_mooc import FOLLOWUP_DAYS
 from summit_la.data.splitting import binary_group_train_test_split
 from summit_la.evaluation.metrics import (
@@ -28,6 +33,7 @@ from summit_la.evaluation.metrics import (
 from summit_la.evaluation.modeling import train_and_evaluate
 from summit_la.evaluation.privacy import exact_privacy_metrics
 from summit_la.generation.baselines import make_generator
+from summit_la.generation.cache_provenance import load_oracle_cache_provenance
 from summit_la.generation.external import load_llm_synthetic
 from summit_la.generation.ipf import IPF_CONSTRAINT_ORDER, SUPPRESSION_HANDLING
 from summit_la.generation.numeric import (
@@ -582,6 +588,11 @@ def run_one_dataset_instance(
             seed=seed,
             test_size=args.test_size,
         )
+        privacy_train_groups = None
+        privacy_test_groups = None
+        if spec.split_group_col:
+            privacy_train_groups = train_raw[spec.split_group_col].reset_index(drop=True).copy()
+            privacy_test_groups = test_raw[spec.split_group_col].reset_index(drop=True).copy()
         train_raw = _coerce_to_spec_columns(train_raw, spec)
         test_raw = _coerce_to_spec_columns(test_raw, spec)
         seed_diagnostics = {
@@ -712,6 +723,7 @@ def run_one_dataset_instance(
                 method_runtime_start = time.perf_counter()
                 acquisition_start = time.perf_counter()
                 runtime_scope = "unknown"
+                cached_oracle_sidecar: Path | None = None
                 try:
                     cache_root = args.synthetic_input_dir or args.synthetic_cache_dir
                     cached_path = (
@@ -736,14 +748,28 @@ def run_one_dataset_instance(
                         )
                     elif cached_path is not None and cached_path.is_file():
                         runtime_scope = "saved_cohort_load"
-                        syn = pd.read_csv(cached_path)
+                        syn = read_synthetic_cohort(cached_path)
                         syn.attrs["cache_diagnostics"] = {
                             "synthetic_source": "saved_cohort",
                             "synthetic_input_file": cached_path.name,
                             "synthetic_input_sha256": hashlib.sha256(
                                 cached_path.read_bytes()
                             ).hexdigest(),
+                            "cached_artifact_materialization": "exact_byte_copy",
                         }
+                        if method in RAW_ORACLE_METHODS:
+                            oracle_diagnostics = load_oracle_cache_provenance(
+                                cached_path,
+                                dataset_instance=dataset_instance,
+                                seed=seed,
+                                reference_summary_level=level,
+                                method=method,
+                            )
+                            syn.attrs["oracle_diagnostics"] = oracle_diagnostics
+                            cached_oracle_sidecar = cached_path.with_name(
+                                cached_path.name.removesuffix(".csv.gz")
+                                + ".oracle_provenance.json"
+                            )
                     elif args.synthetic_input_dir:
                         if cached_path is None:
                             raise RuntimeError("synthetic input path resolution failed")
@@ -898,7 +924,18 @@ def run_one_dataset_instance(
                         level,
                         method,
                     )
-                    syn.to_csv(syn_path, index=False, compression="gzip")
+                    if runtime_scope == "saved_cohort_load" and cached_path is not None:
+                        if cached_path.resolve() != syn_path.resolve():
+                            shutil.copy2(cached_path, syn_path)
+                        if cached_oracle_sidecar is not None:
+                            output_sidecar = syn_path.with_name(
+                                syn_path.name.removesuffix(".csv.gz")
+                                + ".oracle_provenance.json"
+                            )
+                            if cached_oracle_sidecar.resolve() != output_sidecar.resolve():
+                                shutil.copy2(cached_oracle_sidecar, output_sidecar)
+                    else:
+                        syn.to_csv(syn_path, index=False, compression="gzip")
                     synthetic_serialization_seconds = float(time.perf_counter() - serialization_start)
                 else:
                     synthetic_serialization_seconds = 0.0
@@ -930,7 +967,24 @@ def run_one_dataset_instance(
                         min_cell=args.min_cell,
                         batch_size=args.privacy_batch_size,
                         seed=seed,
+                        train_groups=privacy_train_groups,
+                        test_groups=privacy_test_groups,
                     )
+                    if spec.split_group_col:
+                        observed_group_counts = (
+                            int(privacy["whitebox_mia_n_train_groups"]),
+                            int(privacy["whitebox_mia_n_test_groups"]),
+                        )
+                        expected_group_counts = (
+                            int(split_diagnostics["n_train_groups"]),
+                            int(split_diagnostics["n_test_groups"]),
+                        )
+                        if observed_group_counts != expected_group_counts:
+                            raise RuntimeError(
+                                "privacy learner-group counts do not match the split "
+                                f"diagnostics: observed={observed_group_counts}, "
+                                f"expected={expected_group_counts}"
+                            )
                     privacy.update(quality_extra)
                     all_privacy_rows.append(privacy)
                     privacy_seconds = float(time.perf_counter() - privacy_start)
@@ -1252,6 +1306,18 @@ def main() -> None:
             "downstream_reporting": "per_model_plus_unweighted_macro_average",
             "synthetic_input_dir": args.synthetic_input_dir or "",
             "synthetic_cache_dir": args.synthetic_cache_dir or "",
+            "raw_oracle_cache_provenance": (
+                "required_content_addressed_sidecar"
+                if (
+                    (args.synthetic_input_dir or args.synthetic_cache_dir)
+                    and any(
+                        method.lower() in RAW_ORACLE_METHODS
+                        for method in args.methods
+                    )
+                )
+                else "not_applicable"
+            ),
+            "cached_artifact_materialization": "exact_byte_copy",
             "llm_root": args.llm_root,
             "privacy_batch_size": int(args.privacy_batch_size),
             "privacy_numeric_range_reference": "train_only",

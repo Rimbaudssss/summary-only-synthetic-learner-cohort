@@ -16,7 +16,7 @@ NUMERIC_SAMPLING = "stratified_released_quantiles"
 NUMERIC_FEATURE_TYPING = "token_and_released_bounds"
 NUMERIC_MISSINGNESS = "largest_remainder_exact"
 SUMMIT_NUMERIC_SAMPLING = "adaptive_sparse_conditioned_quantiles"
-SUMMIT_NUMERIC_ACTIVATION_EFFECT = 0.50
+SUMMIT_NUMERIC_ACTIVATION_EFFECT = 0.60
 SUMMIT_NUMERIC_STRONG_EFFECT = 0.70
 SUMMIT_NUMERIC_MAX_ACTIVE_FEATURES = 3
 SUMMIT_NUMERIC_WEAK_MODE_STRENGTH = 0.75
@@ -53,6 +53,34 @@ _NUMERIC_FIELDS = (
     "max",
 )
 _GLOBAL_ONLY_LEVELS = frozenset({"S1", "S2"})
+
+
+@dataclass(frozen=True)
+class AdaptiveSparseMomentConfig:
+    """Explicit configuration for the adaptive sparse numeric gate."""
+
+    activation_effect: float = SUMMIT_NUMERIC_ACTIVATION_EFFECT
+    strong_effect: float = SUMMIT_NUMERIC_STRONG_EFFECT
+    max_active_features: int = SUMMIT_NUMERIC_MAX_ACTIVE_FEATURES
+    weak_mode_strength: float = SUMMIT_NUMERIC_WEAK_MODE_STRENGTH
+
+    def __post_init__(self) -> None:
+        if self.activation_effect < 0.0 or self.strong_effect < 0.0:
+            raise ValueError("effect thresholds must be non-negative")
+        if self.max_active_features <= 0:
+            raise ValueError("max_active_features must be positive")
+        if not 0.0 <= self.weak_mode_strength <= 1.0:
+            raise ValueError("weak_mode_strength must be in [0, 1]")
+
+    def sampler_kwargs(self) -> dict[str, float | int]:
+        """Return keyword arguments accepted by AdaptiveSparseMomentSampler."""
+
+        return {
+            "activation_effect": float(self.activation_effect),
+            "strong_effect": float(self.strong_effect),
+            "max_active_features": int(self.max_active_features),
+            "weak_mode_strength": float(self.weak_mode_strength),
+        }
 
 
 def _finite_float(value: Any, default: float = 0.0) -> float:

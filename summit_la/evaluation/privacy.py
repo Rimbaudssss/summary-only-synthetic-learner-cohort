@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Dict, List
 
@@ -454,7 +455,18 @@ def _auc_and_advantage(train_scores: np.ndarray, test_scores: np.ndarray) -> tup
     return auc, advantage
 
 
-def _auc_advantage_from_scores(labels: np.ndarray, scores: np.ndarray, allow_invert: bool = True) -> tuple[float, float, bool]:
+def _auc_advantage_from_scores(
+    labels: np.ndarray,
+    scores: np.ndarray,
+    allow_invert: bool = False,
+) -> tuple[float, float, bool]:
+    """Evaluate a prespecified score direction.
+
+    ``allow_invert`` is reserved for explicitly exploratory diagnostics.  A
+    learned classifier already returns the probability of the membership
+    class, so flipping its out-of-fold scores after observing all labels would
+    bias a chance attack upward.
+    """
     labels = np.asarray(labels, dtype=int)
     scores = np.asarray(scores, dtype=np.float64)
     finite = np.isfinite(scores)
@@ -481,6 +493,19 @@ def _whitebox_mia_metrics(
     test_groups: np.ndarray,
     seed: int = 0,
 ) -> Dict[str, Any]:
+    train_groups = np.asarray(train_groups, dtype=str)
+    test_groups = np.asarray(test_groups, dtype=str)
+    if len(train_groups) != len(train_candidates):
+        raise ValueError(
+            "train_groups must align one-to-one with train membership candidates; "
+            f"got {len(train_groups)} groups for {len(train_candidates)} rows"
+        )
+    if len(test_groups) != len(test_candidates):
+        raise ValueError(
+            "test_groups must align one-to-one with test membership candidates; "
+            f"got {len(test_groups)} groups for {len(test_candidates)} rows"
+        )
+
     train_card = _summary_card_attack_features(train_candidates, card)
     test_card = _summary_card_attack_features(test_candidates, card)
     x_train = pd.concat([train_features.reset_index(drop=True), train_card.reset_index(drop=True)], axis=1)
@@ -494,11 +519,26 @@ def _whitebox_mia_metrics(
         ]
     )
 
+    n_train_groups = len(np.unique(train_groups))
+    n_test_groups = len(np.unique(test_groups))
+    n_groups = len(np.unique(groups))
+    if n_groups != n_train_groups + n_test_groups:
+        raise RuntimeError(
+            "membership-CV group accounting invariant failed: combined groups do "
+            "not equal the train/test group total"
+        )
+
     out: Dict[str, Any] = {
         "whitebox_mia_n_candidates": int(len(labels)),
         "whitebox_mia_n_features": int(x.shape[1]),
-        "whitebox_mia_n_groups": int(len(np.unique(groups))),
+        "whitebox_mia_n_groups": int(n_groups),
+        "whitebox_mia_n_train_groups": int(n_train_groups),
+        "whitebox_mia_n_test_groups": int(n_test_groups),
+        "whitebox_mia_group_count_invariant": True,
         "whitebox_mia_cv": "stratified_group",
+        "whitebox_mia_score_direction": "membership_probability_class_1",
+        "whitebox_mia_posthoc_inversion": False,
+        "whitebox_mia_best_feature_role": "exploratory_posthoc_upper_bound",
     }
     if len(np.unique(labels)) < 2 or x.empty:
         out.update(
@@ -548,7 +588,11 @@ def _whitebox_mia_metrics(
                 cv=cv,
                 method="predict_proba",
             )[:, 1]
-            clf_auc, clf_adv, _ = _auc_advantage_from_scores(labels, scores, allow_invert=True)
+            clf_auc, clf_adv, _ = _auc_advantage_from_scores(
+                labels,
+                scores,
+                allow_invert=False,
+            )
         except Exception:
             clf_auc, clf_adv = np.nan, np.nan
 
@@ -574,6 +618,8 @@ def exact_privacy_metrics(
     min_cell: int = 10,
     batch_size: int = 128,
     seed: int = 0,
+    train_groups: Sequence[Any] | np.ndarray | pd.Series | None = None,
+    test_groups: Sequence[Any] | np.ndarray | pd.Series | None = None,
 ) -> Dict[str, Any]:
     """Compute full-data empirical privacy metrics without sampling or approximate neighbors.
 
@@ -588,12 +634,49 @@ def exact_privacy_metrics(
     categorical_cols = _categorical_columns(spec)
 
     group_col = getattr(spec, "split_group_col", None)
-    if group_col and group_col in train.columns and group_col in test.columns:
-        train_groups = train[group_col].where(train[group_col].notna(), "__MISSING__").astype(str).to_numpy()
-        test_groups = test[group_col].where(test[group_col].notna(), "__MISSING__").astype(str).to_numpy()
+    supplied_groups = train_groups is not None or test_groups is not None
+    if (train_groups is None) != (test_groups is None):
+        raise ValueError("train_groups and test_groups must be supplied together")
+    if group_col and not supplied_groups:
+        raise ValueError(
+            "learner-group privacy evaluation requires explicit train_groups and "
+            f"test_groups for split_group_col={group_col!r}; row-level fallback is forbidden"
+        )
+
+    if supplied_groups:
+        train_group_series = pd.Series(train_groups, copy=False).reset_index(drop=True)
+        test_group_series = pd.Series(test_groups, copy=False).reset_index(drop=True)
+        if len(train_group_series) != len(train_p):
+            raise ValueError(
+                "train_groups must align one-to-one with train rows; "
+                f"got {len(train_group_series)} groups for {len(train_p)} rows"
+            )
+        if len(test_group_series) != len(test_p):
+            raise ValueError(
+                "test_groups must align one-to-one with test rows; "
+                f"got {len(test_group_series)} groups for {len(test_p)} rows"
+            )
+        if train_group_series.isna().any() or test_group_series.isna().any():
+            raise ValueError("privacy learner groups contain missing identifiers")
+        train_groups_array = train_group_series.astype(str).to_numpy()
+        test_groups_array = test_group_series.astype(str).to_numpy()
+        overlap = set(train_groups_array).intersection(test_groups_array)
+        if overlap:
+            raise ValueError(
+                "privacy learner groups overlap between train and test; "
+                f"observed {len(overlap)} overlapping group(s)"
+            )
+        group_source = "explicit_split_groups"
     else:
-        train_groups = np.asarray([f"row_{i}" for i in range(len(train_p))], dtype=str)
-        test_groups = np.asarray([f"row_{i}" for i in range(len(test_p))], dtype=str)
+        train_groups_array = np.asarray(
+            [f"row_{i}" for i in range(len(train_p))],
+            dtype=str,
+        )
+        test_groups_array = np.asarray(
+            [f"row_{i}" for i in range(len(test_p))],
+            dtype=str,
+        )
+        group_source = "generated_row_groups"
 
     out: Dict[str, Any] = {
         "n_train_privacy": int(len(train_p)),
@@ -610,6 +693,8 @@ def exact_privacy_metrics(
         "exact_match_scope": "target_categorical_numeric_strict",
         "categorical_match_scope": "target_and_categorical",
         "numeric_range_reference": "train_only",
+        "whitebox_mia_group_source": group_source,
+        "whitebox_mia_group_overlap_count": 0,
     }
     out.update(_full_profile_exposure(train_p, syn_p, spec, min_cell=min_cell))
 
@@ -709,8 +794,8 @@ def exact_privacy_metrics(
             train_attack_features,
             test_attack_features,
             card=card,
-            train_groups=train_groups,
-            test_groups=test_groups,
+            train_groups=train_groups_array,
+            test_groups=test_groups_array,
             seed=seed,
         )
     )

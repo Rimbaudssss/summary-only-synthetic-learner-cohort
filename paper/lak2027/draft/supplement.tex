@@ -1,0 +1,110 @@
+% !TeX program = pdflatex
+\documentclass[10pt]{article}
+
+\usepackage[letterpaper,margin=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+  hidelinks,
+  breaklinks=true,
+  pdftitle={Supplementary Materials: When Learner Records Cannot Be Shared},
+  pdfauthor={Anonymous Author(s)}
+}
+
+\newcommand{\summit}{SUMMIT-LA}
+\newcommand{\card}{Summary Card}
+\newcommand{\tstr}{TSTR}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\providecommand{\theHfigure}{S\arabic{figure}}
+\providecommand{\theHtable}{S\arabic{table}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Anonymous supplementary materials}
+\fancyhead[R]{Aggregate-only predictive LA prototyping}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{Supplementary Materials\\
+\large When Learner Records Cannot Be Shared: What Aggregate Information Is Enough for Predictive Learning Analytics Prototyping?}
+\author{Anonymous Author(s)}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+This anonymous supplement provides the complete descriptive evidence that is compressed in the main paper. Figures and tables preserve model-family, capacity, audit, access-class, fidelity, runtime, and empirical record-diagnostic detail across three learner-disjoint replicates. They qualify the purpose- and task-signal-dependent technical-feasibility claim; they do not establish non-inferiority, intervention benefit, fairness certification, or a formal privacy guarantee.
+
+Summary-only methods operate from the stated aggregate release, whereas Real training, CTGAN, TVAE, and TabDDPM require institutional learner-row access and are contextual references. All protected-holdout values are aggregate evaluations; synthetic records are development artifacts rather than representations of individual learners.
+
+\section*{Supplementary Figures}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/supp_fig_01_full_capability_trajectories.pdf}
+\caption{Full capability trajectories across S1--S4. The panels report Recall@20\% relative to paired Real training, group-risk rank correlation, FNR-gap error relative to Real, and low-support protected-attribute/outcome-combination exposure. Points are three-replicate means; whiskers are nominal descriptive intervals. Capacity and group diagnostics do not establish intervention benefit or fairness.}
+\label{fig:supp-full-capability}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/supp_fig_02_numeric_evidence_attribution.pdf}
+\caption{Controlled attribution of released numerical target evidence. The S3 card, joint compiler, categorical skeleton, target quota, candidates, and random streams are held fixed; only numerical evidence is disabled. UCI is not applicable because its minority support keeps the joint route inactive. Labels show numeric-off to full-\summit{} AUROC and paired differences over three replicates.}
+\label{fig:supp-numeric-attribution}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/supp_fig_03_empirical_privacy_diagnostics.pdf}
+\caption{Generated-cohort authenticity and empirical membership diagnostics across retained methods and access classes. Exact modeled-profile collision is schema-dependent support overlap, not direct identity leakage. DCR and group-cross-validated learned attacks report AUROC under the specified adversaries; chance is .5. These stress tests do not establish privacy of an aggregate card.}
+\label{fig:supp-privacy}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/supp_fig_04_alert_list_agreement.pdf}
+\caption{Equal-size agreement between synthetic-trained and paired Real-trained alert queues at 10\% and 20\% review capacity. Dashed guides show chance overlap. Queue agreement is a development diagnostic rather than learner utility or ground truth; markers are three-replicate means and whiskers are observed ranges.}
+\label{fig:supp-alert-overlap}
+\end{figure}
+\clearpage
+
+\section*{Supplementary Tables}
+
+\input{tables/supp_table_01_full_utility}
+\clearpage
+
+\input{tables/supp_table_02_development_audit}
+\clearpage
+
+\input{tables/supp_table_03_privacy_diagnostics}
+\clearpage
+
+\input{tables/supp_table_04_operational_boundary}
+\clearpage
+
+\input{tables/supp_table_05_education_calibration}
+\clearpage
+
+\end{document}

@@ -197,29 +197,35 @@ function Assert-AuditedPhase {
     }
 }
 
-function Find-OracleCachePath {
-    param($Dataset, [string]$Name)
-    $candidates = @(
-        (Join-Path (Join-Path $oracleCacheRoot $Dataset.Instance) $Name),
-        (Join-Path (Join-Path (Join-Path $oracleCacheRoot $Dataset.PrivacyOut) "synthetic_samples") $Name),
-        (Join-Path (Join-Path (Join-Path $oracleCacheRoot $Dataset.TabDDPMOut) "synthetic_samples") $Name)
-    )
-    foreach ($candidate in $candidates) {
-        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
-            return $candidate
-        }
-    }
-    return $null
-}
-
 function Assert-OracleCache {
     foreach ($dataset in $datasetArguments) {
-        foreach ($seed in $seeds) {
-            foreach ($method in @("ctgan", "tvae", "tabddpm")) {
-                $name = "$($dataset.Instance)_seed${seed}_S4_${method}.csv.gz"
-                $path = Find-OracleCachePath -Dataset $dataset -Name $name
-                if (-not $path) {
-                    throw "Missing saved raw-oracle cohort: $name under $oracleCacheRoot. Re-run with -RetrainRawOracles to fit CTGAN/TVAE/TabDDPM."
+        $sources = @(
+            @{ Directory = $dataset.PrivacyOut; Methods = @("ctgan", "tvae") },
+            @{ Directory = $dataset.TabDDPMOut; Methods = @("tabddpm") }
+        )
+        foreach ($source in $sources) {
+            $sourcePhase = Join-Path $oracleCacheRoot $source.Directory
+            if (-not (Test-Path -LiteralPath $sourcePhase -PathType Container)) {
+                throw "Missing raw-oracle source phase: $sourcePhase"
+            }
+            foreach ($requiredFile in @(
+                "run_config.json",
+                "card_references.json",
+                "tables\model_metrics.csv",
+                "tables\runtime_metrics.csv"
+            )) {
+                $requiredPath = Join-Path $sourcePhase $requiredFile
+                if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
+                    throw "Raw-oracle source phase lacks provenance input: $requiredPath"
+                }
+            }
+            foreach ($method in $source.Methods) {
+                foreach ($seed in $seeds) {
+                    $name = "$($dataset.Instance)_seed${seed}_S4_${method}.csv.gz"
+                    $path = Join-Path (Join-Path $sourcePhase "synthetic_samples") $name
+                    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+                        throw "Missing saved raw-oracle cohort: $path. Re-run with -RetrainRawOracles to fit CTGAN/TVAE/TabDDPM."
+                    }
                 }
             }
         }
@@ -403,16 +409,17 @@ foreach ($dataset in $datasetArguments) {
         }
     }
     if (-not $RetrainRawOracles) {
-        foreach ($method in @("ctgan", "tvae")) {
-            foreach ($seed in $seeds) {
-                $name = "$($dataset.Instance)_seed${seed}_S4_${method}.csv.gz"
-                $source = Find-OracleCachePath -Dataset $dataset -Name $name
-                if (-not $source) {
-                    throw "Raw-oracle cache disappeared after preflight: $name"
-                }
-                Copy-Item -LiteralPath $source -Destination (Join-Path $datasetCache $name)
-            }
-        }
+        $oracleSourcePhase = Join-Path $oracleCacheRoot $dataset.PrivacyOut
+        Invoke-Python -Arguments (@(
+            "-B", "scripts/stage_oracle_cache.py",
+            "--source-phase", $oracleSourcePhase,
+            "--destination-dir", $datasetCache,
+            "--dataset-instance", $dataset.Instance,
+            "--methods", "ctgan", "tvae",
+            "--seeds"
+        ) + $seeds + @(
+            "--reference-summary-level", "S4"
+        ))
     }
 
     $arguments = @(
@@ -474,15 +481,17 @@ foreach ($dataset in $datasetArguments) {
     Remove-ManagedDirectory -Path $phaseWorkOutput
     New-Item -ItemType Directory -Path $tabddpmCache | Out-Null
     if (-not $RetrainRawOracles) {
-        $tabddpmNamePattern = "$($dataset.Instance)_seed{0}_S4_tabddpm.csv.gz"
-        foreach ($seed in $seeds) {
-            $name = $tabddpmNamePattern -f $seed
-            $source = Find-OracleCachePath -Dataset $dataset -Name $name
-            if (-not $source) {
-                throw "Missing saved TabDDPM cohort after preflight: $name"
-            }
-            Copy-Item -LiteralPath $source -Destination (Join-Path $tabddpmCache $name)
-        }
+        $tabddpmSourcePhase = Join-Path $oracleCacheRoot $dataset.TabDDPMOut
+        Invoke-Python -Arguments (@(
+            "-B", "scripts/stage_oracle_cache.py",
+            "--source-phase", $tabddpmSourcePhase,
+            "--destination-dir", $tabddpmCache,
+            "--dataset-instance", $dataset.Instance,
+            "--methods", "tabddpm",
+            "--seeds"
+        ) + $seeds + @(
+            "--reference-summary-level", "S4"
+        ))
     }
     $arguments = @(
         "-B", "run_experiment.py", "--dataset", $dataset.Name
@@ -523,6 +532,10 @@ Remove-ManagedDirectory -Path $phaseWorkRoot
 Remove-ManagedDirectory -Path (Join-Path $runRoot "paper")
 Invoke-Python -Arguments @("scripts/build_paper_outputs.py", "--root", $runRoot)
 Invoke-Python -Arguments (@("-B", "scripts/audit_multimodel_run.py", $runRoot) + $auditProtocolArguments)
+Invoke-Python -Arguments @(
+    "-B", "scripts/audit_clean_run.py", $runRoot,
+    "--oracle-epochs", "$OracleEpochs"
+)
 Invoke-Python -Arguments @("scripts/manage_main_output.py", "publish")
 Write-Output "[INFO] output_root=$canonicalRoot"
 Write-Output "[INFO] learner-disjoint three-seed multimodel main experiment completed"

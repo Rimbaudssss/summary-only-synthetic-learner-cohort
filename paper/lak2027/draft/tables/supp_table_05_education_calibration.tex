@@ -1,0 +1,59 @@
+\begin{table}[htbp]
+\caption{Auxiliary education-domain development calibration. To ensure SUMMIT-LA is not tuned or overfitted to the three primary reporting benchmarks (UCI Student Performance, OULAD, HarvardX MOOC), six global compiler parameters were selected on four independent auxiliary educational datasets (Panel A) and frozen prior to final evaluation. Panel B defines the six calibrated compiler parameters, their functional roles, evaluated candidate grids, and final locked values. Panel C reports the selection utility (retention of Real-trained excess AUROC, $(\mathrm{AUROC}_{\mathrm{syn}}-0.5)/(\mathrm{AUROC}_{\mathrm{real}}-0.5)$) and leave-one-development-dataset-out (LODO) robustness across models. Panel D confirms that the locked calibration is identical to prior defaults on an all-categorical stress task where numerical mechanisms remain safely inactive.}
+\label{tab:education-calibration}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{tabular}{@{}p{1.8cm}p{2.6cm}p{1.4cm}p{2.8cm}rrp{5.8cm}@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Auxiliary educational datasets used for global compiler calibration (non-overlapping with main tasks)}} \\
+Dataset & Educational task & Unit & Temporal contract & $N$ & Pos.\% & Predictor scope \\
+\midrule
+UCI 697 & Higher-ed dropout & Student & Prospective admission & 3,630 & 39.1\% & Background/admission variables only (curricular units excluded) \\
+xAPI & Academic performance & Student & Retrospective activity & 480 & 26.5\% & 4 numeric activity counts + categorical predictors \\
+ASSISTments & Tutoring correctness & Student & Prospective window & 1,609 & 34.7\% & Responses 1--20 predict correctness on responses 21--30 \\
+KDD Cup 15 & MOOC dropout & Enrollment & Prospective day 10 & 24,107 & 88.3\% & Days 0--10 activity in 4 largest courses \\
+\addlinespace
+UCI 856 & Student grade $\le 2$ & Student & Stress-only task & 145 & 46.2\% & All-categorical predictors (stress check only; excluded from selection) \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}p{2.6cm}cp{7.4cm}p{3.8cm}r@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{Panel B: The six global compiler parameters calibrated across auxiliary educational tasks}} \\
+Parameter & Symbol & Functional role in \summit{} compiler & Evaluated search grid & Locked value \\
+\midrule
+Activation effect & $\alpha$ & Minimum standardized target effect to activate numeric shift & $\{0.40, 0.50, 0.60\}$ & \textbf{0.60} \\
+Strong effect     & $\beta$  & Standardized effect threshold to qualify as strong numeric signal & $\{0.60, 0.70, 0.80\}$ & \textbf{0.70} \\
+Min.\ class support & $n_{\min}$ & Class support floor required to enable joint-outcome routing & $\{500, 1000, 2000\}$ & \textbf{500} \\
+Numeric weight    & $w$      & Relative evidence scaling for numeric vs.\ categorical signal & $\{2.0, 3.0, 4.0\}$ & \textbf{4.0} \\
+Weak shrinkage    & $q$      & Shrinkage toward global moments when numeric effects are weak & $\{0.60, 0.75, 0.90\}$ & \textbf{0.75} \\
+Max active features & $k$    & Upper bound on number of numeric features transmitting conditionals & $\{1, 2, 3\}$ & \textbf{3} \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}p{1.4cm}p{5.6cm}rrrrp{4.0cm}@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel C: Candidate search stages, multi-model utility retention, and stability diagnostics}} \\
+Stage & Evaluated search configuration & LR utility & MLP utility & LGBM utility & Macro utility & LODO agreement / Status \\
+\midrule
+Stage A & 81 full-factorial candidates $(\alpha, \beta, n_{\min}, w)$ with fixed $q, k$ & .953 & .935 & .975 & .954 & 0.75 (Rank 1 in 3/4 LODO folds) \\
+Stage B & 9 local-refinement candidates $(q, k)$ around Stage A winner & .953 & .935 & .975 & .954 & 0.75 (Locked final configuration) \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}p{2.5cm}p{3.1cm}rrrrp{4.0cm}@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel D: Stress-task stability check (UCI 856: all-categorical task, numerical mechanisms inactive)}} \\
+Configuration & Evaluation mode & LR AUROC & MLP AUROC & LGBM AUROC & Macro AUROC & Mechanism status \\
+\midrule
+Locked calibration & S3 Summary Card release & .536 & .993 & .895 & .808 & Identical to default ($\Delta = +.000$) \\
+Prior default      & S3 Summary Card release & .536 & .993 & .895 & .808 & Baseline reference \\
+\bottomrule
+\end{tabular}
+\end{table}

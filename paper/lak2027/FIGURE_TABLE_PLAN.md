@@ -1,164 +1,201 @@
 # LAK 2027 figure and table system
 
-## Narrative rule
+## Implemented narrative hierarchy
 
-The main text uses the smallest visual set that directly supports the paper's
-problem-setting and empirical claim:
+The manuscript is organized around one question: when learner rows
+cannot cross the institutional boundary, which aggregate information is useful
+for which early-warning prototyping purpose? The answer is explicitly
+**purpose- and task-signal-dependent**. No Summary Card tier is defined or
+claimed to be universally sufficient.
 
-1. define the institutional access boundary;
-2. test whether aggregate-only cohorts support useful early-warning
-   prototyping and identify the smallest robust release tier;
-3. isolate the target-conditioned numeric evidence needed to interpret the
-   S2-to-S3 increment;
-4. test whether the compilation rule, rather than the card alone, determines
-   cross-model transfer;
-5. contextualize utility across access classes without treating raw-row
-   generators as access-matched competitors;
-6. place exact utility and boundary-check values in tables so the figures can
-   carry comparisons rather than act as numerical lookup devices.
+Every main-text visual follows this order:
 
-The main paper therefore uses five figures and five tables. Detailed
-replicate, calibration, and all-method privacy rows remain supplementary. The
-separate pipeline-selection-transfer experiment remains outside the current
-manuscript until its prototyping claim and reporting space are finalized.
+1. define the access and evaluation contract;
+2. show the S1--S4 frontier for three prototyping capabilities;
+3. isolate the S3-to-S4 group-error/low-support-combination diagnostic benefit
+   and release-entry cost;
+4. contextualize alternative Summary-Card and learner-row construction routes
+   while preserving their access classes.
 
-## Main-text figures
+SUMMIT-LA is an executable reference compiler for studying the release
+contract, not the paper's primary algorithmic claim and not a general-purpose
+generator winner. Real-trained models remain the institutional reference.
+CTGAN, TVAE, TabDDPM, and bound LLM artifacts enter one access-aware main
+comparison. They qualify the boundary rather than define a generator
+leaderboard; full privacy, fidelity, and mechanism detail remains
+supplementary.
 
-| Order | File | Question answered | Visual encoding | Audited source |
+## Main-text figures: exactly five
+
+| Order | File | Question answered | Required content | Audited source |
 |---|---|---|---|---|
-| 1 | `fig_01_governed_workflow.pdf` | What crosses the institutional boundary, and where is protected evaluation performed? | Institution/external zones; aggregate-only outward path; candidate-pipeline return; learner-disjoint holdout and aggregate results | Study protocol; export: `fig_01_workflow_contract.csv` |
-| 2 | `fig_02_minimum_release_frontier.pdf` | Can aggregate-only cohorts support early-warning prototyping, and which release tier is the smallest robust one? | Panels A--C: S1--S4 AUROC for LR/MLP/LightGBM, model mean, chance and Real reference. Panel D: compact S3 top-decile recall relative to Real for all tasks | `table_06_downstream_model_robustness.csv`, `table_04_raw_oracle_tstr.csv`, `table_03_summit_release_frontier.csv` |
-| 3 | `fig_03_numeric_evidence_attribution.pdf` | Is the eligible-route S2-to-S3 gain attributable to numeric target evidence rather than only switching compiler routes? | Paired evidence-off to full-SUMMIT trajectories for LR/MLP/LightGBM and macro on OULAD/MOOC; UCI explicitly N.A. under the support gate | Audited S3 `summit` and `summit_numeric_ablation` rows from `raw_model_metrics.csv` |
-| 4 | `fig_04_same_card_generator_comparison.pdf` | Does the compilation rule matter when every local method receives the identical S4 card? | Dataset-faceted heatmap; six local compilation rules by LR/MLP/LightGBM mean AUROC | Audited S4 rows in `table_06_downstream_model_robustness.csv` |
-| 5 | `fig_05_access_class_benchmark.pdf` | How do S3/S4 SUMMIT-LA results compare with access-matched LLM compilers and institutional raw-row references? | Dataset-faceted forest plot; macro AUROC, downstream-model range, replicate interval, and separate summary-only/raw-row bands | `table_04_raw_oracle_tstr.csv`, `table_06_downstream_model_robustness.csv`, replicate-level model rows |
+| 1 | `fig_01_governed_workflow.pdf` | What crosses the institutional boundary, and where are fitting, selection, and protected evaluation performed? | Institution/external sandbox access diagram; Summary Card only crosses the boundary; learner-disjoint Real holdout remains institutional | Study protocol; task metadata; `fig_01_workflow_contract.csv` |
+| 2 | `fig_02_information_capability_frontier.pdf` | As S1--S4 information is released, what happens to prediction, capacity-constrained prioritization, and pipeline choice? | Three aligned panels: model-macro TSTR AUROC; Recall@10% divided by paired Real; AUROC selection regret | `raw_model_metrics.csv`; `table_03_summit_release_frontier.csv`; `tests/pipeline_selection_transfer/results/selection_summary.csv` |
+| 3 | `fig_03_intersection_cost_benefit.pdf` | After S3 is available, what does S4 add for group-error and low-support-combination diagnostics, and what extra release burden does it impose? | Paired S3-to-S4 FNR-gap error, low-support protected-attribute/outcome-combination exposure, and released-entry burden | `raw_fairness_metrics.csv`; `raw_disclosure_metrics.csv`; the 18 audited S3/S4 Cards |
+| 4 | `fig_04_compiler_mechanism_check.pdf` | Under an identical S4 Card, does compilation rule matter, and why do naive approaches collapse for flexible non-linear pipelines? | Same-S4-card local compiler matrix across LR, MLP, and LightGBM, diagnosing synthetic separability artifacts | `raw_model_metrics.csv`; `fig_04_compiler_mechanism_check.csv` |
+| 5 | `fig_05_access_class_benchmark.pdf` | Can the same released Card support more than one construction route, and how does that context differ from learner-row methods? | SUMMIT-LA S3/S4, three bound LLM artifacts, CTGAN, TVAE, TabDDPM, and Real training in visually separate access lanes | `raw_model_metrics.csv`; `table_04_raw_oracle_tstr.csv`; bound LLM artifacts |
 
-Figure 2 is the central results figure. Its top-decile strip contains only the
-S3 decision point, with audited recall/Real means of .854 (UCI), .956 (OULAD),
-and .960 (MOOC). The full S1--S4 operational trajectories are retained in the
-supplement rather than repeated in the main text.
+### Figure 1: access contract
 
-Figure 3 is a controlled mechanism check, not a fifth release tier. It holds
-the S3 card, joint compiler, categorical skeleton, quota, candidates, split,
-and named streams fixed; only numeric outcome-score and candidate-loss terms
-are disabled. It applies only where the prespecified support gate activates
-the compiler.
+The figure distinguishes institutional rows, released aggregates, external
+synthetic cohorts, external development, and the protected Real holdout. It
+must not visually place raw-row baselines in the same access lane as
+summary-only methods. The figure defines governance and evaluation, not a
+performance result.
 
-Figure 4 holds information fixed at S4 and varies only the local compiler. It
-retains all three downstream families so target-conditioned methods that look
-adequate under LR/MLP but collapse under LightGBM remain visible.
+### Figure 2: the three-capability hero
 
-Figure 5 keeps access classes visible. SUMMIT-LA rows are explicitly labeled
-S3 and S4. Prompted LLMs received S4 cards and are summary-only comparisons;
-Real, CTGAN, TVAE, and TabDDPM require institutional learner-row access and are
-context references.
+This is the primary results figure. All three panels use S1--S4 on the x-axis
+and the same three dataset encodings:
 
-## Supplementary figures
+- Panel A: AUROC, first macro-averaged over LR, MLP, and LightGBM within each
+  replicate and then summarized over seeds 0/1/2.
+- Panel B: Recall@10% relative to the paired Real-trained model, using the same
+  model-within-replicate macro rule. Recall@20% is supplementary.
+- Panel C: selection regret from the 12-pipeline frozen experiment; lower is
+  better and the `.01` practical-loss guide remains visible.
 
-| Order | File | Purpose | Scope |
-|---|---|---|---|
-| S1 | `supp_fig_01_operational_release_diagnostics.pdf` | Qualify the S3 predictive minimum and the S4 audit/support extension | Full S1--S4 top-decile recall/Real, group-risk rank, FNR-gap error, and rare-profile exposure trajectories |
-| S2 | `supp_fig_02_empirical_privacy_diagnostics.pdf` | Report the complete empirical privacy stress test | All 12 evaluated generators/ablations; exact train-row match, DCR-MIA, and white-box MIA across all datasets and access bands |
+This figure carries the main empirical claim: different information increments
+support different development purposes, and the transition depends on the
+task's available signal. It must not label S1--S4 themselves as "useless",
+"predictive", or "sufficient". Per-model curves, rank correlations, and
+top-three agreement move to the supplement.
 
-Rare/unsupported profiles remain support/authenticity diagnostics and must not
-be relabeled as membership privacy. Empirical privacy results are stress tests,
-not a formal privacy guarantee.
+### Figure 3: S3-to-S4 diagnostic cost-benefit
 
-## Main-text tables
+The comparison is strictly paired within dataset and replicate:
 
-The LaTeX fragments live in `paper/lak2027/draft/tables/`; audited CSV files
-under `outputs/main/paper/` remain the numerical source of truth.
+- FNR-gap error is an exploratory audit-prototyping error; lower is better.
+- Low-support-combination exposure is the share of generated rows occupying
+  protected-attribute/outcome combinations that were rare or unseen in raw
+  training. Lower means less exposure to such combinations; it is not a
+  coverage measure or privacy guarantee.
+- Entry burden is the number of released count-table cells plus
+  numerical-moment records represented by the Card, counted by one
+  prespecified Card parser. A numerical-moment record may contain several
+  scalar statistics, so this is not a JSON scalar count, line count, or file
+  size. Report either paired S3/S4 counts or the S4:S3 ratio, but keep the
+  underlying counts in provenance data.
 
-| Order | LaTeX fragment | Purpose |
+The visual should show heterogeneous changes rather than imply monotonicity.
+Group-risk rank correlations and complete grouping-level results remain
+supplementary. The supported statement is that S4 can improve selected
+group-error and low-support-combination diagnostics at a measurable release
+burden; the size and value of that change are task-dependent.
+
+### Figure 4: compiler mechanism and representation validity
+
+The matrix presents the 6 compilers under an identical S4 Card across LR, MLP,
+and LightGBM. It demonstrates that naive conditional sampling induces
+synthetic separability artifacts that cause tree pipelines to collapse, whereas
+SUMMIT-LA preserves multi-model transfer.
+
+### Figure 5: access-aware construction context
+
+The upper lane contains methods that receive Summary Cards: SUMMIT-LA S3/S4
+anchors and the ChatGPT-, DeepSeek-, and Grok-labelled bound S4 artifacts. Only
+the S4 summary routes are information-matched. The lower lane contains Real
+training and CTGAN/TVAE/TabDDPM, all of which require institutional learner
+rows. Points are model-macro AUROC; bands are LR/MLP/LightGBM ranges and
+whiskers are descriptive mean $\pm 1.96\,SE$ intervals across three
+learner-disjoint replicates. Provider/model provenance is incomplete, so LLM
+statements apply only to evaluated artifacts.
+
+## Supplementary figures: exactly four
+
+| Order | File | Purpose |
 |---|---|---|
-| 1 | `table_01_release_contract.tex` | Exact S1--S4 information increments and release burden; this replaces the redundant ladder formerly embedded in Figure 1 |
-| 2 | `table_02_task_contracts.tex` | Prediction point, eligibility, learner-disjoint split unit, cohort size, and prevalence |
-| 3 | `table_03_core_utility.tex` | Exact S1--S4 LR/MLP/LightGBM AUROC, macro AUPRC, and top-decile recall relative to Real |
-| 4 | `table_04_access_benchmark.tex` | Exact AUROC/AUPRC/top-decile results for summary-only methods and raw-row institutional references |
-| 5 | `table_05_operational_boundary.tex` | S3-to-S4 release cost and utility change, plus S4 fidelity, authenticity, empirical privacy, and runtime checks |
+| S1 | `supp_fig_01_full_capability_trajectories.pdf` | Full S1--S4 trajectories omitted from the hero, including Recall@20%, model-specific results, and group-risk rank where readable |
+| S2 | `supp_fig_02_numeric_evidence_attribution.pdf` | Same-S3-card, same-compiler numeric-evidence-off attribution for OULAD and MOOC; UCI is N.A. under the support gate |
+| S3 | `supp_fig_03_empirical_privacy_diagnostics.pdf` | Corrected generated-cohort authenticity/privacy stress tests across retained methods and access classes |
+| S4 | `supp_fig_04_alert_list_agreement.pdf` | Equal-sized synthetic-trained versus Real-trained alert-list overlap at 10% and 20% capacity, with exact chance guides |
 
-`table_03_privacy_diagnostics.tex` is retained as supplementary material. In
-the main Results, only the values needed to qualify the claim should be stated:
-SUMMIT-LA exact-match behavior, its membership-attack range, and the UCI
-TabDDPM positive control showing that the attack protocol can detect signal.
+Queue overlap is useful corroborating evidence but is not one of the three
+headline panels. Its complete model-by-capacity values and Jaccard/normalized
+excess measures remain in supplementary data and tables.
 
-## Reproducible artifact manifest
+The education-domain calibration figure stays in
+`tests/education_domain_calibration/results/reports/`. Calibration is
+development-set tuning of shared SUMMIT-LA constants, not a main benchmark or
+LLM/neural fine-tuning experiment.
 
-Run from the repository root:
+## Main-text tables: five
 
-```powershell
-python scripts/build_lak2027_figures.py
-```
+| Order | File | Purpose |
+|---|---|---|
+| 1 | `table_01_release_contract.tex` | S1--S4 learner-information names, exact released statistics, suppression rule, and incremental entry type; no empirical capability labels |
+| 2 | `table_02_task_contracts.tex` | Three task definitions: prediction unit, eligibility, landmark, predictors, later outcome, split key, cohort size, and prevalence |
+| 3 | `table_03_headline_results.tex` | Exactly three data rows, one per reporting task, giving the compact numerical anchors for Figure 2 |
+| 4 | `table_04_access_benchmark.tex` | Exact AUROC/AUPRC/Recall@10 anchors for Summary-Card routes, learner-row generators, and Real training, grouped by access class |
+| 5 | `table_05_runtime.tex` | Synthetic-cohort construction wall time with scope made explicit and LLM provider generation marked N.R. |
 
-The script validates all expected experimental rows, writes PDF and 400-dpi
-PNG versions, removes only superseded figure-system names, and enforces the
-following exact manifest:
+The headline-results table remains narrow: it reports Real and S2--S4
+model-macro AUROC, S3 Recall@10%/Real, S3 selection regret, and compact S3-to-S4
+group-error/low-support-combination diagnostics for each of the three tasks. Values are three-seed
+means; uncertainty and all architecture-specific values remain supplementary.
+The access table is deliberately separate because it answers a different
+question and must preserve access class. The runtime table reports operational
+scope rather than a hardware-normalized speed ranking; cached artifact load is
+never substituted for fitting, synthesis, or provider generation.
 
-- 5 main figure stems, each as PDF and PNG;
-- 2 supplementary figure stems, each as PDF and PNG;
-- 8 figure-data CSVs: one for Figure 1, two for Figure 2, and one for each
-  remaining main or supplementary figure.
+## Supplementary tables
 
-Figure-data files are written to `paper/lak2027/figure_data/`:
+Everything beyond the five main tables is supplementary. The supplement must
+retain complete, auditable values for:
 
-- `fig_01_workflow_contract.csv`
-- `fig_02_minimum_release_frontier.csv`
-- `fig_02_s3_top10_recall_ratio.csv`
-- `fig_03_numeric_evidence_attribution.csv`
-- `fig_04_same_card_generator_comparison.csv`
-- `fig_05_access_class_benchmark.csv`
-- `supp_fig_01_operational_release_diagnostics.csv`
-- `supp_fig_02_empirical_privacy_diagnostics.csv`
+1. LR, MLP, and LightGBM utility rather than only their macro-average;
+2. AUPRC, calibration, Recall@20%, and complete top-k precision/recall;
+3. queue overlap at both capacities, including Jaccard and normalized excess;
+4. group-risk ranks, grouping coverage, FNR-gap error, and other audit rows;
+5. education-domain calibration selection, leave-one-dataset-out, and stress
+   evidence;
+6. complete local compiler-ablation detail;
+7. authenticity and empirical privacy stress tests, without formal privacy
+   language;
+8. runtime components and runtime scope, including cached/external provenance.
 
-## Visual and statistical specification
+These categories may be split across several compact supplementary tables, but
+none should re-enter the main text as another broad leaderboard.
 
-- Full-width JLA figure: 6.90 inches; base text 8.2--8.8 pt.
-- Export vector PDF and 400-dpi PNG; LaTeX should use PDF.
-- Use a color-blind-safe palette with redundant marker/shape encoding.
-- S1 is neutral gray, S2 blue, S3 teal, and S4 purple throughout.
-- Summary-only access is teal, raw-row access is charcoal, and Real is black.
-- Use direct annotations, light grids, natural metric scales, no 3-D effects,
-  and no decorative gradients.
-- Uncertainty is the nominal `1.96 * s / sqrt(3)` interval over the three
-  prespecified learner-disjoint replicates. It is descriptive, not a
-  significance or non-inferiority interval.
-- Figure 3 requires exactly 18 full-SUMMIT and 18 evidence-off seed/model rows
-  across OULAD and MOOC, verifies identical split fingerprints, and verifies
-  active joint compilation in both conditions. Each plotted estimate uses
-  three paired replicate differences.
-- UCI receives no fabricated controlled contrast: its support gate routes S3
-  through the fallback path, so the compiler-level evidence switch is not
-  defined there.
+## Reproducible provenance products
 
-## Caption logic
+The plotting build enforces four main and five supplementary figure stems in
+PDF and PNG and writes one compact provenance CSV per visual. Figure 2 and
+Figure 3 provenance preserve the replicate before aggregation. Figure 3 also
+stores the raw Card entry counts used to derive burden. The current plotting
+script, generated assets, table fragments, and manuscript implement this
+system. `table_data/table_05_runtime.csv` separately records each measured
+runtime source field and marks unavailable provider-generation latency as
+`not_recorded`.
 
-Each caption should state, in order: what is encoded; the evaluation unit and
-uncertainty definition; the inference supported; and the relevant access,
-scope, or privacy qualification. Captions should remain interpretable without
-the Results prose but should not list every visible value.
+## Visual and statistical conventions
 
-Suggested inference sentence by figure:
+- Full-width JLA figure: 6.90 inches; vector PDF plus 400-dpi PNG.
+- S1 gray, S2 blue, S3 teal, S4 purple; color is redundant with markers.
+- Summary-only access is teal, raw-row access charcoal, and Real black.
+- Light grids, natural metric scales, direct annotations, and no decorative
+  gradients or 3-D effects.
+- Utility summaries first macro-average the three prespecified learner families
+  within replicate. Uncertainty uses the three learner-disjoint replicates and
+  is descriptive, not a significance or non-inferiority test.
+- Lower-is-better panels must say so directly. Ratio panels must mark `1.0`;
+  selection regret must mark `.01`; queue panels must mark exact chance.
+- Captions state the encoding, evaluation unit, supported inference, and
+  access/governance qualification.
 
-- Figure 1: only a versioned aggregate contract crosses outward; real-holdout
-  evaluation remains institutional.
-- Figure 2: S3 is the smallest evaluated tier with strong cross-task,
-  cross-model transfer and high top-decile recall relative to Real; S4 adds no
-  systematic AUROC gain.
-- Figure 3: in eligible tasks, using numeric target evidence---not merely
-  entering the joint compiler route---accounts for the paired gain.
-- Figure 4: under the same card, coherent outcome allocation removes the
-  flexible-model collapse produced by independently conditioned features.
-- Figure 5: useful summary-only transfer is possible under a stricter access
-  boundary; raw-row results are contextual references, not evidence of
-  access-matched superiority or inferiority.
+## Canonical release ladder
 
-## Exploratory pipeline-selection transfer
+The manuscript, repository documentation, Summary Card publisher, and results
+use one definition:
 
-The frozen supplemental experiment in
-`tests/pipeline_selection_transfer/` asks whether synthetic-only
-cross-validation can select among 12 prespecified LR, MLP, and LightGBM
-pipelines. Its outputs include rank correlation, AUROC selection regret,
-top-three agreement, near-oracle selection, a LaTeX summary table, and two
-figures. It is intentionally not numbered as a manuscript figure in the
-current draft. Selection regret is the primary decision metric; rank and
-top-three agreement must be interpreted together with the real-AUROC spread,
-because exact ordering is unstable when all candidates are practically tied.
+- S1 — Learner Cohort Profile: target counts, categorical marginals, global
+  numeric summaries.
+- S2 — Outcome-Linked Categorical Profile: S1 plus categorical
+  feature-by-outcome counts.
+- S3 — Outcome-Linked Quantitative Profile: S2 plus numeric summaries
+  conditioned on outcome.
+- S4 — Intersection-Enriched Profile: S3 plus selected categorical
+  intersections by outcome.
+
+Methods define only these released statistics. Capability labels appear only
+as empirical findings in Results and result-level visuals.

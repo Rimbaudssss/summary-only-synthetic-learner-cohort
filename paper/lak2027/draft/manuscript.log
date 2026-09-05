@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.8.30)  1 SEP 2026 21:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.8.30)  3 SEP 2026 20:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -855,10 +855,10 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 55.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 55.
-<header.png, id=173, 472.164pt x 32.7624pt>
+<header.png, id=147, 472.164pt x 32.7624pt>
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 61.
+Package pdftex.def Info: header.png  used on input line 59.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 Package fancyhdr Warning: \headheight is too small (11.0pt): 
@@ -874,7 +874,7 @@ ers/Administrator/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <.
 /header.png>]
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 88.
+Package pdftex.def Info: header.png  used on input line 85.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -885,19 +885,32 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
 [2]
-<figures/fig_01_governed_workflow.pdf, id=247, 391.52272pt x 141.39626pt>
+<figures/fig_01_governed_workflow.pdf, id=232, 391.52272pt x 113.57231pt>
 File: figures/fig_01_governed_workflow.pdf Graphic file (type pdf)
 <use figures/fig_01_governed_workflow.pdf>
 Package pdftex.def Info: figures/fig_01_governed_workflow.pdf  used on input li
-ne 112.
-(pdftex.def)             Requested size: 500.484pt x 180.7557pt.
- (tables/table_01_release_contract.tex
+ne 104.
+(pdftex.def)             Requested size: 500.484pt x 145.18661pt.
+File: header.png Graphic file (type png)
+<use header.png>
+Package pdftex.def Info: header.png  used on input line 111.
+(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
+
+
+Package fancyhdr Warning: \headheight is too small (11.0pt): 
+(fancyhdr)                Make it at least 38.3275pt, for example:
+(fancyhdr)                \setlength{\headheight}{38.3275pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
+
+[3 <./figures/fig_01_governed_workflow.pdf>]
+(tables/table_01_release_contract.tex
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 5.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 6.
 )
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 124.
+Package pdftex.def Info: header.png  used on input line 148.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -907,30 +920,17 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
-[3]
-File: header.png Graphic file (type png)
-<use header.png>
-Package pdftex.def Info: header.png  used on input line 141.
-(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
-
-
-Package fancyhdr Warning: \headheight is too small (11.0pt): 
-(fancyhdr)                Make it at least 38.3275pt, for example:
-(fancyhdr)                \setlength{\headheight}{38.3275pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
-
-[4 <./figures/fig_01_governed_workflow.pdf>]
+[4] (tables/table_02_task_contracts.tex
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-91.
+0.
 
 (C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.f
 d
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-)
+))
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 192.
+Package pdftex.def Info: header.png  used on input line 173.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -940,10 +940,18 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
-[5] (tables/table_02_task_contracts.tex)
+[5] (tables/table_03_headline_results.tex)
+<figures/fig_02_information_capability_frontier.pdf, id=319, 508.66309pt x 176.
+96635pt>
+File: figures/fig_02_information_capability_frontier.pdf Graphic file (type pdf
+)
+<use figures/fig_02_information_capability_frontier.pdf>
+Package pdftex.def Info: figures/fig_02_information_capability_frontier.pdf  us
+ed on input line 208.
+(pdftex.def)             Requested size: 500.484pt x 174.1225pt.
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 221.
+Package pdftex.def Info: header.png  used on input line 216.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -954,29 +962,16 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
 [6]
-File: header.png Graphic file (type png)
-<use header.png>
-Package pdftex.def Info: header.png  used on input line 259.
-(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
-
-
-Package fancyhdr Warning: \headheight is too small (11.0pt): 
-(fancyhdr)                Make it at least 38.3275pt, for example:
-(fancyhdr)                \setlength{\headheight}{38.3275pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
-
-[7] (tables/table_03_core_utility.tex)
-<figures/fig_02_minimum_release_frontier.pdf, id=334, 495.77672pt x 246.33844pt
+<figures/fig_03_intersection_cost_benefit.pdf, id=331, 495.53629pt x 193.7366pt
 >
-File: figures/fig_02_minimum_release_frontier.pdf Graphic file (type pdf)
-<use figures/fig_02_minimum_release_frontier.pdf>
-Package pdftex.def Info: figures/fig_02_minimum_release_frontier.pdf  used on i
-nput line 280.
-(pdftex.def)             Requested size: 500.484pt x 248.68709pt.
+File: figures/fig_03_intersection_cost_benefit.pdf Graphic file (type pdf)
+<use figures/fig_03_intersection_cost_benefit.pdf>
+Package pdftex.def Info: figures/fig_03_intersection_cost_benefit.pdf  used on 
+input line 225.
+(pdftex.def)             Requested size: 500.484pt x 195.67241pt.
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 286.
+Package pdftex.def Info: header.png  used on input line 232.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -986,25 +981,17 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
-[8]
-<figures/fig_03_numeric_evidence_attribution.pdf, id=343, 495.24464pt x 214.714
-17pt>
-File: figures/fig_03_numeric_evidence_attribution.pdf Graphic file (type pdf)
-<use figures/fig_03_numeric_evidence_attribution.pdf>
-Package pdftex.def Info: figures/fig_03_numeric_evidence_attribution.pdf  used 
-on input line 298.
-(pdftex.def)             Requested size: 500.484pt x 216.99391pt.
-<figures/fig_04_same_card_generator_comparison.pdf, id=345, 495.24464pt x 198.8
-1526pt>
-File: figures/fig_04_same_card_generator_comparison.pdf Graphic file (type pdf)
-
-<use figures/fig_04_same_card_generator_comparison.pdf>
-Package pdftex.def Info: figures/fig_04_same_card_generator_comparison.pdf  use
-d on input line 307.
-(pdftex.def)             Requested size: 500.484pt x 200.92621pt.
+[7 <./figures/fig_02_information_capability_frontier.pdf>]
+<figures/fig_04_compiler_mechanism_check.pdf, id=363, 495.24464pt x 173.08716pt
+>
+File: figures/fig_04_compiler_mechanism_check.pdf Graphic file (type pdf)
+<use figures/fig_04_compiler_mechanism_check.pdf>
+Package pdftex.def Info: figures/fig_04_compiler_mechanism_check.pdf  used on i
+nput line 246.
+(pdftex.def)             Requested size: 500.484pt x 174.92491pt.
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 311.
+Package pdftex.def Info: header.png  used on input line 251.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -1014,15 +1001,86 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
-[9 <./figures/fig_02_minimum_release_frontier.pdf>]
-<figures/fig_05_access_class_benchmark.pdf, id=383, 453.42664pt x 227.05115pt>
+[8 <./figures/fig_03_intersection_cost_benefit.pdf>]
+(tables/table_04_access_benchmark.tex)
+<figures/fig_05_access_class_benchmark.pdf, id=387, 492.42407pt x 235.21765pt>
 File: figures/fig_05_access_class_benchmark.pdf Graphic file (type pdf)
 <use figures/fig_05_access_class_benchmark.pdf>
 Package pdftex.def Info: figures/fig_05_access_class_benchmark.pdf  used on inp
-ut line 319.
-(pdftex.def)             Requested size: 500.484pt x 250.62315pt.
+ut line 263.
+(pdftex.def)             Requested size: 500.484pt x 239.07536pt.
+ (tables/table_05_runtime.tex)
+File: header.png Graphic file (type png)
+<use header.png>
+Package pdftex.def Info: header.png  used on input line 273.
+(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
-(tables/table_04_access_benchmark.tex)
+
+Package fancyhdr Warning: \headheight is too small (11.0pt): 
+(fancyhdr)                Make it at least 38.3275pt, for example:
+(fancyhdr)                \setlength{\headheight}{38.3275pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
+
+[9 <./figures/fig_04_compiler_mechanism_check.pdf>]
+File: header.png Graphic file (type png)
+<use header.png>
+Package pdftex.def Info: header.png  used on input line 282.
+(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
+
+
+Package fancyhdr Warning: \headheight is too small (11.0pt): 
+(fancyhdr)                Make it at least 38.3275pt, for example:
+(fancyhdr)                \setlength{\headheight}{38.3275pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
+
+[10 <./figures/fig_05_access_class_benchmark.pdf>]
+File: header.png Graphic file (type png)
+<use header.png>
+Package pdftex.def Info: header.png  used on input line 315.
+(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
+
+
+Package fancyhdr Warning: \headheight is too small (11.0pt): 
+(fancyhdr)                Make it at least 38.3275pt, for example:
+(fancyhdr)                \setlength{\headheight}{38.3275pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
+
+[11] (manuscript.bbl
+File: header.png Graphic file (type png)
+<use header.png>
+Package pdftex.def Info: header.png  used on input line 548.
+(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
+
+
+Package fancyhdr Warning: \headheight is too small (11.0pt): 
+(fancyhdr)                Make it at least 38.3275pt, for example:
+(fancyhdr)                \setlength{\headheight}{38.3275pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
+
+[12]
+Underfull \hbox (badness 2671) in paragraph at lines 930--952
+[]\OT1/ptm/m/n/10 (+20) Xu, L., Sk-oular-i-dou, M., Cuesta-Infante, A., & Veera
+-macha-neni, K.  (2019).  Mod-el-ing tab-u-lar data us-
+ []
+
+
+Underfull \hbox (badness 1540) in paragraph at lines 930--952
+\OT1/ptm/m/n/10 (+20) ing con-di-tional GAN.  In \OT1/ptm/m/it/10 (+20) Ad-vanc
+es in neu-ral in-for-ma-tion pro-cess-ing sys-tems \OT1/ptm/m/n/10 (+20) (Vol.[
+] 32, pp.[] 7335--7345).
+ []
+
+
+Underfull \hbox (badness 2326) in paragraph at lines 930--952
+\OT1/ptm/m/n/10 (+20) Cur-ran As-so-ciates, Inc.  Re-trieved from [][]$\OT1/pcr
+/m/n/10 https :// proceedings [] .neurips [] .cc / paper / 2019 / hash /
+ []
+
+)
 File: header.png Graphic file (type png)
 <use header.png>
 Package pdftex.def Info: header.png  used on input line 329.
@@ -1035,79 +1093,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
-[10 <./figures/fig_03_numeric_evidence_attribution.pdf> <./figures/fig_04_same_
-card_generator_comparison.pdf>] (tables/table_05_operational_boundary.tex)
-File: header.png Graphic file (type png)
-<use header.png>
-Package pdftex.def Info: header.png  used on input line 333.
-(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
-
-
-Package fancyhdr Warning: \headheight is too small (11.0pt): 
-(fancyhdr)                Make it at least 38.3275pt, for example:
-(fancyhdr)                \setlength{\headheight}{38.3275pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
-
-[11 <./figures/fig_05_access_class_benchmark.pdf>]
-File: header.png Graphic file (type png)
-<use header.png>
-Package pdftex.def Info: header.png  used on input line 356.
-(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
-
-
-Package fancyhdr Warning: \headheight is too small (11.0pt): 
-(fancyhdr)                Make it at least 38.3275pt, for example:
-(fancyhdr)                \setlength{\headheight}{38.3275pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
-
-[12] (manuscript.bbl
-File: header.png Graphic file (type png)
-<use header.png>
-Package pdftex.def Info: header.png  used on input line 233.
-(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
-
-
-Package fancyhdr Warning: \headheight is too small (11.0pt): 
-(fancyhdr)                Make it at least 38.3275pt, for example:
-(fancyhdr)                \setlength{\headheight}{38.3275pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
-
-[13]
-Underfull \hbox (badness 2671) in paragraph at lines 816--838
-[]\OT1/ptm/m/n/10 (+20) Xu, L., Sk-oular-i-dou, M., Cuesta-Infante, A., & Veera
--macha-neni, K.  (2019).  Mod-el-ing tab-u-lar data us-
- []
-
-
-Underfull \hbox (badness 1540) in paragraph at lines 816--838
-\OT1/ptm/m/n/10 (+20) ing con-di-tional GAN.  In \OT1/ptm/m/it/10 (+20) Ad-vanc
-es in neu-ral in-for-ma-tion pro-cess-ing sys-tems \OT1/ptm/m/n/10 (+20) (Vol.[
-] 32, pp.[] 7335--7345).
- []
-
-
-Underfull \hbox (badness 2326) in paragraph at lines 816--838
-\OT1/ptm/m/n/10 (+20) Cur-ran As-so-ciates, Inc.  Re-trieved from [][]$\OT1/pcr
-/m/n/10 https :// proceedings [] .neurips [] .cc / paper / 2019 / hash /
- []
-
-)
-File: header.png Graphic file (type png)
-<use header.png>
-Package pdftex.def Info: header.png  used on input line 383.
-(pdftex.def)             Requested size: 500.484pt x 34.72746pt.
-
-
-Package fancyhdr Warning: \headheight is too small (11.0pt): 
-(fancyhdr)                Make it at least 38.3275pt, for example:
-(fancyhdr)                \setlength{\headheight}{38.3275pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
-
-[14] 
+[13] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (manuscript.aux)
  ***********
@@ -1115,16 +1101,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `manuscript.out' has not changed.
-(rerunfilecheck)             Checksum: 2E60DB33BA606E6B8BA367FAB848030F;7855.
+(rerunfilecheck)             Checksum: F35E5CAB3457288B0D5F3F17FC3E1D44;6629.
  ) 
 Here is how much of TeX's memory you used:
- 18062 strings out of 467871
- 295628 string characters out of 5414504
- 770184 words of memory out of 5000000
- 46178 multiletter control sequences out of 15000+600000
- 700772 words of font info for 375 fonts, out of 8000000 for 9000
+ 18068 strings out of 467871
+ 295865 string characters out of 5414504
+ 771435 words of memory out of 5000000
+ 46190 multiletter control sequences out of 15000+600000
+ 699527 words of font info for 372 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,14n,93p,1386b,606s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,15n,93p,1710b,608s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Administrator/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
 onts/cm/cmex10.pfb><C:/Users/Administrator/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Administrator/AppData/Local/Progr
@@ -1140,9 +1126,9 @@ Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/Administrator/AppData
 /Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Administrator
 /AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Admin
 istrator/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on manuscript.pdf (14 pages, 625436 bytes).
+Output written on manuscript.pdf (13 pages, 594855 bytes).
 PDF statistics:
- 582 PDF objects out of 1000 (max. 8388607)
- 88 named destinations out of 1000 (max. 500000)
- 95039 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 542 PDF objects out of 1000 (max. 8388607)
+ 87 named destinations out of 1000 (max. 500000)
+ 90919 words of extra memory for PDF output out of 106986 (max. 10000000)
 

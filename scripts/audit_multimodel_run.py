@@ -14,11 +14,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from summit_la.generation.external import LEGACY_API_ARTIFACT_SEEDS
-from summit_la.randomness import (
-    STREAM_DERIVATION,
-    synthesis_stream_seed,
-)
 from scripts.card_reference_integrity import (
     MANIFEST_FIELDS,
     canonical_card_path,
@@ -27,6 +22,11 @@ from scripts.card_reference_integrity import (
     portable_config_paths,
     portable_relative_path,
     read_strict_json,
+)
+from summit_la.generation.external import LEGACY_API_ARTIFACT_SEEDS
+from summit_la.randomness import (
+    STREAM_DERIVATION,
+    synthesis_stream_seed,
 )
 
 SEEDS = (0, 1, 2)
@@ -77,15 +77,43 @@ class Phase:
 
 
 PHASES = (
-    Phase("uci", "uci_both_early", "uci_summary_grid", "summary", (*LOCAL_METHODS, *LLM_METHODS)),
-    Phase("oulad", "oulad_week8", "oulad_summary_grid", "summary", (*LOCAL_METHODS, NUMERIC_ATTRIBUTION_METHOD, *LLM_METHODS)),
-    Phase("mooc", "mooc_harvardx_day28_50k", "mooc_summary_grid", "summary", (*LOCAL_METHODS, NUMERIC_ATTRIBUTION_METHOD, *LLM_METHODS)),
+    Phase(
+        "uci",
+        "uci_both_early",
+        "uci_summary_grid",
+        "summary",
+        (*LOCAL_METHODS, *LLM_METHODS),
+    ),
+    Phase(
+        "oulad",
+        "oulad_week8",
+        "oulad_summary_grid",
+        "summary",
+        (*LOCAL_METHODS, NUMERIC_ATTRIBUTION_METHOD, *LLM_METHODS),
+    ),
+    Phase(
+        "mooc",
+        "mooc_harvardx_day28_50k",
+        "mooc_summary_grid",
+        "summary",
+        (*LOCAL_METHODS, NUMERIC_ATTRIBUTION_METHOD, *LLM_METHODS),
+    ),
     Phase("uci", "uci_both_early", "uci_s4_raw_references", "raw", RAW_METHODS),
     Phase("oulad", "oulad_week8", "oulad_s4_raw_references", "raw", RAW_METHODS),
-    Phase("mooc", "mooc_harvardx_day28_50k", "mooc_s4_raw_references", "raw", RAW_METHODS),
+    Phase(
+        "mooc", "mooc_harvardx_day28_50k", "mooc_s4_raw_references", "raw", RAW_METHODS
+    ),
     Phase("uci", "uci_both_early", "uci_s4_tabddpm_reference", "tabddpm", ("tabddpm",)),
-    Phase("oulad", "oulad_week8", "oulad_s4_tabddpm_reference", "tabddpm", ("tabddpm",)),
-    Phase("mooc", "mooc_harvardx_day28_50k", "mooc_s4_tabddpm_reference", "tabddpm", ("tabddpm",)),
+    Phase(
+        "oulad", "oulad_week8", "oulad_s4_tabddpm_reference", "tabddpm", ("tabddpm",)
+    ),
+    Phase(
+        "mooc",
+        "mooc_harvardx_day28_50k",
+        "mooc_s4_tabddpm_reference",
+        "tabddpm",
+        ("tabddpm",),
+    ),
 )
 
 
@@ -251,7 +279,9 @@ def _audit_split_metadata(df: pd.DataFrame, phase: Phase, audit: Audit) -> None:
         "synthesis_stream_seed",
         "random_stream_derivation",
     }
-    audit.check(required.issubset(df.columns), f"{phase.directory}: missing split metadata")
+    audit.check(
+        required.issubset(df.columns), f"{phase.directory}: missing split metadata"
+    )
     if not required.issubset(df.columns):
         return
     audit.check(
@@ -272,7 +302,10 @@ def _audit_split_metadata(df: pd.DataFrame, phase: Phase, audit: Audit) -> None:
             and pd.to_numeric(rows["synthesis_stream_seed"], errors="coerce")
             .eq(synthesis_stream_seed(replicate))
             .all()
-            and rows["random_stream_derivation"].astype(str).eq(STREAM_DERIVATION).all(),
+            and rows["random_stream_derivation"]
+            .astype(str)
+            .eq(STREAM_DERIVATION)
+            .all(),
             f"{phase.directory}: named synthesis stream mismatch for replicate={replicate}",
         )
         audit.check(
@@ -286,7 +319,10 @@ def _audit_macro_rows(model: pd.DataFrame, phase: Phase, audit: Audit) -> None:
     key_cols = ["seed", "summary_level", "reference_summary_level", "method"]
     for key, rows in model.groupby(key_cols, dropna=False):
         names = set(rows["downstream_model"].astype(str))
-        audit.check(names == set(MODEL_ROWS), f"{phase.directory}: model set mismatch at {key}: {sorted(names)}")
+        audit.check(
+            names == set(MODEL_ROWS),
+            f"{phase.directory}: model set mismatch at {key}: {sorted(names)}",
+        )
         macro = rows[rows["downstream_model"].astype(str).eq("macro_average")]
         sources = rows[rows["downstream_model"].astype(str).isin(MODELS)]
         if len(macro) != 1 or len(sources) != 3:
@@ -298,9 +334,78 @@ def _audit_macro_rows(model: pd.DataFrame, phase: Phase, audit: Audit) -> None:
             observed = pd.to_numeric(macro[metric], errors="coerce").iloc[0]
             if np.isfinite(expected) or np.isfinite(observed):
                 audit.check(
-                    bool(np.isclose(observed, expected, rtol=1e-10, atol=1e-12, equal_nan=True)),
+                    bool(
+                        np.isclose(
+                            observed, expected, rtol=1e-10, atol=1e-12, equal_nan=True
+                        )
+                    ),
                     f"{phase.directory}: incorrect macro {metric} at {key}",
                 )
+
+
+def _audit_cached_oracle_provenance(
+    rows: pd.DataFrame,
+    phase: Phase,
+    audit: Audit,
+) -> None:
+    """Validate the content-addressed provenance restored with cached oracles."""
+
+    if "synthetic_source" not in rows.columns:
+        return
+    cached = rows.loc[rows["synthetic_source"].astype(str).eq("saved_cohort")]
+    if cached.empty:
+        return
+
+    required = {
+        "oracle_cache_provenance_status",
+        "oracle_cache_source_file_sha256",
+        "synthetic_input_sha256",
+        "oracle_cache_original_runtime_scope",
+        "oracle_cache_original_synthetic_acquisition_seconds",
+    }
+    audit.check(
+        required.issubset(cached.columns),
+        f"{phase.directory}: cached raw-oracle provenance metadata incomplete",
+    )
+    if not required.issubset(cached.columns):
+        return
+
+    audit.check(
+        cached["oracle_cache_provenance_status"]
+        .astype(str)
+        .eq("verified_content_addressed_sidecar")
+        .all(),
+        f"{phase.directory}: cached raw-oracle provenance status mismatch",
+    )
+    source_hash = (
+        cached["oracle_cache_source_file_sha256"].astype(str).str.strip().str.lower()
+    )
+    input_hash = cached["synthetic_input_sha256"].astype(str).str.strip().str.lower()
+    valid_hash = source_hash.str.fullmatch(
+        r"[0-9a-f]{64}", na=False
+    ) & input_hash.str.fullmatch(r"[0-9a-f]{64}", na=False)
+    audit.check(
+        bool(valid_hash.all() and source_hash.eq(input_hash).all()),
+        f"{phase.directory}: cached raw-oracle source hash mismatch",
+    )
+    audit.check(
+        cached["oracle_cache_original_runtime_scope"]
+        .astype(str)
+        .eq("in_process_raw_training_and_synthesis")
+        .all(),
+        f"{phase.directory}: cached raw-oracle original runtime scope mismatch",
+    )
+    original_seconds = pd.to_numeric(
+        cached["oracle_cache_original_synthetic_acquisition_seconds"],
+        errors="coerce",
+    )
+    audit.check(
+        bool(
+            np.isfinite(original_seconds.to_numpy(dtype=float)).all()
+            and original_seconds.gt(0).all()
+        ),
+        f"{phase.directory}: cached raw-oracle original training/synthesis runtime invalid",
+    )
 
 
 def _audit_oracle_metadata(
@@ -321,15 +426,27 @@ def _audit_oracle_metadata(
             "oracle_device",
             "oracle_gpu_used",
         }
-        audit.check(required.issubset(rows.columns), f"{phase.directory}: raw-oracle metadata incomplete")
+        audit.check(
+            required.issubset(rows.columns),
+            f"{phase.directory}: raw-oracle metadata incomplete",
+        )
         if not required.issubset(rows.columns):
             return
         epochs = pd.to_numeric(rows["oracle_epochs"], errors="coerce")
-        audit.check(epochs.eq(oracle_epochs).all(), f"{phase.directory}: raw-oracle epoch mismatch")
+        audit.check(
+            epochs.eq(oracle_epochs).all(),
+            f"{phase.directory}: raw-oracle epoch mismatch",
+        )
         device = rows["oracle_device"].astype(str).str.lower()
         gpu = rows["oracle_gpu_used"].astype(str).str.lower()
-        audit.check(device.str.startswith("cuda").all(), f"{phase.directory}: raw oracle was not GPU-trained")
-        audit.check(gpu.isin({"true", "1"}).all(), f"{phase.directory}: raw oracle GPU flag is false")
+        audit.check(
+            device.str.startswith("cuda").all(),
+            f"{phase.directory}: raw oracle was not GPU-trained",
+        )
+        audit.check(
+            gpu.isin({"true", "1"}).all(),
+            f"{phase.directory}: raw oracle GPU flag is false",
+        )
         batch = pd.to_numeric(rows["oracle_batch_size"], errors="coerce")
         expected_batch = np.where(
             rows["method"].astype(str).eq("tvae") & (phase.family == "uci"),
@@ -340,6 +457,7 @@ def _audit_oracle_metadata(
             np.array_equal(batch.to_numpy(), expected_batch),
             f"{phase.directory}: raw-oracle resolved batch size mismatch",
         )
+        _audit_cached_oracle_provenance(rows, phase, audit)
     elif phase.kind == "tabddpm":
         rows = model[model["method"].astype(str).eq("tabddpm")]
         audit.check(not rows.empty, f"{phase.directory}: missing TabDDPM model rows")
@@ -356,7 +474,10 @@ def _audit_oracle_metadata(
             "oracle_training_row_order",
             "oracle_training_row_shuffle_seed",
         }
-        audit.check(required.issubset(rows.columns), f"{phase.directory}: TabDDPM metadata incomplete")
+        audit.check(
+            required.issubset(rows.columns),
+            f"{phase.directory}: TabDDPM metadata incomplete",
+        )
         if not required.issubset(rows.columns):
             return
         exact_numeric = {
@@ -366,10 +487,16 @@ def _audit_oracle_metadata(
         }
         for column, expected in exact_numeric.items():
             values = pd.to_numeric(rows[column], errors="coerce")
-            audit.check(values.eq(expected).all(), f"{phase.directory}: {column} mismatch")
+            audit.check(
+                values.eq(expected).all(), f"{phase.directory}: {column} mismatch"
+            )
         audit.check(
             rows["oracle_device"].astype(str).str.lower().str.startswith("cuda").all()
-            and rows["oracle_gpu_used"].astype(str).str.lower().isin({"true", "1"}).all(),
+            and rows["oracle_gpu_used"]
+            .astype(str)
+            .str.lower()
+            .isin({"true", "1"})
+            .all(),
             f"{phase.directory}: TabDDPM was not GPU-trained",
         )
         audit.check(
@@ -393,16 +520,26 @@ def _audit_oracle_metadata(
                 shuffle_seed.eq(synthesis_stream_seed(int(seed))).all(),
                 f"{phase.directory}: TabDDPM shuffle stream mismatch for replicate={seed}",
             )
+        _audit_cached_oracle_provenance(rows, phase, audit)
 
 
-def _audit_saved_samples(root: Path, phase: Phase, keys: set[tuple[int, str, str, str]], audit: Audit) -> None:
+def _audit_saved_samples(
+    root: Path, phase: Phase, keys: set[tuple[int, str, str, str]], audit: Audit
+) -> None:
     sample_root = root / "synthetic_samples"
     expected = {
         f"{phase.instance}_seed{seed}_{reference}_{method}.csv.gz"
         for seed, _, reference, method in keys
     }
-    observed = {path.name for path in sample_root.glob("*.csv.gz")} if sample_root.is_dir() else set()
-    audit.check(observed == expected, f"{phase.directory}: synthetic file set mismatch; missing={sorted(expected-observed)}, extra={sorted(observed-expected)}")
+    observed = (
+        {path.name for path in sample_root.glob("*.csv.gz")}
+        if sample_root.is_dir()
+        else set()
+    )
+    audit.check(
+        observed == expected,
+        f"{phase.directory}: synthetic file set mismatch; missing={sorted(expected - observed)}, extra={sorted(observed - expected)}",
+    )
 
 
 def _audit_card_references(
@@ -470,9 +607,7 @@ def _audit_card_references(
             or not relative
             or Path(relative).is_absolute()
         ):
-            audit.errors.append(
-                f"{context} must use a nonempty relative card_path"
-            )
+            audit.errors.append(f"{context} must use a nonempty relative card_path")
             continue
         expected_path = canonical_card_path(card_root, phase.family, key)
         expected_relative = portable_relative_path(expected_path, phase_root)
@@ -487,9 +622,7 @@ def _audit_card_references(
         try:
             referenced_path.relative_to(allowed_root)
         except ValueError:
-            audit.errors.append(
-                f"{context} escapes experiment Card root: {relative!r}"
-            )
+            audit.errors.append(f"{context} escapes experiment Card root: {relative!r}")
             continue
         if referenced_path != expected_path:
             audit.errors.append(
@@ -505,8 +638,7 @@ def _audit_card_references(
             card = read_strict_json(referenced_path)
         except Exception as exc:
             audit.errors.append(
-                f"{context} references invalid strict JSON: "
-                f"{type(exc).__name__}: {exc}"
+                f"{context} references invalid strict JSON: {type(exc).__name__}: {exc}"
             )
             continue
         if not isinstance(card, dict):
@@ -546,8 +678,7 @@ def _audit_card_references(
     if phase.kind == "summary":
         cards_dir = phase_root / "cards"
         expected_files = {
-            f"{instance}_seed{seed}_{level}.json"
-            for instance, seed, level in expected
+            f"{instance}_seed{seed}_{level}.json" for instance, seed, level in expected
         }
         observed_files = (
             {path.name for path in cards_dir.glob("*.json")}
@@ -573,12 +704,17 @@ def _audit_cards(main_root: Path, audit: Audit) -> None:
     if not manifest_path.is_file():
         return
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    audit.check(len(manifest) == 36, f"preserved Card manifest has {len(manifest)} entries, expected 36")
+    audit.check(
+        len(manifest) == 36,
+        f"preserved Card manifest has {len(manifest)} entries, expected 36",
+    )
     for entry in manifest:
         path = main_root / str(entry["run"]) / "cards" / str(entry["file"])
         audit.check(path.is_file(), f"missing preserved Card: {path}")
         if path.is_file():
-            audit.check(_sha256(path) == entry["sha256"], f"preserved Card changed: {path}")
+            audit.check(
+                _sha256(path) == entry["sha256"], f"preserved Card changed: {path}"
+            )
 
     llm_manifest_path = main_root / "llm_validation_manifest.json"
     audit.check(llm_manifest_path.is_file(), "missing llm_validation_manifest.json")
@@ -595,14 +731,20 @@ def _audit_cards(main_root: Path, audit: Audit) -> None:
             "LLM validation manifest is incomplete",
         )
         observed: set[tuple[str, str, int]] = set()
-        phase_by_instance = {phase.instance: phase.directory for phase in PHASES if phase.kind == "summary"}
+        phase_by_instance = {
+            phase.instance: phase.directory
+            for phase in PHASES
+            if phase.kind == "summary"
+        }
         for record in records:
             try:
                 instance = str(record["dataset_instance"])
                 provider = str(record["provider"])
                 replicate = int(record["replicate_seed"])
             except (KeyError, TypeError, ValueError):
-                audit.errors.append("LLM validation manifest contains an invalid record key")
+                audit.errors.append(
+                    "LLM validation manifest contains an invalid record key"
+                )
                 continue
             observed.add((instance, provider, replicate))
             expected_name = f"{instance}_replicate{replicate}_S4.csv"
@@ -611,7 +753,8 @@ def _audit_cards(main_root: Path, audit: Audit) -> None:
                 f"LLM manifest uses a noncanonical filename for {instance}/{provider}/{replicate}",
             )
             audit.check(
-                record.get("api_artifact_seed") == LEGACY_API_ARTIFACT_SEEDS.get(replicate)
+                record.get("api_artifact_seed")
+                == LEGACY_API_ARTIFACT_SEEDS.get(replicate)
                 and record.get("api_artifact_seed_role")
                 == "legacy_external_generation_provenance_only",
                 f"LLM manifest lost API artifact provenance for {instance}/{provider}/{replicate}",
@@ -635,7 +778,10 @@ def _audit_cards(main_root: Path, audit: Audit) -> None:
             for provider in ("chatgpt", "deepseek", "grok")
             for replicate in SEEDS
         }
-        audit.check(observed == expected_records, "LLM validation manifest replicate set is incomplete")
+        audit.check(
+            observed == expected_records,
+            "LLM validation manifest replicate set is incomplete",
+        )
 
 
 def _audit_phase(
@@ -658,7 +804,9 @@ def _audit_phase(
     effective_card_root = (
         card_root.resolve()
         if card_root is not None
-        else (main_root.parent.resolve() if isolated_phase_work else main_root.resolve())
+        else (
+            main_root.parent.resolve() if isolated_phase_work else main_root.resolve()
+        )
     )
     _audit_config(
         root,
@@ -688,16 +836,34 @@ def _audit_phase(
         "downstream_model",
         "evaluation_status",
     }
-    audit.check(required_model.issubset(model.columns), f"{phase.directory}: model schema incomplete")
+    audit.check(
+        required_model.issubset(model.columns),
+        f"{phase.directory}: model schema incomplete",
+    )
     if required_model.issubset(model.columns):
-        audit.check(model["dataset_instance"].astype(str).eq(phase.instance).all(), f"{phase.directory}: wrong instance")
-        audit.check(model["evaluation_status"].astype(str).eq("ok").all(), f"{phase.directory}: failed model rows present")
+        audit.check(
+            model["dataset_instance"].astype(str).eq(phase.instance).all(),
+            f"{phase.directory}: wrong instance",
+        )
+        audit.check(
+            model["evaluation_status"].astype(str).eq("ok").all(),
+            f"{phase.directory}: failed model rows present",
+        )
         generated = model[model["method"].astype(str).ne("real")]
         observed = {_row_key(row) for _, row in generated.iterrows()}
-        audit.check(observed == expected, f"{phase.directory}: generated model cohort set mismatch")
+        audit.check(
+            observed == expected,
+            f"{phase.directory}: generated model cohort set mismatch",
+        )
         real = model[model["method"].astype(str).eq("real")]
-        audit.check(len(real) == len(SEEDS) * len(MODEL_ROWS), f"{phase.directory}: real row count={len(real)}, expected 12")
-        audit.check(len(generated) == len(expected) * len(MODEL_ROWS), f"{phase.directory}: generated model row count mismatch")
+        audit.check(
+            len(real) == len(SEEDS) * len(MODEL_ROWS),
+            f"{phase.directory}: real row count={len(real)}, expected 12",
+        )
+        audit.check(
+            len(generated) == len(expected) * len(MODEL_ROWS),
+            f"{phase.directory}: generated model row count mismatch",
+        )
         _audit_macro_rows(model, phase, audit)
         _audit_split_metadata(model, phase, audit)
         _audit_oracle_metadata(
@@ -709,30 +875,59 @@ def _audit_phase(
             tabddpm_batch_size=tabddpm_batch_size,
             tabddpm_num_timesteps=tabddpm_num_timesteps,
         )
-        probability_columns = [name for name in METRICS if name in model.columns and name not in {"auroc_utility_ratio", "top10_recall_ratio"}]
+        probability_columns = [
+            name
+            for name in METRICS
+            if name in model.columns
+            and name not in {"auroc_utility_ratio", "top10_recall_ratio"}
+        ]
         for column in probability_columns:
             values = pd.to_numeric(model[column], errors="coerce")
-            audit.check(values.notna().all() and values.between(0, 1).all(), f"{phase.directory}: invalid {column}")
+            audit.check(
+                values.notna().all() and values.between(0, 1).all(),
+                f"{phase.directory}: invalid {column}",
+            )
 
     required_result = required_model
-    audit.check(required_result.issubset(results.columns), f"{phase.directory}: results schema incomplete")
+    audit.check(
+        required_result.issubset(results.columns),
+        f"{phase.directory}: results schema incomplete",
+    )
     if required_result.issubset(results.columns):
         observed_results = {_row_key(row) for _, row in results.iterrows()}
-        audit.check(observed_results == expected, f"{phase.directory}: results cohort set mismatch")
-        audit.check(len(results) == len(expected) * len(MODEL_ROWS), f"{phase.directory}: results row count mismatch")
-        audit.check(results["evaluation_status"].astype(str).eq("ok").all(), f"{phase.directory}: failed result rows present")
+        audit.check(
+            observed_results == expected,
+            f"{phase.directory}: results cohort set mismatch",
+        )
+        audit.check(
+            len(results) == len(expected) * len(MODEL_ROWS),
+            f"{phase.directory}: results row count mismatch",
+        )
+        audit.check(
+            results["evaluation_status"].astype(str).eq("ok").all(),
+            f"{phase.directory}: failed result rows present",
+        )
 
     one_row_required = {"seed", "summary_level", "reference_summary_level", "method"}
-    audit.check(one_row_required.issubset(disclosure.columns), f"{phase.directory}: disclosure schema incomplete")
+    audit.check(
+        one_row_required.issubset(disclosure.columns),
+        f"{phase.directory}: disclosure schema incomplete",
+    )
     if one_row_required.issubset(disclosure.columns):
         observed_disclosure = {_row_key(row) for _, row in disclosure.iterrows()}
-        audit.check(observed_disclosure == expected and len(disclosure) == len(expected), f"{phase.directory}: disclosure cohort rows mismatch")
+        audit.check(
+            observed_disclosure == expected and len(disclosure) == len(expected),
+            f"{phase.directory}: disclosure cohort rows mismatch",
+        )
 
     if phase.kind in {"raw", "tabddpm"}:
         privacy = _read_table(tables / "privacy_metrics.csv", audit)
         if one_row_required.issubset(privacy.columns):
             observed_privacy = {_row_key(row) for _, row in privacy.iterrows()}
-            audit.check(observed_privacy == expected and len(privacy) == len(expected), f"{phase.directory}: privacy cohort rows mismatch")
+            audit.check(
+                observed_privacy == expected and len(privacy) == len(expected),
+                f"{phase.directory}: privacy cohort rows mismatch",
+            )
             for column in (
                 "mia_dcr_auc",
                 "whitebox_mia_auc",
@@ -741,10 +936,16 @@ def _audit_phase(
                 "categorical_train_match_rate",
                 "categorical_train_reproduction_rate",
             ):
-                audit.check(column in privacy.columns, f"{phase.directory}: missing privacy metric {column}")
+                audit.check(
+                    column in privacy.columns,
+                    f"{phase.directory}: missing privacy metric {column}",
+                )
                 if column in privacy.columns:
                     values = pd.to_numeric(privacy[column], errors="coerce")
-                    audit.check(values.notna().all() and values.between(0, 1).all(), f"{phase.directory}: invalid privacy metric {column}")
+                    audit.check(
+                        values.notna().all() and values.between(0, 1).all(),
+                        f"{phase.directory}: invalid privacy metric {column}",
+                    )
             for column, expected_value in (
                 ("exact_match_scope", "target_categorical_numeric_strict"),
                 ("categorical_match_scope", "target_and_categorical"),
@@ -753,11 +954,15 @@ def _audit_phase(
                 ("whitebox_mia_cv", "stratified_group"),
             ):
                 audit.check(
-                    column in privacy.columns and privacy[column].astype(str).eq(expected_value).all(),
+                    column in privacy.columns
+                    and privacy[column].astype(str).eq(expected_value).all(),
                     f"{phase.directory}: invalid privacy protocol field {column}",
                 )
 
-    audit.check(one_row_required.issubset(runtime.columns), f"{phase.directory}: runtime schema incomplete")
+    audit.check(
+        one_row_required.issubset(runtime.columns),
+        f"{phase.directory}: runtime schema incomplete",
+    )
     if one_row_required.issubset(runtime.columns):
         generated_runtime = runtime[runtime["method"].astype(str).ne("real")]
         observed_runtime = {_row_key(row) for _, row in generated_runtime.iterrows()}
@@ -766,7 +971,10 @@ def _audit_phase(
             f"{phase.directory}: runtime cohort rows mismatch",
         )
         real_runtime = runtime[runtime["method"].astype(str).eq("real")]
-        audit.check(len(real_runtime) == len(SEEDS), f"{phase.directory}: real runtime row count mismatch")
+        audit.check(
+            len(real_runtime) == len(SEEDS),
+            f"{phase.directory}: real runtime row count mismatch",
+        )
         for column in (
             "synthetic_acquisition_seconds",
             "synthetic_serialization_seconds",
@@ -775,23 +983,40 @@ def _audit_phase(
             "downstream_seconds",
             "total_seconds",
         ):
-            audit.check(column in runtime.columns, f"{phase.directory}: missing runtime metric {column}")
+            audit.check(
+                column in runtime.columns,
+                f"{phase.directory}: missing runtime metric {column}",
+            )
             if column in runtime.columns:
-                generated_values = pd.to_numeric(generated_runtime[column], errors="coerce")
+                generated_values = pd.to_numeric(
+                    generated_runtime[column], errors="coerce"
+                )
                 audit.check(
                     generated_values.notna().all() and generated_values.ge(0).all(),
                     f"{phase.directory}: invalid runtime metric {column}",
                 )
 
-    for table_name in ("summary_fidelity.csv", "numeric_fidelity.csv", "dashboard_metrics.csv", "fairness_metrics.csv"):
+    for table_name in (
+        "summary_fidelity.csv",
+        "numeric_fidelity.csv",
+        "dashboard_metrics.csv",
+        "fairness_metrics.csv",
+    ):
         frame = _read_table(tables / table_name, audit)
         if frame.empty:
             continue
         generated = frame[frame["method"].astype(str).ne("real")]
         observed = {_row_key(row) for _, row in generated.iterrows()}
-        audit.check(observed == expected, f"{phase.directory}: {table_name} cohort coverage mismatch")
+        audit.check(
+            observed == expected,
+            f"{phase.directory}: {table_name} cohort coverage mismatch",
+        )
 
-    llm_model = model[model.get("method", pd.Series(dtype=str)).astype(str).isin(LLM_METHODS)] if not model.empty else pd.DataFrame()
+    llm_model = (
+        model[model.get("method", pd.Series(dtype=str)).astype(str).isin(LLM_METHODS)]
+        if not model.empty
+        else pd.DataFrame()
+    )
     if not llm_model.empty:
         for column in (
             "external_provider",
@@ -801,7 +1026,10 @@ def _audit_phase(
             "external_file",
             "external_sha256",
         ):
-            audit.check(column in llm_model.columns and llm_model[column].notna().all(), f"{phase.directory}: missing LLM provenance {column}")
+            audit.check(
+                column in llm_model.columns and llm_model[column].notna().all(),
+                f"{phase.directory}: missing LLM provenance {column}",
+            )
         required_llm = {
             "seed",
             "dataset_instance",
@@ -810,14 +1038,13 @@ def _audit_phase(
             "external_api_artifact_seed_role",
             "external_file",
         }
-        if required_llm.issubset(llm_model.columns) and llm_model[
-            list(required_llm)
-        ].notna().all().all():
+        if (
+            required_llm.issubset(llm_model.columns)
+            and llm_model[list(required_llm)].notna().all().all()
+        ):
             for _, row in llm_model.iterrows():
                 replicate = int(row["seed"])
-                expected_file = (
-                    f"{row['dataset_instance']}_replicate{replicate}_S4.csv"
-                )
+                expected_file = f"{row['dataset_instance']}_replicate{replicate}_S4.csv"
                 audit.check(
                     int(row["external_replicate_seed"]) == replicate
                     and int(row["external_api_artifact_seed"])
@@ -832,7 +1059,9 @@ def _audit_phase(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit the canonical three-seed multimodel experiment.")
+    parser = argparse.ArgumentParser(
+        description="Audit the canonical three-seed multimodel experiment."
+    )
     parser.add_argument("root")
     parser.add_argument(
         "--phase",
@@ -889,7 +1118,9 @@ def main() -> int:
         "--tabddpm-num-timesteps": args.tabddpm_num_timesteps,
         "--privacy-batch-size": args.privacy_batch_size,
     }
-    invalid_parameters = [name for name, value in positive_parameters.items() if value <= 0]
+    invalid_parameters = [
+        name for name, value in positive_parameters.items() if value <= 0
+    ]
     if invalid_parameters:
         parser.error(f"positive integers required for: {', '.join(invalid_parameters)}")
     root = Path(args.root).resolve()
@@ -927,7 +1158,10 @@ def main() -> int:
                 "table_07_runtime_metrics.csv",
             )
             for name in required_paper:
-                audit.check((root / "paper" / "main_tables" / name).is_file(), f"missing paper table: {name}")
+                audit.check(
+                    (root / "paper" / "main_tables" / name).is_file(),
+                    f"missing paper table: {name}",
+                )
 
     if audit.errors:
         print(f"AUDIT FAILED: {len(audit.errors)} error(s)")

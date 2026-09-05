@@ -1,0 +1,87 @@
+{
+  "binding_sha256": "a2f08bed223f021bcb8425e9b0bce6fc7cfd376b149035ab44cf32194c81efbe",
+  "cohort": {
+    "compressed_bytes": 240875,
+    "compressed_sha256": "3634affde8b19330e9237a4cadb1c2d0f82d0584960793d1972c2075a352f463",
+    "filename": "mooc_harvardx_day28_50k_seed1_S4_tabddpm.csv.gz"
+  },
+  "key": {
+    "dataset_instance": "mooc_harvardx_day28_50k",
+    "method": "tabddpm",
+    "reference_summary_level": "S4",
+    "seed": 1
+  },
+  "original_runtime": {
+    "runtime_scope": "in_process_raw_training_and_synthesis",
+    "synthetic_acquisition_seconds": 182.9456345000001
+  },
+  "raw_oracle_diagnostics": {
+    "oracle_algorithm_reference": "https://github.com/yandex-research/tab-ddpm",
+    "oracle_backend": "synthyverse",
+    "oracle_backend_version": "0.2.6",
+    "oracle_batch_size": 1024,
+    "oracle_conditional_generation": true,
+    "oracle_device": "cuda",
+    "oracle_full_determinism": true,
+    "oracle_gpu_used": true,
+    "oracle_missing_imputation": "median",
+    "oracle_num_timesteps": 1000,
+    "oracle_training_row_order": "seeded_permutation_before_fit",
+    "oracle_training_row_shuffle_seed": 1675705765,
+    "oracle_training_steps": 5000,
+    "oracle_upstream": "https://github.com/vanderschaarlab/synthcity",
+    "oracle_upstream_commit": "23f322f"
+  },
+  "schema_version": 1,
+  "source_artifacts": {
+    "model_metrics": {
+      "bytes": 23361,
+      "relative_path": "tables/model_metrics.csv",
+      "sha256": "941f36f58e504ff66a572236c1da26b2545cf82e319ee4c692688dfa67066d50"
+    },
+    "run_config": {
+      "bytes": 3197,
+      "relative_path": "run_config.json",
+      "sha256": "c65680cd4f2dab1cfe1b937ea16a4103bc5cba21ad46628a144a46bf3e3cd1ba"
+    },
+    "runtime_metrics": {
+      "bytes": 5796,
+      "relative_path": "tables/runtime_metrics.csv",
+      "sha256": "20849bebb93278acebb7e7f69ee9235498edf2b5c7d37d887af173ba19a6da0f"
+    }
+  },
+  "source_phase": "mooc_s4_tabddpm_reference",
+  "split_and_synthesis_metadata": {
+    "access": "raw_rows",
+    "generated_target_counts": {
+      "0": 11562,
+      "1": 23438
+    },
+    "generated_target_invalid_count": 0,
+    "generated_target_nunique": 2,
+    "generated_target_positive_rate": 0.6696571428571428,
+    "generated_target_support": [
+      0,
+      1
+    ],
+    "group_overlap_count": 0,
+    "n_test_groups": 14728,
+    "n_train_groups": 34363,
+    "random_stream_derivation": "blake2s32:summit-la-rng-v1",
+    "replicate_seed": 1,
+    "split_group_col": "person_id",
+    "split_seed": 1,
+    "split_strategy": "learner_group_disjoint",
+    "synthesis_stream": "synthesis",
+    "synthesis_stream_seed": 1675705765,
+    "target_support_complete": true,
+    "target_support_reason": "",
+    "target_support_status": "ok",
+    "test_group_fingerprint": "21d9a2f26790870dd67cfbd9b7c576a2ad89e8a1633382f24dd76f34b2581ab3",
+    "test_target_positive_rate": 0.667,
+    "train_group_fingerprint": "2e6e1d7a0aa910994fa995acfc874ed3c4b7cc2ce490391813097082a702409e",
+    "train_target_positive_rate": 0.6668285714285714,
+    "week": "mooc_harvardx_day28_50k"
+  },
+  "status": "verified_content_addressed_sidecar"
+}

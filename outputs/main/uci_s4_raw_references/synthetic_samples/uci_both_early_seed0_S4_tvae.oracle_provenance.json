@@ -1,0 +1,76 @@
+{
+  "binding_sha256": "75f1e1b2423226075348751909238105fafae18a1cda305546e34953bc25e0a7",
+  "cohort": {
+    "compressed_bytes": 6498,
+    "compressed_sha256": "c2639310f38ea494505c7d5ca88837205ebda2ba1c5cf1ad8b93117d037b69c7",
+    "filename": "uci_both_early_seed0_S4_tvae.csv.gz"
+  },
+  "key": {
+    "dataset_instance": "uci_both_early",
+    "method": "tvae",
+    "reference_summary_level": "S4",
+    "seed": 0
+  },
+  "original_runtime": {
+    "runtime_scope": "in_process_raw_training_and_synthesis",
+    "synthetic_acquisition_seconds": 110.71935930009931
+  },
+  "raw_oracle_diagnostics": {
+    "oracle_batch_size": 128,
+    "oracle_device": "cuda",
+    "oracle_epochs": 300,
+    "oracle_gpu_used": true
+  },
+  "schema_version": 1,
+  "source_artifacts": {
+    "model_metrics": {
+      "bytes": 122120,
+      "relative_path": "tables/model_metrics.csv",
+      "sha256": "d7f6bb2ea3bf7b6716479500a3703df93bed613fc263543bf22314688c0d0f1d"
+    },
+    "run_config": {
+      "bytes": 3446,
+      "relative_path": "run_config.json",
+      "sha256": "9fc4499c7627029440804f3b044704f06490fca4444857732688ed552fb215f7"
+    },
+    "runtime_metrics": {
+      "bytes": 26486,
+      "relative_path": "tables/runtime_metrics.csv",
+      "sha256": "1db8a1bfd1b3750dbd138ab343b2abe2b832c01d37b61db7104f5c721a2d088e"
+    }
+  },
+  "source_phase": "uci_s4_raw_references",
+  "split_and_synthesis_metadata": {
+    "access": "raw_rows",
+    "generated_target_counts": {
+      "0": 681,
+      "1": 50
+    },
+    "generated_target_invalid_count": 0,
+    "generated_target_nunique": 2,
+    "generated_target_positive_rate": 0.06839945280437756,
+    "generated_target_support": [
+      0,
+      1
+    ],
+    "group_overlap_count": 0,
+    "n_test_groups": 199,
+    "n_train_groups": 463,
+    "random_stream_derivation": "blake2s32:summit-la-rng-v1",
+    "replicate_seed": 0,
+    "split_group_col": "person_id",
+    "split_seed": 0,
+    "split_strategy": "learner_group_disjoint",
+    "synthesis_stream": "synthesis",
+    "synthesis_stream_seed": 1913211127,
+    "target_support_complete": true,
+    "target_support_reason": "",
+    "target_support_status": "ok",
+    "test_group_fingerprint": "eafe241c80f3f88ee96fd31e512926c91f59816ca9036737cab36ca63a936a75",
+    "test_target_positive_rate": 0.22044728434504793,
+    "train_group_fingerprint": "eea5632848f8bb426993651159a9c8a1bf882b5ad5b44071884abda79911cfe4",
+    "train_target_positive_rate": 0.22024623803009577,
+    "week": "uci_both_early"
+  },
+  "status": "verified_content_addressed_sidecar"
+}

@@ -1,0 +1,77 @@
+{
+  "binding_sha256": "7464865c75cee561c51ceb357fc3423ee4fd32487b2f40ebb75d3b97ad1375ae",
+  "cohort": {
+    "compressed_bytes": 247591,
+    "compressed_sha256": "f965c11a6e0afe85f9cfbc4af50f6f4ccccb51feee55f98299b39a14a587216a",
+    "filename": "mooc_harvardx_day28_50k_seed2_S4_tvae.csv.gz"
+  },
+  "key": {
+    "dataset_instance": "mooc_harvardx_day28_50k",
+    "method": "tvae",
+    "reference_summary_level": "S4",
+    "seed": 2
+  },
+  "original_runtime": {
+    "runtime_scope": "in_process_raw_training_and_synthesis",
+    "synthetic_acquisition_seconds": 120.19804039993323
+  },
+  "raw_oracle_diagnostics": {
+    "oracle_batch_size": 500,
+    "oracle_device": "cuda",
+    "oracle_epochs": 300,
+    "oracle_gpu_used": true,
+    "oracle_transform_execution": "joblib_sequential_in_process"
+  },
+  "schema_version": 1,
+  "source_artifacts": {
+    "model_metrics": {
+      "bytes": 128313,
+      "relative_path": "tables/model_metrics.csv",
+      "sha256": "4ee4eb954118aa299168184a3dfd2071408e2b99e9ef2fb4cd2248e495873282"
+    },
+    "run_config": {
+      "bytes": 3456,
+      "relative_path": "run_config.json",
+      "sha256": "a4ebd996e3f70ccb232ed4b2e9c0c98f1b78eb64b234cfbe67b26509315dcf75"
+    },
+    "runtime_metrics": {
+      "bytes": 27621,
+      "relative_path": "tables/runtime_metrics.csv",
+      "sha256": "6fc35f22ceae49cdbf1df6b62a818d89ce59778c0e565a3ab3785a2bb387b049"
+    }
+  },
+  "source_phase": "mooc_s4_raw_references",
+  "split_and_synthesis_metadata": {
+    "access": "raw_rows",
+    "generated_target_counts": {
+      "0": 10997,
+      "1": 24002
+    },
+    "generated_target_invalid_count": 0,
+    "generated_target_nunique": 2,
+    "generated_target_positive_rate": 0.6857910226006457,
+    "generated_target_support": [
+      0,
+      1
+    ],
+    "group_overlap_count": 0,
+    "n_test_groups": 14728,
+    "n_train_groups": 34363,
+    "random_stream_derivation": "blake2s32:summit-la-rng-v1",
+    "replicate_seed": 2,
+    "split_group_col": "person_id",
+    "split_seed": 2,
+    "split_strategy": "learner_group_disjoint",
+    "synthesis_stream": "synthesis",
+    "synthesis_stream_seed": 1783740298,
+    "target_support_complete": true,
+    "target_support_reason": "",
+    "target_support_status": "ok",
+    "test_group_fingerprint": "bcf769f1b86146fbaf0b4929fe987f536174ba180aabff76e02f5eca35624c5d",
+    "test_target_positive_rate": 0.6668888740750617,
+    "train_group_fingerprint": "37d36718f1367f4f65df67ec3422b0e9fbb14eba2d8252118be43cd8e7ed54fd",
+    "train_target_positive_rate": 0.6668761964627561,
+    "week": "mooc_harvardx_day28_50k"
+  },
+  "status": "verified_content_addressed_sidecar"
+}

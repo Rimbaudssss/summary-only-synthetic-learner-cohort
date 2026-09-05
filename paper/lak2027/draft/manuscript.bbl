@@ -1,6 +1,37 @@
 \begin{thebibliography}{}
 
 \bibitem [\protect \citeauthoryear {%
+Amrieh%
+, Hamtini%
+\BCBL {}\ \BBA {} Aljarah%
+}{%
+Amrieh%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2016}}%
+}]{%
+amrieh2016mining}
+\APACinsertmetastar {%
+amrieh2016mining}%
+\begin{APACrefauthors}%
+Amrieh, E\BPBI A.%
+, Hamtini, T.%
+\BCBL {}\ \BBA {} Aljarah, I.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Mining Educational Data to Predict Student's Academic
+  Performance Using Ensemble Methods} {Mining educational data to predict
+  student's academic performance using ensemble methods}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{International Journal of Database Theory and
+  Application}{9}{8}{119--136}.
+\newblock
+\begin{APACrefDOI} \doi{10.14257/ijdta.2016.9.8.13} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
 Arnold%
 \ \BBA {} Pistilli%
 }{%
@@ -97,7 +128,7 @@ Berg, A\BPBI M.%
 
 \bibitem [\protect \citeauthoryear {%
 Borisov%
-, Seßler%
+, Se{\ss}ler%
 , Leemann%
 , Pawelczyk%
 \BCBL {}\ \BBA {} Kasneci%
@@ -111,7 +142,7 @@ borisov2023language}
 borisov2023language}%
 \begin{APACrefauthors}%
 Borisov, V.%
-, Seßler, K.%
+, Se{\ss}ler, K.%
 , Leemann, T.%
 , Pawelczyk, M.%
 \BCBL {}\ \BBA {} Kasneci, G.%
@@ -572,6 +603,30 @@ Kuzilek, J.%
 \PrintBackRefs{\CurrentBib}
 
 \bibitem [\protect \citeauthoryear {%
+Liang%
+}{%
+Liang%
+}{%
+{\protect \APACyear {2024}}%
+}]{%
+liang2024assistments}
+\APACinsertmetastar {%
+liang2024assistments}%
+\begin{APACrefauthors}%
+Liang, Z.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+\APACrefbtitle {{ASSISTments2009}.} {{ASSISTments2009}.}
+\newblock
+\APACaddressPublisher{}{figshare}.
+\newblock
+\begin{APACrefDOI} \doi{10.6084/m9.figshare.25309000.v2} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
 Liu%
 , Khalil%
 , Jovanovic%
@@ -606,6 +661,34 @@ Liu, Q.%
 \APACaddressPublisher{}{ACM}.
 \newblock
 \begin{APACrefDOI} \doi{10.1145/3636555.3636921} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Pan%
+}{%
+Pan%
+}{%
+{\protect \APACyear {2022}}%
+}]{%
+pan2022kddcup}
+\APACinsertmetastar {%
+pan2022kddcup}%
+\begin{APACrefauthors}%
+Pan, F.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+\APACrefbtitle {A Survival Analysis Based Volatility and Sparsity Modeling
+  Network for Student Dropout Prediction.} {A survival analysis based
+  volatility and sparsity modeling network for student dropout prediction.}
+\newblock
+\APACaddressPublisher{}{Zenodo}.
+\newblock
+\APACrefnote{Dataset release containing KDD Cup 2015 and XuetangX files}
+\newblock
+\begin{APACrefDOI} \doi{10.5281/zenodo.5914059} \end{APACrefDOI}
 \PrintBackRefs{\CurrentBib}
 
 \bibitem [\protect \citeauthoryear {%
@@ -668,6 +751,37 @@ Patki, N.%
 \APACaddressPublisher{}{IEEE}.
 \newblock
 \begin{APACrefDOI} \doi{10.1109/DSAA.2016.49} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Realinho%
+, Vieira~Martins%
+, Machado%
+\BCBL {}\ \BBA {} Baptista%
+}{%
+Realinho%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2021}}%
+}]{%
+realinho2021dropoutdata}
+\APACinsertmetastar {%
+realinho2021dropoutdata}%
+\begin{APACrefauthors}%
+Realinho, V.%
+, Vieira~Martins, M.%
+, Machado, J.%
+\BCBL {}\ \BBA {} Baptista, L.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+\APACrefbtitle {Predict Students' Dropout and Academic Success.} {Predict
+  students' dropout and academic success.}
+\newblock
+\APACaddressPublisher{}{UCI Machine Learning Repository}.
+\newblock
+\begin{APACrefDOI} \doi{10.24432/C5MC89} \end{APACrefDOI}
 \PrintBackRefs{\CurrentBib}
 
 \bibitem [\protect \citeauthoryear {%
@@ -834,6 +948,34 @@ Xu, L.%
 \begin{APACrefURL}
   \url{https://proceedings.neurips.cc/paper/2019/hash/254ed7d2de3b23ab10936522dd547b78-Abstract.html}
   \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Yilmaz%
+\ \BBA {} \c{S}ekero\u{g}lu%
+}{%
+Yilmaz%
+\ \BBA {} \c{S}ekero\u{g}lu%
+}{%
+{\protect \APACyear {2019}}%
+}]{%
+yilmaz2019higherdata}
+\APACinsertmetastar {%
+yilmaz2019higherdata}%
+\begin{APACrefauthors}%
+Yilmaz, N.%
+\BCBT {}\ \BBA {} \c{S}ekero\u{g}lu, B.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2019}{}{}.
+\newblock
+\APACrefbtitle {Higher Education Students Performance Evaluation.} {Higher
+  education students performance evaluation.}
+\newblock
+\APACaddressPublisher{}{UCI Machine Learning Repository}.
+\newblock
+\begin{APACrefDOI} \doi{10.24432/C51G82} \end{APACrefDOI}
 \PrintBackRefs{\CurrentBib}
 
 \end{thebibliography}

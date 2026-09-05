@@ -1,16 +1,25 @@
-# SUMMIT-LA: Aggregate-Only Early-Warning Prototyping
+# Aggregate-Only Predictive Learning Analytics Prototyping
 
 SUMMIT-LA studies a data-release question rather than proposing a general-purpose
 synthetic-data generator:
 
-> When an institution cannot share learner-level records, can a
-> disclosure-aware aggregate release still support useful early-warning model
-> prototyping, and what is the minimum information that must be released?
+> When an institution cannot share learner-level records, what can an external
+> predictive-LA collaborator still prototype, and which aggregate learner
+> information does each development activity require?
 
 The institution converts its training cohort into a fixed Summary Card.
 Summary-only methods receive that Card and never receive learner rows. Every
 synthetic cohort trains the same downstream learner set and is evaluated on the
 paired real, held-out, learner-disjoint test cohort (TSTR).
+
+The paper's primary contribution is an information-to-capability frontier:
+cohort/interface execution, learner-risk discrimination, capacity-constrained
+prioritization, selection among prespecified pipelines, and selected
+group/support diagnostics require different aggregate information. SUMMIT-LA
+is the deterministic reference compiler that makes this boundary executable;
+it is not positioned as a general synthetic-generator leaderboard. Protected
+evaluation, recalibration, governance, and deployment decisions remain
+institutional.
 
 ## Current experiment contract
 
@@ -78,7 +87,7 @@ disclosure-aware aggregate policy, not differential privacy.
 The ablation generators use the original deterministic numeric compiler.
 SUMMIT-LA first applies an adaptive sparse condition gate computed from the
 same Card. For a Card with target-conditioned numeric moments and at least
-`1,000` released examples in each target class, it then constructs a global-
+`500` released examples in each target class, it then constructs a global-
 numeric feature skeleton and assigns the target once through a regularized
 additive joint-outcome compiler. Numeric evidence is restricted to the one to
 three features selected by the gate, scaled by released class support, and
@@ -87,6 +96,16 @@ exact-quota assignments are scored only against released categorical counts
 and selected numeric means. Cards without the required moments or support keep
 the adaptive sparse sampler. The thresholds and weights are fixed globally;
 no additional institutional statistic is required.
+
+The production settings were selected once on four non-overlapping auxiliary
+education datasets, with a fifth small categorical dataset reserved for stress
+testing: numeric activation effect `0.60`, strong-effect threshold `0.70`,
+minimum class support `500`, numeric evidence weight `4.0`, weak-mode strength
+`0.75`, and at most three active numeric features. The 16 candidate assignments
+and latent-anchor weight `1.0` remain fixed compiler settings rather than tuned
+dimensions. The frozen design and locked configuration are recorded in
+[`tests/education_domain_calibration`](tests/education_domain_calibration) and
+[`locked_config.json`](tests/education_domain_calibration/results/locked_config.json).
 
 ## Maintained methods
 
@@ -121,7 +140,13 @@ rerun. Use these canonical tables:
 - [S4 Real/SUMMIT/LLM/raw-reference comparison](outputs/main/paper/main_tables/table_04_raw_oracle_tstr.csv);
 - [exact empirical privacy metrics](outputs/main/paper/main_tables/table_05_exact_privacy_metrics.csv);
 - [per-downstream-model robustness](outputs/main/paper/main_tables/table_06_downstream_model_robustness.csv);
+- [runtime and provenance-aware timing metrics](outputs/main/paper/main_tables/table_07_runtime_metrics.csv);
 - [all seed-level analysis rows](outputs/main/paper/supp_tables/supp_table_01_all_analysis_rows.csv).
+
+Two decision-facing experiments consume the canonical SUMMIT-LA cohorts
+without modifying `outputs/main`: [capacity-constrained alert-list
+overlap](tests/alert_list_overlap/results/alert_overlap_macro_summary.csv) and
+[synthetic-only pipeline-selection transfer](tests/pipeline_selection_transfer/results/selection_summary.csv).
 
 Means and confidence intervals use the three learner-disjoint replicates as the
 independent units. Generator rows and repeated API calls are not independent
@@ -141,6 +166,8 @@ statistical units.
 | Disclosure | released minimum cell, suppression, rare/unsupported combinations, unique profiles | Release-policy diagnostic |
 | Empirical privacy | exact match/reproduction, DCR, NNDR, DCR-MIA, white-box MIA | Appendix stress tests, not a formal guarantee |
 | Validity | target support/rate, invalid targets, observed group counts and coverage | Mandatory context for all comparisons |
+| Development decisions | alert-list overlap/Jaccard/excess overlap; pipeline rank correlation, selection regret, top-3 agreement | Whether the sandbox transfers intervention queues and pipeline choices |
+| Runtime | acquisition, serialization, fidelity, privacy, downstream, and total seconds with runtime scope | Separates locally generated, cached, and externally supplied cohorts |
 
 Exact empirical privacy is computed at S4 for every retained synthetic method,
 including SUMMIT-LA, all three LLM generators, CTGAN, TVAE, and TabDDPM.
@@ -184,6 +211,16 @@ Audit an already assembled canonical root with:
 ```powershell
 python -B scripts/audit_multimodel_run.py outputs/main
 ```
+
+After the canonical main audit passes, refresh and atomically publish the two
+decision-facing experiments with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run_development_refresh.ps1
+```
+
+This command retains the previous supplemental result directories and does not
+rebuild or edit the manuscript.
 
 Result directories contain aggregate experiment/evaluation tables, the 36
 preserved compact Summary Cards, verified Card-reference manifests, saved

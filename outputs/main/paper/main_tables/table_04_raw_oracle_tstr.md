@@ -30,12 +30,12 @@
 | MOOC | real | Real-data reference | raw_rows | RAW | auroc_utility_ratio | 1.000 | 0.000 | 3.000 |
 | MOOC | real | Real-data reference | raw_rows | RAW | top10_recall_ratio | 1.000 | 0.000 | 3.000 |
 | MOOC | real | Real-data reference | raw_rows | RAW | ece | 0.121 | 0.002 | 3.000 |
-| MOOC | summit | SUMMIT-LA | summary_only | S4 | auroc | 0.739 | 0.006 | 3.000 |
-| MOOC | summit | SUMMIT-LA | summary_only | S4 | auprc | 0.852 | 0.004 | 3.000 |
-| MOOC | summit | SUMMIT-LA | summary_only | S4 | top10_recall | 0.143 | 0.002 | 3.000 |
-| MOOC | summit | SUMMIT-LA | summary_only | S4 | auroc_utility_ratio | 0.828 | 0.013 | 3.000 |
-| MOOC | summit | SUMMIT-LA | summary_only | S4 | top10_recall_ratio | 0.963 | 0.013 | 3.000 |
-| MOOC | summit | SUMMIT-LA | summary_only | S4 | ece | 0.125 | 0.009 | 3.000 |
+| MOOC | summit | SUMMIT-LA | summary_only | S4 | auroc | 0.738 | 0.006 | 3.000 |
+| MOOC | summit | SUMMIT-LA | summary_only | S4 | auprc | 0.846 | 0.005 | 3.000 |
+| MOOC | summit | SUMMIT-LA | summary_only | S4 | top10_recall | 0.139 | 0.001 | 3.000 |
+| MOOC | summit | SUMMIT-LA | summary_only | S4 | auroc_utility_ratio | 0.821 | 0.016 | 3.000 |
+| MOOC | summit | SUMMIT-LA | summary_only | S4 | top10_recall_ratio | 0.936 | 0.011 | 3.000 |
+| MOOC | summit | SUMMIT-LA | summary_only | S4 | ece | 0.125 | 0.012 | 3.000 |
 | MOOC | tabddpm | TabDDPM | raw_rows | RAW | auroc | 0.765 | 0.006 | 3.000 |
 | MOOC | tabddpm | TabDDPM | raw_rows | RAW | auprc | 0.867 | 0.004 | 3.000 |
 | MOOC | tabddpm | TabDDPM | raw_rows | RAW | top10_recall | 0.146 | 0.001 | 3.000 |
@@ -78,5 +78,5 @@
 | OULAD | real | Real-data reference | raw_rows | RAW | auroc_utility_ratio | 1.000 | 0.000 | 3.000 |
 | OULAD | real | Real-data reference | raw_rows | RAW | top10_recall_ratio | 1.000 | 0.000 | 3.000 |
 | OULAD | real | Real-data reference | raw_rows | RAW | ece | 0.057 | 0.009 | 3.000 |
-| OULAD | summit | SUMMIT-LA | summary_only | S4 | auroc | 0.782 | 0.014 | 3.000 |
-| OULAD | summit | SUMMIT-LA | summary_only | S4 | auprc | 0.742 | 0.014 | 3.000 |
+| OULAD | summit | SUMMIT-LA | summary_only | S4 | auroc | 0.783 | 0.017 | 3.000 |
+| OULAD | summit | SUMMIT-LA | summary_only | S4 | auprc | 0.741 | 0.018 | 3.000 |

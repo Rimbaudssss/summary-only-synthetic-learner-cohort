@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 data/raw/
 data/processed/
+data/auxiliary/
+run_logs/*.log
 # Track the audited canonical result bundle, but keep incomplete and ad-hoc
 # experiment directories out of version control.
 outputs/*

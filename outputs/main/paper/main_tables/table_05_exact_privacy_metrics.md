@@ -15,8 +15,8 @@
 | MOOC | censored_entropy | S4 | nndr_train_median | 0.976 | 0.000 | 3.000 |
 | MOOC | censored_entropy | S4 | mia_dcr_auc | 0.500 | 0.004 | 3.000 |
 | MOOC | censored_entropy | S4 | mia_dcr_advantage | 0.007 | 0.005 | 3.000 |
-| MOOC | censored_entropy | S4 | whitebox_mia_auc | 0.502 | 0.003 | 3.000 |
-| MOOC | censored_entropy | S4 | whitebox_mia_advantage | 0.009 | 0.002 | 3.000 |
+| MOOC | censored_entropy | S4 | whitebox_mia_auc | 0.498 | 0.003 | 3.000 |
+| MOOC | censored_entropy | S4 | whitebox_mia_advantage | 0.006 | 0.004 | 3.000 |
 | MOOC | censored_entropy | S4 | whitebox_mia_best_feature_auc | 0.504 | 0.001 | 3.000 |
 | MOOC | censored_entropy | S4 | whitebox_mia_best_feature_advantage | 0.009 | 0.002 | 3.000 |
 | MOOC | conditional_moments | S4 | exact_train_match_rate | 0.000 | 0.000 | 3.000 |
@@ -34,8 +34,8 @@
 | MOOC | conditional_moments | S4 | nndr_train_median | 0.976 | 0.001 | 3.000 |
 | MOOC | conditional_moments | S4 | mia_dcr_auc | 0.499 | 0.004 | 3.000 |
 | MOOC | conditional_moments | S4 | mia_dcr_advantage | 0.005 | 0.003 | 3.000 |
-| MOOC | conditional_moments | S4 | whitebox_mia_auc | 0.505 | 0.004 | 3.000 |
-| MOOC | conditional_moments | S4 | whitebox_mia_advantage | 0.012 | 0.007 | 3.000 |
+| MOOC | conditional_moments | S4 | whitebox_mia_auc | 0.497 | 0.003 | 3.000 |
+| MOOC | conditional_moments | S4 | whitebox_mia_advantage | 0.004 | 0.004 | 3.000 |
 | MOOC | conditional_moments | S4 | whitebox_mia_best_feature_auc | 0.504 | 0.001 | 3.000 |
 | MOOC | conditional_moments | S4 | whitebox_mia_best_feature_advantage | 0.011 | 0.002 | 3.000 |
 | MOOC | ctgan | RAW | exact_train_match_rate | 0.013 | 0.001 | 3.000 |
@@ -53,8 +53,8 @@
 | MOOC | ctgan | RAW | nndr_train_median | 0.951 | 0.005 | 3.000 |
 | MOOC | ctgan | RAW | mia_dcr_auc | 0.500 | 0.003 | 3.000 |
 | MOOC | ctgan | RAW | mia_dcr_advantage | 0.006 | 0.003 | 3.000 |
-| MOOC | ctgan | RAW | whitebox_mia_auc | 0.503 | 0.001 | 3.000 |
-| MOOC | ctgan | RAW | whitebox_mia_advantage | 0.010 | 0.003 | 3.000 |
+| MOOC | ctgan | RAW | whitebox_mia_auc | 0.499 | 0.006 | 3.000 |
+| MOOC | ctgan | RAW | whitebox_mia_advantage | 0.006 | 0.007 | 3.000 |
 | MOOC | ctgan | RAW | whitebox_mia_best_feature_auc | 0.504 | 0.000 | 3.000 |
 | MOOC | ctgan | RAW | whitebox_mia_best_feature_advantage | 0.009 | 0.001 | 3.000 |
 | MOOC | independent | S4 | exact_train_match_rate | 0.000 | 0.000 | 3.000 |
@@ -72,8 +72,8 @@
 | MOOC | independent | S4 | nndr_train_median | 0.978 | 0.000 | 3.000 |
 | MOOC | independent | S4 | mia_dcr_auc | 0.498 | 0.004 | 3.000 |
 | MOOC | independent | S4 | mia_dcr_advantage | 0.004 | 0.005 | 3.000 |
-| MOOC | independent | S4 | whitebox_mia_auc | 0.503 | 0.003 | 3.000 |
-| MOOC | independent | S4 | whitebox_mia_advantage | 0.010 | 0.002 | 3.000 |
+| MOOC | independent | S4 | whitebox_mia_auc | 0.498 | 0.001 | 3.000 |
+| MOOC | independent | S4 | whitebox_mia_advantage | 0.003 | 0.001 | 3.000 |
 | MOOC | independent | S4 | whitebox_mia_best_feature_auc | 0.505 | 0.002 | 3.000 |
 | MOOC | independent | S4 | whitebox_mia_best_feature_advantage | 0.013 | 0.003 | 3.000 |
 | MOOC | ipf | S4 | exact_train_match_rate | 0.000 | 0.000 | 3.000 |

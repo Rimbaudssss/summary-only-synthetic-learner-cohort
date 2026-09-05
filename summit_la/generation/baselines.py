@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import List, Optional
 
 import numpy as np
@@ -11,6 +12,7 @@ from summit_la.generation.ipf import (
     sample_from_joint,
 )
 from summit_la.generation.numeric import (
+    AdaptiveSparseMomentConfig,
     AdaptiveSparseMomentSampler,
     ConditionalMomentSampler,
 )
@@ -160,8 +162,35 @@ class SummitLAGenerator(IPFSampler):
 
     name = "summit"
 
-    def _outcome_config(self) -> OutcomeCompilerConfig | None:
-        return None
+    def __init__(
+        self,
+        card: SummaryCard,
+        seed: int = 0,
+        *,
+        outcome_config: OutcomeCompilerConfig | None = None,
+        numeric_config: AdaptiveSparseMomentConfig | None = None,
+    ) -> None:
+        super().__init__(card, seed=seed)
+        if outcome_config is None:
+            default_outcome = OutcomeCompilerConfig()
+            if numeric_config is None:
+                outcome_config = default_outcome
+            else:
+                outcome_config = replace(
+                    default_outcome,
+                    **numeric_config.sampler_kwargs(),
+                )
+        derived_numeric_config = outcome_config.numeric_gate_config()
+        if numeric_config is not None and numeric_config != derived_numeric_config:
+            raise ValueError(
+                "outcome_config and numeric_config must use identical numeric "
+                "gate settings"
+            )
+        self.outcome_config = outcome_config
+        self.numeric_config = numeric_config or derived_numeric_config
+
+    def _outcome_config(self) -> OutcomeCompilerConfig:
+        return self.outcome_config
 
     def generate(self, n: Optional[int] = None) -> pd.DataFrame:
         n = int(n or self.card.n)
@@ -196,6 +225,7 @@ class SummitLAGenerator(IPFSampler):
                 self.card,
                 seed=self._stream_seed("numeric"),
                 hierarchy_mode="full",
+                **self.numeric_config.sampler_kwargs(),
             )
             out = numeric.generate(out)
             outcome_details = {}
@@ -229,7 +259,8 @@ class SummitNumericAblationGenerator(SummitLAGenerator):
     name = "summit_numeric_ablation"
 
     def _outcome_config(self) -> OutcomeCompilerConfig:
-        return OutcomeCompilerConfig(
+        return replace(
+            self.outcome_config,
             numeric_weight=0.0,
             numeric_constraint_weight=0.0,
             use_numeric_evidence=False,

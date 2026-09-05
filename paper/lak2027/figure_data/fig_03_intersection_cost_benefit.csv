@@ -1,0 +1,19 @@
+dataset_family,summary_level,metric,mean,ci95,n,source
+MOOC,S3,fnr_gap_error,0.1507984813439353,0.0258295800966909,3.0,audited publication aggregate
+MOOC,S4,fnr_gap_error,0.1009763520001998,0.0094445288359112,3.0,audited publication aggregate
+OULAD,S3,fnr_gap_error,0.1150469175954373,0.0212360349957464,3.0,audited publication aggregate
+OULAD,S4,fnr_gap_error,0.0982778547933603,0.030966969414559,3.0,audited publication aggregate
+UCI,S3,fnr_gap_error,0.1938590427097127,0.0715333877078018,3.0,audited publication aggregate
+UCI,S4,fnr_gap_error,0.181360047211144,0.0347092119695576,3.0,audited publication aggregate
+MOOC,S3,rare_combination_exposure_rate,0.3487842063514739,0.0072311002118147,3.0,audited publication aggregate
+MOOC,S4,rare_combination_exposure_rate,0.1795064514768448,0.0082628169197962,3.0,audited publication aggregate
+OULAD,S3,rare_combination_exposure_rate,0.0100600649705487,0.0012503186889299,3.0,audited publication aggregate
+OULAD,S4,rare_combination_exposure_rate,0.0064542910735273,0.0003481324196202,3.0,audited publication aggregate
+UCI,S3,rare_combination_exposure_rate,0.2840857273141814,0.0309734044361882,3.0,audited publication aggregate
+UCI,S4,rare_combination_exposure_rate,0.2672138622891016,0.0359839593185836,3.0,audited publication aggregate
+MOOC,S3,released_entry_count,146.0,0.0,3.0,sum(release_report.released_cells)
+MOOC,S4,released_entry_count,335.3333333333333,1.7285575232288657,3.0,sum(release_report.released_cells)
+OULAD,S3,released_entry_count,254.0,0.0,3.0,sum(release_report.released_cells)
+OULAD,S4,released_entry_count,297.6666666666667,1.3066666666666669,3.0,sum(release_report.released_cells)
+UCI,S3,released_entry_count,212.0,1.1316065276116665,3.0,sum(release_report.released_cells)
+UCI,S4,released_entry_count,243.33333333333334,1.3066666666666666,3.0,sum(release_report.released_cells)

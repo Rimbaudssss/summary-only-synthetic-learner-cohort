@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\caption{Release and operational boundary diagnostics. Panel A compares the S3 outcome-linked quantitative profile with the S4 intersection-enriched profile; entries count released table cells plus numerical-moment records, and $\Delta$AUROC is S4 minus S3 macro AUROC. Panel B reports S4 \summit{} diagnostics: released-cell categorical normalized $L_1$, scaled numeric-mean error, numeric coverage, exact modeled-profile match percentage, nearest-synthetic DCR/group-CV learned membership AUROC, and in-process synthesis/complete local-path seconds. Values are three-replicate means; the local path excludes the separately finalized privacy stress tests.}
+\label{tab:operational-boundary}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{Panel A: Increment from S3 to S4}} \\
+Data & Entries & $\Delta$AUROC & FNR-gap error & Low-support exposure \\
+ & S3$\rightarrow$S4 & & S3$\rightarrow$S4 & S3$\rightarrow$S4 \\
+\midrule
+UCI & 212$\rightarrow$243 & +.0052 & .194$\rightarrow$.181 & .284$\rightarrow$.267 \\
+OULAD & 254$\rightarrow$298 & $-$.0019 & .115$\rightarrow$.098 & .0101$\rightarrow$.0065 \\
+MOOC & 146$\rightarrow$335 & +.0003 & .151$\rightarrow$.101 & .349$\rightarrow$.180 \\
+\addlinespace[3pt]
+\midrule
+\multicolumn{5}{@{}l}{\textit{Panel B: S4 fidelity, empirical privacy, and runtime}} \\
+Data & Cat. $L_1$/Num./Cov. & Exact match & DCR/Group-CV MIA & Synth./full (s) \\
+\midrule
+UCI & .0437/.0785/1.000 & .0000\% & .509/.498 & 4.63/5.12 \\
+OULAD & .0196/.1056/1.000 & .0000\% & .499/.504 & 2.50/6.08 \\
+MOOC & .0148/.0228/1.000 & .0124\% & .500/.497 & 5.41/9.32 \\
+\bottomrule
+\end{tabular}
+\end{table}

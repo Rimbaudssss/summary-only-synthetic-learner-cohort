@@ -19,14 +19,21 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-from summit_la.generation.numeric import AdaptiveSparseMomentSampler
+from summit_la.generation.numeric import (
+    AdaptiveSparseMomentConfig,
+    AdaptiveSparseMomentSampler,
+    SUMMIT_NUMERIC_ACTIVATION_EFFECT,
+    SUMMIT_NUMERIC_MAX_ACTIVE_FEATURES,
+    SUMMIT_NUMERIC_STRONG_EFFECT,
+    SUMMIT_NUMERIC_WEAK_MODE_STRENGTH,
+)
 from summit_la.randomness import named_stream_seed
 from summit_la.summary.card import SummaryCard
 
 
 SUMMIT_OUTCOME_COMPILATION = "support_gated_additive_joint_outcome"
-SUMMIT_OUTCOME_MIN_CLASS_SUPPORT = 1_000
-SUMMIT_OUTCOME_NUMERIC_WEIGHT = 3.0
+SUMMIT_OUTCOME_MIN_CLASS_SUPPORT = 500
+SUMMIT_OUTCOME_NUMERIC_WEIGHT = 4.0
 SUMMIT_OUTCOME_NUMERIC_CONSTRAINT_WEIGHT = 1.0
 SUMMIT_OUTCOME_NUMERIC_EVIDENCE = True
 SUMMIT_OUTCOME_SAMPLE_SIZE_PRIOR = 3_000.0
@@ -37,7 +44,7 @@ SUMMIT_OUTCOME_CANDIDATE_DRAWS = 16
 
 @dataclass(frozen=True)
 class OutcomeCompilerConfig:
-    """Globally fixed parameters selected in the isolated development study."""
+    """Global compiler parameters exposed for reproducible calibration."""
 
     minimum_class_support: int = SUMMIT_OUTCOME_MIN_CLASS_SUPPORT
     numeric_weight: float = SUMMIT_OUTCOME_NUMERIC_WEIGHT
@@ -49,6 +56,20 @@ class OutcomeCompilerConfig:
     candidate_draws: int = SUMMIT_OUTCOME_CANDIDATE_DRAWS
     sampling_temperature: float = 1.0
     effect_cap: float = 1.5
+    activation_effect: float = SUMMIT_NUMERIC_ACTIVATION_EFFECT
+    strong_effect: float = SUMMIT_NUMERIC_STRONG_EFFECT
+    max_active_features: int = SUMMIT_NUMERIC_MAX_ACTIVE_FEATURES
+    weak_mode_strength: float = SUMMIT_NUMERIC_WEAK_MODE_STRENGTH
+
+    def numeric_gate_config(self) -> AdaptiveSparseMomentConfig:
+        """Return the numeric-gate settings used by the joint compiler."""
+
+        return AdaptiveSparseMomentConfig(
+            activation_effect=self.activation_effect,
+            strong_effect=self.strong_effect,
+            max_active_features=self.max_active_features,
+            weak_mode_strength=self.weak_mode_strength,
+        )
 
 
 def _finite(value: Any, default: float = 0.0) -> float:
@@ -190,10 +211,12 @@ class SupportGatedOutcomeCompiler:
         return global_records, target_records
 
     def _numeric_logits(self, skeleton: pd.DataFrame) -> tuple[np.ndarray, list[str]]:
+        numeric_config = self.config.numeric_gate_config()
         gate = AdaptiveSparseMomentSampler(
             self.card,
             seed=named_stream_seed(self.seed, "numeric_gate"),
             hierarchy_mode="full",
+            **numeric_config.sampler_kwargs(),
         )
         global_records, target_records = self._moment_maps()
         contributions: list[np.ndarray] = []
@@ -335,6 +358,11 @@ class SupportGatedOutcomeCompiler:
             numeric_logits = np.zeros(len(output), dtype=float)
             active_numeric = []
         reliability = self._numeric_reliability()
+        numeric_coefficient = (
+            float(self.config.numeric_weight) * reliability
+            if self.config.use_numeric_evidence
+            else 0.0
+        )
         latent_direction = np.where(
             latent_target == int(self.card.positive_label),
             1.0,
@@ -344,9 +372,7 @@ class SupportGatedOutcomeCompiler:
         logits = (
             categorical_logits
             + (
-                float(self.config.numeric_weight)
-                * reliability
-                * numeric_logits
+                numeric_coefficient * numeric_logits
                 if self.config.use_numeric_evidence
                 else 0.0
             )
@@ -383,11 +409,8 @@ class SupportGatedOutcomeCompiler:
             "constraint_loss": float(best[0]),
             "active_numeric": "|".join(active_numeric),
             "numeric_evidence_enabled": bool(self.config.use_numeric_evidence),
-            "effective_numeric_weight": (
-                float(self.config.numeric_weight)
-                if self.config.use_numeric_evidence
-                else 0.0
-            ),
+            "numeric_weight": float(self.config.numeric_weight),
+            "effective_numeric_weight": float(numeric_coefficient),
             "effective_numeric_constraint_weight": (
                 float(self.config.numeric_constraint_weight)
                 if self.config.use_numeric_evidence
@@ -396,6 +419,16 @@ class SupportGatedOutcomeCompiler:
             "numeric_reliability": float(reliability),
             "effective_latent_anchor": float(anchor_strength),
             "candidate_draws": int(self.config.candidate_draws),
+            "summit_numeric_activation_effect": float(
+                self.config.activation_effect
+            ),
+            "summit_numeric_strong_effect": float(self.config.strong_effect),
+            "summit_numeric_max_active_features": int(
+                self.config.max_active_features
+            ),
+            "summit_numeric_weak_mode_strength": float(
+                self.config.weak_mode_strength
+            ),
         }
         return output
 

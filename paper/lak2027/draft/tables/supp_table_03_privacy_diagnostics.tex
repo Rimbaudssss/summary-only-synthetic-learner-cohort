@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+\caption{Empirical record-reproduction and membership diagnostics for all main synthetic generators. Summary-only methods use S4; raw-row generators use RAW. Exact modeled-profile match is a percentage; nearest-synthetic DCR MIA and group-CV learned neighbor/card MIA are AUROC, where .5 is chance. Values are three-replicate means and are stress tests, not privacy guarantees.}
+\centering
+\scriptsize
+\begin{tabular}{llrrr}
+\toprule
+Data & Method & Exact match (\%) & DCR MIA & Group-CV MIA \\
+\midrule
+\multirow{7}{*}{UCI}
+ & \summit{} & .0000 & .509 & .498 \\
+ & ChatGPT & .0000 & .516 & .508 \\
+ & DeepSeek & .0000 & .512 & .497 \\
+ & Grok & .0000 & .523 & .501 \\
+ & CTGAN & .0000 & .518 & .492 \\
+ & TVAE & .0000 & .563 & .551 \\
+ & TabDDPM & .0456 & .757 & .783 \\
+\midrule
+\multirow{7}{*}{OULAD}
+ & \summit{} & .0000 & .499 & .504 \\
+ & ChatGPT & .0000 & .498 & .501 \\
+ & DeepSeek & .0000 & .498 & .501 \\
+ & Grok & .0000 & .502 & .496 \\
+ & CTGAN & .0000 & .500 & .496 \\
+ & TVAE & .0000 & .502 & .505 \\
+ & TabDDPM & .0000 & .499 & .501 \\
+\midrule
+\multirow{7}{*}{MOOC}
+ & \summit{} & .0124 & .500 & .497 \\
+ & ChatGPT & .0010 & .499 & .499 \\
+ & DeepSeek & .0067 & .500 & .499 \\
+ & Grok & .3905 & .500 & .499 \\
+ & CTGAN & 1.3438 & .500 & .499 \\
+ & TVAE & 2.1229 & .502 & .500 \\
+ & TabDDPM & 4.3667 & .501 & .498 \\
+\bottomrule
+\end{tabular}
+\label{tab:privacy}
+\end{table}
+

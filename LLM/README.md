@@ -2,7 +2,7 @@
 
 本目录保存 ChatGPT、DeepSeek 和 Grok 根据 S4 Summary Card 生成的合成训练数据。每个提供方、每个数据集只提交一次请求：一次上传该数据集的三个 replicate Card，并在同一次响应中返回三份独立 CSV。
 
-LLM 只参加 S4 access-matched 比较；S1--S4 最低发布信息实验由本地生成器完成。总文件数为 `3 个提供方 × 3 个数据集 × 3 个 replicate = 27`。
+LLM 只参加 S4 access-matched 比较；S1--S4 最低发布信息实验由本地生成器完成。OULAD 只使用一个 week-8/day-56 prospective cohort，MOOC 只使用一个 HarvardX day-28 cohort，不生成其他周次或全课程版本。所有 LLM cohort 都使用与主实验相同的 LR、MLP 和 LightGBM 做 TSTR 评估。总文件数为 `3 个提供方 × 3 个数据集 × 3 个 replicate = 27`；当前 canonical manifest 的 27 个文件均为 `accepted`。
 
 ## Replicate 与目录
 
@@ -148,4 +148,4 @@ python -B scripts/validate_llm_synthetic.py `
 
 验收器要求恰好 27 个 CSV，并检查文件名、schema/列顺序、精确行数与标签配额、分类支持、数值类型、有限值和边界，同时记录 Card 与输出 SHA-256。任何文件失败时，只重新生成失败文件，随后重新验收全部 27 个文件；不得根据 held-out AUROC 选择重试结果或手工修改行。
 
-Manifest 至少保存：`dataset_instance`、`provider`、`replicate_seed`、Card 路径与 SHA-256、输出路径与 SHA-256、provider/model snapshot、可选 provider sampling setting、prompt hash、retry count、validation status。统计不确定性的独立单位是三个 replicate，不是生成行或 API 重试。
+当前 `LLM/validation_manifest.json` 保存：schema 版本、replicate seed 集合、统计单位、预期/验收文件数，以及每个文件的 `dataset_instance`、`provider`、`replicate_seed`、Card SHA-256、输出路径与 SHA-256、行列数、标签计数和验收状态。历史 API artifact seed 仅标记为 provider provenance，不参与实验配对。若另有 provider/model snapshot、sampling setting、prompt hash 或 retry count，应保存在独立的 API 获取记录中；canonical validator 不声称已采集这些字段。统计不确定性的独立单位是三个 learner-disjoint replicate，不是生成行或 API 重试。

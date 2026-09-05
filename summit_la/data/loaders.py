@@ -87,3 +87,9 @@ def load_processed(csv_path: str | Path, meta_path: str | Path) -> tuple[pd.Data
             df[col] = pd.to_numeric(df[col], errors="coerce")
     df[spec.target_col] = df[spec.target_col].astype(int)
     return df, spec
+
+
+def read_synthetic_cohort(csv_path: str | Path) -> pd.DataFrame:
+    """Load a saved synthetic cohort without changing serialized float values."""
+
+    return pd.read_csv(csv_path, float_precision="round_trip")
