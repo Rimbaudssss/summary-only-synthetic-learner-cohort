@@ -815,34 +815,6 @@ Saito, T.%
 \PrintBackRefs{\CurrentBib}
 
 \bibitem [\protect \citeauthoryear {%
-Slade%
-\ \BBA {} Prinsloo%
-}{%
-Slade%
-\ \BBA {} Prinsloo%
-}{%
-{\protect \APACyear {2013}}%
-}]{%
-slade2013learning}
-\APACinsertmetastar {%
-slade2013learning}%
-\begin{APACrefauthors}%
-Slade, S.%
-\BCBT {}\ \BBA {} Prinsloo, P.%
-\end{APACrefauthors}%
-\unskip\
-\newblock
-\APACrefYearMonthDay{2013}{}{}.
-\newblock
-{\BBOQ}\APACrefatitle {Learning Analytics: Ethical Issues and Dilemmas}
-  {Learning analytics: Ethical issues and dilemmas}.{\BBCQ}
-\newblock
-\APACjournalVolNumPages{American Behavioral Scientist}{57}{10}{1510--1529}.
-\newblock
-\begin{APACrefDOI} \doi{10.1177/0002764213479366} \end{APACrefDOI}
-\PrintBackRefs{\CurrentBib}
-
-\bibitem [\protect \citeauthoryear {%
 Stadler%
 , Oprisanu%
 \BCBL {}\ \BBA {} Troncoso%

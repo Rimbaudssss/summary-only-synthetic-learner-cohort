@@ -1,5 +1,5 @@
 \begin{table*}[!ht]
-\caption{Synthetic-cohort construction wall time in seconds. Values are three-replicate means. \summit{} reports local Card-to-cohort compilation after Card creation; CTGAN, TVAE, and TabDDPM report original in-process learner-row fitting plus synthesis recovered from verified cache provenance. Provider-side LLM generation latency was not recorded (N.R.); local artifact loading is not substituted. The stages, access conditions, and compute paths differ, so these values describe operational burden rather than hardware-normalized algorithmic speed.}
+\caption{Synthetic-cohort construction wall time in seconds. Values are three-replicate means. \summit{} reports local Card-to-cohort compilation after Card creation. CTGAN, TVAE, and TabDDPM report original in-process learner-row fitting plus synthesis recovered from verified cache provenance. Provider-side LLM generation latency was not recorded (N.R.), and local artifact loading is not substituted. The stages, access conditions, and compute paths differ, so these values describe operational burden rather than hardware-normalized algorithmic speed.}
 \label{tab:runtime}
 \centering
 \scriptsize
@@ -11,9 +11,9 @@ Access & Method & Measured stage & UCI & OULAD & MOOC \\
 \midrule
 \multirow{4}{*}{Summary Card}
  & \summit{} S4 & Compile + synthesize & 4.63 & 2.50 & 5.41 \\
- & ChatGPT S4 & Provider generation & N.R. & N.R. & N.R. \\
- & DeepSeek S4 & Provider generation & N.R. & N.R. & N.R. \\
- & Grok S4 & Provider generation & N.R. & N.R. & N.R. \\
+ & ChatGPT (GPT-5.6 xhigh) & Provider generation & N.R. & N.R. & N.R. \\
+ & DeepSeek (v4 pro) & Provider generation & N.R. & N.R. & N.R. \\
+ & Grok (4.6 expert) & Provider generation & N.R. & N.R. & N.R. \\
 \addlinespace
 \multirow{3}{*}{Raw rows}
  & CTGAN & Fit + synthesize & 53.04 & 420.82 & 382.53 \\

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.8.30)  3 SEP 2026 20:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.26)  5 SEP 2026 22:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -8,11 +8,10 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (JLA_article.cls
 Document Class: JLA_article 25/01/2012, v1.0
-
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count275
 \calc@Bcount=\count276
@@ -25,10 +24,9 @@ LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count277
 \calc@Cskip=\skip51
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cl
-s
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
 Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/base\fleqn.clo
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/base\fleqn.clo
 File: fleqn.clo 2016/12/29 v1.2b Standard LaTeX option (flush left equations)
 \mathindent=\skip52
 Applying: [2015/01/01] Make \[ robust on input line 50.
@@ -38,7 +36,7 @@ Applying: [2015/01/01] Make \] robust on input line 74.
 LaTeX Info: Redefining \] on input line 75.
 Already applied: [0000/00/00] Make \] robust on input line 83.
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/base\size10.clo
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/base\size10.clo
 File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count278
@@ -53,20 +51,16 @@ File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \belowcaptionskip=\skip54
 \bibindent=\dimen150
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifpdf.s
-ty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifpdf.sty
 Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.s
-ty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\times.st
-y
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\times.sty
 Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\mathptmx
-.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\mathptmx.sty
 Package: mathptmx 2020/03/25 PSNFSS-v9.3 Times w/ Math, improved (SPQR, WaS) 
 LaTeX Font Info:    Redeclaring symbol font `operators' on input line 28.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
@@ -102,94 +96,79 @@ LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> OT1/ptm/m/it on input line 35.
 LaTeX Info: Redefining \hbar on input line 50.
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperr
-ef.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval
-.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvset
-keys.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\
-kvdefinekeys.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdf
-escape.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcm
-ds.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pd
-ftexcmds.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\inf
-warerr.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
 ))
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor
-.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\namere
-f.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
 Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcou
-nt.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestrin
-g\gettitlestring.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvopt
-ions.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count286
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolb
-ox.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count287
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\str
-ingenc.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
 \@linkdim=\dimen151
 \Hy@linkcounter=\count288
 \Hy@pagecounter=\count289
-
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc
-.def
+ (C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-)
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intca
-lc.sty
+) (C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count290
-
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.
-def
+ (C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -203,19 +182,18 @@ Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count291
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen152
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset
-.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bi
-gintcalc.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
@@ -235,18 +213,17 @@ Package hyperref Info: PDF/A mode OFF on input line 6108.
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdfte
-x.def
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
 \Fld@listcount=\count296
 \c@bookmark@seq@number=\count297
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\
-rerunfilecheck.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter
-\uniquecounter.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
@@ -254,36 +231,29 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip55
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.s
-ty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks18
 \inpenc@posthook=\toks19
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath
-.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip56
 
 For additional information on amsmath, use the `?' option.
-
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext
-.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.
-sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks20
 \ex@=\dimen155
 ))
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.
-sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen156
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.
-sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count298
@@ -334,55 +304,44 @@ LaTeX Info: Redefining \Relbar on input line 970.
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfon
-ts.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup6
 \symAMSb=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssym
-b.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphi
-cx.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphi
-cs.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.s
-ty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\gr
-aphics.cfg
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pd
-ftex.def
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen164
 \Gin@req@width=\dimen165
-)
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.s
-ty
+) (C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\co
-lor.cfg
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
-
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathco
-lor.ltx)
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -392,9 +351,7 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-)
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\bookta
-bs.sty
+) (C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen166
 \lightrulewidth=\dimen167
@@ -413,9 +370,7 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count312
 \@lastruleclass=\count313
 \@thisrulewidth=\dimen178
-)
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/apacite\apacite
-.sty
+) (C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/apacite\apacite.sty
 Package: apacite 2013/07/21 v6.03 APA citation
 \c@BibCnt=\count314
 \bibleftmargin=\skip59
@@ -424,12 +379,10 @@ Package: apacite 2013/07/21 v6.03 APA citation
 \bibitemsep=\skip62
 \biblabelsep=\skip63
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geomet
-ry.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2026/03/07 v6.0 Page Geometry
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.
-sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
 \Gm@cnth=\count315
@@ -445,14 +398,11 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 \Gm@layoutvoffset=\dimen186
 \Gm@dimlist=\toks25
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geomet
-ry.cfg))
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption
-.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption
-3.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen187
 \captionmargin=\dimen188
@@ -468,8 +418,7 @@ Package caption Info: Standard document class detected.
 \c@continuedfloat=\count319
 Package caption Info: hyperref package is loaded.
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyh
-dr.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
 \f@nch@headwidth=\skip64
@@ -488,23 +437,20 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthR=\skip77
 \@temptokenb=\toks26
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpa
-ge.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage.sty
 Package: lastpage 2025/08/14 v2.1h lastpage: 2.09 or 2e? (HMM)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpa
-ge2e.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage2e.sty
 Package: lastpage2e 2025/08/14 v2.1h Decide which 2e lastpage version to use (H
 MM)
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpa
-gemodern.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpagemodern
+.sty
 Package: lastpagemodern 2025-08-14 v2.1h Refers to last page's name (HMM; JPG)
 \c@lastpagecount=\count320
 ) 
 ))
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titles
-ec.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
 \ttl@box=\box55
 \beforetitleunit=\skip78
@@ -518,8 +464,7 @@ Package: titlesec 2025/01/04 v2.17 Sectioning titles
 )
 \tocsep=\skip80
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlet
-oc.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titletoc.sty
 Package: titletoc 2025/01/04 v2.17 TOC entries
 \ttl@leftsep=\dimen256
 )
@@ -528,8 +473,7 @@ Package: titletoc 2025/01/04 v2.17 TOC entries
 \@tempcnt=\count323
 \@notecnt=\count324
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumit
-em.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \labelindent=\skip81
 \enit@outerparindent=\dimen257
@@ -538,8 +482,7 @@ Package: enumitem 2025/02/06 v3.11 Customized lists
 \enit@count@id=\count325
 \enitdp@description=\count326
 ))
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/microtype\micro
-type.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
 Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
 \MT@toks=\toks29
 \MT@tempbox=\box57
@@ -554,8 +497,8 @@ LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
 \MT@listname@count=\count328
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/microtype\micro
-type-pdftex.def
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def
 File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
 
 LaTeX Info: Redefining \lsstyle on input line 944.
@@ -564,14 +507,11 @@ LaTeX Info: Redefining \lslig on input line 944.
 )
 Package microtype Info: Loading configuration file microtype.cfg.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/microtype\micro
-type.cfg
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
 File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
-)
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.s
-ty
+) (C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
 Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLa
 TeX and XeLaTeX
 \babel@savecnt=\count329
@@ -592,8 +532,7 @@ on input line 2101.
 \U@D=\dimen259
 \l@unhyphenated=\language79
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabe
-l.def)
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
 \bbl@readstream=\read2
 \bbl@dirlevel=\count330
 Package babel Info: Configuration files are deprecated, as
@@ -603,19 +542,17 @@ Package babel Info: Configuration files are deprecated, as
 *************************************
 * Local config file bblopts.cfg used
 *
-
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.c
-fg
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
 File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
  babel
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/
-en\babel-english.tex)
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel
+-english.tex)
 Package babel Info: Importing font and identification data for english
 (babel)             from babel-en.ini. Reported on input line 4320.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\e
-nglish.ldf
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\english.l
+df
 Language: english 2017/06/06 v3.3r English support from the babel system
 Package babel Info: Hyphen rules for 'canadian' set to \l@english
 (babel)             (\language0). Reported on input line 102.
@@ -623,8 +560,7 @@ Package babel Info: Hyphen rules for 'australian' set to \l@ukenglish
 (babel)             (\language73). Reported on input line 105.
 Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
 (babel)             (\language73). Reported on input line 108.
-))
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+)) (C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \col@sep=\dimen260
 \ar@mcellbox=\box58
@@ -634,16 +570,14 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \backup@length=\skip84
 \ar@cellbox=\box59
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multir
-ow.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip85
 \multirow@cntb=\count331
 \multirow@dima=\skip86
 \bigstrutjot=\dimen262
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placei
-ns.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty
 Package: placeins 2005/04/18  v 2.2
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 19.
@@ -652,12 +586,11 @@ Package hyperref Info: Option `bookmarksopen' set `false' on input line 19.
 LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 4
 9.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.f
-d
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3bac
-kend-pdftex.def
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count332
 ) (manuscript.aux)
@@ -687,8 +620,8 @@ Package hyperref Info: Link coloring ON on input line 49.
 \openout3 = `manuscript.out'.
 
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\sup
-p-pdf.mkii
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count333
 \scratchdimen=\dimen263
@@ -702,20 +635,19 @@ p-pdf.mkii
 \makeMPintoPDFobject=\count338
 \everyMPtoPDFconversion=\toks33
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\ep
-stopdf-base.sty
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstop
-df-sys.cfg
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 \c@maskedRefs=\count339
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/apacite\english
-.apc
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/apacite\english.apc
 File: english.apc 2013/07/21 v6.03 apacite language file
 LaTeX Info: Redefining \BPBI on input line 129.
 LaTeX Info: Redefining \BHBI on input line 130.
@@ -773,16 +705,13 @@ Package microtype Info: Patching command `\showhyphens'.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
-
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-pt
-m.cfg
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
 LaTeX Font Info:    Trying to load font information for OT1+phv on input line 5
 3.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1phv.f
-d
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1phv.fd
 File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -792,15 +721,13 @@ Package microtype Info: Loading generic protrusion settings for font family
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 5
 3.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.f
-d
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line
  53.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ztmcm
-.fd
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ztmcm.fd
 File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -810,22 +737,19 @@ Package microtype Info: Loading generic protrusion settings for font family
 LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line
  53.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omlztmcm
-.fd
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omlztmcm.fd
 File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
 )
 LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line
  53.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omsztmcm
-.fd
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omsztmcm.fd
 File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
 )
 LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line
  53.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omxztmcm
-.fd
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omxztmcm.fd
 File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
@@ -835,12 +759,10 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 53.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-ms
-a.cfg
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-ms
-b.cfg
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 Underfull \hbox (badness 10000) in paragraph at lines 53--53
@@ -855,7 +777,7 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 55.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 55.
-<header.png, id=147, 472.164pt x 32.7624pt>
+<header.png, id=139, 472.164pt x 32.7624pt>
 File: header.png Graphic file (type png)
 <use header.png>
 Package pdftex.def Info: header.png  used on input line 59.
@@ -869,9 +791,8 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 
 [1
 
-{C:/Users/Administrator/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Us
-ers/Administrator/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <.
-/header.png>]
+{C:/Users/95420/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/9542
+0/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <./header.png>]
 File: header.png Graphic file (type png)
 <use header.png>
 Package pdftex.def Info: header.png  used on input line 85.
@@ -885,7 +806,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
 [2]
-<figures/fig_01_governed_workflow.pdf, id=232, 391.52272pt x 113.57231pt>
+<figures/fig_01_governed_workflow.pdf, id=222, 391.52272pt x 113.57231pt>
 File: figures/fig_01_governed_workflow.pdf Graphic file (type pdf)
 <use figures/fig_01_governed_workflow.pdf>
 Package pdftex.def Info: figures/fig_01_governed_workflow.pdf  used on input li
@@ -893,7 +814,7 @@ ne 104.
 (pdftex.def)             Requested size: 500.484pt x 145.18661pt.
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 111.
+Package pdftex.def Info: header.png  used on input line 112.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -924,8 +845,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
 0.
 
-(C:\Users\Administrator\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.f
-d
+(C:\Users\95420\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 ))
 File: header.png Graphic file (type png)
@@ -941,7 +861,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
 [5] (tables/table_03_headline_results.tex)
-<figures/fig_02_information_capability_frontier.pdf, id=319, 508.66309pt x 176.
+<figures/fig_02_information_capability_frontier.pdf, id=309, 508.66309pt x 176.
 96635pt>
 File: figures/fig_02_information_capability_frontier.pdf Graphic file (type pdf
 )
@@ -962,7 +882,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
 [6]
-<figures/fig_03_intersection_cost_benefit.pdf, id=331, 495.53629pt x 193.7366pt
+<figures/fig_03_intersection_cost_benefit.pdf, id=322, 495.53629pt x 193.7366pt
 >
 File: figures/fig_03_intersection_cost_benefit.pdf Graphic file (type pdf)
 <use figures/fig_03_intersection_cost_benefit.pdf>
@@ -982,7 +902,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
 [7 <./figures/fig_02_information_capability_frontier.pdf>]
-<figures/fig_04_compiler_mechanism_check.pdf, id=363, 495.24464pt x 173.08716pt
+<figures/fig_04_compiler_mechanism_check.pdf, id=354, 495.24464pt x 173.08716pt
 >
 File: figures/fig_04_compiler_mechanism_check.pdf Graphic file (type pdf)
 <use figures/fig_04_compiler_mechanism_check.pdf>
@@ -1003,12 +923,12 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 
 [8 <./figures/fig_03_intersection_cost_benefit.pdf>]
 (tables/table_04_access_benchmark.tex)
-<figures/fig_05_access_class_benchmark.pdf, id=387, 492.42407pt x 235.21765pt>
+<figures/fig_05_access_class_benchmark.pdf, id=378, 492.42407pt x 235.2496pt>
 File: figures/fig_05_access_class_benchmark.pdf Graphic file (type pdf)
 <use figures/fig_05_access_class_benchmark.pdf>
 Package pdftex.def Info: figures/fig_05_access_class_benchmark.pdf  used on inp
 ut line 263.
-(pdftex.def)             Requested size: 500.484pt x 239.07536pt.
+(pdftex.def)             Requested size: 500.484pt x 239.10783pt.
  (tables/table_05_runtime.tex)
 File: header.png Graphic file (type png)
 <use header.png>
@@ -1025,7 +945,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 [9 <./figures/fig_04_compiler_mechanism_check.pdf>]
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 282.
+Package pdftex.def Info: header.png  used on input line 283.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -1038,7 +958,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 [10 <./figures/fig_05_access_class_benchmark.pdf>]
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 315.
+Package pdftex.def Info: header.png  used on input line 312.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -1051,7 +971,7 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 [11] (manuscript.bbl
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 548.
+Package pdftex.def Info: header.png  used on input line 474.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -1062,20 +982,20 @@ Package fancyhdr Warning: \headheight is too small (11.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-27.3275pt}.
 
 [12]
-Underfull \hbox (badness 2671) in paragraph at lines 930--952
+Underfull \hbox (badness 2671) in paragraph at lines 902--924
 []\OT1/ptm/m/n/10 (+20) Xu, L., Sk-oular-i-dou, M., Cuesta-Infante, A., & Veera
 -macha-neni, K.  (2019).  Mod-el-ing tab-u-lar data us-
  []
 
 
-Underfull \hbox (badness 1540) in paragraph at lines 930--952
+Underfull \hbox (badness 1540) in paragraph at lines 902--924
 \OT1/ptm/m/n/10 (+20) ing con-di-tional GAN.  In \OT1/ptm/m/it/10 (+20) Ad-vanc
 es in neu-ral in-for-ma-tion pro-cess-ing sys-tems \OT1/ptm/m/n/10 (+20) (Vol.[
 ] 32, pp.[] 7335--7345).
  []
 
 
-Underfull \hbox (badness 2326) in paragraph at lines 930--952
+Underfull \hbox (badness 2326) in paragraph at lines 902--924
 \OT1/ptm/m/n/10 (+20) Cur-ran As-so-ciates, Inc.  Re-trieved from [][]$\OT1/pcr
 /m/n/10 https :// proceedings [] .neurips [] .cc / paper / 2019 / hash /
  []
@@ -1083,7 +1003,7 @@ Underfull \hbox (badness 2326) in paragraph at lines 930--952
 )
 File: header.png Graphic file (type png)
 <use header.png>
-Package pdftex.def Info: header.png  used on input line 329.
+Package pdftex.def Info: header.png  used on input line 331.
 (pdftex.def)             Requested size: 500.484pt x 34.72746pt.
 
 
@@ -1104,31 +1024,30 @@ Package rerunfilecheck Info: File `manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: F35E5CAB3457288B0D5F3F17FC3E1D44;6629.
  ) 
 Here is how much of TeX's memory you used:
- 18068 strings out of 467871
- 295865 string characters out of 5414504
- 771435 words of memory out of 5000000
- 46190 multiletter control sequences out of 15000+600000
+ 18064 strings out of 467871
+ 293984 string characters out of 5418376
+ 770150 words of memory out of 5000000
+ 46187 multiletter control sequences out of 15000+600000
  699527 words of font info for 372 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,15n,93p,1710b,608s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Administrator/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
-onts/cm/cmex10.pfb><C:/Users/Administrator/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Administrator/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Administrator/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/
-Administrator/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb>
-<C:/Users/Administrator/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/
-uhvb8a.pfb><C:/Users/Administrator/AppData/Local/Programs/MiKTeX/fonts/type1/ur
-w/helvetic/uhvr8a.pfb><C:/Users/Administrator/AppData/Local/Programs/MiKTeX/fon
-ts/type1/urw/helvetic/uhvro8a.pfb><C:/Users/Administrator/AppData/Local/Program
-s/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/Administrator/AppData/Local/
-Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/Administrator/AppData
-/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Administrator
-/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Admin
-istrator/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on manuscript.pdf (13 pages, 594855 bytes).
+ 90i,14n,93p,1684b,610s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/95420/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmex10.pfb><C:/Users/95420/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmmi10.pfb><C:/Users/95420/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmr10.pfb><C:/Users/95420/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/95420/AppData/Local/Programs/MiK
+TeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/95420/AppData/Local/Programs/M
+iKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/95420/AppData/Local/Program
+s/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/95420/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/urw/helvetic/uhvro8a.pfb><C:/Users/95420/AppData/Local/
+Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/95420/AppData/Local/P
+rograms/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Users/95420/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/95420/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/95420/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on manuscript.pdf (13 pages, 595489 bytes).
 PDF statistics:
- 542 PDF objects out of 1000 (max. 8388607)
- 87 named destinations out of 1000 (max. 500000)
+ 533 PDF objects out of 1000 (max. 8388607)
+ 86 named destinations out of 1000 (max. 500000)
  90919 words of extra memory for PDF output out of 106986 (max. 10000000)
 

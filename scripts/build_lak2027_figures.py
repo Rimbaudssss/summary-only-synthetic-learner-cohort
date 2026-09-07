@@ -1430,9 +1430,9 @@ def figure_access_benchmark(
     labels = {
         "summit_s3": "SUMMIT-LA (S3)",
         "summit": "SUMMIT-LA (S4)",
-        "llm_chatgpt": "ChatGPT",
-        "llm_deepseek": "DeepSeek",
-        "llm_grok": "Grok",
+        "llm_chatgpt": "ChatGPT (GPT-5.6 xhigh)",
+        "llm_deepseek": "DeepSeek (v4 pro)",
+        "llm_grok": "Grok (4.6 expert)",
         "real": "Real training",
         "ctgan": "CTGAN",
         "tvae": "TVAE",

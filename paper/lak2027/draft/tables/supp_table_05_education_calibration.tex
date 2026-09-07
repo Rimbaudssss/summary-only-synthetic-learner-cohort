@@ -1,59 +1,59 @@
 \begin{table}[htbp]
-\caption{Auxiliary education-domain development calibration. To ensure SUMMIT-LA is not tuned or overfitted to the three primary reporting benchmarks (UCI Student Performance, OULAD, HarvardX MOOC), six global compiler parameters were selected on four independent auxiliary educational datasets (Panel A) and frozen prior to final evaluation. Panel B defines the six calibrated compiler parameters, their functional roles, evaluated candidate grids, and final locked values. Panel C reports the selection utility (retention of Real-trained excess AUROC, $(\mathrm{AUROC}_{\mathrm{syn}}-0.5)/(\mathrm{AUROC}_{\mathrm{real}}-0.5)$) and leave-one-development-dataset-out (LODO) robustness across models. Panel D confirms that the locked calibration is identical to prior defaults on an all-categorical stress task where numerical mechanisms remain safely inactive.}
+\caption{Auxiliary educational domain calibration protocol and validation. To avoid tuning compiler hyperparameters on the three primary benchmarks (UCI, OULAD, HarvardX MOOC), six global compiler parameters were calibrated on four independent auxiliary educational datasets (Panel A) and frozen before final evaluation. Panel B defines each parameter, its role in preventing synthetic artifacts, candidate values, and locked values. Panel C presents utility retention across downstream model families under leave-one-development-dataset-out (LODO) cross-validation. Utility is defined as retained excess AUROC over chance: $(\mathrm{AUROC}_{\mathrm{syn}}-0.5)/(\mathrm{AUROC}_{\mathrm{real}}-0.5)$, where 1.0 indicates performance parity with models trained on real learner records. Panel D verifies robustness on an all-categorical stress benchmark where numeric mechanisms stay inactive.}
 \label{tab:education-calibration}
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
 
-\begin{tabular}{@{}p{1.8cm}p{2.6cm}p{1.4cm}p{2.8cm}rrp{5.8cm}@{}}
+\begin{tabular}{@{}p{1.8cm}p{2.6cm}p{1.4cm}p{2.4cm}rrp{6.0cm}@{}}
 \toprule
-\multicolumn{7}{@{}l}{\textbf{Panel A: Auxiliary educational datasets used for global compiler calibration (non-overlapping with main tasks)}} \\
-Dataset & Educational task & Unit & Temporal contract & $N$ & Pos.\% & Predictor scope \\
+\multicolumn{7}{@{}l}{\textbf{Panel A: Four independent educational development datasets (disjoint from main reporting benchmarks)}} \\
+Dataset & Educational task & Learner unit & Prediction point & Size ($N$) & Target \% & Predictor feature scope \\
 \midrule
-UCI 697 & Higher-ed dropout & Student & Prospective admission & 3,630 & 39.1\% & Background/admission variables only (curricular units excluded) \\
-xAPI & Academic performance & Student & Retrospective activity & 480 & 26.5\% & 4 numeric activity counts + categorical predictors \\
-ASSISTments & Tutoring correctness & Student & Prospective window & 1,609 & 34.7\% & Responses 1--20 predict correctness on responses 21--30 \\
-KDD Cup 15 & MOOC dropout & Enrollment & Prospective day 10 & 24,107 & 88.3\% & Days 0--10 activity in 4 largest courses \\
+UCI 697 & College dropout & Student & Prior to admission & 3,630 & 39.1\% & Demographics and pre-entry records (course grades excluded) \\
+xAPI & Academic risk level & Student & Mid-term activity & 480 & 26.5\% & 4 numerical LMS interaction counts and categorical background \\
+ASSISTments & Next-problem accuracy & Student & Response prefix & 1,609 & 34.7\% & Responses 1--20 predict performance on responses 21--30 \\
+KDD Cup 15 & MOOC course dropout & Enrollment & Day 10 snapshot & 24,107 & 88.3\% & First 10 days of clickstream activities in 4 largest courses \\
 \addlinespace
-UCI 856 & Student grade $\le 2$ & Student & Stress-only task & 145 & 46.2\% & All-categorical predictors (stress check only; excluded from selection) \\
+UCI 856 & Severe failure ($\text{grade} \le 2$) & Student & Static survey & 145 & 46.2\% & Categorical background (stress-test check only, excluded from grid) \\
 \bottomrule
 \end{tabular}
 
-\vspace{6pt}
-\begin{tabular}{@{}p{2.6cm}cp{7.4cm}p{3.8cm}r@{}}
+\vspace{7pt}
+\begin{tabular}{@{}p{2.6cm}cp{7.0cm}p{3.8cm}r@{}}
 \toprule
-\multicolumn{5}{@{}l}{\textbf{Panel B: The six global compiler parameters calibrated across auxiliary educational tasks}} \\
-Parameter & Symbol & Functional role in \summit{} compiler & Evaluated search grid & Locked value \\
+\multicolumn{5}{@{}l}{\textbf{Panel B: Global compiler parameters, educational motivation, search space, and locked values}} \\
+Compiler parameter & Symbol & Educational motivation and functional role & Evaluated grid & Locked value \\
 \midrule
-Activation effect & $\alpha$ & Minimum standardized target effect to activate numeric shift & $\{0.40, 0.50, 0.60\}$ & \textbf{0.60} \\
-Strong effect     & $\beta$  & Standardized effect threshold to qualify as strong numeric signal & $\{0.60, 0.70, 0.80\}$ & \textbf{0.70} \\
-Min.\ class support & $n_{\min}$ & Class support floor required to enable joint-outcome routing & $\{500, 1000, 2000\}$ & \textbf{500} \\
-Numeric weight    & $w$      & Relative evidence scaling for numeric vs.\ categorical signal & $\{2.0, 3.0, 4.0\}$ & \textbf{4.0} \\
-Weak shrinkage    & $q$      & Shrinkage toward global moments when numeric effects are weak & $\{0.60, 0.75, 0.90\}$ & \textbf{0.75} \\
-Max active features & $k$    & Upper bound on number of numeric features transmitting conditionals & $\{1, 2, 3\}$ & \textbf{3} \\
+Activation threshold & $\alpha$ & Minimum Cohen's $d$ required to shift numerical feature conditional & $\{0.40, 0.50, 0.60\}$ & \textbf{0.60} \\
+Strong-signal gate   & $\beta$  & Minimum effect size required to count as strong academic signal & $\{0.60, 0.70, 0.80\}$ & \textbf{0.70} \\
+Support floor        & $n_{\min}$ & Minimum class count to avoid overfitting joint synthesis & $\{500, 1000, 2000\}$ & \textbf{500} \\
+Numeric weight       & $w$      & Relative weight of numerical vs categorical evidence in joint score & $\{2.0, 3.0, 4.0\}$ & \textbf{4.0} \\
+Weak-signal shrinkage& $q$      & Shrinkage factor toward global moments when signals are weak & $\{0.60, 0.75, 0.90\}$ & \textbf{0.75} \\
+Max active features  & $k$      & Upper bound on active features to prevent collinear noise artifacts & $\{1, 2, 3\}$ & \textbf{3} \\
 \bottomrule
 \end{tabular}
 
-\vspace{6pt}
-\begin{tabular}{@{}p{1.4cm}p{5.6cm}rrrrp{4.0cm}@{}}
+\vspace{7pt}
+\begin{tabular}{@{}p{1.4cm}p{5.4cm}rrrrp{3.8cm}@{}}
 \toprule
-\multicolumn{7}{@{}l}{\textbf{Panel C: Candidate search stages, multi-model utility retention, and stability diagnostics}} \\
-Stage & Evaluated search configuration & LR utility & MLP utility & LGBM utility & Macro utility & LODO agreement / Status \\
+\multicolumn{7}{@{}l}{\textbf{Panel C: Cross-validated utility retention across downstream model architectures}} \\
+Search stage & Candidate search configuration & LR utility & MLP utility & LGBM utility & Macro utility & Cross-validation stability \\
 \midrule
-Stage A & 81 full-factorial candidates $(\alpha, \beta, n_{\min}, w)$ with fixed $q, k$ & .953 & .935 & .975 & .954 & 0.75 (Rank 1 in 3/4 LODO folds) \\
-Stage B & 9 local-refinement candidates $(q, k)$ around Stage A winner & .953 & .935 & .975 & .954 & 0.75 (Locked final configuration) \\
+Stage 1 & 81 candidates across $(\alpha, \beta, n_{\min}, w)$ with fixed $q, k$ & .953 & .935 & .975 & .954 & Ranked 1st in 3 of 4 LODO folds \\
+Stage 2 & 9 refinement candidates across $(q, k)$ around Stage 1 winner & .953 & .935 & .975 & .954 & Stable optimum across all models \\
 \bottomrule
 \end{tabular}
 
-\vspace{6pt}
-\begin{tabular}{@{}p{2.5cm}p{3.1cm}rrrrp{4.0cm}@{}}
+\vspace{7pt}
+\begin{tabular}{@{}p{2.5cm}p{2.8cm}rrrrp{4.0cm}@{}}
 \toprule
-\multicolumn{7}{@{}l}{\textbf{Panel D: Stress-task stability check (UCI 856: all-categorical task, numerical mechanisms inactive)}} \\
-Configuration & Evaluation mode & LR AUROC & MLP AUROC & LGBM AUROC & Macro AUROC & Mechanism status \\
+\multicolumn{7}{@{}l}{\textbf{Panel D: Safety check on all-categorical stress dataset (UCI 856: numeric mechanisms inactive)}} \\
+Compiler configuration & Input release contract & LR AUROC & MLP AUROC & LGBM AUROC & Macro AUROC & Robustness check \\
 \midrule
-Locked calibration & S3 Summary Card release & .536 & .993 & .895 & .808 & Identical to default ($\Delta = +.000$) \\
-Prior default      & S3 Summary Card release & .536 & .993 & .895 & .808 & Baseline reference \\
+Locked configuration & S3 Summary Card & .536 & .993 & .895 & .808 & Exactly matches baseline ($\Delta = .000$) \\
+Uncalibrated default & S3 Summary Card & .536 & .993 & .895 & .808 & Baseline reference \\
 \bottomrule
 \end{tabular}
 \end{table}
