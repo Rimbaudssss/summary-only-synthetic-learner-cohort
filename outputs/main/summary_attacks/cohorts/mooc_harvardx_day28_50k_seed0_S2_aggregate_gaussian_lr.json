@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "protocol": "87208d921017ad9b287379a6c54e80e0b77ed33ad374e98f260867268c1e7d70",
+    "card": "ac124b4735fc3c0ee98d96935b6e20ab752812dd1ddec343f1715dd285dc9617",
+    "data": "a2f7a1ff53e6181991557f539bc277353d553989f83b493886751bd5c130c6db"
+  },
+  "row": {
+    "dataset_family": "MOOC",
+    "dataset_instance": "mooc_harvardx_day28_50k",
+    "seed": 0,
+    "member_fingerprint": "4baf6a42cbdb52a841a67189998d550b2dd34a144ad44425e59c60990038ff0c",
+    "nonmember_fingerprint": "e1a2670995ca5314b1fff270ebdf4ba9bfca702885abdead79ac6e95e5294c0e",
+    "reference_fingerprint": "5626da8865061719d347faffe9589e5c5fee63e94cab58650875c9183efb6857",
+    "n_members": 1000,
+    "n_nonmembers": 1000,
+    "n_reference_learners": 7364,
+    "n_reference_rows": 7497,
+    "n_train": 35000,
+    "summary_level": "S2",
+    "attack": "aggregate_gaussian_lr",
+    "card_sha256": "ac124b4735fc3c0ee98d96935b6e20ab752812dd1ddec343f1715dd285dc9617",
+    "query_totals_verified": true,
+    "auroc": 0.4804615,
+    "tpr_at_fpr_01": 0.011,
+    "achieved_fpr_01": 0.009,
+    "tpr_at_fpr_05": 0.06,
+    "achieved_fpr_05": 0.05,
+    "auroc_ci_low": 0.4560424625,
+    "auroc_ci_high": 0.504705875,
+    "n_released_queries": 146,
+    "n_reference_variable_queries": 145,
+    "n_used_queries_mean": 67.0,
+    "n_zero_evidence_candidates": 0,
+    "score_sha256": "7f0e7daf02c5c09731a699a07862350348353f72678d441df7b2a7faa5209236",
+    "elapsed_seconds": 0.051683499943464994,
+    "primary_metric": "membership_auroc",
+    "primary_value": 0.4804615
+  }
+}

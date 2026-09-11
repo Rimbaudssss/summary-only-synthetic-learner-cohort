@@ -163,14 +163,35 @@ statistical units.
 | Numerical fidelity | mean/std/missingness errors, scaled mean error, moment coverage | Must report error and coverage together |
 | Dashboard fidelity | group-risk MAE/max error, Spearman/Kendall, top-group overlap, rank coverage | Supporting group-risk diagnostic |
 | Fairness fidelity | FNR/TPR/FPR gaps, worst-group recall, group ECE, rank/gap error and coverage | Exploratory diagnostic, not fairness certification |
-| Disclosure | released minimum cell, suppression, rare/unsupported combinations, unique profiles | Release-policy diagnostic |
-| Empirical privacy | exact match/reproduction, DCR, NNDR, DCR-MIA, white-box MIA | Appendix stress tests, not a formal guarantee |
+| Disclosure/support | released minimum cell, suppression, low-support/unsupported combinations, distinct-profile ratios | Policy/support diagnostics, not identity leakage rates |
+| Empirical privacy | train/test exact match and reproduction, DCR, NNDR, learned neighbor/Card MIA; controlled inference/linkage/singling out; empirical low-FPR MIA | Appendix stress tests with controls and coverage, not a formal guarantee |
 | Validity | target support/rate, invalid targets, observed group counts and coverage | Mandatory context for all comparisons |
 | Development decisions | alert-list overlap/Jaccard/excess overlap; pipeline rank correlation, selection regret, top-3 agreement | Whether the sandbox transfers intervention queues and pipeline choices |
 | Runtime | acquisition, serialization, fidelity, privacy, downstream, and total seconds with runtime scope | Separates locally generated, cached, and externally supplied cohorts |
 
 Exact empirical privacy is computed at S4 for every retained synthetic method,
 including SUMMIT-LA, all three LLM generators, CTGAN, TVAE, and TabDDPM.
+SUMMIT-LA S3 is additionally evaluated on its own saved artifacts with the same
+frozen protocols and learner pools; publication views include both tiers.
+
+The [artifact-only privacy extension](docs/PRIVACY_EVALUATION.md) reuses all
+108 saved cohorts without generator retraining. Its
+[controlled attack results](outputs/main/privacy_attacks/attack_metrics.csv)
+report member/control success, baselines, query coverage, and empirical 1%/5%
+FPR operating points. Figure S3 includes full-data train/test controls;
+Figures S5/S6 and Table S6 report the additional attacks. The term
+`learned_neighbor_mia` replaces the misleading neural-white-box label.
+
+[Figure S8](paper/lak2027/draft/figures/supp_fig_08_summary_attacks.pdf) separately
+evaluates Gaussian LR (ACSAC 2020), ZK-MIA (PoPETs 2024), and linear
+reconstruction (USENIX Security 2024) on all three datasets × S1–S4 × three seeds.
+[Results and protocol](outputs/main/summary_attacks/README.md) include all 36
+Card designs and a single consolidated Table S9. The membership attacks use
+existing Cards; reconstruction uses paired randomized-secret challenges under
+the same publisher. ZK creates attack-local synthetic references without real
+auxiliary records; reconstruction assumes known nonsecret cohort rows. No
+benchmark synthetic data or generator weights are used. Metrics and threat
+models are explicitly separated; near-chance results do not certify privacy.
 
 ## Important limitations
 

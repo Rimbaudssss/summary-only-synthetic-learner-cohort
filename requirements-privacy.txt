@@ -1,0 +1,4 @@
+# Optional artifact-only privacy evaluation; install in an isolated environment.
+-r requirements.txt
+anonymeter==1.1.0
+pytest>=8

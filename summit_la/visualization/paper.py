@@ -406,7 +406,7 @@ def make_analysis_frame(bundle: PaperBundle) -> pd.DataFrame:
             "train_record_reproduction_rate",
             "categorical_train_match_rate",
             "categorical_train_reproduction_rate",
-            "full_profile_rare_rate",
+            "full_profile_low_support_rate",
             "full_profile_unsupported_rate",
             "dcr_train_p01",
             "dcr_train_p05",
@@ -417,10 +417,10 @@ def make_analysis_frame(bundle: PaperBundle) -> pd.DataFrame:
             "nndr_train_median",
             "mia_dcr_auc",
             "mia_dcr_advantage",
-            "whitebox_mia_auc",
-            "whitebox_mia_advantage",
-            "whitebox_mia_best_feature_auc",
-            "whitebox_mia_best_feature_advantage",
+            "learned_neighbor_mia_auc",
+            "learned_neighbor_mia_advantage",
+            "learned_neighbor_mia_best_feature_auc",
+            "learned_neighbor_mia_best_feature_advantage",
         ],
     )
     summ = _collapse_metric(
@@ -652,29 +652,34 @@ def fig_raw_oracle_tstr(model: pd.DataFrame, out_dir: Path) -> None:
 
 
 def fig_exact_privacy(df: pd.DataFrame, out_dir: Path) -> None:
-    data = _paper_main(df)
-    needed = {"exact_train_match_rate", "dcr_train_p01", "mia_dcr_auc", "full_profile_rare_rate"}
+    from summit_la.visualization.labels import PAPER_METHOD_LABELS, PRIVACY_VARIANTS
+    from summit_la.visualization.privacy import load_full_privacy_results
+
+    root = Path(__file__).resolve().parents[2]
+    data = load_full_privacy_results(root) if (root / "outputs/main/privacy_s3").exists() else _paper_main(df)
+    needed = {"exact_train_match_rate", "dcr_train_p01", "mia_dcr_auc", "full_profile_low_support_rate"}
     if data.empty or not needed.intersection(data.columns):
         return
     if "summary_level" in data.columns:
         level = data["summary_level"].astype(str)
         method = data["method"].astype(str)
         keep = method.isin(MAIN_METHODS) & level.eq("S4")
+        keep |= method.eq("summit_s3") & level.eq("S3")
         keep |= method.isin(RAW_GENERATOR_METHODS) & level.eq("RAW")
         data = data.loc[keep].copy()
-    method_order = METHOD_ORDER + ["ctgan", "tvae"]
+    method_order = PRIVACY_VARIANTS
     methods = [m for m in method_order if m in set(data["method"])]
     datasets = sorted(data["dataset_family"].dropna().unique().tolist())
     if not methods or not datasets:
         return
 
     metrics = [
-        ("exact_train_match_rate", "Exact train-row match rate", "lower better", None),
+        ("exact_train_match_rate", "Exact train-profile match rate", "support diagnostic", None),
         ("dcr_train_p01", "1st percentile DCR to train", "higher better", None),
         ("mia_dcr_auc", "DCR membership AUC", "closer to 0.5 better", 0.5),
-        ("full_profile_rare_rate", "Rare full-profile exposure", "lower better", None),
+        ("full_profile_low_support_rate", "Low-support profile share", "support diagnostic", None),
     ]
-    fig, axes = plt.subplots(2, 2, figsize=(13, 7.4), sharex=True)
+    fig, axes = plt.subplots(2, 2, figsize=(15, 7.4), sharex=True)
     x = np.arange(len(methods))
     offsets = np.linspace(-0.22, 0.22, num=max(len(datasets), 1))
     for ax, (metric, ylabel, note, ref) in zip(axes.ravel(), metrics):
@@ -708,19 +713,21 @@ def fig_exact_privacy(df: pd.DataFrame, out_dir: Path) -> None:
             ax.axhline(ref, color="#333333", ls="--", lw=1.0, alpha=0.7)
         ax.set_ylabel(ylabel)
         ax.set_xticks(x)
-        ax.set_xticklabels([METHOD_LABELS.get(m, m).replace(" ", "\n") for m in methods], fontsize=8)
+        ax.set_xticklabels([PAPER_METHOD_LABELS[m].replace(" (", "\n(") for m in methods], fontsize=8, rotation=25, ha="right")
         ax.grid(axis="y", alpha=0.25)
-        ax.text(0.98, 0.04, note, transform=ax.transAxes, ha="right", va="bottom", fontsize=8, color="#555555")
     axes[0, 0].legend(frameon=False, fontsize=8, loc="best")
     fig.suptitle("Exact empirical privacy diagnostics", fontsize=12, fontweight="bold")
-    fig.text(
-        0.5,
-        0.93,
-        "All nearest-neighbor and membership-attack distances are exact full-data Gower distances; no sampling or approximate nearest neighbors.",
-        ha="center",
-        fontsize=9,
+    fig.subplots_adjust(bottom=0.25, top=0.87, hspace=0.34, wspace=0.28)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "fig_08_exact_empirical_privacy.txt").write_text(
+        "Full-cohort empirical privacy diagnostics for SUMMIT-LA S3/S4 and six comparators. "
+        "Panels report exact train-profile collision, the first percentile of synthetic-to-train "
+        "Gower distance, DCR membership AUROC, and low-support categorical-profile share. "
+        "Points are three-replicate means; whiskers are descriptive mean ± 1.96 SE intervals. "
+        "Distances use all original rows, with train-only numeric ranges. Collision and "
+        "profile support are not identity disclosure rates; no metric certifies privacy.\n",
+        encoding="utf-8",
     )
-    fig.subplots_adjust(bottom=0.18, top=0.84, hspace=0.34, wspace=0.28)
     _save(fig, out_dir / "fig_08_exact_empirical_privacy.png")
 
 
@@ -1078,7 +1085,7 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "train_record_reproduction_rate",
         "categorical_train_match_rate",
         "categorical_train_reproduction_rate",
-        "full_profile_rare_rate",
+        "full_profile_low_support_rate",
         "full_profile_unsupported_rate",
         "dcr_train_p01",
         "dcr_train_p05",
@@ -1089,10 +1096,10 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "nndr_train_median",
         "mia_dcr_auc",
         "mia_dcr_advantage",
-        "whitebox_mia_auc",
-        "whitebox_mia_advantage",
-        "whitebox_mia_best_feature_auc",
-        "whitebox_mia_best_feature_advantage",
+        "learned_neighbor_mia_auc",
+        "learned_neighbor_mia_advantage",
+        "learned_neighbor_mia_best_feature_auc",
+        "learned_neighbor_mia_best_feature_advantage",
     ]
     table2 = _summary_stats(_paper_main(df), ["dataset_family", "method", "summary_level"], metrics)
     table2.to_csv(main_dir / "table_02_main_results_by_method_level.csv", index=False)
@@ -1123,7 +1130,7 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "train_record_reproduction_rate",
         "categorical_train_match_rate",
         "categorical_train_reproduction_rate",
-        "full_profile_rare_rate",
+        "full_profile_low_support_rate",
         "full_profile_unsupported_rate",
         "dcr_train_p01",
         "dcr_train_p05",
@@ -1134,10 +1141,10 @@ def write_tables(bundle: PaperBundle, df: pd.DataFrame, out_dir: Path) -> None:
         "nndr_train_median",
         "mia_dcr_auc",
         "mia_dcr_advantage",
-        "whitebox_mia_auc",
-        "whitebox_mia_advantage",
-        "whitebox_mia_best_feature_auc",
-        "whitebox_mia_best_feature_advantage",
+        "learned_neighbor_mia_auc",
+        "learned_neighbor_mia_advantage",
+        "learned_neighbor_mia_best_feature_auc",
+        "learned_neighbor_mia_best_feature_advantage",
     ]
     if any(metric in df.columns for metric in privacy_metrics):
         privacy_data = _paper_main(df)

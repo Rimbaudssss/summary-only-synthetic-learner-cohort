@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "reused_unchanged_gaussian_blocks": 36,
+  "reused_unchanged_reconstruction_blocks": 36,
+  "zk_blocks": "all 36 rerun sequentially, no parallel-fit checkpoint reused",
+  "old_protocol_signature": "3d2fcbdef693eef4fd2c227a92d412341f9e4ccbafc4f1c8f079b01032d2f531",
+  "new_protocol_signature": "87208d921017ad9b287379a6c54e80e0b77ed33ad374e98f260867268c1e7d70",
+  "verification": "Byte comparison allows only removal of unused pandas import and ZK constructor default workers=4 -> 1; reconstruction class and every other protocol setting/implementation file unchanged.",
+  "result_metrics_modified": false
+}

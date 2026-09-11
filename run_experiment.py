@@ -972,8 +972,8 @@ def run_one_dataset_instance(
                     )
                     if spec.split_group_col:
                         observed_group_counts = (
-                            int(privacy["whitebox_mia_n_train_groups"]),
-                            int(privacy["whitebox_mia_n_test_groups"]),
+                            int(privacy["learned_neighbor_mia_n_train_groups"]),
+                            int(privacy["learned_neighbor_mia_n_test_groups"]),
                         )
                         expected_group_counts = (
                             int(split_diagnostics["n_train_groups"]),
@@ -1322,7 +1322,7 @@ def main() -> None:
             "privacy_batch_size": int(args.privacy_batch_size),
             "privacy_numeric_range_reference": "train_only",
             "privacy_proximity_comparison": "deterministic_equal_row_pools",
-            "privacy_whitebox_cv": "stratified_group",
+            "privacy_learned_neighbor_cv": "stratified_group",
             "privacy_exact_match_scope": "target_categorical_numeric_strict",
             "privacy_categorical_match_scope": "target_and_categorical",
             "runtime_clock": "time.perf_counter",

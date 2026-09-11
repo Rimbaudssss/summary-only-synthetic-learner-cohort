@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "n_comparisons": 108,
+  "membership_scores": 100800,
+  "paired_secret_trials": 1152,
+  "replayed_shadow_models": 72,
+  "replayed_lps": 72,
+  "max_zk_refit_probability_difference": 0.0,
+  "protocol_sha256": "e82c93cbcd80317265b6ae1bb9226f68543adaea561aa61340e8291b0d8e8219",
+  "metrics_sha256": "b83480c7974daf108a412f74d22e70e7efef3884d442047959848792a4fdc4f1",
+  "audit_implementation_sha256": "31616d050b5fa38eb6a4e97bfad6242a73424e4fefaf96d9bedc7c7ab6391f07"
+}

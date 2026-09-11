@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "protocol": "87208d921017ad9b287379a6c54e80e0b77ed33ad374e98f260867268c1e7d70",
+    "card": "a536f00d08fe5c3ee8ccd497a27588d7af9581de4e4cf5975a9fccad29884a88",
+    "data": "9b1ea312094f9e3b04dcbc5d39b4b1880cf4fdf644c35674730dcced8fcbf2f0"
+  },
+  "row": {
+    "dataset_family": "UCI",
+    "dataset_instance": "uci_both_early",
+    "seed": 1,
+    "member_fingerprint": "dd1d980ca20d70e7e6806ea91757f23c77aad2f3993c8e71887dfe876a64286b",
+    "nonmember_fingerprint": "2e9a9f4367617d852aa148818f27af150b126e73221b1f0e73cb367dc7adc45b",
+    "reference_fingerprint": "84f8250facf9db39287d66edbfc93de99b98b9fca58090ed6b305216b2d23189",
+    "n_members": 0,
+    "n_nonmembers": 0,
+    "n_reference_learners": 0,
+    "n_reference_rows": 0,
+    "n_train": 731,
+    "summary_level": "S4",
+    "attack": "linear_reconstruction",
+    "card_sha256": "a536f00d08fe5c3ee8ccd497a27588d7af9581de4e4cf5975a9fccad29884a88",
+    "query_totals_verified": true,
+    "primary_metric": "paired_secret_accuracy",
+    "primary_value": 0.53125,
+    "accuracy": 0.53125,
+    "accuracy_ci_low": 0.5,
+    "accuracy_ci_high": 0.59375,
+    "population_only_baseline": 0.5,
+    "n_targets": 16,
+    "n_trials": 32,
+    "n_used_queries_mean": 225.0,
+    "max_lp_residual": 1.6764545307523804e-10,
+    "solver_success_count": 32,
+    "games_sha256": "d7e3520c42e06e009da110089af2d56c48cd252240de66f899a20170a7710daa",
+    "target_design_sha256": "3d5caaebdee2bf61dcd4d17b56bd9bebae8b4af217e5600fa12c1b7ca76f0681",
+    "elapsed_seconds": 5.305226299911737
+  }
+}

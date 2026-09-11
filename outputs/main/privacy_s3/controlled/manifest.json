@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "stage": "controlled",
+  "pid": 17592,
+  "protocol_sha256": "cf287e30bc6adcbcdb21c0c4f10f4fa0e06d32fa78dc947e136bc2a4cbb9aa7c",
+  "n_cohorts": 9,
+  "n_metric_rows": 54,
+  "elapsed_seconds": 37.17091879993677,
+  "cohorts": [
+    {
+      "key": "uci_both_early_seed0_summit_s3",
+      "elapsed_seconds": 3.3747143999207765
+    },
+    {
+      "key": "uci_both_early_seed1_summit_s3",
+      "elapsed_seconds": 2.022258499986492
+    },
+    {
+      "key": "uci_both_early_seed2_summit_s3",
+      "elapsed_seconds": 2.084735400043428
+    },
+    {
+      "key": "oulad_week8_seed0_summit_s3",
+      "elapsed_seconds": 4.452210200019181
+    },
+    {
+      "key": "oulad_week8_seed1_summit_s3",
+      "elapsed_seconds": 4.332106699934229
+    },
+    {
+      "key": "oulad_week8_seed2_summit_s3",
+      "elapsed_seconds": 4.295305600040592
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed0_summit_s3",
+      "elapsed_seconds": 4.2307608999544755
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed1_summit_s3",
+      "elapsed_seconds": 4.077699200017378
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed2_summit_s3",
+      "elapsed_seconds": 4.147892500041053
+    }
+  ],
+  "metrics_sha256": "b54a462f5ce4122bf37c6e01408dea1d32fa255e4c9aefec57933a08723376a4"
+}

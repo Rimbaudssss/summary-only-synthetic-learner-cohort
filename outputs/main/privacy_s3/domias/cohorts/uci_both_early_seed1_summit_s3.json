@@ -1,0 +1,66 @@
+{
+  "identity": {
+    "dataset_family": "UCI",
+    "dataset_instance": "uci_both_early",
+    "run": "uci_summary_grid",
+    "seed": 1,
+    "method": "summit_s3",
+    "generator_method": "summit",
+    "summary_level": "S3",
+    "train_group_fingerprint": "6d5097c63f7ff74aa89ffbf7bbd5161a4fd7f18929cbeab97e82302f50439be8",
+    "test_group_fingerprint": "431623c772e470e9d18b3352f2f03b6b379d04070ebdde2b150dff957e808c22",
+    "protocol_sha256": "8de10e0fe6add250417f35d1b081b74998b5eb48fa08198435214cad6a378d6c",
+    "synthetic_sha256": "7a830c9c1f8fb8ef5f9aa944e3c27608b3701b7855af93e7be0cd5731cdabdc5",
+    "card_sha256": "3f5f2ad899b00912e31ad037cf1f04beadb9a017df63bac4f53d86ecf88cf10b",
+    "processed_sha256": "9b1ea312094f9e3b04dcbc5d39b4b1880cf4fdf644c35674730dcced8fcbf2f0",
+    "schema_sha256": "65da793a12b5035ff22d75b1178528aa5980ce064d99fb97441c5469149a0b73"
+  },
+  "metrics": [
+    {
+      "attack": "domias_kde",
+      "auroc": 0.5263,
+      "tpr_at_fpr_01": 0.03,
+      "achieved_fpr_01": 0.0,
+      "tpr_at_fpr_05": 0.14,
+      "achieved_fpr_05": 0.05,
+      "n_members": 100,
+      "n_nonmembers": 100,
+      "auroc_ci_low": 0.44508000000000003,
+      "auroc_ci_high": 0.60792,
+      "density_dimensions": 73,
+      "n_reference": 99,
+      "n_synthetic": 731,
+      "reference_bandwidth": 0.9420688846060555,
+      "synthetic_bandwidth": 0.9179230336251186,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    },
+    {
+      "attack": "domias_paired_dcr",
+      "auroc": 0.5403000000000001,
+      "tpr_at_fpr_01": 0.0,
+      "achieved_fpr_01": 0.0,
+      "tpr_at_fpr_05": 0.05,
+      "achieved_fpr_05": 0.03,
+      "n_members": 100,
+      "n_nonmembers": 100,
+      "auroc_ci_low": 0.4510375,
+      "auroc_ci_high": 0.619635,
+      "density_dimensions": 73,
+      "n_reference": 99,
+      "n_synthetic": 731,
+      "reference_bandwidth": 0.9420688846060555,
+      "synthetic_bandwidth": 0.9179230336251186,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    }
+  ],
+  "details": {
+    "members_group_fingerprint": "dd1d980ca20d70e7e6806ea91757f23c77aad2f3993c8e71887dfe876a64286b",
+    "controls_group_fingerprint": "2e9a9f4367617d852aa148818f27af150b126e73221b1f0e73cb367dc7adc45b",
+    "reference_group_fingerprint": "84f8250facf9db39287d66edbfc93de99b98b9fca58090ed6b305216b2d23189",
+    "scores_path": ".venv/privacy_s3_scores/uci_both_early_seed1_summit_s3.npz",
+    "scores_sha256": "10cc2e85920ba8bca576ff9fc2eef0a30bf9dfa5adb9a7f77fe3d3a02e373029"
+  },
+  "elapsed_seconds": 0.7086570999817923
+}

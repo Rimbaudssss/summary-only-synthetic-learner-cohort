@@ -368,11 +368,11 @@ def disclosure_metrics(
         rare_records = merged.loc[merged["is_small"], "count_syn"].sum()
         out["rare_combination_exposure_rate"] = float(rare_records / max(len(syn), 1))
         out["unsupported_combination_rate"] = float(merged["count_raw"].isna().mul(merged["count_syn"]).sum() / max(len(syn), 1))
-        out["unique_profile_rate"] = float(len(syn_combo) / max(len(syn), 1))
+        out["protected_profile_distinct_ratio"] = float(len(syn_combo) / max(len(syn), 1))
     else:
         out["rare_combination_exposure_rate"] = np.nan
         out["unsupported_combination_rate"] = np.nan
-        out["unique_profile_rate"] = np.nan
+        out["protected_profile_distinct_ratio"] = np.nan
     return out
 
 

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "cohorts": 63,
+  "recomputed_attack_rows": 126,
+  "protocol_sha256": "d2283693444f52ca1f4cc83c9c808224a6bf4778587caea39a5033446cc9fc25",
+  "metric_csv_sha256": "6c1a79c8bcc800005f59013719c01abd37e1dce4d740e8aad1ebfa2bd26e9aea",
+  "reference_candidate_overlap": 0,
+  "originals": "unchanged",
+  "estimator": "DOMIAS-KDE_mixed_table_adaptation"
+}

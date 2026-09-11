@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "protocol": "87208d921017ad9b287379a6c54e80e0b77ed33ad374e98f260867268c1e7d70",
+    "card": "e9167f6fddcd519aabd94d2a02502c8650713d9b67e7cf985ccfaa9ef4723c3d",
+    "data": "25133af663c15a16b0c517ceeea0365b68c353af11643db5b1752a68c45c0ef9"
+  },
+  "row": {
+    "dataset_family": "OULAD",
+    "dataset_instance": "oulad_week8",
+    "seed": 2,
+    "member_fingerprint": "d7dceb13e0ef971952ef3c27f9d0079ab7ddf7df5dd08cb23cb5b002d8f801d0",
+    "nonmember_fingerprint": "7c89820c406913b73492e9c50dc36e4c94cf324c9f3462d71a1102d66dfe273f",
+    "reference_fingerprint": "ca99b611a22430acc743eabb55ae25bd8b4df4c607d4bcf8f4aac40bdce34a24",
+    "n_members": 1000,
+    "n_nonmembers": 1000,
+    "n_reference_learners": 3604,
+    "n_reference_rows": 3982,
+    "n_train": 18489,
+    "summary_level": "S1",
+    "attack": "aggregate_gaussian_lr",
+    "card_sha256": "e9167f6fddcd519aabd94d2a02502c8650713d9b67e7cf985ccfaa9ef4723c3d",
+    "query_totals_verified": true,
+    "auroc": 0.49544299999999997,
+    "tpr_at_fpr_01": 0.011,
+    "achieved_fpr_01": 0.01,
+    "tpr_at_fpr_05": 0.042,
+    "achieved_fpr_05": 0.05,
+    "auroc_ci_low": 0.46875941250000003,
+    "auroc_ci_high": 0.5176223875,
+    "n_released_queries": 122,
+    "n_reference_variable_queries": 106,
+    "n_used_queries_mean": 44.0005,
+    "n_zero_evidence_candidates": 0,
+    "score_sha256": "5a06c84e9a9282fe35ed4df906a950e2637b6a476a8c0f7f8037d027bfbbc98a",
+    "elapsed_seconds": 0.025073700002394617,
+    "primary_metric": "membership_auroc",
+    "primary_value": 0.49544299999999997
+  }
+}

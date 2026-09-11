@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "protocol": "87208d921017ad9b287379a6c54e80e0b77ed33ad374e98f260867268c1e7d70",
+    "card": "93626537bbe3c0e45519b45ad2bafa278bba2e371600e08cb83344dd924f3991",
+    "data": "9b1ea312094f9e3b04dcbc5d39b4b1880cf4fdf644c35674730dcced8fcbf2f0"
+  },
+  "row": {
+    "dataset_family": "UCI",
+    "dataset_instance": "uci_both_early",
+    "seed": 2,
+    "member_fingerprint": "61a18d3b2f5d213f524f1c5407f321fd76cb31b7c14538e2ad58a86100f61e03",
+    "nonmember_fingerprint": "fc3d35cd72acf04f7a65c5ed054ac1e029648796bfbc4c2eb2cf26ea84457709",
+    "reference_fingerprint": "b6868fd97dd77f1303e260698eca24a115a7c2876b012778850e6ae8bdc28ccb",
+    "n_members": 100,
+    "n_nonmembers": 100,
+    "n_reference_learners": 0,
+    "n_reference_rows": 0,
+    "n_train": 731,
+    "summary_level": "S1",
+    "attack": "zk_mia",
+    "card_sha256": "93626537bbe3c0e45519b45ad2bafa278bba2e371600e08cb83344dd924f3991",
+    "query_totals_verified": true,
+    "auroc": 0.5073000000000001,
+    "tpr_at_fpr_01": 0.01,
+    "achieved_fpr_01": 0.0,
+    "tpr_at_fpr_05": 0.01,
+    "achieved_fpr_05": 0.0,
+    "auroc_ci_low": 0.4272475,
+    "auroc_ci_high": 0.573245,
+    "primary_metric": "membership_auroc",
+    "primary_value": 0.5073000000000001,
+    "n_attack_synthetic_reference": 5000,
+    "n_used_queries_mean": 53.42,
+    "n_zero_evidence_candidates": 0,
+    "shadow_validation_accuracy_mean": 0.5528,
+    "score_sha256": "4664f080b4c56af3f6825497449fc8b4a4b20df4cfd3fbda47690ef1486cf27b",
+    "elapsed_seconds": 1.6685076999710873
+  }
+}

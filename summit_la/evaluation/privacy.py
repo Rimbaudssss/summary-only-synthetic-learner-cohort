@@ -64,9 +64,9 @@ def _full_profile_exposure(train: pd.DataFrame, syn: pd.DataFrame, spec: Dataset
     profile_cols = _categorical_columns(spec)
     if not profile_cols:
         return {
-            "full_profile_rare_rate": np.nan,
+            "full_profile_low_support_rate": np.nan,
             "full_profile_unsupported_rate": np.nan,
-            "full_profile_unique_rate": np.nan,
+            "full_profile_distinct_ratio": np.nan,
         }
     raw_counts = count_table(train, profile_cols)
     raw_counts["is_rare"] = raw_counts["count"] < min_cell
@@ -82,9 +82,9 @@ def _full_profile_exposure(train: pd.DataFrame, syn: pd.DataFrame, spec: Dataset
     is_rare = merged["is_rare"].where(merged["is_rare"].notna(), True).astype(bool)
     rare_or_unsupported = unsupported | is_rare
     return {
-        "full_profile_rare_rate": float(merged.loc[rare_or_unsupported, "count_syn"].sum() / max(len(syn), 1)),
+        "full_profile_low_support_rate": float(merged.loc[rare_or_unsupported, "count_syn"].sum() / max(len(syn), 1)),
         "full_profile_unsupported_rate": float(merged.loc[unsupported, "count_syn"].sum() / max(len(syn), 1)),
-        "full_profile_unique_rate": float(len(syn_counts) / max(len(syn), 1)),
+        "full_profile_distinct_ratio": float(len(syn_counts) / max(len(syn), 1)),
     }
 
 
@@ -134,14 +134,17 @@ def _nearest_gower_numpy(
     numeric_ranges: np.ndarray,
     batch_size: int = 128,
     top_k: int = 1,
+    return_indices: bool = False,
 ) -> np.ndarray:
     n_left = left.n_rows
     n_right = right.n_rows
     n_features = int(left.cat.shape[1] + left.num.shape[1])
     if n_left == 0 or n_right == 0 or n_features == 0:
-        return np.full((n_left, top_k), np.nan, dtype=np.float64)
+        empty = np.full((n_left, top_k), np.nan, dtype=np.float64)
+        return (empty, np.full(empty.shape, -1, dtype=np.int64)) if return_indices else empty
 
     out = np.empty((n_left, top_k), dtype=np.float64)
+    indices = np.full((n_left, top_k), -1, dtype=np.int64)
     for start in range(0, n_left, batch_size):
         end = min(start + batch_size, n_left)
         b = end - start
@@ -167,7 +170,14 @@ def _nearest_gower_numpy(
             dist += add
 
         dist /= float(n_features)
-        if top_k == 1:
+        if return_indices:
+            k = min(top_k, n_right)
+            # Stable ties follow the caller's prespecified reference order.
+            chosen = np.argsort(dist, axis=1, kind="stable")[:, :k]
+            indices[start:end, :k] = chosen
+            out[start:end] = np.nan
+            out[start:end, :k] = np.take_along_axis(dist, chosen, axis=1)
+        elif top_k == 1:
             out[start:end, 0] = dist.min(axis=1).astype(np.float64)
         else:
             kth = min(top_k - 1, n_right - 1)
@@ -179,7 +189,7 @@ def _nearest_gower_numpy(
                 out[start:end] = padded
             else:
                 out[start:end] = part.astype(np.float64)
-    return out
+    return (out, indices) if return_indices else out
 
 
 def _nearest_gower_torch(
@@ -188,6 +198,7 @@ def _nearest_gower_torch(
     numeric_ranges: np.ndarray,
     batch_size: int = 128,
     top_k: int = 1,
+    return_indices: bool = False,
 ) -> np.ndarray:
     import torch
 
@@ -195,7 +206,8 @@ def _nearest_gower_torch(
     n_right = right.n_rows
     n_features = int(left.cat.shape[1] + left.num.shape[1])
     if n_left == 0 or n_right == 0 or n_features == 0:
-        return np.full((n_left, top_k), np.nan, dtype=np.float64)
+        empty = np.full((n_left, top_k), np.nan, dtype=np.float64)
+        return (empty, np.full(empty.shape, -1, dtype=np.int64)) if return_indices else empty
 
     device = torch.device("cuda")
     right_cat = torch.as_tensor(right.cat, dtype=torch.long, device=device)
@@ -204,6 +216,7 @@ def _nearest_gower_torch(
     ranges = torch.as_tensor(numeric_ranges, dtype=torch.float64, device=device)
 
     out = np.empty((n_left, top_k), dtype=np.float64)
+    indices = np.full((n_left, top_k), -1, dtype=np.int64)
     with torch.no_grad():
         for start in range(0, n_left, batch_size):
             end = min(start + batch_size, n_left)
@@ -233,14 +246,23 @@ def _nearest_gower_torch(
 
             dist /= float(n_features)
             k = min(top_k, n_right)
-            vals = torch.topk(dist, k=k, dim=1, largest=False, sorted=True).values.cpu().numpy()
+            if return_indices:
+                chosen = (
+                    torch.argmin(dist, dim=1, keepdim=True)
+                    if k == 1
+                    else torch.argsort(dist, dim=1, stable=True)[:, :k]
+                )
+                vals = torch.gather(dist, 1, chosen).cpu().numpy()
+                indices[start:end, :k] = chosen.cpu().numpy()
+            else:
+                vals = torch.topk(dist, k=k, dim=1, largest=False, sorted=True).values.cpu().numpy()
             if k < top_k:
                 padded = np.full((end - start, top_k), np.nan, dtype=np.float64)
                 padded[:, :k] = vals
                 out[start:end] = padded
             else:
                 out[start:end] = vals
-    return out
+    return (out, indices) if return_indices else out
 
 
 def _nearest_gower(
@@ -249,15 +271,22 @@ def _nearest_gower(
     numeric_ranges: np.ndarray,
     batch_size: int = 128,
     top_k: int = 1,
+    return_indices: bool = False,
 ) -> np.ndarray:
     try:
         import torch
 
         if torch.cuda.is_available():
-            return _nearest_gower_torch(left, right, numeric_ranges, batch_size=batch_size, top_k=top_k)
+            return _nearest_gower_torch(
+                left, right, numeric_ranges, batch_size=batch_size, top_k=top_k,
+                return_indices=return_indices,
+            )
     except Exception:
         pass
-    return _nearest_gower_numpy(left, right, numeric_ranges, batch_size=batch_size, top_k=top_k)
+    return _nearest_gower_numpy(
+        left, right, numeric_ranges, batch_size=batch_size, top_k=top_k,
+        return_indices=return_indices,
+    )
 
 
 def _neighbor_attack_features_numpy(
@@ -483,7 +512,7 @@ def _auc_advantage_from_scores(
     return auc, advantage, inverted
 
 
-def _whitebox_mia_metrics(
+def _learned_neighbor_mia_metrics(
     train_candidates: pd.DataFrame,
     test_candidates: pd.DataFrame,
     train_features: pd.DataFrame,
@@ -492,6 +521,7 @@ def _whitebox_mia_metrics(
     train_groups: np.ndarray,
     test_groups: np.ndarray,
     seed: int = 0,
+    score_output: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     train_groups = np.asarray(train_groups, dtype=str)
     test_groups = np.asarray(test_groups, dtype=str)
@@ -529,24 +559,24 @@ def _whitebox_mia_metrics(
         )
 
     out: Dict[str, Any] = {
-        "whitebox_mia_n_candidates": int(len(labels)),
-        "whitebox_mia_n_features": int(x.shape[1]),
-        "whitebox_mia_n_groups": int(n_groups),
-        "whitebox_mia_n_train_groups": int(n_train_groups),
-        "whitebox_mia_n_test_groups": int(n_test_groups),
-        "whitebox_mia_group_count_invariant": True,
-        "whitebox_mia_cv": "stratified_group",
-        "whitebox_mia_score_direction": "membership_probability_class_1",
-        "whitebox_mia_posthoc_inversion": False,
-        "whitebox_mia_best_feature_role": "exploratory_posthoc_upper_bound",
+        "learned_neighbor_mia_n_candidates": int(len(labels)),
+        "learned_neighbor_mia_n_features": int(x.shape[1]),
+        "learned_neighbor_mia_n_groups": int(n_groups),
+        "learned_neighbor_mia_n_train_groups": int(n_train_groups),
+        "learned_neighbor_mia_n_test_groups": int(n_test_groups),
+        "learned_neighbor_mia_group_count_invariant": True,
+        "learned_neighbor_mia_cv": "stratified_group",
+        "learned_neighbor_mia_score_direction": "membership_probability_class_1",
+        "learned_neighbor_mia_posthoc_inversion": False,
+        "learned_neighbor_mia_best_feature_role": "exploratory_posthoc_selected_feature",
     }
     if len(np.unique(labels)) < 2 or x.empty:
         out.update(
             {
-                "whitebox_mia_auc": np.nan,
-                "whitebox_mia_advantage": np.nan,
-                "whitebox_mia_best_feature_auc": np.nan,
-                "whitebox_mia_best_feature": "",
+                "learned_neighbor_mia_auc": np.nan,
+                "learned_neighbor_mia_advantage": np.nan,
+                "learned_neighbor_mia_best_feature_auc": np.nan,
+                "learned_neighbor_mia_best_feature": "",
             }
         )
         return out
@@ -588,6 +618,8 @@ def _whitebox_mia_metrics(
                 cv=cv,
                 method="predict_proba",
             )[:, 1]
+            if score_output is not None:
+                score_output.update(labels=labels, scores=scores, groups=groups)
             clf_auc, clf_adv, _ = _auc_advantage_from_scores(
                 labels,
                 scores,
@@ -598,12 +630,12 @@ def _whitebox_mia_metrics(
 
     out.update(
         {
-            "whitebox_mia_auc": float(clf_auc) if np.isfinite(clf_auc) else np.nan,
-            "whitebox_mia_advantage": float(clf_adv) if np.isfinite(clf_adv) else np.nan,
-            "whitebox_mia_best_feature_auc": float(best_auc) if np.isfinite(best_auc) else np.nan,
-            "whitebox_mia_best_feature_advantage": float(best_adv) if np.isfinite(best_adv) else np.nan,
-            "whitebox_mia_best_feature": str(best_feature),
-            "whitebox_mia_best_feature_inverted": bool(best_inverted),
+            "learned_neighbor_mia_auc": float(clf_auc) if np.isfinite(clf_auc) else np.nan,
+            "learned_neighbor_mia_advantage": float(clf_adv) if np.isfinite(clf_adv) else np.nan,
+            "learned_neighbor_mia_best_feature_auc": float(best_auc) if np.isfinite(best_auc) else np.nan,
+            "learned_neighbor_mia_best_feature_advantage": float(best_adv) if np.isfinite(best_adv) else np.nan,
+            "learned_neighbor_mia_best_feature": str(best_feature),
+            "learned_neighbor_mia_best_feature_inverted": bool(best_inverted),
         }
     )
     return out
@@ -693,8 +725,8 @@ def exact_privacy_metrics(
         "exact_match_scope": "target_categorical_numeric_strict",
         "categorical_match_scope": "target_and_categorical",
         "numeric_range_reference": "train_only",
-        "whitebox_mia_group_source": group_source,
-        "whitebox_mia_group_overlap_count": 0,
+        "learned_neighbor_mia_group_source": group_source,
+        "learned_neighbor_mia_group_overlap_count": 0,
     }
     out.update(_full_profile_exposure(train_p, syn_p, spec, min_cell=min_cell))
 
@@ -788,7 +820,7 @@ def exact_privacy_metrics(
         }
     )
     out.update(
-        _whitebox_mia_metrics(
+        _learned_neighbor_mia_metrics(
             train_p,
             test_p,
             train_attack_features,

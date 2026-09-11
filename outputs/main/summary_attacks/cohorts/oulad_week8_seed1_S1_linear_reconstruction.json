@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "protocol": "87208d921017ad9b287379a6c54e80e0b77ed33ad374e98f260867268c1e7d70",
+    "card": "c2f752d4b135f0c8430dc333127c1d461eb955e25cd211125fe5db6dc155d073",
+    "data": "25133af663c15a16b0c517ceeea0365b68c353af11643db5b1752a68c45c0ef9"
+  },
+  "row": {
+    "dataset_family": "OULAD",
+    "dataset_instance": "oulad_week8",
+    "seed": 1,
+    "member_fingerprint": "2fbb16c51de764754799e0c5badba5321bdaad2f48ae869a2edb75af7fdede29",
+    "nonmember_fingerprint": "795aa7bbc8bea0071c85d983c9f99682a29405a2aba7a83d6af3b1c56adf2401",
+    "reference_fingerprint": "4b58b5c589bff2b34a8f6ae2b954c03e933a695b21d12c5a2e5200635865e822",
+    "n_members": 0,
+    "n_nonmembers": 0,
+    "n_reference_learners": 0,
+    "n_reference_rows": 0,
+    "n_train": 18490,
+    "summary_level": "S1",
+    "attack": "linear_reconstruction",
+    "card_sha256": "c2f752d4b135f0c8430dc333127c1d461eb955e25cd211125fe5db6dc155d073",
+    "query_totals_verified": true,
+    "primary_metric": "paired_secret_accuracy",
+    "primary_value": 0.5,
+    "accuracy": 0.5,
+    "accuracy_ci_low": 0.5,
+    "accuracy_ci_high": 0.5,
+    "population_only_baseline": 0.5,
+    "n_targets": 16,
+    "n_trials": 32,
+    "n_used_queries_mean": 2.0,
+    "max_lp_residual": 0.0,
+    "solver_success_count": 32,
+    "games_sha256": "c285c19e1ae7dba421f6bce94fde67c7ea9947467922121e31027e8930d9555d",
+    "target_design_sha256": "0bbfdd0214dcb2db13d7347718aacaa9bb26552832fe2374825208f958492270",
+    "elapsed_seconds": 6.130311900051311
+  }
+}

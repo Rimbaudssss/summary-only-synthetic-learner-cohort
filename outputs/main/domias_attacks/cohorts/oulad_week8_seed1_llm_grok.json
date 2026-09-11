@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "dataset_family": "OULAD",
+    "dataset_instance": "oulad_week8",
+    "method": "llm_grok",
+    "seed": 1,
+    "protocol_sha256": "d2283693444f52ca1f4cc83c9c808224a6bf4778587caea39a5033446cc9fc25",
+    "train_group_fingerprint": "32d7b039fcaabed5590666571a169bfa26c0a3911eb7685a0adaac465fccd81d",
+    "test_group_fingerprint": "b1a46e25297001dd8a8e1bb57c9b74b32e6971a0958560174031cb747106c7e2",
+    "synthetic_sha256": "9a3a2e921648b118b5daa21b560550fd6bd2df2dd973fae4b309e230770aa363",
+    "card_sha256": "20bf50896b5207d7a2c7328f7329ff8a3018ec8ef3dcc6dbae01a7c76e12f485",
+    "processed_sha256": "25133af663c15a16b0c517ceeea0365b68c353af11643db5b1752a68c45c0ef9",
+    "schema_sha256": "097028d5318ee90044e4fca388763b21e6672096040628f6f87939b9d3766cc3",
+    "members_group_fingerprint": "2fbb16c51de764754799e0c5badba5321bdaad2f48ae869a2edb75af7fdede29",
+    "controls_group_fingerprint": "795aa7bbc8bea0071c85d983c9f99682a29405a2aba7a83d6af3b1c56adf2401",
+    "reference_group_fingerprint": "4b58b5c589bff2b34a8f6ae2b954c03e933a695b21d12c5a2e5200635865e822"
+  },
+  "metrics": [
+    {
+      "attack": "domias_kde",
+      "auroc": 0.5101,
+      "tpr_at_fpr_01": 0.01,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.06,
+      "achieved_fpr_05": 0.049,
+      "n_members": 1000,
+      "n_nonmembers": 1000,
+      "auroc_ci_low": 0.48499105,
+      "auroc_ci_high": 0.534306725,
+      "density_dimensions": 88,
+      "n_reference": 3604,
+      "n_synthetic": 18490,
+      "reference_bandwidth": 0.914827678388307,
+      "synthetic_bandwidth": 0.8987114005981467,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    },
+    {
+      "attack": "domias_paired_dcr",
+      "auroc": 0.5070859999999999,
+      "tpr_at_fpr_01": 0.008,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.05,
+      "achieved_fpr_05": 0.05,
+      "n_members": 1000,
+      "n_nonmembers": 1000,
+      "auroc_ci_low": 0.4830773,
+      "auroc_ci_high": 0.529464025,
+      "density_dimensions": 88,
+      "n_reference": 3604,
+      "n_synthetic": 18490,
+      "reference_bandwidth": 0.914827678388307,
+      "synthetic_bandwidth": 0.8987114005981467,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    }
+  ],
+  "scores_sha256": "961bbe03b6d76f17e5fb0df437d31af13c88883c7292699c3b94e81e1a2054e2",
+  "scores_path": ".venv/domias_scores/oulad_week8_seed1_llm_grok.npz",
+  "elapsed_seconds": 1.1971695000538602
+}

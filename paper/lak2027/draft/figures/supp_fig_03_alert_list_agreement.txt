@@ -1,0 +1,1 @@
+Figure S3. Equal-size agreement between synthetic-trained and paired Real-trained alert queues at 10% and 20% review capacity. Dashed guides show chance overlap. Queue agreement is a development diagnostic rather than learner utility or ground truth; markers are three-replicate means and whiskers are observed ranges.

@@ -1,0 +1,48 @@
+{
+  "scope": "SUMMIT-LA_S3_saved_artifacts_only",
+  "stage": "domias",
+  "expected_cohorts": 9,
+  "expected_rows": 18,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "parent_protocol_path": "outputs/main/domias_attacks/protocol.json",
+  "parent_protocol_sha256": "d2283693444f52ca1f4cc83c9c808224a6bf4778587caea39a5033446cc9fc25",
+  "parent_protocol_file_sha256": "edbbe4434b06d7dea0848d76357d5cbf4e7e81df3c48720b85daf81764b121ec",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.8.0",
+    "torch": "2.11.0+cu128"
+  },
+  "runner_sha256": "9d107a9324c3e5b60b726de1417558bf2e572682937cccd5e2df04e354deb9db",
+  "implementation_sha256": {
+    "summit_la/evaluation/domias.py": "241ad1f03cf38249ae70c51cc93b0821275bb864c8119722e69cc8c9ce20611b",
+    "scripts/run_domias_attacks.py": "4419bb80ebdcaddace6c3746278bfd8f6c48b0be4fe91e49744a44022fd16bbf",
+    "summit_la/evaluation/privacy.py": "92f1670db4216b3f0074f4bcf0378c0e0ed3d5d36b0fa4c346cd4d745885bd6f",
+    "summit_la/evaluation/privacy_attacks.py": "daeeb19893f62eabd1be787d02a8bf9973539a3382e45ecb28fb68d600da7103",
+    "summit_la/data/splitting.py": "a086d532fc42443b0b6cb7d51b149710cfb1f2f7c33b270a7828d5c337a2fda6",
+    "summit_la/randomness.py": "629567ed4aafc4e32d69503f6e04acaeb8e021d21bee646502901ed44b875b70",
+    "summit_la/evaluation/metrics.py": "1c20c4d4e387552d4985caddf628c9bb5f5944d6605f8330b2944d6a79294d66",
+    "summit_la/data/loaders.py": "217059e6e1ce31c5839836e000ef96e94d6209fdbb4a8ed2ce796263126f500f",
+    "summit_la/summary/card.py": "64a202e98977f25e820f5e1176dd96a6ce01cd031df991d11794ea1a4878f55d"
+  },
+  "preserved_files": {
+    "outputs/main/paper/supp_tables/raw_privacy_metrics.csv": "cf89edda9ce4ba0f85405208ce27bb31147e4ef651d4da798d8d3c74a470ab16",
+    "outputs/main/privacy_attacks/attack_metrics.csv": "1b5175e3216140b4a81420646f2f344c5018fb1a7a803e9841a6da739793c6de",
+    "outputs/main/domias_attacks/attack_metrics.csv": "6c1a79c8bcc800005f59013719c01abd37e1dce4d740e8aad1ebfa2bd26e9aea",
+    "outputs/main/whitebox_attacks/attack_metrics.csv": "0d90fab07bdce719eac6b1f0e2943e4236448ecec7342ecc7446bdd712f2b931"
+  },
+  "full_data_settings": {
+    "min_cell": 10,
+    "batch_size": 128,
+    "seed": "replicate",
+    "groups": "explicit_original_split"
+  },
+  "comparability": "identical_attack_functions_settings_named_streams_and_learner_pools_as_S4",
+  "device": "cuda",
+  "protocol_sha256": "8de10e0fe6add250417f35d1b081b74998b5eb48fa08198435214cad6a378d6c"
+}

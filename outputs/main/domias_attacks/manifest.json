@@ -1,0 +1,263 @@
+{
+  "status": "complete",
+  "pid": 44968,
+  "protocol_sha256": "d2283693444f52ca1f4cc83c9c808224a6bf4778587caea39a5033446cc9fc25",
+  "n_cohorts": 63,
+  "n_attack_rows": 126,
+  "expected_cohorts": 63,
+  "elapsed_seconds": 64.05135179997887,
+  "cohorts": [
+    {
+      "key": "uci_both_early_seed0_ctgan",
+      "elapsed_seconds": 0.9965716999722645
+    },
+    {
+      "key": "uci_both_early_seed0_llm_chatgpt",
+      "elapsed_seconds": 0.5972059000050649
+    },
+    {
+      "key": "uci_both_early_seed0_llm_deepseek",
+      "elapsed_seconds": 0.5984457999002188
+    },
+    {
+      "key": "uci_both_early_seed0_llm_grok",
+      "elapsed_seconds": 0.5859477000776678
+    },
+    {
+      "key": "uci_both_early_seed0_summit",
+      "elapsed_seconds": 0.5887411000439897
+    },
+    {
+      "key": "uci_both_early_seed0_tabddpm",
+      "elapsed_seconds": 0.5993144999956712
+    },
+    {
+      "key": "uci_both_early_seed0_tvae",
+      "elapsed_seconds": 0.6011223999084905
+    },
+    {
+      "key": "uci_both_early_seed1_ctgan",
+      "elapsed_seconds": 0.5820767999393865
+    },
+    {
+      "key": "uci_both_early_seed1_llm_chatgpt",
+      "elapsed_seconds": 0.6001780999358743
+    },
+    {
+      "key": "uci_both_early_seed1_llm_deepseek",
+      "elapsed_seconds": 0.5914124000119045
+    },
+    {
+      "key": "uci_both_early_seed1_llm_grok",
+      "elapsed_seconds": 0.5886995999608189
+    },
+    {
+      "key": "uci_both_early_seed1_summit",
+      "elapsed_seconds": 0.5932297999970615
+    },
+    {
+      "key": "uci_both_early_seed1_tabddpm",
+      "elapsed_seconds": 0.5897636000299826
+    },
+    {
+      "key": "uci_both_early_seed1_tvae",
+      "elapsed_seconds": 0.6067639999091625
+    },
+    {
+      "key": "uci_both_early_seed2_ctgan",
+      "elapsed_seconds": 0.587458899943158
+    },
+    {
+      "key": "uci_both_early_seed2_llm_chatgpt",
+      "elapsed_seconds": 0.5914627000456676
+    },
+    {
+      "key": "uci_both_early_seed2_llm_deepseek",
+      "elapsed_seconds": 0.6121501000598073
+    },
+    {
+      "key": "uci_both_early_seed2_llm_grok",
+      "elapsed_seconds": 0.5885478000855073
+    },
+    {
+      "key": "uci_both_early_seed2_summit",
+      "elapsed_seconds": 0.6557788999052718
+    },
+    {
+      "key": "uci_both_early_seed2_tabddpm",
+      "elapsed_seconds": 0.602856699959375
+    },
+    {
+      "key": "uci_both_early_seed2_tvae",
+      "elapsed_seconds": 0.5999799000564963
+    },
+    {
+      "key": "oulad_week8_seed0_ctgan",
+      "elapsed_seconds": 1.3628153000026941
+    },
+    {
+      "key": "oulad_week8_seed0_llm_chatgpt",
+      "elapsed_seconds": 1.2761523000663146
+    },
+    {
+      "key": "oulad_week8_seed0_llm_deepseek",
+      "elapsed_seconds": 1.1868653000565246
+    },
+    {
+      "key": "oulad_week8_seed0_llm_grok",
+      "elapsed_seconds": 1.1787618000525981
+    },
+    {
+      "key": "oulad_week8_seed0_summit",
+      "elapsed_seconds": 1.1977261999854818
+    },
+    {
+      "key": "oulad_week8_seed0_tabddpm",
+      "elapsed_seconds": 1.2549485999625176
+    },
+    {
+      "key": "oulad_week8_seed0_tvae",
+      "elapsed_seconds": 1.2541198000544682
+    },
+    {
+      "key": "oulad_week8_seed1_ctgan",
+      "elapsed_seconds": 1.2411380000412464
+    },
+    {
+      "key": "oulad_week8_seed1_llm_chatgpt",
+      "elapsed_seconds": 1.2367146000033244
+    },
+    {
+      "key": "oulad_week8_seed1_llm_deepseek",
+      "elapsed_seconds": 1.2045807000249624
+    },
+    {
+      "key": "oulad_week8_seed1_llm_grok",
+      "elapsed_seconds": 1.1971695000538602
+    },
+    {
+      "key": "oulad_week8_seed1_summit",
+      "elapsed_seconds": 1.1866426999913529
+    },
+    {
+      "key": "oulad_week8_seed1_tabddpm",
+      "elapsed_seconds": 1.1797638999996707
+    },
+    {
+      "key": "oulad_week8_seed1_tvae",
+      "elapsed_seconds": 1.2750554999802262
+    },
+    {
+      "key": "oulad_week8_seed2_ctgan",
+      "elapsed_seconds": 1.2537752999924123
+    },
+    {
+      "key": "oulad_week8_seed2_llm_chatgpt",
+      "elapsed_seconds": 1.2567693000892177
+    },
+    {
+      "key": "oulad_week8_seed2_llm_deepseek",
+      "elapsed_seconds": 1.2282028999179602
+    },
+    {
+      "key": "oulad_week8_seed2_llm_grok",
+      "elapsed_seconds": 1.193639700068161
+    },
+    {
+      "key": "oulad_week8_seed2_summit",
+      "elapsed_seconds": 1.2308150000171736
+    },
+    {
+      "key": "oulad_week8_seed2_tabddpm",
+      "elapsed_seconds": 1.241352800047025
+    },
+    {
+      "key": "oulad_week8_seed2_tvae",
+      "elapsed_seconds": 1.2103430000133812
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed0_ctgan",
+      "elapsed_seconds": 1.0649673999287188
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed0_llm_chatgpt",
+      "elapsed_seconds": 1.0219442999223247
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed0_llm_deepseek",
+      "elapsed_seconds": 1.0089002000167966
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed0_llm_grok",
+      "elapsed_seconds": 0.9855067000025883
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed0_summit",
+      "elapsed_seconds": 1.0438884000759572
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed0_tabddpm",
+      "elapsed_seconds": 0.9838137000333518
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed0_tvae",
+      "elapsed_seconds": 0.9765677999239415
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed1_ctgan",
+      "elapsed_seconds": 1.0927951999474317
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed1_llm_chatgpt",
+      "elapsed_seconds": 1.041736499988474
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed1_llm_deepseek",
+      "elapsed_seconds": 1.053428899962455
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed1_llm_grok",
+      "elapsed_seconds": 1.0121928999433294
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed1_summit",
+      "elapsed_seconds": 1.0368078000610694
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed1_tabddpm",
+      "elapsed_seconds": 1.0305441999807954
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed1_tvae",
+      "elapsed_seconds": 0.9802392999408767
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed2_ctgan",
+      "elapsed_seconds": 1.0374005999183282
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed2_llm_chatgpt",
+      "elapsed_seconds": 1.0171307999407873
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed2_llm_deepseek",
+      "elapsed_seconds": 1.0418843000661582
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed2_llm_grok",
+      "elapsed_seconds": 0.993523700046353
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed2_summit",
+      "elapsed_seconds": 1.0574012000579387
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed2_tabddpm",
+      "elapsed_seconds": 0.9971586000174284
+    },
+    {
+      "key": "mooc_harvardx_day28_50k_seed2_tvae",
+      "elapsed_seconds": 0.9783476000884548
+    }
+  ]
+}

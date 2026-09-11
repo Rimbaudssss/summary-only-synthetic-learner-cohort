@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "stage": "domias",
+  "cohorts": 9,
+  "metric_rows": 18,
+  "protocol_sha256": "8de10e0fe6add250417f35d1b081b74998b5eb48fa08198435214cad6a378d6c",
+  "metrics_sha256": "70ee61f0146d91877a8a8b34bd2e30d6ffd38b79fddc77b4ce64620abe58c09a",
+  "S4_and_baseline_results": "unchanged",
+  "S3_S4_attack_pools": "identical",
+  "immutable_cards_and_synthetic_inputs": "passed"
+}

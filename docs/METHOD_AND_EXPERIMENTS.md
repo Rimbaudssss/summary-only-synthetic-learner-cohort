@@ -155,10 +155,17 @@ Canonical paper tables are generated from retained phase CSVs:
 
 ## Privacy interpretation and limitations
 
-Exact-match/reproduction, DCR, NNDR, DCR-based MIA, and white-box MIA are
+Exact-match/reproduction, DCR, NNDR, DCR-based MIA, and learned neighbor/card MIA are
 empirical stress tests, not formal privacy guarantees. Unsupported-profile rate
 is a support/fidelity diagnostic. Minimum-cell suppression is disclosure-aware
 but not differentially private.
+
+The [privacy evaluation protocol](PRIVACY_EVALUATION.md) documents the
+all-method artifact-only inference, linkage, singling-out, and low-FPR
+membership extension. Full-cohort and matched-target attacks are separate
+estimands. The learned neighbor/Card attack does not access neural-model
+weights. Singling-out query coverage and training/control success must be
+reported together; failure to construct queries is not evidence of safety.
 
 Additional limitations are:
 

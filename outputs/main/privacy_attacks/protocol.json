@@ -1,0 +1,45 @@
+{
+  "scope": "saved_S4_and_RAW_cohorts_only_no_generator_training",
+  "expected_cohorts": 108,
+  "replicate_seeds": [
+    0,
+    1,
+    2
+  ],
+  "attack_target_cap_per_pool": 1000,
+  "target_selection": "one_random_row_per_learner_equal_pools_shared_across_methods",
+  "singling_query_budget": 500,
+  "singling_max_attempts": 10000,
+  "singling_arities": [
+    3,
+    5,
+    7
+  ],
+  "singling_escalation": "increase_arity_only_on_synthetic_query_shortfall_never_real_success",
+  "singling_real_duplicates": "retained_no_size_correction_fit",
+  "singling_denominator": "constructed_queries_with_budget_yield_and_coverage_also_reported",
+  "inference_secrets": "outcome_and_first_protected_attribute_in_existing_task_contract",
+  "inference_baselines": "analytic_random_synthetic_label_and_synthetic_majority",
+  "linkability_views": "alphabetically_sorted_predictors_alternating_disjoint_halves_no_target",
+  "linkability_neighbors": 1,
+  "linkability_baseline": "analytic_1_over_n_synthetic",
+  "neighbor_distance": "missing_aware_gower_full_train_only_numeric_ranges",
+  "neighbor_ties": "prespecified_random_reference_order_independent_across_link_views",
+  "mia_cv": "five_fold_learner_group_disjoint_out_of_fold",
+  "mia_low_fpr": "empirical_ROC_1pct_and_5pct_no_interpolation_no_inversion",
+  "uncertainty": "Wilson_marginal_intervals_and_three_replicate_observed_ranges",
+  "random_stream_derivation": "blake2s32:summit-la-rng-v1",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "anonymeter": "1.1.0",
+    "polars": "1.44.1"
+  },
+  "implementation_sha256": {
+    "summit_la/evaluation/privacy.py": "92f1670db4216b3f0074f4bcf0378c0e0ed3d5d36b0fa4c346cd4d745885bd6f",
+    "summit_la/evaluation/privacy_attacks.py": "daeeb19893f62eabd1be787d02a8bf9973539a3382e45ecb28fb68d600da7103",
+    "scripts/run_privacy_attacks.py": "f914ac38c9b046ad1b6c707de951953a40c07838a23d1ffb61596a228c3e3c81"
+  },
+  "protocol_sha256": "055165acee8e5d524b5ececffd179946eeef8cbdba5f8e06eb9d029c8e85f3ec"
+}

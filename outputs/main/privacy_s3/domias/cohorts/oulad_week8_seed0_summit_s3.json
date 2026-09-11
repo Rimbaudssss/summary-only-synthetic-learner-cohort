@@ -1,0 +1,66 @@
+{
+  "identity": {
+    "dataset_family": "OULAD",
+    "dataset_instance": "oulad_week8",
+    "run": "oulad_summary_grid",
+    "seed": 0,
+    "method": "summit_s3",
+    "generator_method": "summit",
+    "summary_level": "S3",
+    "train_group_fingerprint": "4ea40f9ec85dde8e47d4cde7a892093f2d17da71b3053c6583455c42bf070c14",
+    "test_group_fingerprint": "315fb87d7209559aaf96744941bdc9db8f2f59a7a1a1e612197c7ba0d60aff44",
+    "protocol_sha256": "8de10e0fe6add250417f35d1b081b74998b5eb48fa08198435214cad6a378d6c",
+    "synthetic_sha256": "1a1f3536a2a19083c7d83cbc4de83284f937e3fd30b5cee35595f69dddde3374",
+    "card_sha256": "6ae64c427eca781a34ef8859f9ce511fc0f6a3f6932c9c4c54dfe9a550960a48",
+    "processed_sha256": "25133af663c15a16b0c517ceeea0365b68c353af11643db5b1752a68c45c0ef9",
+    "schema_sha256": "097028d5318ee90044e4fca388763b21e6672096040628f6f87939b9d3766cc3"
+  },
+  "metrics": [
+    {
+      "attack": "domias_kde",
+      "auroc": 0.494409,
+      "tpr_at_fpr_01": 0.006,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.031,
+      "achieved_fpr_05": 0.05,
+      "n_members": 1000,
+      "n_nonmembers": 1000,
+      "auroc_ci_low": 0.46730537499999997,
+      "auroc_ci_high": 0.5196050999999999,
+      "density_dimensions": 88,
+      "n_reference": 3604,
+      "n_synthetic": 18488,
+      "reference_bandwidth": 0.914827678388307,
+      "synthetic_bandwidth": 0.8987124572921736,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    },
+    {
+      "attack": "domias_paired_dcr",
+      "auroc": 0.524106,
+      "tpr_at_fpr_01": 0.015,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.058,
+      "achieved_fpr_05": 0.05,
+      "n_members": 1000,
+      "n_nonmembers": 1000,
+      "auroc_ci_low": 0.49895295,
+      "auroc_ci_high": 0.545419375,
+      "density_dimensions": 88,
+      "n_reference": 3604,
+      "n_synthetic": 18488,
+      "reference_bandwidth": 0.914827678388307,
+      "synthetic_bandwidth": 0.8987124572921736,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    }
+  ],
+  "details": {
+    "members_group_fingerprint": "a790d5613199233ae336d3eb2a05d4aed5b8f960e0a2fdc8675690414da58d7c",
+    "controls_group_fingerprint": "43879161693cb2e6f15e3d8208c79ec4cbb0be1e2c021abd0d77bc2ee43baf44",
+    "reference_group_fingerprint": "02d7105dd5a14950c4dce5264d577a86122002b80157061304a8e681b5ff43c7",
+    "scores_path": ".venv/privacy_s3_scores/oulad_week8_seed0_summit_s3.npz",
+    "scores_sha256": "0481c3acae2c16d2b9164cdbba66d405542e8ce0c2da3eaa7a0ff07c5c7a5f4b"
+  },
+  "elapsed_seconds": 1.2983826000709087
+}

@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "dataset_family": "MOOC",
+    "dataset_instance": "mooc_harvardx_day28_50k",
+    "method": "tabddpm",
+    "seed": 2,
+    "protocol_sha256": "d2283693444f52ca1f4cc83c9c808224a6bf4778587caea39a5033446cc9fc25",
+    "train_group_fingerprint": "37d36718f1367f4f65df67ec3422b0e9fbb14eba2d8252118be43cd8e7ed54fd",
+    "test_group_fingerprint": "bcf769f1b86146fbaf0b4929fe987f536174ba180aabff76e02f5eca35624c5d",
+    "synthetic_sha256": "a1f7cdb82f87471f14ae78a3d2e815ba627f42be50e884d0ebd0b2d6a5f79709",
+    "card_sha256": "e3af5d9b00f556e4332830d5fc11cbc041e79c5258e8091290f66233bab2b328",
+    "processed_sha256": "a2f7a1ff53e6181991557f539bc277353d553989f83b493886751bd5c130c6db",
+    "schema_sha256": "75bf8043ce1609626a12c0c68132e81a4b1a38a159e210d7d49cf1d0f9c4f3e6",
+    "members_group_fingerprint": "abba72a238c018c9be9aedf52bf05c79018ec5de45f460862572ebb7af8b0fd8",
+    "controls_group_fingerprint": "2c7ea9bf2181e00ce3675dfa1ffb5ae609fcc19996364e11e3d65c751e16a7a2",
+    "reference_group_fingerprint": "55cbc96d1dd0f12df93de504785419bfa9cfac7d708e2bd5a0d53eb2e98969dd"
+  },
+  "metrics": [
+    {
+      "attack": "domias_kde",
+      "auroc": 0.481862,
+      "tpr_at_fpr_01": 0.007,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.047,
+      "achieved_fpr_05": 0.046,
+      "n_members": 1000,
+      "n_nonmembers": 1000,
+      "auroc_ci_low": 0.458343575,
+      "auroc_ci_high": 0.5075698125,
+      "density_dimensions": 52,
+      "n_reference": 7364,
+      "n_synthetic": 34999,
+      "reference_bandwidth": 0.8529908976415859,
+      "synthetic_bandwidth": 0.8295759429429581,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    },
+    {
+      "attack": "domias_paired_dcr",
+      "auroc": 0.49473649999999997,
+      "tpr_at_fpr_01": 0.0,
+      "achieved_fpr_01": 0.0,
+      "tpr_at_fpr_05": 0.049,
+      "achieved_fpr_05": 0.048,
+      "n_members": 1000,
+      "n_nonmembers": 1000,
+      "auroc_ci_low": 0.4689255125,
+      "auroc_ci_high": 0.5195413125,
+      "density_dimensions": 52,
+      "n_reference": 7364,
+      "n_synthetic": 34999,
+      "reference_bandwidth": 0.8529908976415859,
+      "synthetic_bandwidth": 0.8295759429429581,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    }
+  ],
+  "scores_sha256": "b0ac176ec8efd9cdf9d5e2abf636ee7b71eed2155bb06ec9a6af39ddc5c0ea86",
+  "scores_path": ".venv/domias_scores/mooc_harvardx_day28_50k_seed2_tabddpm.npz",
+  "elapsed_seconds": 0.9971586000174284
+}

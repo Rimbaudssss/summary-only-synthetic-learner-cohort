@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -16,6 +17,11 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from summit_la.visualization.captions import write_figure_caption
+
 DEFAULT_TABLES = ROOT / "outputs" / "main" / "paper" / "main_tables"
 DEFAULT_RAW_MODEL = (
     ROOT / "outputs" / "main" / "paper" / "supp_tables" / "raw_model_metrics.csv"
@@ -75,17 +81,34 @@ DATASET_STYLE = {
 MAIN_FIGURE_STEMS = [
     "fig_01_governed_workflow",
     "fig_02_information_capability_frontier",
-    "fig_03_intersection_cost_benefit",
-    "fig_04_compiler_mechanism_check",
+    "fig_03_fidelity_utility",
+    "fig_04_numeric_evidence_attribution",
     "fig_05_access_class_benchmark",
+    "fig_06_summary_disclosure",
 ]
 SUPPLEMENTARY_FIGURE_STEMS = [
     "supp_fig_01_full_capability_trajectories",
-    "supp_fig_02_numeric_evidence_attribution",
-    "supp_fig_03_empirical_privacy_diagnostics",
-    "supp_fig_04_alert_list_agreement",
+    "supp_fig_02_intersection_cost_benefit",
+    "supp_fig_03_alert_list_agreement",
+    "supp_fig_04_compiler_mechanism_check",
+    "supp_fig_05_capacity_prioritization",
+    "supp_fig_06_fidelity_breakdown",
 ]
 LEGACY_FIGURE_STEMS = [
+    "fig_07_synthetic_disclosure",
+    "supp_fig_03_empirical_privacy_diagnostics",
+    "supp_fig_04_alert_list_agreement",
+    "supp_fig_05_controlled_privacy_attacks",
+    "supp_fig_06_low_fpr_membership",
+    "supp_fig_07_domias_membership",
+    "supp_fig_08_summary_attacks",
+    "supp_fig_09_compiler_mechanism_check",
+    "supp_fig_10_capacity_prioritization",
+    "supp_fig_11_fidelity_breakdown",
+    "fig_06_disclosure_risk_overview",
+    "fig_03_intersection_cost_benefit",
+    "fig_04_compiler_mechanism_check",
+    "supp_fig_02_numeric_evidence_attribution",
     "fig_03_release_consequences",
     "fig_04_compiler_ablation",
     "fig_04_access_class_benchmark",
@@ -107,6 +130,20 @@ LEGACY_FIGURE_STEMS = [
     "supp_fig_03_access_class_benchmark",
 ]
 LEGACY_DATA_FILES = [
+    "fig_07_synthetic_disclosure.csv",
+    "supp_fig_03_empirical_privacy_diagnostics.csv",
+    "supp_fig_04_alert_list_agreement.csv",
+    "supp_fig_05_controlled_privacy_attacks.csv",
+    "supp_fig_06_low_fpr_membership.csv",
+    "supp_fig_07_domias_membership.csv",
+    "supp_fig_08_summary_attacks.csv",
+    "supp_fig_09_compiler_mechanism_check.csv",
+    "supp_fig_10_capacity_prioritization.csv",
+    "supp_fig_11_fidelity_breakdown.csv",
+    "fig_06_disclosure_risk_overview.csv",
+    "fig_03_intersection_cost_benefit.csv",
+    "fig_04_compiler_mechanism_check.csv",
+    "supp_fig_02_numeric_evidence_attribution.csv",
     "fig_01_release_ladder.csv",
     "fig_02_s3_top10_recall_ratio.csv",
     "fig_03_release_consequences.csv",
@@ -135,17 +172,21 @@ LEGACY_DATA_FILES = [
     "supp_fig_03_access_class_benchmark.csv",
 ]
 EXPECTED_DATA_FILES = [
+    "fig_06_summary_disclosure.csv",
+    "fig_02_predictive_seed_points.csv",
+    "fig_03_fidelity_utility.csv",
+    "supp_fig_05_capacity_prioritization.csv",
+    "supp_fig_06_fidelity_breakdown.csv",
     "fig_01_workflow_contract.csv",
     "fig_02a_predictive_transfer.csv",
     "fig_02b_capacity_prioritization.csv",
     "fig_02c_pipeline_selection_regret.csv",
-    "fig_03_intersection_cost_benefit.csv",
-    "fig_04_compiler_mechanism_check.csv",
+    "supp_fig_02_intersection_cost_benefit.csv",
+    "supp_fig_04_compiler_mechanism_check.csv",
     "fig_05_access_class_benchmark.csv",
     "supp_fig_01_full_capability_trajectories.csv",
-    "supp_fig_02_numeric_evidence_attribution.csv",
-    "supp_fig_03_empirical_privacy_diagnostics.csv",
-    "supp_fig_04_alert_list_agreement.csv",
+    "fig_04_numeric_evidence_attribution.csv",
+    "supp_fig_03_alert_list_agreement.csv",
 ]
 
 
@@ -181,6 +222,17 @@ def read_table(tables_dir: Path, name: str) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def read_decision_summary(path: Path, original: Path, retained_name: str) -> pd.DataFrame:
+    """Permit visual-only rebuilds from retained publication summaries."""
+    if not path.exists() and path == original.resolve():
+        path = DEFAULT_DATA / retained_name
+        # Migrate the retained alert summary before retiring its previous name.
+        if not path.exists() and retained_name == "supp_fig_03_alert_list_agreement.csv":
+            path = DEFAULT_DATA / "supp_fig_04_alert_list_agreement.csv"
+        print(f"Using retained figure summary (no experiment rerun): {path}")
+    return pd.read_csv(path, float_precision="round_trip")
+
+
 def require_rows(df: pd.DataFrame, expected: int, description: str) -> None:
     if len(df) != expected:
         raise ValueError(f"Expected {expected} rows for {description}, found {len(df)}")
@@ -188,6 +240,7 @@ def require_rows(df: pd.DataFrame, expected: int, description: str) -> None:
 
 def save_figure(fig: plt.Figure, output_dir: Path, stem: str) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
+    write_figure_caption(output_dir, stem)
     fig.savefig(output_dir / f"{stem}.pdf", bbox_inches="tight", pad_inches=0.035)
     fig.savefig(
         output_dir / f"{stem}.png", dpi=400, bbox_inches="tight", pad_inches=0.035
@@ -196,21 +249,26 @@ def save_figure(fig: plt.Figure, output_dir: Path, stem: str) -> None:
 
 
 def remove_legacy_outputs(output_dir: Path, data_dir: Path) -> None:
-    """Remove only artifacts produced by the superseded figure system."""
+    """Remove only superseded generated artifacts inside the validated directories."""
+    output_root, data_root = output_dir.resolve(), data_dir.resolve()
     for stem in LEGACY_FIGURE_STEMS:
-        for suffix in (".pdf", ".png"):
-            path = output_dir / f"{stem}{suffix}"
+        for suffix in (".pdf", ".png", ".txt"):
+            path = (output_root / f"{stem}{suffix}").resolve()
+            if path.parent != output_root:
+                raise ValueError(f"Legacy figure escapes output directory: {path}")
             if path.exists():
                 path.unlink()
     for name in LEGACY_DATA_FILES:
-        path = data_dir / name
+        path = (data_root / name).resolve()
+        if path.parent != data_root:
+            raise ValueError(f"Legacy data escapes data directory: {path}")
         if path.exists():
             path.unlink()
 
 
 def validate_figure_manifest(output_dir: Path) -> None:
     expected = set(MAIN_FIGURE_STEMS + SUPPLEMENTARY_FIGURE_STEMS)
-    for suffix in (".pdf", ".png"):
+    for suffix in (".pdf", ".png", ".txt"):
         actual = {
             path.stem
             for path in output_dir.glob(f"*{suffix}")
@@ -338,113 +396,65 @@ def arrow(
 
 
 def figure_governed_workflow(output_dir: Path, data_dir: Path) -> None:
-    fig, ax = plt.subplots(figsize=(6.90, 1.95))
-    ax.set_axis_off()
+    """Separate the access boundary from the external reconstruction operators."""
+    fig, axes = plt.subplots(
+        2, 1, figsize=(6.90, 3.32), gridspec_kw={"height_ratios": [2.05, 1.0]}
+    )
+    fig.subplots_adjust(left=0.02, right=0.985, top=0.94, bottom=0.05, hspace=0.26)
+    ax, method_ax = axes
+    for item in axes:
+        item.set_axis_off()
+    panel_label(ax, "A  Institutional and external work", x=0, y=1.01)
+    for x, width, color in [(0.0, 0.48, INSTITUTION), (0.515, 0.485, EXTERNAL)]:
+        ax.add_patch(Rectangle((x, 0.02), width, 0.92, transform=ax.transAxes,
+                               facecolor=color, edgecolor="none"))
+    ax.plot([0.498, 0.498], [0.02, 0.94], transform=ax.transAxes,
+            color=MUTED, linewidth=0.85, linestyle=(0, (3, 3)))
+    ax.text(0.02, 0.83, "INSTITUTION", transform=ax.transAxes,
+            fontsize=8, fontweight="bold", color="#2E5C80")
+    ax.text(0.54, 0.83, "EXTERNAL RESEARCHER", transform=ax.transAxes,
+            fontsize=8, fontweight="bold", color=SUMMARY)
+    box(ax, (0.025, 0.49), 0.15, 0.22, "Development\nrecords", "white", fontsize=7.4)
+    box(ax, (0.255, 0.49), 0.17, 0.22, "Task + statistics\n+ release review", CARD, fontsize=7.2)
+    box(ax, (0.55, 0.49), 0.15, 0.22, "Approved\nSummary Card", CARD, fontsize=7.4, weight="bold")
+    box(ax, (0.785, 0.49), 0.18, 0.22, "Synthetic cohort\n+ pipeline selection", "white",
+        edgecolor=SUMMARY, fontsize=7.3)
+    arrow(ax, (0.18, 0.6), (0.25, 0.6))
+    arrow(ax, (0.431, 0.6), (0.543, 0.6), color="#A67C20")
+    arrow(ax, (0.706, 0.6), (0.778, 0.6), color=SUMMARY)
+    box(ax, (0.025, 0.095), 0.40, 0.18,
+        "Protected learner-disjoint holdout evaluation", "white",
+        edgecolor="#2E5C80", fontsize=7.2)
+    ax.annotate("", xy=(0.437, 0.185), xytext=(0.875, 0.475),
+                xycoords="axes fraction", arrowprops={
+                    "arrowstyle": "-|>", "color": "#2E5C80", "linewidth": 1.1,
+                    "connectionstyle": "angle,angleA=-90,angleB=0,rad=6"})
+    ax.text(0.64, 0.225, "Returned pipeline", transform=ax.transAxes,
+            fontsize=7.2, ha="center", color="#2E5C80")
+    ax.text(0.023, 0.34, "Row-trained alternative: fit generator inside institution",
+            transform=ax.transAxes, fontsize=6.8, color="#2E5C80")
 
-    ax.add_patch(
-        Rectangle(
-            (0.015, 0.10), 0.45, 0.82, transform=ax.transAxes,
-            facecolor=INSTITUTION, edgecolor="none"
-        )
-    )
-    ax.add_patch(
-        Rectangle(
-            (0.50, 0.10), 0.485, 0.82, transform=ax.transAxes,
-            facecolor=EXTERNAL, edgecolor="none"
-        )
-    )
-    ax.plot(
-        [0.482, 0.482], [0.10, 0.92], transform=ax.transAxes,
-        color=INK, linewidth=1.0, linestyle=(0, (3, 3))
-    )
-    ax.text(
-        0.035, 0.84, "INSTITUTION", transform=ax.transAxes,
-        fontsize=8.5, fontweight="bold", color="#2E5C80"
-    )
-    ax.text(
-        0.52, 0.84, "EXTERNAL SANDBOX", transform=ax.transAxes,
-        fontsize=8.5, fontweight="bold", color=SUMMARY
-    )
-    ax.text(
-        0.482, 0.035, "governance boundary", transform=ax.transAxes,
-        ha="center", va="bottom", fontsize=7.0, color=MUTED
-    )
-
-    box(ax, (0.040, 0.52), 0.135, 0.19, "Learner\nrecords", "white", weight="bold")
-    box(ax, (0.235, 0.52), 0.155, 0.19, "Task + card\npublisher", CARD, weight="bold")
-    arrow(ax, (0.175, 0.615), (0.235, 0.615), color="#2E5C80")
-    ax.text(
-        0.215, 0.745, "task contract fixed internally",
-        transform=ax.transAxes, ha="center", va="bottom",
-        fontsize=6.4, color="#2E5C80"
-    )
-
-    box(ax, (0.555, 0.52), 0.135, 0.19, "Versioned\nSummary Card", CARD, weight="bold")
-    box(
-        ax, (0.760, 0.52), 0.175, 0.19,
-        "Synthetic sandbox\n+ candidate pipeline", "white",
-        edgecolor=SUMMARY, fontsize=7.5, weight="bold"
-    )
-    arrow(ax, (0.390, 0.615), (0.555, 0.615), color="#9A6A00", width=1.35)
-    arrow(ax, (0.690, 0.615), (0.760, 0.615), color=SUMMARY)
-    ax.text(
-        0.482, 0.665, "OUT: aggregate card", transform=ax.transAxes,
-        ha="center", va="bottom", fontsize=7.0, color="#815A00",
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8}
-    )
-
-    box(
-        ax, (0.125, 0.18), 0.220, 0.17,
-        "Protected real holdout\nlearner-disjoint evaluation", "white",
-        edgecolor="#2E5C80", fontsize=7.4, weight="bold"
-    )
-    arrow(ax, (0.845, 0.52), (0.345, 0.265), color="#2E5C80", width=1.35)
-    ax.text(
-        0.58, 0.365, "IN: pipeline specification", transform=ax.transAxes,
-        ha="center", va="bottom", fontsize=7.0, color="#2E5C80",
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8}
-    )
-    ax.text(
-        0.055, 0.115, "Learner rows and predictions stay inside",
-        transform=ax.transAxes, ha="left", va="bottom",
-        fontsize=6.7, color="#2E5C80", fontweight="bold"
-    )
-    workflow_data = pd.DataFrame(
-        {
-            "stage": [
-                "LA task contract",
-                "training learner records",
-                "task and card publisher",
-                "versioned Summary Card",
-                "candidate pipeline",
-                "protected real holdout",
-            ],
-            "zone": [
-                "institution",
-                "institution",
-                "institution",
-                "external",
-                "external",
-                "institution",
-            ],
-            "crosses_boundary": [
-                False,
-                False,
-                False,
-                True,
-                True,
-                False,
-            ],
-            "boundary_payload": [
-                "learner unit, eligibility, landmark, target, split, groups, capacity",
-                "none",
-                "aggregate summaries only",
-                "versioned aggregate contract",
-                "candidate pipeline specification",
-                "none",
-            ],
-        }
-    )
+    panel_label(method_ax, "B  SUMMIT: summary-driven synthesis", x=0, y=1.01)
+    stages = [
+        ("Released support\n+ suppression masks", CARD),
+        ("Bounded categorical\nreconstruction", EXTERNAL),
+        ("Numeric generation\n+ outcome compilation", EXTERNAL),
+        ("Schema-valid\nsynthetic cohort", "white"),
+    ]
+    for index, (label, color) in enumerate(stages):
+        x = index * 0.255
+        box(method_ax, (x + 0.008, 0.12), 0.22, 0.58, label, color,
+            fontsize=7.4, edgecolor=SUMMARY if index else "#A67C20")
+        if index < 3:
+            arrow(method_ax, (x + 0.237, 0.41), (x + 0.258, 0.41), color=SUMMARY)
+    workflow_data = pd.DataFrame([
+        ("development_records", "institution", False, "learner rows"),
+        ("task_statistics_release_review", "institution", False, "aggregate construction"),
+        ("approved_card", "external", True, "reviewed aggregate contract"),
+        ("synthetic_development", "external", False, "Card-only generation and selection"),
+        ("returned_pipeline", "institution", True, "pipeline specification"),
+        ("protected_holdout", "institution", False, "terminal evaluation"),
+    ], columns=["stage", "zone", "crosses_boundary", "boundary_payload"])
     data_dir.mkdir(parents=True, exist_ok=True)
     workflow_data.to_csv(data_dir / "fig_01_workflow_contract.csv", index=False)
     save_figure(fig, output_dir, "fig_01_governed_workflow")
@@ -494,7 +504,7 @@ def capacity_recall_ratios(raw_model: pd.DataFrame) -> pd.DataFrame:
     synthetic_keys = [*real_keys, "summary_level"]
     synthetic = synthetic.drop_duplicates(synthetic_keys, keep="first")
     real = real.drop_duplicates(real_keys, keep="first")
-    require_rows(synthetic, 108, "S1--S4 SUMMIT-LA capacity rows")
+    require_rows(synthetic, 108, "S1--S4 SUMMIT capacity rows")
     require_rows(real, 27, "paired Real capacity rows")
     paired = synthetic.merge(
         real[
@@ -615,7 +625,7 @@ def figure_minimum_release(
     output_dir: Path,
     data_dir: Path,
 ) -> None:
-    """Show how the full S1--S4 ladder supports three development capabilities."""
+    """Isolate prediction and selection in the RQ1 information-profile figure."""
 
     model_data = filter_metric(table6, "auroc")
     model_data = model_data[
@@ -623,7 +633,7 @@ def figure_minimum_release(
         & model_data["summary_level"].isin(LEVELS)
         & model_data["downstream_model"].isin(MODELS)
     ].copy()
-    require_rows(model_data, 36, "SUMMIT-LA release-tier AUROC")
+    require_rows(model_data, 36, "SUMMIT release-tier AUROC")
 
     seed_column = "replicate_seed" if "replicate_seed" in raw_model.columns else "seed"
     auc_seed = raw_model[
@@ -707,198 +717,104 @@ def figure_minimum_release(
     capacity.to_csv(data_dir / "fig_02b_capacity_prioritization.csv", index=False)
     regret.to_csv(data_dir / "fig_02c_pipeline_selection_regret.csv", index=False)
 
-    fig, axes = plt.subplots(1, 3, figsize=(6.90, 2.45))
+    macro_seed.rename(columns={seed_column: "replicate_seed"}).to_csv(
+        data_dir / "fig_02_predictive_seed_points.csv", index=False
+    )
+    fig, axes = plt.subplots(2, 3, figsize=(6.90, 3.72), sharex=True)
     x = np.arange(len(LEVELS), dtype=float)
-
-    ax = axes[0]
-    panel_label(ax, "A", x=-0.12, y=1.04)
-    ax.axhline(0.5, color=MUTED, linestyle=(0, (3, 2)), linewidth=0.85)
-    for dataset in DATASETS:
-        color, marker = DATASET_STYLE[dataset]
-        rows = (
-            predictive[predictive["dataset_family"].eq(dataset)]
-            .set_index("summary_level")
-            .loc[LEVELS]
-        )
-        means = rows["mean"].to_numpy(float)
-        cis = rows["ci95"].to_numpy(float)
-        ax.vlines(
-            x,
-            rows["model_min"].to_numpy(float),
-            rows["model_max"].to_numpy(float),
-            color=color,
-            linewidth=4.6,
-            alpha=0.18,
-            zorder=1,
-        )
-        ax.plot(
-            x,
-            means,
-            color=color,
-            marker=marker,
-            markersize=4.6,
-            markeredgecolor="white",
-            markeredgewidth=0.5,
-            linewidth=1.5,
-            label=dataset,
-            zorder=3,
-        )
-        ax.errorbar(
-            x,
-            means,
-            yerr=cis,
-            fmt="none",
-            ecolor=color,
-            elinewidth=0.65,
-            capsize=1.4,
-            alpha=0.65,
-            zorder=2,
-        )
-    ax.set_title("Predictive model transfer", loc="left", fontweight="bold", pad=5)
-    ax.set_ylabel("Macro TSTR AUROC")
-    ax.set_ylim(0.42, 0.85)
-    ax.set_yticks([0.5, 0.6, 0.7, 0.8])
-    ax.text(
-        0.02, 0.505, "chance", transform=ax.get_yaxis_transform(),
-        ha="left", va="bottom", fontsize=6.3, color=MUTED
-    )
-    clean_axis(ax)
-
-    ax = axes[1]
-    panel_label(ax, "B", x=-0.12, y=1.04)
-    ax.axhline(1.0, color=RAW, linestyle=(0, (3, 2)), linewidth=0.85)
-    for dataset in DATASETS:
-        color, marker = DATASET_STYLE[dataset]
-        rows = (
-            capacity[capacity["dataset_family"].eq(dataset)]
-            .set_index("summary_level")
-            .loc[LEVELS]
-        )
-        means = rows["mean"].to_numpy(float)
-        ax.plot(
-            x,
-            means,
-            color=color,
-            marker=marker,
-            markersize=4.6,
-            markeredgecolor="white",
-            markeredgewidth=0.5,
-            linewidth=1.5,
-            zorder=3,
-        )
-        ax.errorbar(
-            x,
-            means,
-            yerr=rows["ci95"].to_numpy(float),
-            fmt="none",
-            ecolor=color,
-            elinewidth=0.65,
-            capsize=1.4,
-            alpha=0.65,
-            zorder=2,
-        )
-    ax.set_title("10% capacity prioritization", loc="left", fontweight="bold", pad=5)
-    ax.set_ylabel("Recall@10% / Real")
-    ax.set_ylim(0.25, 1.06)
-    ax.set_yticks([0.4, 0.6, 0.8, 1.0])
-    ax.text(
-        2.98, 1.005, "Real", ha="right", va="bottom", fontsize=6.3, color=RAW
-    )
-    clean_axis(ax)
-
-    ax = axes[2]
-    panel_label(ax, "C", x=-0.12, y=1.04)
-    ax.axhspan(0.0, 0.01, color=EXTERNAL, alpha=0.85, linewidth=0)
-    ax.axhline(0.01, color=MUTED, linestyle=(0, (3, 2)), linewidth=0.85)
-    for dataset in DATASETS:
-        color, marker = DATASET_STYLE[dataset]
-        rows = (
-            regret[regret["dataset"].eq(dataset)]
-            .set_index("summary_level")
-            .loc[LEVELS]
-        )
-        means = rows["mean"].to_numpy(float)
-        lower = np.minimum(
-            rows["ci95"].to_numpy(float),
-            np.maximum(means, 0.0),
-        )
-        upper = rows["ci95"].to_numpy(float)
-        ax.plot(
-            x,
-            means,
-            color=color,
-            marker=marker,
-            markersize=4.6,
-            markeredgecolor="white",
-            markeredgewidth=0.5,
-            linewidth=1.5,
-            zorder=3,
-        )
-        ax.errorbar(
-            x,
-            means,
-            yerr=np.vstack([lower, upper]),
-            fmt="none",
-            ecolor=color,
-            elinewidth=0.65,
-            capsize=1.4,
-            alpha=0.65,
-            zorder=2,
-        )
-    ax.set_title("Pipeline-development choice", loc="left", fontweight="bold", pad=5)
-    ax.set_ylabel("Selection regret (AUROC)")
-    ax.set_ylim(0.0, 0.056)
-    ax.set_yticks([0.0, 0.01, 0.03, 0.05])
-    ax.set_yticklabels(["0", ".01", ".03", ".05"])
-    ax.text(
-        2.98, 0.0107, ".01 guide", ha="right", va="bottom",
-        fontsize=6.3, color=MUTED
-    )
-    clean_axis(ax)
-
-    for ax in axes:
-        ax.set_xticks(x, LEVELS)
-        ax.set_xlim(-0.20, 3.20)
-        ax.set_xlabel("Aggregate information tier")
-        ax.axvspan(1.72, 2.28, color=LEVEL_COLORS["S3"], alpha=0.06, linewidth=0)
-
+    for column, dataset in enumerate(DATASETS):
+        color, _ = DATASET_STYLE[dataset]
+        top, bottom = axes[:, column]
+        values = predictive[predictive["dataset_family"].eq(dataset)].set_index(
+            "summary_level"
+        ).loc[LEVELS]
+        top.axhline(0.5, color=MUTED, linestyle=":", linewidth=0.8)
+        top.axhline(values["real_macro"].iloc[0], color=INK,
+                    linestyle=(0, (4, 2)), linewidth=0.95)
+        top.plot(x, values["mean"], color=color, marker="o",
+                 linewidth=1.6, markersize=4.0, zorder=4)
+        for level_index, level in enumerate(LEVELS):
+            seeds = macro_seed[
+                macro_seed["dataset_family"].eq(dataset)
+                & macro_seed["summary_level"].eq(level)
+            ].sort_values(seed_column)
+            top.scatter(level_index + np.linspace(-0.065, 0.065, len(seeds)),
+                        seeds["auroc"], s=13, facecolors="white", edgecolors=color,
+                        linewidths=0.7, zorder=3)
+        top.set_title(dataset, fontweight="bold", pad=8)
+        top.set_ylim(0.34, 0.88)
+        top.set_yticks([0.4, 0.5, 0.6, 0.7, 0.8])
+        panel_label(top, chr(65 + column), x=-0.14, y=1.045)
+        rows = regret[regret["dataset"].eq(dataset)].set_index("summary_level").loc[LEVELS]
+        bottom.axhline(0.0, color=MUTED, linestyle=(0, (3, 2)), linewidth=0.8)
+        bottom.errorbar(x, rows["mean"], yerr=rows["sd"], color=color,
+                        marker="o", markersize=4.0, linewidth=1.45,
+                        elinewidth=0.8, capsize=2)
+        # SD bars are descriptive, not confidence bounds. Preserve negative
+        # whisker endpoints rather than clipping them into a one-sided interval.
+        bottom.set_ylim(-0.014, 0.099)
+        bottom.set_yticks([0.0, 0.03, 0.06, 0.09])
+        bottom.set_yticklabels(["0", ".03", ".06", ".09"])
+        bottom.set_xlabel("Summary Card profile")
+        panel_label(bottom, chr(68 + column), x=-0.14, y=1.025)
+        for ax in (top, bottom):
+            ax.set_xticks(x, LEVELS)
+            ax.set_xlim(-0.23, 3.23)
+            clean_axis(ax)
+        if column:
+            top.tick_params(labelleft=False)
+            bottom.tick_params(labelleft=False)
+    axes[0, 0].set_ylabel("Macro TSTR AUROC")
+    axes[1, 0].set_ylabel("Selection regret (AUROC)")
     handles = [
-        Line2D(
-            [0],
-            [0],
-            color=DATASET_STYLE[dataset][0],
-            marker=DATASET_STYLE[dataset][1],
-            markeredgecolor="white",
-            markeredgewidth=0.5,
-            linewidth=1.5,
-            markersize=4.8,
-            label=dataset,
-        )
-        for dataset in DATASETS
+        Line2D([0], [0], color=INK, marker="o", markersize=4,
+               label="SUMMIT mean"),
+        Line2D([0], [0], color=MUTED, marker="o", markerfacecolor="white",
+               linestyle="none", markersize=4, label="Replicate (AUROC)"),
+        Line2D([0], [0], color=INK, linestyle=(0, (4, 2)),
+               label="Real-trained reference"),
     ]
-    fig.legend(
-        handles=handles,
-        loc="upper center",
-        ncol=3,
-        frameon=False,
-        bbox_to_anchor=(0.50, 1.005),
-        columnspacing=1.25,
-    )
-    fig.text(
-        0.995,
-        0.012,
-        "Points are three-replicate means; thin whiskers are nominal 95% intervals. "
-        "Panel A bands span LR/MLP/LightGBM means.",
-        ha="right",
-        va="bottom",
-        fontsize=6.15,
-        color=MUTED,
-    )
-    fig.subplots_adjust(
-        left=0.078, right=0.995, top=0.84, bottom=0.19, wspace=0.32
-    )
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.54, 1.02),
+               ncol=3, frameon=False, fontsize=7.4)
+    fig.subplots_adjust(left=0.092, right=0.985, top=0.865, bottom=0.12,
+                        wspace=0.16, hspace=0.39)
     save_figure(fig, output_dir, "fig_02_information_capability_frontier")
 
+
+def supplementary_capacity_prioritization(
+    raw_model: pd.DataFrame, output_dir: Path, data_dir: Path
+) -> None:
+    """Retain both capacity endpoints outside the two-endpoint RQ1 main figure."""
+    rows = capacity_recall_ratios(raw_model)
+    require_rows(rows, 24, "two-capacity S1--S4 comparison")
+    rows.to_csv(data_dir / "supp_fig_05_capacity_prioritization.csv", index=False)
+    fig, axes = plt.subplots(2, 3, figsize=(6.90, 3.65), sharex=True, sharey=True)
+    x = np.arange(4)
+    for col, dataset in enumerate(DATASETS):
+        color, marker = DATASET_STYLE[dataset]
+        for row, capacity in enumerate([0.10, 0.20]):
+            ax = axes[row, col]
+            selected = rows[rows["dataset_family"].eq(dataset)
+                            & np.isclose(rows["review_capacity"], capacity)]
+            selected = selected.set_index("summary_level").loc[LEVELS]
+            ax.axhline(1, color=INK, linestyle=(0, (4, 2)), linewidth=0.9)
+            ax.errorbar(x, selected["mean"], yerr=selected["std"], color=color,
+                        marker=marker, markersize=4, capsize=2, elinewidth=0.8)
+            ax.set_xticks(x, LEVELS)
+            ax.set_ylim(0.24, 1.17)
+            ax.set_yticks([0.4, 0.6, 0.8, 1.0])
+            ax.set_xlim(-0.23, 3.23)
+            clean_axis(ax)
+            panel_label(ax, chr(65 + row * 3 + col), x=-0.14)
+            if not row:
+                ax.set_title(dataset, fontweight="bold", pad=8)
+            else:
+                ax.set_xlabel("Summary Card profile")
+            if not col:
+                ax.set_ylabel(f"Recall@{int(capacity * 100)}% / Real")
+    fig.subplots_adjust(left=0.095, right=0.985, top=0.9, bottom=0.125,
+                        hspace=0.34, wspace=0.16)
+    save_figure(fig, output_dir, "supp_fig_05_capacity_prioritization")
 
 def supplementary_operational_release_diagnostics(
     table3: pd.DataFrame,
@@ -1179,7 +1095,7 @@ def figure_intersection_cost_benefit(
     ).sort_values(["metric", "dataset_family", "summary_level"])
     data_dir.mkdir(parents=True, exist_ok=True)
     export.to_csv(
-        data_dir / "fig_03_intersection_cost_benefit.csv", index=False
+        data_dir / "supp_fig_02_intersection_cost_benefit.csv", index=False
     )
 
     metric_specs = [
@@ -1315,20 +1231,10 @@ def figure_intersection_cost_benefit(
         bbox_to_anchor=(0.5, 1.005),
         columnspacing=1.4,
     )
-    fig.text(
-        0.50,
-        0.018,
-        "S3→S4 adds little AUROC (UCI +.005; OULAD −.002; MOOC +.000). "
-        "Points are three-replicate means; whiskers are nominal 95% intervals.",
-        ha="center",
-        va="bottom",
-        fontsize=6.15,
-        color=MUTED,
-    )
     fig.subplots_adjust(
         left=0.085, right=0.99, top=0.72, bottom=0.25, wspace=0.34
     )
-    save_figure(fig, output_dir, "fig_03_intersection_cost_benefit")
+    save_figure(fig, output_dir, "supp_fig_02_intersection_cost_benefit")
 
 
 def s3_macro_from_seed_rows(raw_model: pd.DataFrame) -> pd.DataFrame:
@@ -1342,7 +1248,7 @@ def s3_macro_from_seed_rows(raw_model: pd.DataFrame) -> pd.DataFrame:
     rows = rows.drop_duplicates(
         ["dataset_family", "seed", "downstream_model"], keep="first"
     )
-    require_rows(rows, 27, "S3 SUMMIT-LA seed/model rows")
+    require_rows(rows, 27, "S3 SUMMIT seed/model rows")
     per_seed = rows.groupby(["dataset_family", "seed"], as_index=False)["auroc"].mean()
     stats = (
         per_seed.groupby("dataset_family")["auroc"]
@@ -1351,7 +1257,7 @@ def s3_macro_from_seed_rows(raw_model: pd.DataFrame) -> pd.DataFrame:
     )
     stats["ci95"] = 1.96 * stats["std"] / np.sqrt(stats["n"])
     stats["method"] = "summit_s3"
-    stats["method_label"] = "SUMMIT-LA (S3)"
+    stats["method_label"] = "SUMMIT (S3)"
     stats["access"] = "summary_only"
     stats["summary_level"] = "S3"
     stats["metric"] = "auroc"
@@ -1425,19 +1331,12 @@ def figure_access_benchmark(
     ].agg(model_min="min", model_max="max")
     export = macro.merge(model_range, on=["dataset_family", "method"], how="left")
     data_dir.mkdir(parents=True, exist_ok=True)
+    export["std"] = export["ci95"] * np.sqrt(export["n"]) / 1.96
     export.to_csv(data_dir / "fig_05_access_class_benchmark.csv", index=False)
 
-    labels = {
-        "summit_s3": "SUMMIT-LA (S3)",
-        "summit": "SUMMIT-LA (S4)",
-        "llm_chatgpt": "ChatGPT (GPT-5.6 xhigh)",
-        "llm_deepseek": "DeepSeek (v4 pro)",
-        "llm_grok": "Grok (4.6 expert)",
-        "real": "Real training",
-        "ctgan": "CTGAN",
-        "tvae": "TVAE",
-        "tabddpm": "TabDDPM",
-    }
+    from summit_la.visualization.labels import PAPER_METHOD_LABELS
+
+    labels = PAPER_METHOD_LABELS
     y_positions = np.arange(len(method_order))[::-1]
     fig, axes = plt.subplots(1, 3, figsize=(6.90, 3.52), sharey=True)
     for idx, (ax, dataset) in enumerate(zip(axes, DATASETS)):
@@ -1464,19 +1363,10 @@ def figure_access_benchmark(
             else:
                 color, marker, face = RAW, "o", RAW
                 size = 27
-            ax.plot(
-                [row["model_min"], row["model_max"]],
-                [ypos, ypos],
-                color=color,
-                alpha=0.34,
-                linewidth=4.0,
-                solid_capstyle="round",
-                zorder=1,
-            )
             ax.errorbar(
                 row["mean"],
                 ypos,
-                xerr=row["ci95"],
+                xerr=row["std"],
                 fmt="none",
                 ecolor=color,
                 elinewidth=0.85,
@@ -1496,7 +1386,7 @@ def figure_access_benchmark(
 
         ax.set_xlim(0.45, 0.86)
         ax.set_xticks([0.5, 0.6, 0.7, 0.8])
-        ax.set_title(dataset, loc="left", fontweight="bold", pad=5)
+        ax.set_title(dataset, fontweight="bold", pad=8)
         ax.set_xlabel("Macro AUROC")
         ax.set_yticks(y_positions)
         if idx == 0:
@@ -1505,44 +1395,16 @@ def figure_access_benchmark(
             tick_texts[0].set_fontweight("bold")
             tick_texts[1].set_fontweight("bold")
             tick_texts[5].set_fontweight("bold")
-            ax.text(
-                -0.97,
-                6.0,
-                "SUMMARY\nCARD ONLY",
-                transform=ax.get_yaxis_transform(),
-                ha="left",
-                va="center",
-                fontsize=6.2,
-                fontweight="bold",
-                color=SUMMARY,
-                linespacing=0.95,
-            )
-            ax.text(
-                -0.97,
-                1.5,
-                "LEARNER-ROW\nACCESS",
-                transform=ax.get_yaxis_transform(),
-                ha="left",
-                va="center",
-                fontsize=6.2,
-                fontweight="bold",
-                color=RAW,
-                linespacing=0.95,
-            )
         else:
             ax.tick_params(axis="y", labelleft=False, length=0)
         clean_axis(ax, grid_axis="x")
         ax.axhline(3.5, color="white", linewidth=1.3)
 
-    fig.text(
-        0.5,
-        0.955,
-        "Dot = model-family macro mean   |   band = LR/MLP/LightGBM range   |   whisker = mean ± 1.96 SE",
-        ha="center",
-        va="top",
-        fontsize=7.2,
-        color=MUTED,
-    )
+    fig.legend(handles=[
+        Rectangle((0, 0), 1, 1, facecolor=EXTERNAL, label="Summary Card only"),
+        Rectangle((0, 0), 1, 1, facecolor="#F1F3F5", label="Learner-row access"),
+    ], loc="upper center", bbox_to_anchor=(0.62, 1.01), ncol=2,
+        frameon=False, fontsize=7.5)
     fig.subplots_adjust(left=0.245, right=0.995, top=0.86, bottom=0.155, wspace=0.10)
     save_figure(fig, output_dir, "fig_05_access_class_benchmark")
 
@@ -1600,12 +1462,23 @@ def prepare_development_decision_data(
         & alert["review_capacity"].isin([0.1, 0.2])
         & alert["metric"].eq("equal_size_overlap")
     ].copy()
-    chance = alert[
-        alert["dataset"].isin(DATASETS)
-        & alert["summary_level"].isin(LEVELS)
-        & alert["review_capacity"].isin([0.1, 0.2])
-        & alert["metric"].eq("chance_overlap_exact")
-    ][alert_keys + ["mean"]].rename(columns={"mean": "chance_overlap_exact"})
+    if "chance_overlap_exact" in overlap.columns:
+        # Publication CSVs retain the already-paired exact chance means.
+        chance = overlap[alert_keys + ["chance_overlap_exact"]].copy()
+        chance["chance_overlap_exact"] = pd.to_numeric(
+            chance["chance_overlap_exact"], errors="raise"
+        )
+        overlap = overlap.drop(
+            columns=["chance_overlap_exact", "plot_chance_q", "source_metric"],
+            errors="ignore",
+        )
+    else:
+        chance = alert[
+            alert["dataset"].isin(DATASETS)
+            & alert["summary_level"].isin(LEVELS)
+            & alert["review_capacity"].isin([0.1, 0.2])
+            & alert["metric"].eq("chance_overlap_exact")
+        ][alert_keys + ["mean"]].rename(columns={"mean": "chance_overlap_exact"})
     require_rows(overlap, 24, "S1--S4 alert-list overlap at two capacities")
     require_rows(chance, 24, "finite-sample alert-list chance baselines")
     if overlap.duplicated(alert_keys).any() or chance.duplicated(alert_keys).any():
@@ -1677,7 +1550,7 @@ def supplementary_alert_list_agreement(
     )
     data_dir.mkdir(parents=True, exist_ok=True)
     overlap.to_csv(
-        data_dir / "supp_fig_04_alert_list_agreement.csv", index=False
+        data_dir / "supp_fig_03_alert_list_agreement.csv", index=False
     )
 
     fig, axes = plt.subplots(1, 2, figsize=(6.90, 2.25), sharey=True)
@@ -1765,20 +1638,10 @@ def supplementary_alert_list_agreement(
         bbox_to_anchor=(0.50, 1.005),
         columnspacing=1.2,
     )
-    fig.text(
-        0.995,
-        0.015,
-        "Queue agreement is not learner utility: the Real-trained queue is a comparator, not ground truth. "
-        "Markers are three-replicate means; whiskers are observed ranges.",
-        ha="right",
-        va="bottom",
-        fontsize=6.25,
-        color=MUTED,
-    )
     fig.subplots_adjust(
         left=0.10, right=0.995, top=0.82, bottom=0.21, wspace=0.13
     )
-    save_figure(fig, output_dir, "supp_fig_04_alert_list_agreement")
+    save_figure(fig, output_dir, "supp_fig_03_alert_list_agreement")
 
 
 def figure_compiler_evidence(
@@ -1800,7 +1663,7 @@ def figure_compiler_evidence(
         "ipf": "IPF + global moments",
         "conditional_moments": "IPF + target moments",
         "censored_entropy": "Censored projection + global",
-        "summit": "SUMMIT-LA",
+        "summit": "SUMMIT",
     }
     required_columns = {
         "run",
@@ -1954,7 +1817,7 @@ def figure_compiler_evidence(
     )
     export["method_label"] = export["method"].map(labels)
     data_dir.mkdir(parents=True, exist_ok=True)
-    export.to_csv(data_dir / "fig_04_compiler_mechanism_check.csv", index=False)
+    export.to_csv(data_dir / "supp_fig_04_compiler_mechanism_check.csv", index=False)
 
     attribution_methods = ["summit", "summit_numeric_ablation"]
     attribution = raw_model[
@@ -1994,7 +1857,7 @@ def figure_compiler_evidence(
     require_rows(
         attribution[attribution["method"].eq("summit")],
         18,
-        "S3 full SUMMIT-LA eligible seed/model rows",
+        "S3 full SUMMIT eligible seed/model rows",
     )
     attribution["auroc"] = pd.to_numeric(attribution["auroc"], errors="raise")
 
@@ -2024,7 +1887,7 @@ def figure_compiler_evidence(
             ["dataset_family", "_replicate_seed", "method", "downstream_model"],
         ].to_dict("records")
         raise ValueError(
-            "Numeric evidence must be enabled only for full SUMMIT-LA in the "
+            "Numeric evidence must be enabled only for full SUMMIT in the "
             f"controlled attribution: {bad[:6]}"
         )
 
@@ -2136,9 +1999,7 @@ def figure_compiler_evidence(
         attribution_stats["paired_delta_mean"] + attribution_stats["paired_delta_ci95"]
     )
     attribution_export = plot_pairs.merge(
-        attribution_stats.drop(
-            columns=["numeric_off_std", "full_std", "paired_delta_std"]
-        ),
+        attribution_stats,
         on=["dataset_family", "downstream_model"],
         how="left",
         validate="many_to_one",
@@ -2155,7 +2016,7 @@ def figure_compiler_evidence(
         ["_dataset_rank", "_model_rank", "replicate_seed"]
     ).drop(columns=["_dataset_rank", "_model_rank"])
     attribution_export.to_csv(
-        data_dir / "supp_fig_02_numeric_evidence_attribution.csv", index=False
+        data_dir / "fig_04_numeric_evidence_attribution.csv", index=False
     )
 
     cmap = LinearSegmentedColormap.from_list(
@@ -2254,20 +2115,11 @@ def figure_compiler_evidence(
         fontsize=9.5,
         fontweight="bold",
     )
-    supp_fig.text(
-        0.012,
-        0.905,
-        "Fixed S4 Summary Card -- compilation rule varies",
-        ha="left",
-        va="top",
-        fontsize=7.4,
-        color=MUTED,
-    )
 
     save_figure(
         supp_fig,
         output_dir,
-        "fig_04_compiler_mechanism_check",
+        "supp_fig_04_compiler_mechanism_check",
     )
 
     fig = plt.figure(figsize=(6.90, 3.00))
@@ -2277,7 +2129,7 @@ def figure_compiler_evidence(
         left=0.082,
         right=0.995,
         bottom=0.16,
-        top=0.73,
+        top=0.84,
         wspace=0.14,
     )
     bottom_axes = [fig.add_subplot(bottom_grid[0, index]) for index in range(2)]
@@ -2290,14 +2142,14 @@ def figure_compiler_evidence(
     for _, stat_row in attribution_stats.iterrows():
         lower_candidates.extend(
             [
-                float(stat_row["numeric_off_mean"] - stat_row["numeric_off_ci95"]),
-                float(stat_row["full_mean"] - stat_row["full_ci95"]),
+                float(stat_row["numeric_off_mean"] - stat_row["numeric_off_std"]),
+                float(stat_row["full_mean"] - stat_row["full_std"]),
             ]
         )
         upper_candidates.extend(
             [
-                float(stat_row["numeric_off_mean"] + stat_row["numeric_off_ci95"]),
-                float(stat_row["full_mean"] + stat_row["full_ci95"]),
+                float(stat_row["numeric_off_mean"] + stat_row["numeric_off_std"]),
+                float(stat_row["full_mean"] + stat_row["full_std"]),
             ]
         )
     y_min = min(0.48, np.floor((min(lower_candidates) - 0.025) * 20.0) / 20.0)
@@ -2354,7 +2206,7 @@ def figure_compiler_evidence(
             ax.errorbar(
                 category_index - 0.11,
                 stat["numeric_off_mean"],
-                yerr=stat["numeric_off_ci95"],
+                yerr=stat["numeric_off_std"],
                 fmt=marker,
                 markersize=4.1,
                 markerfacecolor="white",
@@ -2368,7 +2220,7 @@ def figure_compiler_evidence(
             ax.errorbar(
                 category_index + 0.11,
                 stat["full_mean"],
-                yerr=stat["full_ci95"],
+                yerr=stat["full_std"],
                 fmt=marker,
                 markersize=4.1,
                 markerfacecolor=SUMMARY,
@@ -2403,7 +2255,7 @@ def figure_compiler_evidence(
         macro_tick.set_color(SUMMARY)
         macro_tick.set_fontweight("bold")
         clean_axis(ax)
-    bottom_axes[0].set_ylabel("S3 train-synthetic / test-real AUROC")
+    bottom_axes[0].set_ylabel("S3 TSTR AUROC")
     bottom_axes[1].tick_params(axis="y", labelleft=False)
 
     legend_handles = [
@@ -2427,310 +2279,19 @@ def figure_compiler_evidence(
             color=SUMMARY,
             linewidth=0,
             markersize=4.5,
-            label="Full SUMMIT-LA",
+            label="Full SUMMIT",
         ),
     ]
-    fig.text(
-        0.012,
-        0.985,
-        "Controlled numeric-evidence attribution",
-        ha="left",
-        va="top",
-        fontsize=9.5,
-        fontweight="bold",
-    )
-    fig.text(
-        0.012,
-        0.925,
-        "Same S3 card and joint compiler; only numeric evidence changes",
-        ha="left",
-        va="top",
-        fontsize=7.2,
-        color=MUTED,
-    )
-    fig.text(
-        0.995,
-        0.925,
-        "UCI: N.A. (support gate keeps the joint compiler inactive)",
-        ha="right",
-        va="top",
-        fontsize=6.9,
-        color=MUTED,
-        style="italic",
-    )
     fig.legend(
         handles=legend_handles,
         loc="upper right",
         ncol=2,
         frameon=False,
-        bbox_to_anchor=(0.995, 0.995),
+        bbox_to_anchor=(0.97, 0.985),
         columnspacing=1.15,
         handletextpad=0.45,
     )
-    fig.text(
-        0.995,
-        0.018,
-        "Labels show off->full AUROC and paired Delta; whiskers are nominal 95% intervals and faint links are paired replicates (n = 3).",
-        ha="right",
-        va="bottom",
-        fontsize=6.6,
-        color=MUTED,
-    )
-    save_figure(fig, output_dir, "supp_fig_02_numeric_evidence_attribution")
-
-
-def figure_empirical_privacy(
-    table5: pd.DataFrame,
-    raw_privacy: pd.DataFrame,
-    output_dir: Path,
-    data_dir: Path,
-) -> None:
-    method_order = [
-        "summit",
-        "censored_entropy",
-        "conditional_moments",
-        "ipf",
-        "outcome_conditioned",
-        "independent",
-        "llm_chatgpt",
-        "llm_deepseek",
-        "llm_grok",
-        "ctgan",
-        "tvae",
-        "tabddpm",
-    ]
-    labels = {
-        "summit": "SUMMIT-LA",
-        "censored_entropy": "Censored entropy",
-        "conditional_moments": "Conditional moments",
-        "ipf": "IPF",
-        "outcome_conditioned": "Y-conditioned",
-        "independent": "Independent",
-        "llm_chatgpt": "ChatGPT",
-        "llm_deepseek": "DeepSeek",
-        "llm_grok": "Grok",
-        "ctgan": "CTGAN",
-        "tvae": "TVAE",
-        "tabddpm": "TabDDPM",
-    }
-    metrics = ["exact_train_match_rate", "mia_dcr_auc", "whitebox_mia_auc"]
-    aggregate = table5[
-        table5["dataset_family"].isin(DATASETS)
-        & table5["method"].isin(method_order)
-        & table5["metric"].isin(metrics)
-        & (
-            (table5["method"].isin(method_order[:9]) & table5["summary_level"].eq("S4"))
-            | (
-                table5["method"].isin(method_order[9:])
-                & table5["summary_level"].eq("RAW")
-            )
-        )
-    ].copy()
-    require_rows(aggregate, 108, "complete empirical privacy panel")
-    for column in ("mean", "ci95", "n"):
-        aggregate[column] = pd.to_numeric(aggregate[column], errors="raise")
-
-    seed_rows = raw_privacy[
-        raw_privacy["dataset_family"].isin(DATASETS)
-        & raw_privacy["method"].isin(method_order)
-        & (
-            (
-                raw_privacy["method"].isin(method_order[:9])
-                & raw_privacy["summary_level"].eq("S4")
-            )
-            | (
-                raw_privacy["method"].isin(method_order[9:])
-                & raw_privacy["summary_level"].eq("RAW")
-            )
-        )
-    ].copy()
-    seed_rows = seed_rows.drop_duplicates(
-        ["dataset_family", "seed", "method"], keep="first"
-    )
-    require_rows(seed_rows, 108, "privacy seed rows")
-    export = aggregate.copy()
-    export["method_label"] = export["method"].map(labels)
-    data_dir.mkdir(parents=True, exist_ok=True)
-    export.to_csv(
-        data_dir / "supp_fig_03_empirical_privacy_diagnostics.csv", index=False
-    )
-
-    panel_specs = [
-        (
-            "Exact modeled-profile\ncollision with training\ncohort",
-            "exact_train_match_rate",
-            100.0,
-            "Synthetic profiles colliding with training cohort (%)",
-        ),
-        (
-            "Nearest-synthetic\nDCR attack",
-            "mia_dcr_auc",
-            1.0,
-            "MIA AUROC",
-        ),
-        (
-            "Group-CV learned\nneighbor/card attack",
-            "whitebox_mia_auc",
-            1.0,
-            "MIA AUROC",
-        ),
-    ]
-    y_base = np.arange(len(method_order))[::-1].astype(float)
-    dataset_offsets = {"UCI": 0.17, "OULAD": 0.0, "MOOC": -0.17}
-    fig, axes = plt.subplots(1, 3, figsize=(6.90, 4.55), sharey=True)
-    for panel_idx, (ax, (title, metric, scale, xlabel)) in enumerate(
-        zip(axes, panel_specs)
-    ):
-        panel_label(ax, chr(ord("A") + panel_idx), x=-0.10, y=1.04)
-        ax.axhspan(5.5, 11.5, color=EXTERNAL, alpha=0.85, linewidth=0)
-        ax.axhspan(2.5, 5.5, color="#F3F8F7", alpha=0.95, linewidth=0)
-        ax.axhspan(-0.5, 2.5, color="#F1F3F5", alpha=0.95, linewidth=0)
-        if metric != "exact_train_match_rate":
-            ax.axvline(0.5, color=MUTED, linestyle=(0, (3, 2)), linewidth=0.85)
-        for dataset in DATASETS:
-            color, marker = DATASET_STYLE[dataset]
-            offset = dataset_offsets[dataset]
-            for method_idx, method in enumerate(method_order):
-                ypos = y_base[method_idx] + offset
-                mean_row = aggregate[
-                    aggregate["dataset_family"].eq(dataset)
-                    & aggregate["method"].eq(method)
-                    & aggregate["metric"].eq(metric)
-                ]
-                require_rows(mean_row, 1, f"{dataset} {method} {metric}")
-                mean = float(mean_row.iloc[0]["mean"]) * scale
-                ci = float(mean_row.iloc[0]["ci95"]) * scale
-                raw_values = (
-                    pd.to_numeric(
-                        seed_rows[
-                            seed_rows["dataset_family"].eq(dataset)
-                            & seed_rows["method"].eq(method)
-                        ][metric],
-                        errors="raise",
-                    ).to_numpy(float)
-                    * scale
-                )
-                ax.scatter(
-                    raw_values,
-                    np.full(raw_values.shape, ypos),
-                    marker=marker,
-                    s=7,
-                    facecolor=color,
-                    edgecolor="none",
-                    alpha=0.18,
-                    zorder=1,
-                )
-                ax.errorbar(
-                    mean,
-                    ypos,
-                    xerr=ci,
-                    fmt="none",
-                    ecolor=color,
-                    elinewidth=0.7,
-                    capsize=1.25,
-                    alpha=0.75,
-                    zorder=2,
-                )
-                ax.scatter(
-                    [mean],
-                    [ypos],
-                    marker=marker,
-                    s=24,
-                    facecolor="white",
-                    edgecolor=color,
-                    linewidth=1.0,
-                    zorder=3,
-                )
-        ax.axhline(5.5, color="white", linewidth=1.5)
-        ax.axhline(2.5, color="white", linewidth=1.5)
-        ax.set_title(
-            title,
-            loc="center",
-            fontweight="bold",
-            fontsize=8.0,
-            linespacing=1.05,
-            pad=7,
-        )
-        ax.set_xlabel(xlabel)
-        ax.set_yticks(y_base)
-        if panel_idx == 0:
-            tick_text = ax.set_yticklabels([labels[method] for method in method_order])
-            tick_text[0].set_fontweight("bold")
-            ax.text(
-                0.985,
-                0.985,
-                "local summary-only",
-                transform=ax.transAxes,
-                ha="right",
-                va="top",
-                fontsize=6.5,
-                color=SUMMARY,
-            )
-            ax.text(
-                0.985,
-                0.465,
-                "LLM summary-only",
-                transform=ax.transAxes,
-                ha="right",
-                va="center",
-                fontsize=6.5,
-                color=SUMMARY,
-            )
-            ax.text(
-                0.985,
-                0.055,
-                "raw-row",
-                transform=ax.transAxes,
-                ha="right",
-                va="bottom",
-                fontsize=6.5,
-                color=RAW,
-            )
-        else:
-            ax.tick_params(axis="y", labelleft=False, length=0)
-        clean_axis(ax, grid_axis="x")
-        if metric == "exact_train_match_rate":
-            ax.set_xscale("symlog", linthresh=0.001, linscale=0.7)
-            ax.set_xlim(-0.00025, 6.0)
-            ax.set_xticks([0.0, 0.001, 0.01, 0.1, 1.0, 5.0])
-            ax.set_xticklabels(["0", ".001", ".01", ".1", "1", "5"])
-        else:
-            ax.set_xlim(0.47, 0.82)
-            ax.set_xticks([0.5, 0.6, 0.7, 0.8])
-            ax.text(
-                0.505,
-                0.015,
-                "chance",
-                transform=ax.get_xaxis_transform(),
-                ha="left",
-                va="bottom",
-                fontsize=6.5,
-                color=MUTED,
-            )
-
-    handles = [
-        Line2D(
-            [0],
-            [0],
-            color=DATASET_STYLE[dataset][0],
-            marker=DATASET_STYLE[dataset][1],
-            markerfacecolor="white",
-            linewidth=0,
-            markersize=5.2,
-            label=dataset,
-        )
-        for dataset in DATASETS
-    ]
-    fig.legend(
-        handles=handles,
-        loc="upper center",
-        ncol=3,
-        frameon=False,
-        bbox_to_anchor=(0.52, 1.005),
-        columnspacing=1.3,
-    )
-    fig.subplots_adjust(left=0.255, right=0.995, top=0.81, bottom=0.13, wspace=0.13)
-    save_figure(fig, output_dir, "supp_fig_03_empirical_privacy_diagnostics")
+    save_figure(fig, output_dir, "fig_04_numeric_evidence_attribution")
 
 
 def build(
@@ -2745,12 +2306,24 @@ def build(
     configure_style()
     table3 = read_table(tables_dir, "table_03_summit_release_frontier.csv")
     table4 = read_table(tables_dir, "table_04_raw_oracle_tstr.csv")
-    table5 = read_table(tables_dir, "table_05_exact_privacy_metrics.csv")
     table6 = read_table(tables_dir, "table_06_downstream_model_robustness.csv")
     raw_model = pd.read_csv(raw_model_path)
-    raw_privacy = pd.read_csv(raw_privacy_path)
-    alert_summary = pd.read_csv(alert_overlap_path)
-    selection_summary = pd.read_csv(selection_summary_path)
+    alert_summary = read_decision_summary(
+        alert_overlap_path, DEFAULT_ALERT_OVERLAP, "supp_fig_03_alert_list_agreement.csv"
+    )
+    selection_summary = read_decision_summary(
+        selection_summary_path, DEFAULT_SELECTION_SUMMARY, "fig_02c_pipeline_selection_regret.csv"
+    )
+    from scripts.build_privacy_supplement import build_privacy_tables
+
+    # Table labels must exist before resolving figure-caption cross-references.
+    build_privacy_tables(
+        root=ROOT,
+        table_dir=output_dir.parent / "tables",
+        data_dir=data_dir,
+        table_data_dir=data_dir.parent / "table_data",
+        raw_privacy_path=raw_privacy_path,
+    )
     figure_governed_workflow(output_dir, data_dir)
     figure_minimum_release(
         table6,
@@ -2770,14 +2343,26 @@ def build(
     supplementary_operational_release_diagnostics(
         table3, raw_model, output_dir, data_dir
     )
+    supplementary_capacity_prioritization(raw_model, output_dir, data_dir)
     figure_access_benchmark(table4, table6, raw_model, output_dir, data_dir)
-    figure_empirical_privacy(table5, raw_privacy, output_dir, data_dir)
     supplementary_alert_list_agreement(
         alert_summary,
         selection_summary,
         output_dir,
         data_dir,
     )
+    from summit_la.visualization.fidelity import build_fidelity_figures
+
+    build_fidelity_figures(output_dir, data_dir, ROOT)
+    from summit_la.visualization.summary_attacks import (
+        figure_summary_disclosure,
+        load_summary_attacks,
+    )
+
+    figure_summary_disclosure(load_summary_attacks(ROOT), output_dir, data_dir)
+    # The manuscript is the single source of truth for all caption sidecars.
+    for stem in MAIN_FIGURE_STEMS + SUPPLEMENTARY_FIGURE_STEMS:
+        write_figure_caption(output_dir, stem)
     remove_legacy_outputs(output_dir, data_dir)
     validate_figure_manifest(output_dir)
     validate_data_manifest(data_dir)

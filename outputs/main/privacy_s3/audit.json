@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "stages": [
+    {
+      "status": "passed",
+      "stage": "full",
+      "cohorts": 9,
+      "metric_rows": 9,
+      "protocol_sha256": "72c389f0c7d7aa1a218bed0e6a70d4d40133b019d8998f97edd298778cede1c9",
+      "metrics_sha256": "0ab1b957232c43f675672744060e8b7b6ecac09885c5e84cfb758aca70dc68d0",
+      "S4_and_baseline_results": "unchanged",
+      "S3_S4_attack_pools": "identical",
+      "immutable_cards_and_synthetic_inputs": "passed"
+    },
+    {
+      "status": "passed",
+      "stage": "controlled",
+      "cohorts": 9,
+      "metric_rows": 54,
+      "protocol_sha256": "cf287e30bc6adcbcdb21c0c4f10f4fa0e06d32fa78dc947e136bc2a4cbb9aa7c",
+      "metrics_sha256": "b54a462f5ce4122bf37c6e01408dea1d32fa255e4c9aefec57933a08723376a4",
+      "S4_and_baseline_results": "unchanged",
+      "S3_S4_attack_pools": "identical",
+      "immutable_cards_and_synthetic_inputs": "passed"
+    },
+    {
+      "status": "passed",
+      "stage": "domias",
+      "cohorts": 9,
+      "metric_rows": 18,
+      "protocol_sha256": "8de10e0fe6add250417f35d1b081b74998b5eb48fa08198435214cad6a378d6c",
+      "metrics_sha256": "70ee61f0146d91877a8a8b34bd2e30d6ffd38b79fddc77b4ce64620abe58c09a",
+      "S4_and_baseline_results": "unchanged",
+      "S3_S4_attack_pools": "identical",
+      "immutable_cards_and_synthetic_inputs": "passed"
+    }
+  ]
+}

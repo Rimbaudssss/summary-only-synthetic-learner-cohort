@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "stage": "full",
+  "cohorts": 9,
+  "metric_rows": 9,
+  "protocol_sha256": "72c389f0c7d7aa1a218bed0e6a70d4d40133b019d8998f97edd298778cede1c9",
+  "metrics_sha256": "0ab1b957232c43f675672744060e8b7b6ecac09885c5e84cfb758aca70dc68d0",
+  "S4_and_baseline_results": "unchanged",
+  "S3_S4_attack_pools": "identical",
+  "immutable_cards_and_synthetic_inputs": "passed"
+}

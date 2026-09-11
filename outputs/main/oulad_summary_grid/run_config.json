@@ -72,7 +72,7 @@
   "privacy_batch_size": 128,
   "privacy_numeric_range_reference": "train_only",
   "privacy_proximity_comparison": "deterministic_equal_row_pools",
-  "privacy_whitebox_cv": "stratified_group",
+  "privacy_learned_neighbor_cv": "stratified_group",
   "privacy_exact_match_scope": "target_categorical_numeric_strict",
   "privacy_categorical_match_scope": "target_and_categorical",
   "runtime_clock": "time.perf_counter",

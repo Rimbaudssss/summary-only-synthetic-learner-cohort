@@ -1,65 +1,83 @@
 # LaTeX table fragments
 
-Each `.tex` file contains one complete table float: caption, tabular content,
-and label. The manuscript imports fragments with `\input{tables/<file>}` so
-layout stays separate from prose without creating another analysis dataset.
-All numerical values come from audited aggregate artifacts.
+Each fragment contains a complete table with caption and label. The manuscript
+imports `tables/<file>` so layout remains separate from analysis. Synthetic-
+artifact disclosure results use tables; Main Figure 6 separately retains all
+three direct-Card attacks. This presentation revision reruns no attack, refits
+no generator and preserves Cards and source metrics.
 
-## Main-text tables
+## Main tables
 
-1. `table_01_release_contract.tex` — canonical S1--S4 learner-information
-   ladder, exact incremental statistics, and `min_cell=10` suppression rule.
-   Tier definitions do not contain empirical labels such as "predictive" or
-   "sufficient".
-2. `table_02_task_contracts.tex` — three reporting-task contracts: unit,
-   eligibility, landmark, predictors, target, group-disjoint split key, size,
-   and prevalence.
-3. `table_03_headline_results.tex` — three-row numerical anchor for the Figure
-   2 information-to-capability result: Real and S2/S3/S4 macro AUROC, S3
-   Recall@10%/Real, selection regret, and compact S3-to-S4 diagnostics.
-4. `table_04_access_benchmark.tex` — AUROC/AUPRC/Recall@10 anchors for
-   SUMMIT-LA, three bound LLM artifacts, raw-row generators, and Real training,
-   always separated by access class.
-5. `table_05_runtime.tex` — synthetic-cohort construction wall time. It uses
-   in-process Card compilation for SUMMIT-LA and provenance-preserved fitting
-   plus synthesis for raw-row models. Provider-side LLM time is N.R.; cached
-   artifact loading must never be reported as generation time.
+| Number | Fragment | Content |
+|---|---|---|
+| 1 | `table_01_release_contract.tex` | S1-S4 information increments, suppression and footprint |
+| 2 | `table_02_task_contracts.tex` | Eligibility, landmark, predictors, outcome, split and size |
+| 3 | `table_03_headline_results.tex` | Information-to-capability numerical anchors |
+| 4 | `table_04_access_benchmark.tex` | Predictive results for SUMMIT, full-label LLMs, row generators and Real |
+| 5 | `table_05_runtime.tex` | Scoped cohort construction; missing provider latency remains N.R. |
+| 6 | `table_06_synthetic_disclosure.tex` | Eight methods, eight disclosure endpoints, equal-dataset macro mean/SD |
 
-The access table is contextual rather than a generator leaderboard. Raw-row
-methods use a different access condition, and LLM conclusions apply to the
-bound artifacts and prompt protocol rather than provider families generally.
+Main Figure 6 and Table S9 include Gaussian LR, ZK-MIA and linear reconstruction.
+Membership AUROC and paired-secret accuracy remain distinct, with a visible
+ZK implementation/protocol caveat. Main Table 6 includes DOMIAS-paired DCR,
+controlled learned MIA and DOMIAS AUROC, DOMIAS TPR at empirical FPR <=1%, and
+outcome inference, protected-attribute inference, linkage and singling-out excess.
+It averages the three datasets equally within each seed, then reports mean and
+sample SD across the three seed macros; no candidate-level ROC pooling or
+nine-independent-replicate assumption is made. Membership and inference metrics
+remain separate endpoints rather than a composite privacy score.
+
+Pools are matched across methods within each attack, not across protocols.
+Learned MIA uses neighbor and released Card-count features with supervised
+five-fold learner-disjoint membership CV; it is not artifact-only or white-box.
+DOMIAS uses a disjoint real auxiliary reference. Singling-out success conditions
+on constructed queries; TVAE macro coverage 95.82% and minimum 69.2% are disclosed.
+White-box refits stay in S7, with no artificial zero entries for SUMMIT/LLMs.
 
 ## Supplementary tables
 
-1. `supp_table_01_full_utility.tex` — full predictive and
-   capacity-constrained transfer trajectories, including model-family macro
-   summaries and paired Real ratios.
-2. `supp_table_02_development_audit.tex` — alert-list agreement,
-   pipeline-selection, group-risk, FNR-gap, and low-support protected-attribute/
-   outcome-combination diagnostics.
-3. `supp_table_03_privacy_diagnostics.tex` — profile-support/authenticity and
-   empirical membership stress tests for retained generators.
-4. `supp_table_04_operational_boundary.tex` — release burden, fidelity,
-   authenticity/privacy diagnostics, and scoped component-level runtime.
-5. `supp_table_05_education_calibration.tex` — auxiliary education-domain
-   parameter selection, leave-one-development-dataset-out agreement, and the
-   all-categorical stress check; complete candidate rows remain in CSV.
+| Number | Fragment | Content |
+|---|---|---|
+| S1 | `supp_table_01_full_utility.tex` | Model-family and capacity-constrained predictive results |
+| S2 | `supp_table_02_development_audit.tex` | Selection, alert overlap, group-risk/FNR-gap and rare-profile checks |
+| S3 | `supp_table_03_privacy_diagnostics.tex` | Records/profile support, full-cohort DCR and learned neighbor/Card MIA |
+| S4 | `supp_table_04_operational_boundary.tex` | Release footprint, fidelity and scoped component runtime |
+| S5 | `supp_table_05_education_calibration.tex` | Auxiliary education calibration and stability |
+| S6 | `supp_table_06_controlled_privacy_attacks.tex` | Outcome/protected inference, linkage, singling-out, controls and query coverage |
+| S7 | `supp_table_07_whitebox_attacks.tex` | Actual model-internal neural MIA, matched refit DCR and coverage |
+| S8 | `supp_table_08_domias.tex` | DOMIAS-KDE, paired DCR, low-FPR points and reference/target counts |
+| S9 | `supp_table_09_summary_attacks.tex` | All direct-Card attack/tier results, including low-FPR metrics |
 
-Exact modeled-profile collision is a profile-support/authenticity diagnostic,
-not a direct leakage rate. Membership attacks are empirical stress tests, not a
-formal privacy guarantee. Group diagnostics support audit prototyping, not
-fairness certification.
+S3/S6 use multipage long tables. Artifact publication tables show SUMMIT S3/S4
+and six comparators, not local ablations. Full LLM labels are ChatGPT (GPT-5.6
+xhigh), DeepSeek (v4 pro), and Grok (4.6 expert). LLMs use S4; S3 scores come
+from their own saved artifacts and Cards, never from S4 substitutions.
+
+The internal-model experiment uses 27 separate CTGAN/TVAE/TabDDPM refits. SUMMIT
+has no learner-row-trained neural model, and LLM weights are unavailable. Those
+access differences are not zero leakage. DOMIAS uses a disjoint auxiliary real
+reference and is distinct from learned MIA and DCR.
 
 ## Interpretation and provenance
 
-The results are purpose- and task-signal-dependent. The tables must not imply a
-universal minimum tier. SUMMIT-LA is the executable reference compiler used to
-instantiate the Summary Card contract, not the paper's primary algorithmic
-claim.
+Direct-Card attacks cover 108 attack/dataset/tier/seed blocks. Reconstruction
+uses 16 learner-distinct targets per seed in both secret worlds; its 1,152
+temporary releases are not independent learners. ZK OUT-only screening and
+fixed-release pooled-evaluation limitations are documented in
+`docs/SUMMARY_ATTACK_REVIEW.md`. Numerical replay establishes neither exact
+paper replication nor formal privacy.
 
-Authoritative sources are `outputs/main/paper/`,
-`tests/alert_list_overlap/results/`,
-`tests/pipeline_selection_transfer/results/`, and
-`tests/education_domain_calibration/results/reports/`. Runtime-table provenance
-is preserved in `paper/lak2027/table_data/table_05_runtime.csv`. Never copy
-values from prose or an earlier PDF.
+Profile matching is an authenticity/support diagnostic, not leakage probability.
+Positive training-minus-control success need not beat task-specific baselines.
+Near-chance AUROC and small query budgets cannot certify privacy. Empirical
+low-FPR operating points do not guarantee population FPR.
+
+Sources are `outputs/main/paper/`, `outputs/main/privacy_attacks/`,
+`outputs/main/privacy_s3/`, `outputs/main/domias_attacks/`,
+`outputs/main/summary_attacks/`, and retained decision/calibration exports.
+Compact CSV provenance is under `paper/lak2027/figure_data/` and
+`paper/lak2027/table_data/`. Never transcribe values from an earlier PDF.
+
+SUMMIT is a synthesis-method contribution; results do not establish a universal
+minimum release. Compilation runtime excludes Card construction/review; missing
+LLM generation time is N.R., never cached-file latency or zero.

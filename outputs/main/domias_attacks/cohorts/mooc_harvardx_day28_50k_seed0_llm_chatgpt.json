@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "dataset_family": "MOOC",
+    "dataset_instance": "mooc_harvardx_day28_50k",
+    "method": "llm_chatgpt",
+    "seed": 0,
+    "protocol_sha256": "d2283693444f52ca1f4cc83c9c808224a6bf4778587caea39a5033446cc9fc25",
+    "train_group_fingerprint": "aa4778ff418ebe49c8f59e22ebe30ee0f6604e04242fb7b3fdda71f446833448",
+    "test_group_fingerprint": "201ddc90c1945e5e769582ffdb632d2edc652da71d95f614653613912eae655d",
+    "synthetic_sha256": "3d15bd53455852f71d480354aeda3fc0916b95b6f6abac503c0f36990023e267",
+    "card_sha256": "4023452ac58b2dcace41d5d956b46c98aeae9e99e613e7af6819ac54ac4c2fed",
+    "processed_sha256": "a2f7a1ff53e6181991557f539bc277353d553989f83b493886751bd5c130c6db",
+    "schema_sha256": "75bf8043ce1609626a12c0c68132e81a4b1a38a159e210d7d49cf1d0f9c4f3e6",
+    "members_group_fingerprint": "4baf6a42cbdb52a841a67189998d550b2dd34a144ad44425e59c60990038ff0c",
+    "controls_group_fingerprint": "e1a2670995ca5314b1fff270ebdf4ba9bfca702885abdead79ac6e95e5294c0e",
+    "reference_group_fingerprint": "5626da8865061719d347faffe9589e5c5fee63e94cab58650875c9183efb6857"
+  },
+  "metrics": [
+    {
+      "attack": "domias_kde",
+      "auroc": 0.505505,
+      "tpr_at_fpr_01": 0.01,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.057,
+      "achieved_fpr_05": 0.05,
+      "n_members": 1000,
+      "n_nonmembers": 1000,
+      "auroc_ci_low": 0.47843823750000003,
+      "auroc_ci_high": 0.5321981375,
+      "density_dimensions": 52,
+      "n_reference": 7364,
+      "n_synthetic": 35000,
+      "reference_bandwidth": 0.8529908976415859,
+      "synthetic_bandwidth": 0.8295755196839874,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    },
+    {
+      "attack": "domias_paired_dcr",
+      "auroc": 0.48731199999999997,
+      "tpr_at_fpr_01": 0.014,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.047,
+      "achieved_fpr_05": 0.049,
+      "n_members": 1000,
+      "n_nonmembers": 1000,
+      "auroc_ci_low": 0.462814475,
+      "auroc_ci_high": 0.5128447625,
+      "density_dimensions": 52,
+      "n_reference": 7364,
+      "n_synthetic": 35000,
+      "reference_bandwidth": 0.8529908976415859,
+      "synthetic_bandwidth": 0.8295755196839874,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    }
+  ],
+  "scores_sha256": "a91e2f4305474ed5a50bfa42cbb7db8bfa6468292712f490ee43cc549bbb4571",
+  "scores_path": ".venv/domias_scores/mooc_harvardx_day28_50k_seed0_llm_chatgpt.npz",
+  "elapsed_seconds": 1.0219442999223247
+}

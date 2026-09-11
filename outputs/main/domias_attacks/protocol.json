@@ -1,0 +1,50 @@
+{
+  "attack": "DOMIAS-KDE",
+  "paper": "https://proceedings.mlr.press/v206/breugel23a.html",
+  "formula": "Eq2_log_p_synthetic_minus_log_p_reference",
+  "density_estimator": "Gaussian_KDE_full_covariance_Scott_bandwidth",
+  "mixed_table_adaptation": "full_one_hot_reference_scaled_numeric_missing_indicators_fit_constant_dimensions_removed",
+  "covariance_ridge": 0.001,
+  "reference_fraction_of_holdout_learners": 0.5,
+  "reference_access": "auxiliary_real_same_population_records_not_published_card",
+  "candidate_selection": "one_row_per_learner_equal_member_control_pools_disjoint_reference_shared_seven_methods",
+  "attack_target_cap_per_class": 1000,
+  "reference_test_separation": "disjoint_learners_no_membership_labels_in_density_fitting",
+  "score_orientation": "larger_density_ratio_predicts_member_no_posthoc_inversion",
+  "paired_dcr": "same_candidates_same_original_synthetic_full_reference_only_Gower_ranges",
+  "bootstrap_repetitions": 500,
+  "uncertainty": "conditional_stratified_target_bootstrap_not_generator_refit_CI",
+  "low_fpr": "empirical_ROC_no_interpolation_no_population_FPR_guarantee",
+  "expected_cohorts": 63,
+  "methods": [
+    "summit",
+    "llm_chatgpt",
+    "llm_deepseek",
+    "llm_grok",
+    "ctgan",
+    "tvae",
+    "tabddpm"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "device": "cuda",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.8.0",
+    "torch": "2.11.0+cu128"
+  },
+  "implementation_sha256": {
+    "summit_la/evaluation/domias.py": "241ad1f03cf38249ae70c51cc93b0821275bb864c8119722e69cc8c9ce20611b",
+    "scripts/run_domias_attacks.py": "4419bb80ebdcaddace6c3746278bfd8f6c48b0be4fe91e49744a44022fd16bbf",
+    "summit_la/evaluation/privacy.py": "92f1670db4216b3f0074f4bcf0378c0e0ed3d5d36b0fa4c346cd4d745885bd6f",
+    "summit_la/evaluation/privacy_attacks.py": "daeeb19893f62eabd1be787d02a8bf9973539a3382e45ecb28fb68d600da7103",
+    "summit_la/data/splitting.py": "a086d532fc42443b0b6cb7d51b149710cfb1f2f7c33b270a7828d5c337a2fda6",
+    "summit_la/randomness.py": "629567ed4aafc4e32d69503f6e04acaeb8e021d21bee646502901ed44b875b70"
+  },
+  "protocol_sha256": "d2283693444f52ca1f4cc83c9c808224a6bf4778587caea39a5033446cc9fc25"
+}

@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "protocol": "87208d921017ad9b287379a6c54e80e0b77ed33ad374e98f260867268c1e7d70",
+    "card": "ddfe945d572ebda95e44041d4165355706e64a06f3c9169202e4472e8fe90fc2",
+    "data": "25133af663c15a16b0c517ceeea0365b68c353af11643db5b1752a68c45c0ef9"
+  },
+  "row": {
+    "dataset_family": "OULAD",
+    "dataset_instance": "oulad_week8",
+    "seed": 0,
+    "member_fingerprint": "a790d5613199233ae336d3eb2a05d4aed5b8f960e0a2fdc8675690414da58d7c",
+    "nonmember_fingerprint": "43879161693cb2e6f15e3d8208c79ec4cbb0be1e2c021abd0d77bc2ee43baf44",
+    "reference_fingerprint": "02d7105dd5a14950c4dce5264d577a86122002b80157061304a8e681b5ff43c7",
+    "n_members": 1000,
+    "n_nonmembers": 1000,
+    "n_reference_learners": 0,
+    "n_reference_rows": 0,
+    "n_train": 18488,
+    "summary_level": "S4",
+    "attack": "zk_mia",
+    "card_sha256": "ddfe945d572ebda95e44041d4165355706e64a06f3c9169202e4472e8fe90fc2",
+    "query_totals_verified": true,
+    "auroc": 0.506362,
+    "tpr_at_fpr_01": 0.004,
+    "achieved_fpr_01": 0.01,
+    "tpr_at_fpr_05": 0.04,
+    "achieved_fpr_05": 0.05,
+    "auroc_ci_low": 0.48135095,
+    "auroc_ci_high": 0.5319805624999999,
+    "primary_metric": "membership_auroc",
+    "primary_value": 0.506362,
+    "n_attack_synthetic_reference": 5000,
+    "n_used_queries_mean": 26.152,
+    "n_zero_evidence_candidates": 0,
+    "shadow_validation_accuracy_mean": 0.521875,
+    "score_sha256": "ca9838f1c103f4ae5757872b9f85ecbdf194009979b61a38087f9ae5ba28b82b",
+    "elapsed_seconds": 22.682049000053667
+  }
+}

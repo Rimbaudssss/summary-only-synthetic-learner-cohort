@@ -1,0 +1,73 @@
+{
+  "attacks": [
+    "aggregate_gaussian_lr",
+    "zk_mia",
+    "linear_reconstruction"
+  ],
+  "n_cards": 36,
+  "n_comparisons": 108,
+  "sources": {
+    "aggregate_gaussian_lr": "https://doi.org/10.1145/3427228.3427282",
+    "zk_mia": "https://doi.org/10.56553/popets-2024-0108",
+    "linear_reconstruction": "https://www.usenix.org/conference/usenixsecurity24/presentation/annamalai-linear"
+  },
+  "implementation_sha256": {
+    "scripts/run_recent_summary_attacks.py": "5a8b705910870b2c3ef2b32fb321190e0546642ec230a898fdc356b74c4d8263",
+    "scripts/run_summary_attacks.py": "cd04205905024281cf8c90534008657e6953cbab6db3e93d7001c6d89ead6378",
+    "summit_la/evaluation/summary_attacks.py": "b1182ab8836850296e81041715c8f5a8d816f65e041672ec56d80106c3f0537e",
+    "summit_la/evaluation/summary_attacks_recent.py": "5477a4b7b0973ef3a7a565111bdbdaf5d3d9a3130495a342a00d356eaf213b35",
+    "summit_la/summary/card.py": "64a202e98977f25e820f5e1176dd96a6ce01cd031df991d11794ea1a4878f55d",
+    "summit_la/summary/disclosure.py": "e0479ea78671e4edc9ffbb5f69586363e9e5d25b5df8dadad7fb77427efecca9",
+    "summit_la/generation/baselines.py": "65a22d8b71c302f6cb23f0297a9a17851d52a5bae1b6e9bbc36eb86ae23ac621",
+    "summit_la/generation/numeric.py": "045c849e32eb078b7d42d0b838c16129914f079dd4870818d961327acd807b1a",
+    "summit_la/generation/ipf.py": "ec55a462d38a484f17c6d7ec75b2dd480712b57f06718d891a6a71bf1a288151",
+    "summit_la/evaluation/domias.py": "241ad1f03cf38249ae70c51cc93b0821275bb864c8119722e69cc8c9ce20611b",
+    "summit_la/data/splitting.py": "a086d532fc42443b0b6cb7d51b149710cfb1f2f7c33b270a7828d5c337a2fda6",
+    "summit_la/randomness.py": "629567ed4aafc4e32d69503f6e04acaeb8e021d21bee646502901ed44b875b70"
+  },
+  "preserved_files": {
+    "outputs/main/paper/supp_tables/raw_privacy_metrics.csv": "cf89edda9ce4ba0f85405208ce27bb31147e4ef651d4da798d8d3c74a470ab16",
+    "outputs/main/privacy_attacks/attack_metrics.csv": "1b5175e3216140b4a81420646f2f344c5018fb1a7a803e9841a6da739793c6de",
+    "outputs/main/domias_attacks/attack_metrics.csv": "6c1a79c8bcc800005f59013719c01abd37e1dce4d740e8aad1ebfa2bd26e9aea",
+    "outputs/main/whitebox_attacks/attack_metrics.csv": "0d90fab07bdce719eac6b1f0e2943e4236448ecec7342ecc7446bdd712f2b931"
+  },
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.8.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "tiers": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "gaussian": "Unchanged ACSAC 2020 LR and real auxiliary reference; original 36 values retained",
+  "zk": {
+    "reference_size": 5000,
+    "training_pairs": 200,
+    "validation_per_class": 50,
+    "classifier": "L1 logistic C=1 liblinear tol1e-4 max_iter2000",
+    "adaptation": "fresh Card-only conditional IPF/moment reference replaces geographical trace synthesis; N-row bootstrap; OUT-shadow scaling; reapply suppression in fixed released-query namespace; validation is diagnostic, no final-label tuning",
+    "knowledge": "Card and known candidate only; zero real auxiliary rows"
+  },
+  "reconstruction": {
+    "targets_per_seed": 16,
+    "paired_bits": [
+      0,
+      1
+    ],
+    "metric": "paired secret accuracy at fixed .5 threshold, not MIA AUROC",
+    "knowledge": "all cohort nonsecret rows X; known membership; no secret column",
+    "adaptation": "direct released counts instead of synthetic-estimated counts, plus numeric conditioned sums/squared sums; bounded L1 LP; fresh temporary counterfactual release per bit",
+    "population_only_control": "same guess across the two bit worlds has exactly .5 accuracy"
+  },
+  "no_primary_artifacts_modified": true,
+  "no_benchmark_synthetic_data_used": true
+}

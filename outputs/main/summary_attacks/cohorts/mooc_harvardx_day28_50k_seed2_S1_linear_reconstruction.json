@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "protocol": "87208d921017ad9b287379a6c54e80e0b77ed33ad374e98f260867268c1e7d70",
+    "card": "3be610927dff82086ba3be7c8d2993bd7ccf028fae3ab407398e21c9b12ccdc0",
+    "data": "a2f7a1ff53e6181991557f539bc277353d553989f83b493886751bd5c130c6db"
+  },
+  "row": {
+    "dataset_family": "MOOC",
+    "dataset_instance": "mooc_harvardx_day28_50k",
+    "seed": 2,
+    "member_fingerprint": "abba72a238c018c9be9aedf52bf05c79018ec5de45f460862572ebb7af8b0fd8",
+    "nonmember_fingerprint": "2c7ea9bf2181e00ce3675dfa1ffb5ae609fcc19996364e11e3d65c751e16a7a2",
+    "reference_fingerprint": "55cbc96d1dd0f12df93de504785419bfa9cfac7d708e2bd5a0d53eb2e98969dd",
+    "n_members": 0,
+    "n_nonmembers": 0,
+    "n_reference_learners": 0,
+    "n_reference_rows": 0,
+    "n_train": 34999,
+    "summary_level": "S1",
+    "attack": "linear_reconstruction",
+    "card_sha256": "3be610927dff82086ba3be7c8d2993bd7ccf028fae3ab407398e21c9b12ccdc0",
+    "query_totals_verified": true,
+    "primary_metric": "paired_secret_accuracy",
+    "primary_value": 0.5,
+    "accuracy": 0.5,
+    "accuracy_ci_low": 0.5,
+    "accuracy_ci_high": 0.5,
+    "population_only_baseline": 0.5,
+    "n_targets": 16,
+    "n_trials": 32,
+    "n_used_queries_mean": 2.0,
+    "max_lp_residual": 0.0,
+    "solver_success_count": 32,
+    "games_sha256": "c6b608b26f896bd2a08e793c78818ffa0064b25b4eae7d0e9121efc92a68ee84",
+    "target_design_sha256": "0940a8a753dc15606266d51cf042315312f90f5812badf29283ed817521889cd",
+    "elapsed_seconds": 8.106659100041725
+  }
+}

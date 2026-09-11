@@ -1,0 +1,57 @@
+{
+  "target_status": "separate_refits_original_splits_and_training_config_main_results_unchanged",
+  "expected_refits": 27,
+  "replicate_seeds": [
+    0,
+    1,
+    2
+  ],
+  "target_pools": "same_one_learner_equal_pools_as_artifact_audit_cap1000",
+  "ctgan": {
+    "score": "critic_mean_synthetic_background_packs",
+    "contexts": 32
+  },
+  "tvae": {
+    "score": "negative_mc_elbo_upstream_objective",
+    "draws": 32
+  },
+  "tabddpm": {
+    "score": "negative_mean_mixed_loss_on_fixed_timestep_grid",
+    "fractions": [
+      0,
+      0.001,
+      0.005,
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      0.999
+    ],
+    "draws_per_timestep": 4
+  },
+  "secondary_attack": "300_ExtraTrees_leaf5_5fold_stratified_group_CV_on_internal_features",
+  "comparators": "negative_Gower_DCR_on_refit_synthetic_data_same_valid_targets",
+  "checkpoints": "private_ignored_directory_no_training_row_sampler_or_loader",
+  "unknown_tabddpm_categories": "not_scorable_report_coverage_no_class_clipping",
+  "score_orientation": "prespecified_no_heldout_inversion_or_best_attack_selection",
+  "implementation_sha256": {
+    "scripts/run_whitebox_attacks.py": "ec915dc9072946c6748a8de076807d8fb4d51f182da0207da1de5ce513e63ce6",
+    "summit_la/evaluation/whitebox.py": "6e760a34b1fa134ff2ce38e657ce74bd46c6f00870f65a1a0a8027d4b78ad47b",
+    "summit_la/generation/raw_oracles.py": "7e6643a6d17c9df5d73b9f4def40c92f001dfa33997ab86f5f3ec4f5b1a8e53a",
+    "summit_la/evaluation/privacy_attacks.py": "daeeb19893f62eabd1be787d02a8bf9973539a3382e45ecb28fb68d600da7103"
+  },
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "sdv": "1.36.1",
+    "ctgan": "0.12.1",
+    "synthyverse": "0.2.6",
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0"
+  },
+  "smoke_test": false,
+  "protocol_sha256": "66b472025b81e8582881fa6e9ddea10686579ec0b287f75c0fd89d202b7c034c"
+}

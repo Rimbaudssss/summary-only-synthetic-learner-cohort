@@ -1,0 +1,22 @@
+\begin{table}[p]
+\centering\small
+\caption{Actual model-white-box membership attacks on separately refitted deep generators. Each target uses the original learner-disjoint split, seed, and training configuration. Direct scores are CTGAN critic scores, TVAE negative ELBO, and TabDDPM negative diffusion loss. Internal CV uses five-fold learner-disjoint classification of model-internal features. DCR is evaluated on the same refit's synthetic artifact and the same valid candidate learners. All numbers are means over three seeds; membership AUROC and empirical CV TPR at 1\% FPR are not privacy guarantees. Coverage is the valid member/control percentage. Original main benchmark cohorts are unchanged.}
+\label{tab:whitebox}
+\begin{tabular}{llrrrrr}
+\toprule
+Data & Model & Refit DCR & Direct WB & Internal CV & TPR@1\% (\%) & Coverage (\%) \\
+\midrule
+UCI & CTGAN & 0.528 & 0.507 & 0.518 & 0.34 & 100.0/100.0 \\
+ & TVAE & 0.548 & 0.585 & 0.630 & 9.55 & 100.0/100.0 \\
+ & TabDDPM & 0.728 & 0.997 & 0.999 & 91.79 & 100.0/100.0 \\
+\midrule
+OULAD & CTGAN & 0.509 & 0.509 & 0.482 & 0.87 & 100.0/100.0 \\
+ & TVAE & 0.506 & 0.501 & 0.513 & 1.33 & 100.0/100.0 \\
+ & TabDDPM & 0.504 & 0.504 & 0.483 & 0.70 & 100.0/100.0 \\
+\midrule
+MOOC & CTGAN & 0.503 & 0.484 & 0.517 & 1.63 & 100.0/100.0 \\
+ & TVAE & 0.498 & 0.512 & 0.493 & 0.87 & 100.0/100.0 \\
+ & TabDDPM & 0.499 & 0.509 & 0.508 & 1.13 & 100.0/100.0 \\
+\midrule
+\end{tabular}
+\end{table}

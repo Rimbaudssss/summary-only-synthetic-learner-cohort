@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "dataset_family": "UCI",
+    "dataset_instance": "uci_both_early",
+    "method": "tabddpm",
+    "seed": 1,
+    "protocol_sha256": "d2283693444f52ca1f4cc83c9c808224a6bf4778587caea39a5033446cc9fc25",
+    "train_group_fingerprint": "6d5097c63f7ff74aa89ffbf7bbd5161a4fd7f18929cbeab97e82302f50439be8",
+    "test_group_fingerprint": "431623c772e470e9d18b3352f2f03b6b379d04070ebdde2b150dff957e808c22",
+    "synthetic_sha256": "57c87d7746b8f70b22aaf16848c2c46aec161d5771ecb7ebd3eee2bde9f1f3ef",
+    "card_sha256": "a536f00d08fe5c3ee8ccd497a27588d7af9581de4e4cf5975a9fccad29884a88",
+    "processed_sha256": "9b1ea312094f9e3b04dcbc5d39b4b1880cf4fdf644c35674730dcced8fcbf2f0",
+    "schema_sha256": "65da793a12b5035ff22d75b1178528aa5980ce064d99fb97441c5469149a0b73",
+    "members_group_fingerprint": "dd1d980ca20d70e7e6806ea91757f23c77aad2f3993c8e71887dfe876a64286b",
+    "controls_group_fingerprint": "2e9a9f4367617d852aa148818f27af150b126e73221b1f0e73cb367dc7adc45b",
+    "reference_group_fingerprint": "84f8250facf9db39287d66edbfc93de99b98b9fca58090ed6b305216b2d23189"
+  },
+  "metrics": [
+    {
+      "attack": "domias_kde",
+      "auroc": 0.6973999999999999,
+      "tpr_at_fpr_01": 0.05,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.25,
+      "achieved_fpr_05": 0.05,
+      "n_members": 100,
+      "n_nonmembers": 100,
+      "auroc_ci_low": 0.62185,
+      "auroc_ci_high": 0.7655724999999999,
+      "density_dimensions": 73,
+      "n_reference": 99,
+      "n_synthetic": 731,
+      "reference_bandwidth": 0.9420688846060555,
+      "synthetic_bandwidth": 0.9179230336251186,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    },
+    {
+      "attack": "domias_paired_dcr",
+      "auroc": 0.7697,
+      "tpr_at_fpr_01": 0.21,
+      "achieved_fpr_01": 0.01,
+      "tpr_at_fpr_05": 0.45,
+      "achieved_fpr_05": 0.05,
+      "n_members": 100,
+      "n_nonmembers": 100,
+      "auroc_ci_low": 0.70350375,
+      "auroc_ci_high": 0.8321025000000001,
+      "density_dimensions": 73,
+      "n_reference": 99,
+      "n_synthetic": 731,
+      "reference_bandwidth": 0.9420688846060555,
+      "synthetic_bandwidth": 0.9179230336251186,
+      "covariance_ridge": 0.001,
+      "density_device": "cuda"
+    }
+  ],
+  "scores_sha256": "18f38638cb8ebe7361736acc4173e2d3b25a567310d1f161920067da953b2c49",
+  "scores_path": ".venv/domias_scores/uci_both_early_seed1_tabddpm.npz",
+  "elapsed_seconds": 0.5897636000299826
+}

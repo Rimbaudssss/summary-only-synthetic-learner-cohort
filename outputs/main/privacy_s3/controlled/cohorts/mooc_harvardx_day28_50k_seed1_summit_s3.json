@@ -1,0 +1,177 @@
+{
+  "identity": {
+    "dataset_family": "MOOC",
+    "dataset_instance": "mooc_harvardx_day28_50k",
+    "run": "mooc_summary_grid",
+    "seed": 1,
+    "method": "summit_s3",
+    "generator_method": "summit",
+    "summary_level": "S3",
+    "train_group_fingerprint": "2e6e1d7a0aa910994fa995acfc874ed3c4b7cc2ce490391813097082a702409e",
+    "test_group_fingerprint": "21d9a2f26790870dd67cfbd9b7c576a2ad89e8a1633382f24dd76f34b2581ab3",
+    "protocol_sha256": "cf287e30bc6adcbcdb21c0c4f10f4fa0e06d32fa78dc947e136bc2a4cbb9aa7c",
+    "synthetic_sha256": "19292838b3b04058248d12a64b7e2362d7488f49bfbb859264402913cc0c3424",
+    "card_sha256": "ce4b7788f4f165d74f01e1e2ddeed160cdb63bc5146d3de370fc55f4db5a684c",
+    "processed_sha256": "a2f7a1ff53e6181991557f539bc277353d553989f83b493886751bd5c130c6db",
+    "schema_sha256": "75bf8043ce1609626a12c0c68132e81a4b1a38a159e210d7d49cf1d0f9c4f3e6"
+  },
+  "metrics": [
+    {
+      "n_train_attacked": 1000,
+      "n_control_attacked": 1000,
+      "train_successes": 636,
+      "control_successes": 644,
+      "train_rate": 0.636,
+      "control_rate": 0.644,
+      "train_wilson_low": 0.605710772604704,
+      "train_wilson_high": 0.665248349087225,
+      "control_wilson_low": 0.6138239300340224,
+      "control_wilson_high": 0.6730739635221378,
+      "baseline_train_rate": 0.5570553714285714,
+      "baseline_control_rate": 0.5533851428571429,
+      "excess": -0.008000000000000007,
+      "attack_exceeds_baseline": true,
+      "attack": "inference_outcome",
+      "secret": "at_risk",
+      "auxiliary_columns": [
+        "course_id",
+        "country_group",
+        "education_level",
+        "gender",
+        "age_band",
+        "registration_month",
+        "age_at_registration",
+        "registration_lag_days"
+      ],
+      "majority_train_rate": 0.671,
+      "majority_control_rate": 0.66,
+      "train_missing_secret_rate": 0.0,
+      "control_missing_secret_rate": 0.0
+    },
+    {
+      "n_train_attacked": 1000,
+      "n_control_attacked": 1000,
+      "train_successes": 446,
+      "control_successes": 401,
+      "train_rate": 0.446,
+      "control_rate": 0.401,
+      "train_wilson_low": 0.4154564661655095,
+      "train_wilson_high": 0.47695682375093046,
+      "control_wilson_low": 0.37105844196706284,
+      "control_wilson_high": 0.43169925621307714,
+      "baseline_train_rate": 0.4494679142857144,
+      "baseline_control_rate": 0.45898274285714297,
+      "excess": 0.044999999999999984,
+      "attack_exceeds_baseline": false,
+      "attack": "inference_protected",
+      "secret": "gender",
+      "auxiliary_columns": [
+        "at_risk",
+        "course_id",
+        "country_group",
+        "education_level",
+        "age_band",
+        "registration_month",
+        "age_at_registration",
+        "registration_lag_days"
+      ],
+      "majority_train_rate": 0.575,
+      "majority_control_rate": 0.6,
+      "train_missing_secret_rate": 0.0,
+      "control_missing_secret_rate": 0.0
+    },
+    {
+      "n_train_attacked": 1000,
+      "n_control_attacked": 1000,
+      "train_successes": 0,
+      "control_successes": 0,
+      "train_rate": 0.0,
+      "control_rate": 0.0,
+      "train_wilson_low": 2.168404344971009e-19,
+      "train_wilson_high": 0.0038267584855551234,
+      "control_wilson_low": 2.168404344971009e-19,
+      "control_wilson_high": 0.0038267584855551234,
+      "baseline_train_rate": 2.857142857142857e-05,
+      "baseline_control_rate": 2.857142857142857e-05,
+      "excess": 0.0,
+      "attack_exceeds_baseline": false,
+      "attack": "linkability",
+      "auxiliary_columns": [
+        [
+          "age_at_registration",
+          "country_group",
+          "education_level",
+          "registration_lag_days"
+        ],
+        [
+          "age_band",
+          "course_id",
+          "gender",
+          "registration_month"
+        ]
+      ],
+      "n_neighbors": 1
+    },
+    {
+      "attack": "mia_dcr",
+      "auroc": 0.5148195,
+      "tpr_at_fpr_01": 0.012,
+      "achieved_fpr_01": 0.009,
+      "tpr_at_fpr_05": 0.067,
+      "achieved_fpr_05": 0.05,
+      "n_members": 1000,
+      "n_nonmembers": 1000
+    },
+    {
+      "attack": "mia_learned_neighbor",
+      "auroc": 0.48770199999999997,
+      "tpr_at_fpr_01": 0.004,
+      "achieved_fpr_01": 0.004,
+      "tpr_at_fpr_05": 0.031,
+      "achieved_fpr_05": 0.05,
+      "n_members": 1000,
+      "n_nonmembers": 1000
+    },
+    {
+      "n_train_attacked": 500,
+      "n_control_attacked": 500,
+      "train_successes": 15,
+      "control_successes": 28,
+      "train_rate": 0.03,
+      "control_rate": 0.056,
+      "train_wilson_low": 0.018263213197913384,
+      "train_wilson_high": 0.04890366683594573,
+      "control_wilson_low": 0.03902562068315149,
+      "control_wilson_high": 0.0797447936467069,
+      "baseline_train_rate": 0.026,
+      "baseline_control_rate": 0.028,
+      "excess": -0.026000000000000002,
+      "attack_exceeds_baseline": true,
+      "attack": "singling_out",
+      "query_budget": 500,
+      "generated_queries": 500,
+      "query_coverage": 1.0,
+      "conditional_train_rate": 0.03,
+      "conditional_control_rate": 0.056,
+      "budget_train_yield": 0.03,
+      "budget_control_yield": 0.056,
+      "n_population_train": 14728,
+      "n_population_control": 14728,
+      "query_arities": [
+        3,
+        5,
+        7
+      ],
+      "queries_by_arity": {
+        "3": 10,
+        "5": 490
+      },
+      "status": "ok"
+    }
+  ],
+  "details": {
+    "attack_train_group_fingerprint": "30c9ebf542875f5d84be49fa2e0b698b81930845d4896857ab8127a7e051d2ec",
+    "attack_control_group_fingerprint": "da78cee8c0368b61280e010c9fc638d1bf6616263f1f2cf71271d79286fa0277"
+  },
+  "elapsed_seconds": 4.077699200017378
+}

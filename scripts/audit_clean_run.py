@@ -302,7 +302,7 @@ PRIVACY_NUMERIC_COLUMNS = (
     "train_record_reproduction_rate",
     "categorical_train_match_rate",
     "categorical_train_reproduction_rate",
-    "full_profile_rare_rate",
+    "full_profile_low_support_rate",
     "full_profile_unsupported_rate",
     "dcr_train_p01",
     "dcr_train_p05",
@@ -313,10 +313,10 @@ PRIVACY_NUMERIC_COLUMNS = (
     "nndr_train_median",
     "mia_dcr_auc",
     "mia_dcr_advantage",
-    "whitebox_mia_auc",
-    "whitebox_mia_advantage",
-    "whitebox_mia_best_feature_auc",
-    "whitebox_mia_best_feature_advantage",
+    "learned_neighbor_mia_auc",
+    "learned_neighbor_mia_advantage",
+    "learned_neighbor_mia_best_feature_auc",
+    "learned_neighbor_mia_best_feature_advantage",
 )
 
 PAPER_MAIN_TABLES = (
@@ -747,7 +747,7 @@ def _audit_config(
         "downstream_reporting": "per_model_plus_unweighted_macro_average",
         "privacy_numeric_range_reference": "train_only",
         "privacy_proximity_comparison": "deterministic_equal_row_pools",
-        "privacy_whitebox_cv": "stratified_group",
+        "privacy_learned_neighbor_cv": "stratified_group",
         "privacy_exact_match_scope": "target_categorical_numeric_strict",
         "privacy_categorical_match_scope": "target_and_categorical",
         "runtime_clock": "time.perf_counter",
@@ -2560,9 +2560,9 @@ def _audit_successful_metrics(
             "exact_test_match_rate",
             "train_record_reproduction_rate",
             "test_record_reproduction_rate",
-            "full_profile_rare_rate",
+            "full_profile_low_support_rate",
             "full_profile_unsupported_rate",
-            "full_profile_unique_rate",
+            "full_profile_distinct_ratio",
             "dcr_train_zero_rate",
             "dcr_test_zero_rate",
             "train_closer_rate",
@@ -2570,10 +2570,10 @@ def _audit_successful_metrics(
             "train_test_distance_tie_rate",
             "mia_dcr_auc",
             "mia_dcr_advantage",
-            "whitebox_mia_auc",
-            "whitebox_mia_advantage",
-            "whitebox_mia_best_feature_auc",
-            "whitebox_mia_best_feature_advantage",
+            "learned_neighbor_mia_auc",
+            "learned_neighbor_mia_advantage",
+            "learned_neighbor_mia_best_feature_auc",
+            "learned_neighbor_mia_best_feature_advantage",
         )
         distance_columns = (
             "dcr_train_mean",
@@ -2593,8 +2593,8 @@ def _audit_successful_metrics(
         rules.update(
             {
                 "dcr_privacy_gap_mean": (-1.0, 1.0),
-                "whitebox_mia_n_candidates": (1.0, None),
-                "whitebox_mia_n_features": (1.0, None),
+                "learned_neighbor_mia_n_candidates": (1.0, None),
+                "learned_neighbor_mia_n_features": (1.0, None),
             }
         )
         _audit_finite_ranges(
@@ -2629,7 +2629,7 @@ def _audit_disclosure_burden(
         "numeric_raw_min_observed_before_suppression",
         "rare_combination_exposure_rate",
         "unsupported_combination_rate",
-        "unique_profile_rate",
+        "protected_profile_distinct_ratio",
     )
     if not _require_columns(disclosure, required, report, context):
         return
@@ -2651,7 +2651,7 @@ def _audit_disclosure_burden(
             "numeric_raw_min_observed_before_suppression": (0.0, None),
             "rare_combination_exposure_rate": (0.0, 1.0),
             "unsupported_combination_rate": (0.0, 1.0),
-            "unique_profile_rate": (0.0, 1.0),
+            "protected_profile_distinct_ratio": (0.0, 1.0),
         },
         report,
         f"{context} release burden",
@@ -2827,14 +2827,14 @@ def _audit_privacy(df: pd.DataFrame, spec: PhaseSpec, report: AuditReport) -> No
         locations = np.argwhere(invalid)[:5]
         examples = [(int(row), PRIVACY_NUMERIC_COLUMNS[int(column)]) for row, column in locations]
         report.error(f"{context}: non-finite required privacy metrics; examples={examples}")
-    if "whitebox_mia_best_feature" not in df.columns or df["whitebox_mia_best_feature"].map(_blank).any():
-        report.error(f"{context}: whitebox_mia_best_feature must be present for every row")
+    if "learned_neighbor_mia_best_feature" not in df.columns or df["learned_neighbor_mia_best_feature"].map(_blank).any():
+        report.error(f"{context}: learned_neighbor_mia_best_feature must be present for every row")
     protocol = {
         "exact_match_scope": "target_categorical_numeric_strict",
         "categorical_match_scope": "target_and_categorical",
         "numeric_range_reference": "train_only",
         "proximity_comparison_scope": "deterministic_equal_row_pools",
-        "whitebox_mia_cv": "stratified_group",
+        "learned_neighbor_mia_cv": "stratified_group",
     }
     if _require_columns(df, tuple(protocol), report, context):
         for column, expected in protocol.items():
@@ -3256,7 +3256,7 @@ CORE_COMPARISON_METRICS: dict[str, tuple[str, ...]] = {
     "disclosure_metrics.csv": (
         "rare_combination_exposure_rate",
         "unsupported_combination_rate",
-        "unique_profile_rate",
+        "protected_profile_distinct_ratio",
     ),
 }
 

@@ -1,0 +1,16 @@
+{
+  "status": "issues_found",
+  "exact_paper_replication": false,
+  "arithmetic_replay": "passed",
+  "published_metrics_unchanged": true,
+  "metrics_sha256": "b83480c7974daf108a412f74d22e70e7efef3884d442047959848792a4fdc4f1",
+  "blocks_reviewed": 36,
+  "blocks_with_pruned_candidate_effect": 0,
+  "diagnostic_scope": "first prespecified shadow per block; not attack AUROC",
+  "issues": [
+    "ZK OUT-only variance filter can remove a candidate's IN/OUT signal",
+    "ZK pooled cross-target AUROC differs from source mean per-target AUROC",
+    "ZK validation is diagnostic-only, not source decision calibration",
+    "Reconstruction uses sparse direct Card queries and 16 paired targets, not source benchmark"
+  ]
+}

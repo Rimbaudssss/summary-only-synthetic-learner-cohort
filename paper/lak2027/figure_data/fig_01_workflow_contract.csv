@@ -1,7 +1,7 @@
 stage,zone,crosses_boundary,boundary_payload
-LA task contract,institution,False,"learner unit, eligibility, landmark, target, split, groups, capacity"
-training learner records,institution,False,none
-task and card publisher,institution,False,aggregate summaries only
-versioned Summary Card,external,True,versioned aggregate contract
-candidate pipeline,external,True,candidate pipeline specification
-protected real holdout,institution,False,none
+development_records,institution,False,learner rows
+task_statistics_release_review,institution,False,aggregate construction
+approved_card,external,True,reviewed aggregate contract
+synthetic_development,external,False,Card-only generation and selection
+returned_pipeline,institution,True,pipeline specification
+protected_holdout,institution,False,terminal evaluation

@@ -17,7 +17,7 @@
 | MOOC | censored_entropy | S1 | train_record_reproduction_rate |  |  | 0.000 |
 | MOOC | censored_entropy | S1 | categorical_train_match_rate |  |  | 0.000 |
 | MOOC | censored_entropy | S1 | categorical_train_reproduction_rate |  |  | 0.000 |
-| MOOC | censored_entropy | S1 | full_profile_rare_rate |  |  | 0.000 |
+| MOOC | censored_entropy | S1 | full_profile_low_support_rate |  |  | 0.000 |
 | MOOC | censored_entropy | S1 | full_profile_unsupported_rate |  |  | 0.000 |
 | MOOC | censored_entropy | S1 | dcr_train_p01 |  |  | 0.000 |
 | MOOC | censored_entropy | S1 | dcr_train_p05 |  |  | 0.000 |
@@ -28,10 +28,10 @@
 | MOOC | censored_entropy | S1 | nndr_train_median |  |  | 0.000 |
 | MOOC | censored_entropy | S1 | mia_dcr_auc |  |  | 0.000 |
 | MOOC | censored_entropy | S1 | mia_dcr_advantage |  |  | 0.000 |
-| MOOC | censored_entropy | S1 | whitebox_mia_auc |  |  | 0.000 |
-| MOOC | censored_entropy | S1 | whitebox_mia_advantage |  |  | 0.000 |
-| MOOC | censored_entropy | S1 | whitebox_mia_best_feature_auc |  |  | 0.000 |
-| MOOC | censored_entropy | S1 | whitebox_mia_best_feature_advantage |  |  | 0.000 |
+| MOOC | censored_entropy | S1 | learned_neighbor_mia_auc |  |  | 0.000 |
+| MOOC | censored_entropy | S1 | learned_neighbor_mia_advantage |  |  | 0.000 |
+| MOOC | censored_entropy | S1 | learned_neighbor_mia_best_feature_auc |  |  | 0.000 |
+| MOOC | censored_entropy | S1 | learned_neighbor_mia_best_feature_advantage |  |  | 0.000 |
 | MOOC | censored_entropy | S2 | auroc_utility_ratio | 0.774 | 0.009 | 3.000 |
 | MOOC | censored_entropy | S2 | top10_recall_ratio | 0.996 | 0.005 | 3.000 |
 | MOOC | censored_entropy | S2 | risk_spearman | 0.746 | 0.020 | 3.000 |
@@ -49,7 +49,7 @@
 | MOOC | censored_entropy | S2 | train_record_reproduction_rate |  |  | 0.000 |
 | MOOC | censored_entropy | S2 | categorical_train_match_rate |  |  | 0.000 |
 | MOOC | censored_entropy | S2 | categorical_train_reproduction_rate |  |  | 0.000 |
-| MOOC | censored_entropy | S2 | full_profile_rare_rate |  |  | 0.000 |
+| MOOC | censored_entropy | S2 | full_profile_low_support_rate |  |  | 0.000 |
 | MOOC | censored_entropy | S2 | full_profile_unsupported_rate |  |  | 0.000 |
 | MOOC | censored_entropy | S2 | dcr_train_p01 |  |  | 0.000 |
 | MOOC | censored_entropy | S2 | dcr_train_p05 |  |  | 0.000 |
@@ -60,10 +60,10 @@
 | MOOC | censored_entropy | S2 | nndr_train_median |  |  | 0.000 |
 | MOOC | censored_entropy | S2 | mia_dcr_auc |  |  | 0.000 |
 | MOOC | censored_entropy | S2 | mia_dcr_advantage |  |  | 0.000 |
-| MOOC | censored_entropy | S2 | whitebox_mia_auc |  |  | 0.000 |
-| MOOC | censored_entropy | S2 | whitebox_mia_advantage |  |  | 0.000 |
-| MOOC | censored_entropy | S2 | whitebox_mia_best_feature_auc |  |  | 0.000 |
-| MOOC | censored_entropy | S2 | whitebox_mia_best_feature_advantage |  |  | 0.000 |
+| MOOC | censored_entropy | S2 | learned_neighbor_mia_auc |  |  | 0.000 |
+| MOOC | censored_entropy | S2 | learned_neighbor_mia_advantage |  |  | 0.000 |
+| MOOC | censored_entropy | S2 | learned_neighbor_mia_best_feature_auc |  |  | 0.000 |
+| MOOC | censored_entropy | S2 | learned_neighbor_mia_best_feature_advantage |  |  | 0.000 |
 | MOOC | censored_entropy | S3 | auroc_utility_ratio | 0.774 | 0.009 | 3.000 |
 | MOOC | censored_entropy | S3 | top10_recall_ratio | 0.996 | 0.005 | 3.000 |
 | MOOC | censored_entropy | S3 | risk_spearman | 0.746 | 0.020 | 3.000 |

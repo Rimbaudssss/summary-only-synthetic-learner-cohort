@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "refits": 27,
+  "recomputed_attack_rows": 81,
+  "metric_csv_sha256": "0d90fab07bdce719eac6b1f0e2943e4236448ecec7342ecc7446bdd712f2b931",
+  "protocol_sha256": "66b472025b81e8582881fa6e9ddea10686579ec0b287f75c0fd89d202b7c034c",
+  "original_artifacts_and_cards": "unchanged",
+  "checkpoints": "verified_private",
+  "training_configuration": "original",
+  "model_internal_access": "persisted_parameters_and_transforms"
+}

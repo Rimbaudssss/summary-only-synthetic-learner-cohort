@@ -6,6 +6,10 @@
 \usepackage{url}
 \usepackage{multirow}
 \usepackage{placeins}
+\graphicspath{{../draft/}}
+\makeatletter
+\def\input@path{{../draft/}}
+\makeatother
 \hypersetup{
   hidelinks,
   colorlinks,
@@ -18,7 +22,7 @@
   pdfauthor={Anonymous Author(s)}
 }
 
-\newcommand{\summit}{SUMMIT-LA}
+\newcommand{\summit}{SUMMIT}
 \newcommand{\card}{Summary Card}
 \newcommand{\tstr}{TSTR}
 \newcommand{\auc}{AUROC}
@@ -36,7 +40,7 @@
 \Published{}
 \Volume{0}
 \Number{0}
-\Pages{1---12}
+\Pages{1---14}
 \Doi{00.0000/under-review}
 
 \Notesname{Notes for Practice}
@@ -55,41 +59,41 @@
 \section{Introduction}
 \addcontentsline{toc}{section}{Introduction}
 
-Predictive learning analytics (LA) development is more than fitting a final classifier. Collaborators define the learner unit and eligible cohort, fix a prediction landmark and target horizon, implement transformations, compare candidate pipelines, prototype risk rankings under limited advising capacity, and inspect group-facing behavior before any institutional validation \cite{greller2012translating,arnold2012course,wolff2013improving,jayaprakash2014early}. In real educational environments, university IT offices and institutional research centers face strict regulatory mandates under FERPA and GDPR. They cannot release raw student activity logs to external educational technology vendors or cross-institutional research partners. This creates a difficult practical dilemma. Institutions must either bear severe privacy compliance risks by exporting microdata, or force external teams to build models on disconnected public benchmarks like Titanic or Adult. Those non-educational datasets fail to capture early academic risk dynamics. The practical question is therefore what an external collaborator can develop when learner-row access is unavailable.
+Predictive learning analytics (LA) development involves defining the eligible learner cohort, prediction landmark and target horizon, implementing transformations, comparing pipelines and inspecting risk rankings before institutional validation \cite{greller2012translating,arnold2012course,wolff2013improving,jayaprakash2014early}. Privacy concerns and institutional governance can constrain access to the records linking learner characteristics and activities with outcomes. This complicates external collaboration even when a task and research purpose are agreed. We ask what collaborators can develop when original learner records cannot be shared.
 
-Existing synthetic-data work does not directly answer that question. CTGAN, TVAE, TabDDPM, and related tabular generators first fit learner-level rows and then emit synthetic rows \cite{xu2019ctgan,kotelnikov2023tabddpm,borisov2023language}. They address a \emph{raw rows $\rightarrow$ synthetic rows} workflow, whereas our motivating constraint removes the first term for the external developer. Their outputs may be useful and can reduce direct exposure, but are not automatically anonymous \cite{berg2016reference,liu2024scaling,stadler2022synthetic,giomi2023unified}. The distinction is an access boundary, not a claim that raw-row generators are technically inadequate.
+CTGAN, TVAE, TabDDPM and related generators require learner-row fitting \cite{xu2019ctgan,kotelnikov2023tabddpm,borisov2023language}, which must remain institutional under this boundary. Their outputs can be useful but are not automatically anonymous \cite{berg2016reference,liu2024scaling,stadler2022synthetic,giomi2023unified}. Our distinction concerns who can perform synthesis, not whether learner-row generators are technically adequate.
 
-We study an aggregate-only LA sandbox. The institution retains learner records, defines the task, publishes a compact versioned \emph{\card}, and protects the real holdout. The external collaborator receives only approved aggregate counts and moments, compiles an executable development cohort, and returns a candidate pipeline for institutional evaluation. Synthetic rows are engineering artifacts, not substitutes for learners. The card is the governed release, the cohort is one compilation, and the pipeline, not a synthetic individual's realism, is the object evaluated against protected learners.
+In an aggregate-only LA sandbox, the institution defines the task, constructs and reviews a versioned \emph{\card}, and retains the real holdout. External collaborators generate development cohorts from approved counts and moments, then return pipelines for institutional evaluation. Synthetic rows are engineering artifacts rather than representations of individual learners.
 
-This boundary changes the scientific question from finding one universally minimal card to asking: \emph{How does the aggregate information required depend on what the collaborator needs to prototype and where the task's predictive signal resides?} We examine learner-risk prediction, capacity-constrained intervention ranking, selection among prespecified pipelines, and selected group-error and low-support-combination diagnostics. These activities may require different information, while final probability calibration, local thresholds, intervention policy, and deployment validity remain institutional. The intended result is consequently a purpose- and task-signal-dependent information-to-capability frontier rather than a generator leaderboard.
+The usefulness of this division depends on both released information and reconstruction choices. Marginals do not identify predictor--outcome relationships, while outcome-conditioned summaries still omit within-outcome dependencies. We introduce \summit{}, which combines available joint information and accounts for support counts and suppressed entries when reconstructing a cohort. Generation uses only the \card{}, never the original learner records.
+
+We compare profiles with \summit{} fixed and methods given identical Cards. Statistical agreement and prediction on protected real learners are complementary: moment fit need not imply predictive transfer. Synthetic-only pipeline selection tests a development choice, with capacity ranking and group diagnostics as supporting checks. Attacks assess both Cards and generated artifacts. Neither is presented as a privacy mechanism, and empirical results do not establish formal privacy guarantees.
 
 We evaluate four fixed nested learner-information profiles, S1--S4, and ask:
 
 \begin{description}[leftmargin=1.3cm,style=nextline]
-\item[RQ1] Under the controlled access contract, what technical feasibility do aggregate-only sandboxes show for risk prioritization and pipeline selection on protected cohorts?
-\item[RQ2] Which learner-information increments support those capabilities, and how does the answer depend on where task-relevant signal resides?
-\item[RQ3] After predictive performance saturates, do selected intersections justify their added release burden for group-error and low-support-combination diagnostics?
+\item[RQ1] How does the information included in a Summary Card affect risk prediction and model selection on real learners?
+\item[RQ2] When synthesis methods receive identical Summary Cards, how do their reconstruction choices affect statistical fidelity and predictive utility?
+\item[RQ3] What empirical disclosure risks are observed across Summary Card profiles under the tested attacks?
 \end{description}
 
-We contribute, first, a controlled LA collaboration and access framework in which learner records remain institutional, external collaborators receive a versioned aggregate task contract, and final evaluation remains on protected learner-disjoint cohorts. Second, we empirically map progressively richer aggregate learner information to risk prioritization, pipeline selection, and audit prototyping, showing why sufficiency depends on purpose and task signal. Third, we identify the representation mechanism necessary to realize this capability: under identical S4 aggregate releases, naive condition-independent synthesis creates artifactual label rules that cause flexible tree pipelines to collapse (e.g., LightGBM AUROC dropping to .581 on OULAD and .545 on UCI), whereas our suppression-aware, support-gated joint compiler (\summit{}) robustly transfers across linear, neural, and tree models. Supporting LLM, raw-row, fidelity, runtime, and empirical-privacy comparisons qualify rather than define the contribution.
+We contribute \summit{} and a controlled assessment of summary content, reconstruction choices and empirical disclosure risk, with LLM and learner-row generators as access-aware context. Real-data validation, calibration, intervention decisions and deployment remain institutional.
 
 \section{Background and Related Work}
 
 \subsection{Predictive LA as a governed development workflow}
 
-Predictive LA is not only a model-selection problem. A useful system must define an actionable target, a prediction landmark, an eligible cohort, and a route from risk scores to support \cite{arnold2012course,wolff2013improving,jayaprakash2014early}. Temporal validity determines which predictors legitimately precede the outcome; learner-disjoint evaluation prevents another enrolment of the same person from crossing the split; fixed review capacity changes which ranking errors matter; and subgroup inspection reveals behavior hidden by overall AUROC. These choices make governance part of technical design: a high-performing score does not establish an appropriate target, fair intervention, or institutional legitimacy \cite{pardo2014ethical,drachsler2016delicate,kitto2019practical}. We therefore treat task definition, capacity ranking, audit prototyping, and institutional validation as one governed development workflow.
+Predictive LA requires an actionable target, prediction landmark, eligible cohort and route from risk scores to support \cite{arnold2012course,wolff2013improving,jayaprakash2014early}. Temporal validity, learner-disjoint evaluation, review capacity and subgroup inspection determine which errors matter. Predictive performance alone establishes neither fair intervention nor institutional legitimacy \cite{pardo2014ethical,drachsler2016delicate,kitto2019practical}; these constraints therefore enter our task and evaluation contracts rather than being deferred to deployment.
 
 \subsection{Synthetic learner data and access classes}
 
-Synthetic learner data have been studied as development inputs and evaluated across fidelity, utility, and privacy \cite{berg2016reference,liu2024scaling}. Most current generators nevertheless address a different access problem. CTGAN, TVAE, TabDDPM, and related tabular models are fitted to learner-level rows before producing a shareable artifact \cite{xu2019ctgan,kotelnikov2023tabddpm}. They may learn dependencies absent from a low-order release, but their training presupposes the access that is unavailable in our motivating setting. Synthetic outputs can also reproduce records or leak membership signal and are not anonymous merely because identifiers have been removed \cite{stadler2022synthetic,giomi2023unified}.
-
-We therefore distinguish \emph{raw-row generators}, which must be fitted institutionally, from \emph{summary-only generators}, which are access-matched to an external collaborator. Real-trained models and raw-row generators provide useful context for the cost of the access boundary, but are not access-matched competitors. Prompted language models offer another compiler once aggregates exist \cite{borisov2023language}. Sending a card to an external service, however, introduces another authorized recipient and does not guarantee reproducible joint allocation. We evaluate prompted services under the same released S4 information, quotas, and schema checks as \summit{} while keeping their governance and provenance limitations explicit.
+Synthetic learner data are evaluated across fidelity, utility and privacy \cite{berg2016reference,liu2024scaling}. Learner-row generators may learn dependencies absent from low-order releases \cite{xu2019ctgan,kotelnikov2023tabddpm}, but require institutional fitting and can leak membership information \cite{stadler2022synthetic,giomi2023unified}. They and Real training provide contextual references, not access-matched competition. Prompted language models offer another summary-to-cohort route \cite{borisov2023language}; sending a Card to a service introduces an additional recipient. Our LLM comparison holds S4 information, quotas and validation checks fixed while retaining artifact-provenance limitations.
 
 \subsection{Aggregate reconstruction and disclosure}
 
-Aggregate population synthesis offers a closer methodological starting point. Iterative proportional fitting (IPF) can construct an inspectable maximum-entropy table consistent with released margins \cite{deming1940least,beckman1996creating}. Yet a practical educational release must also handle suppression, bounded support, numerical moments, and an otherwise unobserved outcome assignment. Naive IPF implementations can mistake suppressed cells for structural zeros or require an impractical Cartesian grid; our compiler instead bounds suppressed cells, orders constraints deterministically, and caps the core grid. These statistical primitives are domain-general; our contribution is their use inside an explicitly defined learner-analytics task, release, development, and protected-evaluation contract.
+Iterative proportional fitting (IPF) provides an inspectable maximum-entropy construction from released margins \cite{deming1940least,beckman1996creating}. Practical releases additionally require bounded support, suppression, numerical moments and outcome allocation. Our method bounds suppressed cells rather than treating them as structural zeros, orders constraints deterministically and caps the Cartesian grid. These domain-general primitives support the controlled assessment of information content and reconstruction choices.
 
-Minimum-cell rules do not provide differential privacy because overlapping tables and auxiliary information can expose relationships not visible in any single cell \cite{hundepool2012statistical,dwork2014algorithmic}. Our focus is an empirical release-design question: under a fixed aggregate-only boundary, which learner information supports which predictive-LA development activities on a protected real cohort?
+Minimum-cell rules do not provide differential privacy: overlapping tables and auxiliary knowledge can expose relationships absent from individual cells \cite{hundepool2012statistical,dwork2014algorithmic}. We consequently evaluate specified disclosure attacks alongside predictive utility.
 
 \section{Aggregate-Only Predictive LA Prototyping Framework}
 
@@ -102,7 +106,7 @@ Under the simulated access contract, the institution retains learner records, co
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_01_governed_workflow.pdf}
-\caption{Controlled predictive-LA task and access contract. The institution fixes the task, releases an approved Summary Card, retains learner records and the protected holdout, and evaluates a returned pipeline. The experiment simulates this division of access; it does not constitute a production deployment.}
+\caption{Division of work and summary-driven synthesis. A distinguishes institutional task definition, Card construction and release review from external cohort generation and pipeline development; a selected pipeline returns for evaluation on a protected real holdout. Learner-row generator fitting remains an institutional alternative. B summarizes \summit{} reconstruction from released constraints, support and suppression information. No original learner row enters the generation stage. The experiment simulates this access boundary rather than a production deployment.}
 \label{fig:workflow}
 \end{figure}
 
@@ -115,13 +119,12 @@ Aggregates are not presumed harmless. A recipient may combine tables and version
 Table~\ref{tab:tiers} defines four fixed, nested information profiles. S1 (Learner Cohort Profile) contains target counts, one-way categorical counts, and global numerical summaries but deliberately contains no predictor--outcome relationship. We use it as a \emph{negative control}: it should support schema and software integration, not reliable discrimination. S2 (Outcome-Linked Categorical Profile) adds each categorical predictor crossed with outcome. S3 (Outcome-Linked Quantitative Profile) retains the global summaries and adds target-conditioned numerical summaries. S4 (Intersection-Enriched Profile) adds selected categorical intersections crossed with outcome.
 
 \input{tables/table_01_release_contract}
-\FloatBarrier
 
 The names describe information content rather than presumed utility. S2 exposes low-order categorical risk but omits numerical outcome shifts and most predictor co-occurrence. S3 exposes quantitative shifts without cross-numeric covariance, numeric-by-category dependence, or temporal autocorrelation. S4 exposes selected profiles that may matter for subgroup/support inspection, while increasing release and inferential burden. The largest rounded mean release contains 335 release-report entries, where an entry is one released count cell or one numerical-moment record; none contains learner IDs or learner rows.
 
-\subsection{\summit{} reference compiler}
+\subsection{\summit{} synthesis method}
 
-\summit{} makes the release ladder executable. Given only card $C$, requested size $n$, and replicate seed $r$, it returns the declared target, categorical and numerical fields, and a generated identifier. The same $(C,n,r)$ is reproducible; values remain within released support and bounds, missingness uses deterministic largest-remainder allocation, and the joint route preserves the rounded target quota. The compiler is an enabling implementation for the access experiment, not the paper's primary claim.
+\summit{} makes the release ladder executable. Given only card $C$, requested size $n$, and replicate seed $r$, it returns the declared target, categorical and numerical fields, and a generated identifier. The same $(C,n,r)$ is reproducible; values remain within released support and bounds, missingness uses deterministic largest-remainder allocation, and the joint route preserves the rounded target quota. Its reconstruction combines bounded categorical projection, sparse numeric evidence and support-gated outcome allocation; the controlled comparisons evaluate these choices separately from the amount of released information.
 
 \subsubsection{Suppression-aware categorical skeleton}
 
@@ -144,7 +147,7 @@ a=\min\{3,\max(1,\#\{j:e_j\geq .70\})\}
 \label{eq:active}
 \end{equation}
 
-features transmit target-conditioned evidence. Remaining numerical fields use global moments. We cap active numeric features at three because early behavioral indicators in LMS logs, such as click counts, dwell time, and assignment submissions, often exhibit strong collinearity. Activating the top three effects captures the dominant predictive variance. Activating many weak continuous features via independent sampling would dilute genuine associations and introduce high-dimensional synthetic noise. The card alone determines the gate, and sparse activation limits synthetic separability.
+features transmit target-conditioned evidence. Remaining numerical fields use global moments. The cap of three belongs to the shared development-calibrated configuration. Its purpose is to limit compounded outcome evidence from independently generated numerical fields; the Card does not identify their omitted covariance or guarantee that the selected effects capture dominant joint variance. The Card alone determines the gate.
 
 \subsubsection{Support-gated joint-outcome compilation}
 
@@ -159,7 +162,6 @@ When target-conditioned moments are absent or $n_{\min}<500$, the projected late
 Table~\ref{tab:data} defines three binary-risk tasks and the learner-group keys used to prevent cross-partition recurrence.
 
 \input{tables/table_02_task_contracts}
-\FloatBarrier
 
 For \textbf{UCI Student Performance}, we pool Mathematics and Portuguese records and hash the documented 13-attribute cross-subject match into a split-only person key \cite{cortez2008using,cortez2008studentdata}. The target is final grade below 10; G1/G2 are excluded. Incomplete acquisition times mean this is not a strict landmark task. For \textbf{OULAD}, we construct one cumulative day-56 snapshot among learners registered and not yet withdrawn; the target is later Fail/Withdrawn, and all presentations of an \texttt{id\_student} share a split \cite{kuzilek2017oulad}. For the \textbf{HarvardX MOOC} person-course release, absence of an event log precludes weekly prefixes; at registration we predict no recorded interaction after day 28, exclude inadequate follow-up or inconsistent dates, and deterministically sample 50,000 rows \cite{harvardx2014personcourse}. Outcome, certification, withdrawal, and full-course fields are forbidden as applicable.
 
@@ -187,7 +189,13 @@ Pipeline-selection transfer uses a frozen 12-pipeline grid: four prespecified va
 
 where $m^*_{\mathrm{syn}}$ is the synthetic-selected candidate. Candidate rank correlation and top-three agreement are supplementary because exact ranks are unstable among near-tied pipelines.
 
-Audit prototyping uses protected-group FNR-gap error relative to Real, group-risk ordering, and exposure to protected-attribute/outcome combinations that are rare or unseen in raw training. These diagnose whether a sandbox can preview selected group-facing behavior and low-support combinations, not whether a system is fair. Release-report entries (released count cells plus numerical-moment records) and bytes describe release footprint; they are not a privacy budget. Headline cohort-construction wall times are reported in the main text; calibration, fidelity to released summaries, record-collision/distance diagnostics, group-aware membership attacks, and component-level runtime qualify the boundary and remain supplementary. We report three-replicate means and descriptive nominal intervals.
+Audit prototyping uses protected-group FNR-gap error relative to Real, group-risk ordering, and exposure to protected-attribute/outcome combinations that are rare or unseen in raw training. These diagnose selected group-facing behavior, not fairness. Release-report entries (released count cells plus numerical-moment records) and bytes describe release footprint; they are not a privacy budget. For reconstruction fidelity we separate released categorical tables, global numeric summaries and outcome-conditioned numeric summaries, preserving coverage rather than combining unlike errors into one score. Means and descriptive sample standard deviations summarize three replicates; retained per-replicate points are shown where available.
+
+\subsection{Disclosure-risk evaluation}
+
+Generated-cohort attacks cover \summit{} S3/S4 and six comparators, with learner pools matched across methods within each attack. DOMIAS-KDE and paired DCR use a disjoint real reference; DOMIAS additionally fits its density. Learned MIA uses synthetic-neighbor and Card-count features with supervised five-fold learner-disjoint membership CV, not weights or artifact-only access. Controlled outcome/protected inference, linkage and singling out report signed training-minus-control success; low-FPR points are descriptive. Each cross-task endpoint averages the three datasets equally within a seed, then reports mean/sample SD over three seed macros---not pooled-candidate ROC or nine independent replicates.
+
+Direct-Card attacks cover S1--S4: reference-based Gaussian LR, Card-derived-shadow ZK-MIA and paired-secret linear reconstruction with known nonsecret cohort rows. Their different auxiliary knowledge and secrets preclude a common privacy score. Full protocols, baselines, finite-sample limitations and the unresolved ZK screening/evaluation caveat are documented in the supplement.
 
 \subsection{Ethical scope}
 
@@ -199,60 +207,54 @@ ChatGPT (GPT-5.6 xhigh), DeepSeek (v4 pro), and Grok (4.6 expert) generated the 
 
 \subsection{Information-to-capability frontier}
 
-Table~\ref{tab:headline-results} and Figure~\ref{fig:information-capability} jointly answer RQ1--RQ2. S1 is the negative control: macro AUROC was .447, .490, and .488 on UCI, OULAD, and MOOC, and its AUPRC (.215, .430, .656) tracked prevalence (.220, .418, .667). It supported executable schemas and model interfaces but not reliable learner-risk discrimination. S2 categorical outcome links raised macro AUROC to .683, .643, and .723, showing that the first useful increment depended on categorical risk signal.
+Table~\ref{tab:headline-results} and Figure~\ref{fig:information-capability} address RQ1. S1 is the negative control: macro AUROC was .447, .490, and .488 on UCI, OULAD, and MOOC, and its AUPRC (.215, .430, .656) tracked prevalence (.220, .418, .667). It supported executable schemas and model interfaces but not reliable learner-risk discrimination. S2 categorical outcome links raised macro AUROC to .683, .643, and .723, showing that the first useful increment depended on categorical risk signal.
 
 \input{tables/table_03_headline_results}
 
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_02_information_capability_frontier.pdf}
-\caption{Information-to-capability frontier under the controlled access contract. The figure aligns three decision-facing outcomes: S1--S4 macro \tstr{} AUROC, top-decile recall relative to paired Real training, and Real-holdout regret after synthetic-only pipeline selection. Values are three-replicate means; Real is context, not an access-matched method.}
+\caption{Information profiles for risk prediction and pipeline selection. Columns identify the three datasets. The upper row reports S1--S4 protected-holdout AUROC, macro-averaged over LR, MLP and LightGBM within each replicate; faint points are the three replicates and the Real-trained guide is contextual. The lower row reports holdout selection regret after synthetic-only cross-validation among 12 prespecified pipelines; lower is better. Regret markers and whiskers are the retained three-replicate mean and sample SD, not reconstructed individual observations. Capacity-constrained prioritization is reported separately in Supplementary Figure~S5.}
 \label{fig:information-capability}
 \end{figure}
 
 S3 quantitative outcome links reached macro AUROC .735, .785, and .737 versus Real .771, .825, and .792. The corresponding model-family ranges were .717--.748, .782--.787, and .735--.739, so the finding was not confined to the linear pipeline. At 10\% review capacity, S3 retained .854, .954, and .935 of Real-trained recall. These values support technical feasibility for capacity-constrained risk prioritization, not evidence that an intervention would be effective.
 
-The information increments differed by task signal. S1-to-S2 macro-AUROC changes were $+.236$, $+.153$, and $+.235$, whereas S2-to-S3 changes were $+.052$, $+.142$, and $+.014$ for UCI, OULAD, and MOOC. Thus numerical outcome links were decisive on OULAD, incremental on UCI, and small after MOOC's categorical signal. For MOOC, S2 already retained .996 of Real top-decile recall and yielded .0007 selection regret, compared with .935 and .0013 at S3. There is no task-independent tier that can be labeled the minimum without specifying both purpose and signal structure.
+The information increments differed by task signal. S1-to-S2 macro-AUROC changes were $+.236$, $+.153$, and $+.235$, whereas S2-to-S3 changes were $+.052$, $+.142$, and $+.014$ for UCI, OULAD, and MOOC. These are end-to-end profile contrasts: S3 also makes the joint route eligible where support permits, so they do not alone isolate the effect of numerical evidence. The fixed-compiler contrast below provides that control. For MOOC, S2 already retained .996 of Real top-decile recall and yielded .0007 selection regret, compared with .935 and .0013 at S3. There is no task-independent tier that can be labeled the minimum without specifying both purpose and signal structure.
 
 The sandbox also supported a bounded development choice. Among 12 prespecified pipelines, S3 Real-holdout selection regret was .0105, .0004, and .0013; S4 regret was .0114, .0004, and .0025. Exact ranks were less stable because OULAD and MOOC candidate spreads were only .0070--.0092 AUROC, so regret is more decision-relevant than rank agreement. At S3/S4, a supplementary queue-overlap stress test showed above-chance agreement, while effects over the full tier sequence were non-monotonic; individual queue membership therefore does not define the frontier.
 
-\subsection{Intersection cost and audit benefit}
+Selected group diagnostics provide supporting checks rather than a separate claim of predictive improvement. From S3 to S4, macro AUROC changed only $+.0052$, $-.0019$, and $+.0003$ on UCI, OULAD, and MOOC, while mean release-report entries rose from 212 to 243, 254 to 298, and 146 to 335. FNR-gap error fell from .194 to .181, .115 to .098, and .151 to .101; low-support-combination exposure also fell, but group-risk ordering was mixed. Supplementary Figure~S2 retains these cost--benefit contrasts. S4 does not dominate S3, and these measures are not fairness or privacy guarantees.
 
-RQ3 asks what S4 intersections add once predictive discrimination has largely saturated. Figure~\ref{fig:intersection} contrasts that benefit with release burden. From S3 to S4, macro AUROC changed only $+.0052$, $-.0019$, and $+.0003$ on UCI, OULAD, and MOOC. Mean release-report entries nevertheless rose from 212 to 243, 254 to 298, and 146 to 335.
-
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_03_intersection_cost_benefit.pdf}
-\caption{S3-to-S4 intersection cost--benefit after discrimination had largely saturated. The panels compare protected-group FNR-gap error, low-support-combination exposure, and release footprint. A release-report entry is one released count cell or one numerical-moment record. Lower exposure means fewer generated rows occupy protected-attribute/outcome combinations that were rare or unseen in raw training; it is not a coverage, fairness, or privacy guarantee.}
-\label{fig:intersection}
-\end{figure}
-
-The same increment reduced FNR-gap error from .194 to .181, .115 to .098, and .151 to .101, and reduced low-support-combination exposure from .284 to .267, .0101 to .0065, and .349 to .180. Group-risk ordering was mixed rather than uniformly improved and is reported in the supplement. S4 therefore does not dominate S3: it may be warranted for specified group-error and low-support-combination diagnostics, but its extra entries are not justified by discrimination alone.
-
-\FloatBarrier
-\subsection{Representation and compiler mechanism validity}
+\subsection{Same-Card reconstruction and predictive transfer}
 \label{sec:compiler-mechanism}
 
-Releasing aggregate information is a necessary condition for external development, but Figure~\ref{fig:compiler-mechanism} demonstrates that it is not sufficient: the compilation rule itself determines whether released relationships transfer to non-linear learners without inducing synthetic artifacts.
-
-Under the identical S4 Summary Card, naive feature-by-target draws (\emph{Y-conditioned independent}) and unconstrained moment forcing (\emph{IPF + target moments}) achieve moderate transfer for linear and neural models but cause flexible tree pipelines to collapse: LightGBM AUROC drops to .545 on UCI, .581 on OULAD, and .635 on MOOC, compared to .728, .779, and .736 under \summit{}. Because naive sampling shifts each continuous predictor independently by outcome, it synthesizes an artificially separable joint rule across features that does not exist in the real distribution. Tree models greedily split on these compounded synthetic artifacts, failing to generalize to protected real learners.
-
-Conversely, suppression-aware maximum-entropy projection with global moments alone remains stable across model families (.640--.730) but cannot recover the numerical shifts required on OULAD (.645 macro AUROC). Full \summit{} integrates bounded suppression-aware projection, adaptive sparse numeric gating, and support-gated additive joint-outcome compilation. This design simultaneously captures quantitative signals and prevents synthetic separability (.740, .783, and .738 macro AUROC across all model families).
-
-A complementary controlled S3 contrast (Supplementary Figure~S2) holds the joint compiler fixed and disables only released numerical target evidence. This reduced OULAD macro AUROC from .785 to .645 (paired $\Delta=.139\pm.027$) and MOOC from .737 to .721 ($\Delta=.016\pm.001$), isolating the quantitative gain to released numerical evidence rather than compiler routing alone.
+RQ2 holds the released information fixed. Figure~\ref{fig:fidelity-utility} compares six local reconstruction methods and three prompted LLM artifacts under identical S4 Cards. Its horizontal axis measures agreement with released outcome-conditioned numerical means, not full joint-distribution recovery. The vertical axis measures protected-real-holdout prediction. Supplementary Figure~S6 separates categorical tables, global and conditional numerical errors, missingness and coverage, so an error reduction in one family cannot conceal a deterioration in another.
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_04_compiler_mechanism_check.pdf}
-\caption{Compiler mechanism and representation validity under an identical S4 Summary Card. Cells show three-replicate mean protected-holdout AUROC across downstream model families. Naive outcome-conditioned and moment-forcing approaches cause tree pipelines (LightGBM) to collapse due to synthetic label artifacts, whereas \summit{} achieves robust multi-model transfer.}
-\label{fig:compiler-mechanism}
+\includegraphics[width=\linewidth]{figures/fig_03_fidelity_utility.pdf}
+\caption{Statistical agreement and predictive transfer from identical S4 Summary Cards. Six local reconstruction methods and three prompted LLM artifacts receive the same dataset/replicate Card and target cohort size. The horizontal axis averages outcome-conditioned numerical-mean absolute errors divided by the corresponding released SD (scale one when SD is at most $10^{-9}$); global moments do not enter this axis. The vertical axis averages real-holdout AUROC across LR, MLP and LightGBM within each replicate. Small markers show replicates and large markers their means. The symmetric-log horizontal scale is linear from zero through .001, then logarithmic; exact zero stays zero. LLM labels identify supplied artifacts, not controlled provider random streams. This measures published-constraint agreement, not complete joint-distribution recovery. Full fidelity and coverage components appear in Supplementary Figure~S6.}
+\label{fig:fidelity-utility}
 \end{figure}
 
-\FloatBarrier
+Closer summary fit was not sufficient for better transfer. On OULAD, scaled outcome-conditioned numerical-mean error was .0118 for IPF + target moments versus .1544 for \summit{}, while macro AUROC was .677 versus .783. On MOOC the corresponding errors were approximately $1.8\times10^{-6}$ and .0342, while AUROC was .694 and .738. Thus \summit{} is not uniformly best on fidelity, and the benefit of its reconstruction should be judged jointly with predictive transfer.
+
+Model-specific evidence also matters. Under the same S4 release, feature-by-target draws and IPF + target moments show weaker LightGBM transfer on UCI and OULAD than \summit{}; the complete method-by-architecture matrix is in Supplementary Figure~S4. Independently conditioning multiple features may induce a synthetic label rule unsupported by the real joint distribution, but AUROC differences alone do not establish that mechanism. The results demonstrate a reconstruction-dependent transfer gap, not direct observation of every omitted dependency.
+
+A controlled S3 contrast in Figure~\ref{fig:numeric-attribution} holds the joint compiler fixed and disables only released numerical target evidence. This reduced OULAD macro AUROC from .785 to .645 (paired $\Delta=.139\pm.027$) and MOOC from .737 to .721 ($\Delta=.016\pm.001$). The comparison attributes the gain to use of numeric evidence within the eligible compiler rather than to routing alone. UCI's minority support keeps the joint route inactive, so it is not included in this particular control.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_04_numeric_evidence_attribution.pdf}
+\caption{Controlled use of outcome-linked numerical evidence. The S3 Card, joint compiler, categorical skeleton, target quota, candidate procedure and random streams are held fixed; only numerical evidence is disabled. Panels show OULAD and MOOC across LR, MLP and LightGBM. Faint links connect paired replicates; emphasized markers and whiskers show means and sample SD over three replicates. UCI is inapplicable because its minority support keeps the joint route inactive. This isolates the use of numeric evidence within the same eligible compiler, not a change in the released Card.}
+\label{fig:numeric-attribution}
+\end{figure}
+
 \subsection{Access-matched compilation and contextual raw-row references}
 \label{sec:access-benchmark}
 
-Figure~\ref{fig:access-benchmark} and Table~\ref{tab:access-benchmark} place alternative synthetic-cohort construction routes beside the information frontier while retaining their access requirements. Among methods restricted to aggregate information, the evaluated S4 artifacts demonstrate that the released contract supports distinct compilation routes. Relative to \summit{} S4, the DeepSeek (v4 pro) artifact's AUROC differed by $+.002$ on UCI, $-.059$ on OULAD, and less than $+.001$ on MOOC. All three prompted models, ChatGPT (GPT-5.6 xhigh), DeepSeek (v4 pro), and Grok (4.6 expert), performed lower on OULAD (.704--.724 versus .783), while MOOC exhibited notable performance heterogeneity across models (.622--.738). Without explicit joint constraints, prompted generators struggle to balance multi-feature quantitative moments with categorical skeletons.
+Figure~\ref{fig:access-benchmark} and Table~\ref{tab:access-benchmark} place alternative synthetic-cohort construction routes beside the information frontier while retaining their access requirements. Among methods restricted to aggregate information, the evaluated S4 artifacts demonstrate that the released contract supports distinct compilation routes. Relative to \summit{} S4, the DeepSeek (v4 pro) artifact's AUROC differed by $+.002$ on UCI, $-.059$ on OULAD, and less than $+.001$ on MOOC. All three prompted models, ChatGPT (GPT-5.6 xhigh), DeepSeek (v4 pro), and Grok (4.6 expert), performed lower on OULAD (.704--.724 versus .783), while MOOC exhibited notable performance heterogeneity across models (.622--.738). These are artifact-specific observations, not evidence that every prompted generator will behave similarly or that one unmeasured dependency caused the gaps.
 
 Real-trained macro AUROC was .771, .825, and .792. Fixed-budget CTGAN, TVAE, and TabDDPM spanned .496--.705, .763--.786, and .727--.765. Those methods require learner-row fitting and therefore provide institutional context rather than access-matched competition.
 
@@ -261,69 +263,85 @@ Real-trained macro AUROC was .771, .825, and .792. Fixed-budget CTGAN, TVAE, and
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_05_access_class_benchmark.pdf}
-\caption{Access-aware context for synthetic-cohort construction. Points show LR/MLP/LightGBM macro AUROC; bands span the three model-family means and whiskers are descriptive mean $\pm 1.96\,SE$ intervals over three learner-disjoint replicates. The upper lane contains Summary-Card-only routes: \summit{} S3/S4 anchors and three prompted artifacts generated from S4 cards; only the S4 summary methods are information-matched. The lower lane contains methods that require institutional learner-row access. Raw-row methods use a different access condition and fixed budgets, so the display is contextual rather than a generator leaderboard.}
+\caption{Access-aware comparison of synthetic-cohort construction. Points and whiskers show the mean and sample SD of LR/MLP/LightGBM macro AUROC over three learner-disjoint replicates. The upper lane contains Summary-Card-only routes: \summit{} S3/S4 anchors and three prompted artifacts generated from S4 Cards; only the S4 summary methods are information-matched. Full LLM model designations identify the evaluated artifacts. The lower lane contains methods requiring institutional learner-row access. Those methods use different access conditions and fixed budgets, so the display is contextual rather than an access-matched generator ranking.}
 \label{fig:access-benchmark}
 \end{figure}
 
-Table~\ref{tab:runtime} reports the corresponding cohort-construction wall times. \summit{} S4 compilation and synthesis took 2.50--5.41 seconds. Provenance-preserved raw-row fitting plus synthesis took 53.04--420.82 seconds for CTGAN, 105.62--222.04 for TVAE, and 184.33--189.95 for TabDDPM. Provider-side LLM generation latency was not captured when the external artifacts were supplied, so those cells remain explicit placeholders rather than substituting the much smaller local file-load time.
+Table~\ref{tab:runtime} reports the corresponding cohort-construction wall times. \summit{} S4 compilation and synthesis took 2.50--5.41 seconds. Provenance-preserved raw-row fitting plus synthesis took 53.04--420.82 seconds for CTGAN, 105.62--222.04 for TVAE, and 184.33--189.95 for TabDDPM. Provider-side LLM generation latency was not captured when the external artifacts were supplied, so those cells remain explicit placeholders rather than substituting the much smaller local file-load time. \summit{} timings begin after Card construction and exclude release review; these differently scoped measurements do not establish total institutional cost savings.
 
 \input{tables/table_05_runtime}
 
-Useful ranking did not imply calibrated probabilities. S3 versus Real model-macro Brier scores were .194/.178, .198/.168, and .210/.186, while ECE was .166/.161, .109/.057, and .121/.121. At S4, \summit{} categorical normalized $L_1$ error was .0437, .0196, and .0148, and scaled numerical-mean error was .0785, .1056, and .0228. This divergence illustrates that summary fit and protected transfer are distinct. Generated-cohort record and membership diagnostics remained empirical stress tests. The complete local \summit{} evaluation path took 5.12--9.32 seconds. Calibration, full fidelity, privacy, and component-level runtime results remain supplementary.
-\FloatBarrier
+Useful ranking did not imply calibrated probabilities. S3 versus Real model-macro Brier scores were .194/.178, .198/.168, and .210/.186, while ECE was .166/.161, .109/.057, and .121/.121. The complete local \summit{} evaluation path took 5.12--9.32 seconds. Calibration, full fidelity and component-level runtime results remain supplementary; selected disclosure diagnostics are brought together below.
 
+\subsection{Disclosure risk depends on the attacked object}
+
+Figure~\ref{fig:summary-disclosure} and Table~\ref{tab:synthetic-disclosure} address RQ3 for released Cards and generated cohorts, respectively. The figure retains all three direct-Card attacks across S1--S4, distinguishing membership AUROC from paired-secret reconstruction accuracy and their different auxiliary-knowledge assumptions.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_06_summary_disclosure.pdf}
+\caption{Direct Summary Card attacks across S1--S4. Columns identify UCI, OULAD and MOOC; rows identify Gaussian LR, ZK-MIA and linear reconstruction. Filled markers and whiskers show means and sample SD; hollow markers show the three replicate seeds. The first two rows report membership AUROC and the last paired-secret accuracy (\%); dashed references are .50 and 50\%, respectively. Gaussian LR uses an auxiliary real reference, ZK-MIA uses Card-derived synthetic shadows, and reconstruction assumes known nonsecret cohort rows and target membership. Reconstruction evaluates 16 learner-distinct targets in both secret-bit worlds per seed. $\dagger$ ZK-MIA is exploratory: OUT-only feature screening has an unresolved edge case, and fixed-release cross-target evaluation differs from the source's per-target repeated-release protocol. These are distinct threat models, not a common privacy score; full operating points are in Supplementary Table~S9.}
+\label{fig:summary-disclosure}
+\end{figure}
+
+\input{tables/table_06_synthetic_disclosure}
+
+Across dataset/profile means, Gaussian LR AUROC ranged from .460 to .502, while paired-secret reconstruction accuracy ranged from 50.0\% to 55.2\%; observed Card risk was not monotonic in tier. ZK-MIA is included for completeness and marked as an unresolved adaptation, not as a validated reproduction: OUT-only screening has a constructed-example blind spot, and pooling candidate-specific predictions on one release differs from the source's repeated-release evaluation. These limitations affect interpretation even when stored scores reproduce exactly.
+
+Table~\ref{tab:synthetic-disclosure} consolidates eight generated-cohort methods and eight attack endpoints in one cross-task comparison. Its equal-dataset macro gives the small UCI task the same weight as OULAD or MOOC. Learned MIA's neighbor/Card features and supervised membership CV remain distinct from DOMIAS's auxiliary-reference density protocol; a common table does not imply equal attacker knowledge.
+
+The three membership measures need not agree in magnitude. \summit{} S3/S4 had macro DOMIAS AUROC .497/.497, learned-MIA AUROC .506/.497 and paired-DCR AUROC .510/.501. TabDDPM had the largest means under all three attacks: .549 DOMIAS, .576 learned MIA and .582 paired DCR; its protected-inference and linkage excesses were 6.11 and 3.92 percentage points. The near-chance membership means for other methods do not erase positive outcomes under other attacks or establish automatic privacy protection. Conversely, negative controlled excess is a signed finite-sample contrast, not evidence that an attack protects members.
+
+Cross-task averages can conceal a vulnerable dataset. UCI TabDDPM had DOMIAS AUROC .632 and TPR at empirical FPR no greater than 1\% of 4.00\%, with protected-attribute and linkage excess of 16.92 and 11.56 percentage points. Supplementary Tables~S6 and S8 retain these dataset-specific outcomes. Singling-out excess conditions on successfully constructed queries; TVAE's mean construction coverage was 95.82\%, with a minimum of 69.2\% in one dataset/seed, versus 100\% for the other displayed methods. This limits comparison of small excess values without the coverage information.
+
+Supplementary Tables~S3 and S6--S9 retain record matching, training/control rates, attack-specific baselines and full dataset-level metrics. Model-internal attacks remain in S7 because their separately refitted targets and weight-access assumptions differ; unavailable internal access is not zero leakage. These are specified attack outcomes, not interchangeable disclosure probabilities.
+
+\FloatBarrier
+Low or below-chance scores do not certify a safe release. Reconstruction evaluates only 16 paired targets per seed under a sparse constraint system, and low-FPR estimates have limited tail resolution, especially with 100 UCI controls. A positive controlled excess also need not beat the attack's task-specific baseline. Results describe these finite-budget stress tests rather than demonstrating that larger cohorts or richer Cards are inherently safer.
 \section{Discussion}
 
 \subsection{Sufficiency is purpose- and task-signal-dependent}
 
-The controlled experiment does not identify a universal minimum release. S1 demonstrated that an executable and statistically plausible interface need not carry predictive information. S2 was already strong where risk was expressed in categorical outcome links, especially MOOC; S3 mattered most where quantitative shifts carried additional signal, especially OULAD. S4 added little discrimination but improved selected low-support-combination and group-gap diagnostics. A steward must therefore specify both the intended development activity and the relationships that activity legitimately requires.
-
-This interpretation turns the nested profiles into a stop rule rather than a richness ranking. The institution should not publish the richest feasible card and search for uses afterward. It should authorize a task and recipient, evaluate whether a less informative contract supports that purpose, and add an audited information class only when its capability benefit justifies the disclosure burden. S3 and S4 denote the complete contracts in Table~\ref{tab:tiers}, not portable claims that the same tier will suffice at another institution.
+There is no universal minimum: categorical links helped MOOC, quantitative links OULAD, and intersections selected group diagnostics. A possible stop rule is to start with less information and add audited relationships only when activity-specific benefits warrant disclosure. S3/S4 are the contracts in Table~\ref{tab:tiers}, not portable guarantees.
 
 \subsection{What can be externalized?}
 
-Within the evaluated binary-risk tasks and simulated boundary, an external collaborator could implement preprocessing, train candidate risk models, prototype fixed-capacity prioritization, and choose among a bounded pipeline menu. Low regret provides decision-facing evidence beyond retrospectively favorable AUROC. S4 also allowed selected audit diagnostics to be prototyped before institutional execution. The evaluated LLM cohorts show that a card can serve as an interface across compilers, although task-dependent performance variations support artifact validation rather than blanket model assumptions. Together these results establish technical feasibility for three development activities: risk prioritization, pipeline selection, and audit prototyping, without extending the claim to other learning analytics tasks.
-
-Externalization remains partial. Successful externalization requires both a governed card and a principled compiler. As shown in Section~\ref{sec:compiler-mechanism}, naive independent sampling creates synthetic label artifacts that break non-linear pipelines. The returned specification must therefore remain tied to an audited compiler. Furthermore, queue membership was not identical to Real, UCI retained non-negligible selection regret, and intersection effects were mixed. The useful output is therefore a versioned, reproducible pipeline specification bound to a task, card, compiler, and dependencies, rather than a learner-risk file or a deployment recommendation. Real use would require a governed, capped evaluation channel and monitoring for adaptive querying.
+For these binary-risk tasks, external collaborators could implement preprocessing, compare a bounded pipeline menu and prototype capacity ranking and selected group diagnostics. Low regret supplies decision-facing evidence beyond AUROC. LLM artifacts demonstrate another Card interface, not utility for every generator or LA task. Transfer gaps (Section~\ref{sec:compiler-mechanism}), imperfect queues and mixed intersection effects require binding each returned pipeline to its task, Card, compiler and dependencies. The deliverable is a prototype, not a deployment recommendation; institutional evaluation requires capped submissions and monitoring for adaptive querying.
 
 \subsection{What must remain institutional?}
 
-Final probability calibration, local decision thresholds, drift and new-cohort validation, protected error analysis, intervention eligibility and policy, fairness certification, and deployment authority cannot be inferred from aggregate-only prototyping. OULAD illustrates the operational boundary: strong ranking coexisted with a substantial probability calibration gap. When an external partner returns a trained pipeline, the external deliverable is fundamentally an uncalibrated rank-order score function. 
-
-Institutional integration therefore requires a strict internal calibration procedure. Before any alert queue or advising dashboard receives scores, the institution must apply order-preserving calibration, such as Platt scaling or isotonic regression, on protected real holdout data. This internal calibration step restores meaningful posterior probabilities without altering model rank ordering. It ensures that decision thresholds reflect true academic risk distributions rather than synthetic sandbox artifacts. Likewise, a simulated alert queue does not indicate whether academic advising would be appropriate, beneficial, or equitably received.
-
-The institution must retain learner scores, holdout execution, policy choices, and intervention evaluation. Any change to project scope, cohort, target, horizon, recipient, or release version requires renewed authorization. LLM services introduce an external data recipient, and raw-row generators require institutional learner access. These operational boundaries define our controlled technical feasibility claim.
+Calibration, thresholds, drift/new-cohort validation, protected error analysis, intervention policy, fairness certification and deployment remain institutional. OULAD's strong ranking alongside a calibration gap illustrates why a returned score function is not a validated probability model. Calibration requires a dedicated institutional validation set, not the terminal holdout; neither its success nor intervention benefit follows from these results. Learner scores and evaluation remain internal. A changed task, release or recipient---including an LLM service---requires renewed authorization.
 
 \section{Limitations and Future Work}
 
-First, three paired learner-disjoint replicates are descriptive, not powered significance or non-inferiority tests, and variation sources are not crossed. The three reporting benchmarks informed early method development; auxiliary education tasks subsequently selected a shared configuration, which was frozen for a complete rerun. This chronology improves transparency but does not provide untouched external validation.
+First, three paired learner-disjoint replicates are descriptive, not powered significance/non-inferiority tests; variation sources are not crossed. Reporting benchmarks informed exploration before auxiliary calibration selected the shared, frozen-rerun configuration, so they are not untouched external validation.
 
-Second, task validity differs. OULAD is prospective at day 56; UCI lacks complete acquisition times and a universal person identifier; HarvardX uses a registration-time proxy without an event log. Ranking establishes neither intervention benefit nor fairness.
+Second, OULAD is prospective at day 56; UCI has incomplete acquisition times and person linkage; HarvardX uses a registration proxy without event logs. Ranking establishes neither intervention benefit nor fairness.
 
-Third, this study concerns supervised binary predictive analytics. It does not establish aggregate-information sufficiency for clustering, recommendation, knowledge tracing, sequence modeling, causal analysis, or continuous outcomes. The 12 candidates are a bounded development menu, not open-ended AutoML.
+Third, findings concern supervised binary prediction, not clustering, recommendation, knowledge tracing, sequence modeling, causal analysis or continuous outcomes. Twelve prespecified candidates do not establish support for open-ended AutoML.
 
-Fourth, cards omit cross-numeric dependence, numeric-by-category moments, and autocorrelation. A compiler cannot recover an omitted decisive relationship, and each added statistic requires renewed disclosure analysis. The purpose- and task-signal-dependent frontier may move for another population or task.
+Fourth, Cards omit cross-numeric dependence, numeric-by-category moments and autocorrelation. An omitted decisive relationship is not recoverable by compilation; added statistics require renewed disclosure review, and sufficiency may change across populations or tasks.
 
-Finally, raw-row budgets are untuned. Generated-cohort attacks cover specified adversaries rather than all potential inferences from overlapping cards. New-site and time-slice validation, formal privacy accounting, and prospective evaluation of the governed return workflow are necessary next steps.
+Finally, raw-row budgets are untuned and attacks do not exhaust inferences from overlapping Cards. New-site/time-slice validation, formal privacy accounting and prospective evaluation of the governed return workflow remain necessary.
 
 \section{Conclusion}
 
-Under a controlled, simulated access contract, aggregate-only sandboxes showed technical feasibility for some predictive-LA development activities. Cohort summaries served as a negative control; categorical outcome links supplied coarse risk signal; quantitative outcome links strengthened prioritization and pipeline selection when the task carried numerical signal; and selected intersections contributed more to some audit diagnostics than to discrimination. The required release is therefore purpose- and task-signal-dependent. Institutions should authorize the task first, release no more audited information than that purpose requires, and retain validation, recalibration, governance, and deployment decisions internally.
+Aggregate-only sandboxes supported specified predictive-LA development activities under a simulated access contract. Categorical and quantitative outcome links enabled task-dependent prediction and selection; intersections contributed chiefly to selected diagnostics. Required information depends on purpose and task signal. Institutions should authorize the task, minimize audited disclosure, and retain validation, recalibration and deployment authority.
 
 \section*{Data and Materials Availability}
 \addcontentsline{toc}{section}{Data and Materials Availability}
 
-Source datasets are available from the cited repositories under their respective terms. The blinded supplement contains compact Summary Cards, code, prompts, validation manifests, aggregate results, and table/figure inputs, but no source learner records. Repository URLs will be restored after review.
+Datasets follow the cited repositories' terms. The blinded supplement contains Cards, code, prompts, manifests and aggregate results/plot inputs, but no source learner records. Repository URLs return after review.
 
 \section*{Declaration of Conflicting Interest}
 \addcontentsline{toc}{section}{Declaration of Conflicting Interest}
 
-The author(s) declare no potential conflicts of interest with respect to the research, authorship, or publication of this article. This statement must be confirmed by all authors before submission.
+The authors declare no conflicts of interest; all authors must confirm this statement before submission.
 
 \section*{Funding}
 \addcontentsline{toc}{section}{Funding}
 
-Funding information is withheld for double-blind review and must be restored in the accepted manuscript.
+Funding details are withheld for double-blind review and restored on acceptance.
 
 \phantomsection
 \bibliography{references}

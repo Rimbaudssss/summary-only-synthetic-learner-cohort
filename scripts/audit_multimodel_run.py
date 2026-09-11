@@ -261,7 +261,7 @@ def _audit_config(
         f"{phase.directory}: privacy proximity comparison is not size-balanced",
     )
     audit.check(
-        config.get("privacy_whitebox_cv") == "stratified_group",
+        config.get("privacy_learned_neighbor_cv") == "stratified_group",
         f"{phase.directory}: privacy attack CV is not learner-group-aware",
     )
     return config
@@ -930,7 +930,7 @@ def _audit_phase(
             )
             for column in (
                 "mia_dcr_auc",
-                "whitebox_mia_auc",
+                "learned_neighbor_mia_auc",
                 "exact_train_match_rate",
                 "train_record_reproduction_rate",
                 "categorical_train_match_rate",
@@ -951,7 +951,7 @@ def _audit_phase(
                 ("categorical_match_scope", "target_and_categorical"),
                 ("numeric_range_reference", "train_only"),
                 ("proximity_comparison_scope", "deterministic_equal_row_pools"),
-                ("whitebox_mia_cv", "stratified_group"),
+                ("learned_neighbor_mia_cv", "stratified_group"),
             ):
                 audit.check(
                     column in privacy.columns
