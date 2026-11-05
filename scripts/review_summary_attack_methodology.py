@@ -44,8 +44,8 @@ def main():
                 attack = ZeroKnowledgeAggregateAttack(
                     card, named_stream_seed(seed, f"summary_zk:{instance}")
                 )
-                # One prespecified paired shadow is sufficient to witness a
-                # candidate effect in a feature removed by the OUT-only gate.
+
+
                 inside = attack._release(
                     attack.base[0][None, :] + attack.queries.transform(candidates)
                 )

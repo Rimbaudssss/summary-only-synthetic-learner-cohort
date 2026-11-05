@@ -121,7 +121,7 @@ class AggregateLikelihoodAttack:
         self.queries = ReleasedQueries(card)
         ref = self.queries.transform(reference)
         mean, variance = ref.mean(axis=0), ref.var(axis=0, ddof=0)
-        # A constant empirical reference gives no defensible Gaussian scale.
+
         self.valid = variance > 1e-12 * np.maximum(1.0, mean**2)
         self.mean, self.variance = mean[self.valid], variance[self.valid]
         self.observed = self.queries.observed[self.valid]

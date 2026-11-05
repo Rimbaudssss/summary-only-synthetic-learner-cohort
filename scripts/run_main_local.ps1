@@ -60,7 +60,7 @@ $auditProtocolArguments = @(
 $managedResetPaths = @(
     $workingCacheRoot,
     $phaseWorkRoot,
-    (Join-Path $runRoot "paper")
+    (Join-Path $runRoot "reports")
 )
 foreach ($dataset in $datasetArguments) {
     $managedResetPaths += @(
@@ -248,9 +248,9 @@ function Wait-ForRawOracleGpu {
         $memoryLine = & $nvidiaSmi.Source `
             "--query-gpu=memory.used,memory.total" `
             "--format=csv,noheader,nounits" 2>$null | Select-Object -First 1
-        # Under Windows/WDDM, nvidia-smi can emit a complete, parseable row while
-        # reporting a stale/non-zero native exit code after a previous unsupported
-        # process-memory query.  The data row, not LASTEXITCODE, is authoritative.
+
+
+
         if (-not $memoryLine) {
             Write-Warning (
                 "Transient nvidia-smi memory query failure; raw-oracle training " +
@@ -529,8 +529,8 @@ foreach ($dataset in $datasetArguments) {
 Remove-ManagedDirectory -Path $workingCacheRoot
 Remove-ManagedDirectory -Path $phaseWorkRoot
 
-Remove-ManagedDirectory -Path (Join-Path $runRoot "paper")
-Invoke-Python -Arguments @("scripts/build_paper_outputs.py", "--root", $runRoot)
+Remove-ManagedDirectory -Path (Join-Path $runRoot "reports")
+Invoke-Python -Arguments @("scripts/build_result_outputs.py", "--root", $runRoot)
 Invoke-Python -Arguments (@("-B", "scripts/audit_multimodel_run.py", $runRoot) + $auditProtocolArguments)
 Invoke-Python -Arguments @(
     "-B", "scripts/audit_clean_run.py", $runRoot,

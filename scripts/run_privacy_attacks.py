@@ -99,14 +99,14 @@ def main() -> None:
         f"Canonicalized labels in {migrated} derived files; no numeric changes",
         flush=True,
     )
-    raw = pd.read_csv(root / "paper/supp_tables/raw_privacy_metrics.csv")
+    raw = pd.read_csv(root / "reports/supp_tables/raw_privacy_metrics.csv")
     keys = ["dataset_family", "seed", "method"]
     if len(raw) != 108 or raw.duplicated(keys).any():
         raise RuntimeError("Expected exactly 108 unique S4/RAW cohorts")
     if set(raw.seed) != {0, 1, 2} or raw.method.nunique() != 12:
         raise RuntimeError("Unexpected replicate/method coverage")
     selected = raw.sort_values(["dataset_instance", "seed", "method"])
-    # Begin with the small task, then advance to the larger cohorts.
+
     selected = selected.assign(
         _order=selected.dataset_family.map({"UCI": 0, "OULAD": 1, "MOOC": 2})
     )

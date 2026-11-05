@@ -1,0 +1,55 @@
+{
+  "source": "outputs/main/reports/supp_tables/raw_model_metrics.csv",
+  "source_sha256": "6078cc689d28b48bca08daf5827f7153f309f05ee2dd3b491fe2eb6cde013afb",
+  "source_model_rows": 216,
+  "seed_level_rows": 72,
+  "table_rows": 24,
+  "table_numeric_cells": 120,
+  "datasets": [
+    "UCI",
+    "OULAD",
+    "MOOC"
+  ],
+  "methods": [
+    "real",
+    "summit",
+    "llm_chatgpt",
+    "llm_deepseek",
+    "llm_grok",
+    "ctgan",
+    "tvae",
+    "tabddpm"
+  ],
+  "downstream_models": [
+    "logistic",
+    "mlp",
+    "lightgbm"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "metrics": [
+    "auroc",
+    "auprc",
+    "brier",
+    "top10_recall",
+    "top20_recall"
+  ],
+  "aggregation": "Equal mean over three downstream models within each dataset/method/seed, then mean and sample SD (ddof=1) over seeds.",
+  "pairing": "One training fingerprint and one holdout fingerprint per dataset/seed across all eight methods; zero learner-group overlap.",
+  "metric_definition": {
+    "auroc": "Area under the receiver operating characteristic curve.",
+    "auprc": "Average precision, using retained average-precision evaluation values.",
+    "brier": "Mean squared probability error.",
+    "top10_recall": "Positive outcomes captured by the highest-risk 10% of real-holdout learner-course records, divided by all holdout positive outcomes.",
+    "top20_recall": "Positive outcomes captured by the highest-risk 20% of real-holdout learner-course records, divided by all holdout positive outcomes."
+  },
+  "mean_precision": 3,
+  "sd_precision": "3 decimals, or 4 when a nonzero SD would otherwise round to zero",
+  "bold_rule": "Best synthetic mean at displayed (3-decimal) precision within each dataset/metric; ties all bold; Real excluded. Descriptive only.",
+  "family_visuals": "Text tags, accent bars and light row tints distinguish Real, SUMMIT, Card-LLMs and learner-row neural generators.",
+  "retained_metric_consistency": "Previous AUROC/AP/Brier mean and SD exports agree within 1e-12 relative tolerance.",
+  "new_metrics_require_fitting": false
+}

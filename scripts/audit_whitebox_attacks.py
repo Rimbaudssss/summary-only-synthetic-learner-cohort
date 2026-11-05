@@ -53,7 +53,7 @@ def audit(root=ROOT):
     }
     assert frame.protocol_sha256.eq(protocol["protocol_sha256"]).all()
     assert manifest["protocol_sha256"] == protocol["protocol_sha256"]
-    raw = pd.read_csv(root / "outputs/main/paper/supp_tables/raw_privacy_metrics.csv")
+    raw = pd.read_csv(root / "outputs/main/reports/supp_tables/raw_privacy_metrics.csv")
     n_recomputed = 0
     for record in manifest["cohorts"]:
         detail = json.loads((folder / "cohorts" / f"{record['key']}.json").read_text())

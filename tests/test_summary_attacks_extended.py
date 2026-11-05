@@ -51,7 +51,7 @@ def test_frequency_score_equals_exact_bernoulli_count_likelihood_ratio():
     train = pd.DataFrame(dict(cat0=[1] * 7 + [0] * 13, y=0))
     reference = pd.DataFrame(dict(cat0=[1] * 4 + [0] * 6, y=0))
     card = card_from(train)
-    # One binary query, without the redundant complement.
+
     card.tables["cat0"].counts = card.tables["cat0"].counts[1:]
     attack = FrequencyLikelihoodAttack(card, reference)
     candidate = pd.DataFrame(dict(cat0=[0, 1], y=0))
@@ -67,7 +67,7 @@ def test_frequency_does_not_invent_numeric_histograms_or_zero_cells():
     attack = FrequencyLikelihoodAttack(card, train)
     assert attack.valid.sum() == 1
     scores, _ = attack.score(train)
-    card.numeric_moments[0]["mean"] = 9999  # Not used by this attack.
+    card.numeric_moments[0]["mean"] = 9999
     changed, _ = FrequencyLikelihoodAttack(card, train).score(train)
     np.testing.assert_array_equal(scores, changed)
 

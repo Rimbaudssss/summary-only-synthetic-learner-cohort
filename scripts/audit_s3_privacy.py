@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 import pandas as pd
 
+from summit_la.artifacts import resolve_artifact_path
 from scripts.run_s3_privacy import (
     OUTPUT,
     STAGE_ROWS,
@@ -39,11 +40,11 @@ def audit_stage(stage):
     )
     assert protocol["runner_sha256"] == sha(ROOT / "scripts/run_s3_privacy.py")
     for path, expected in protocol["implementation_sha256"].items():
-        assert sha(ROOT / path) == expected, path
+        assert sha(resolve_artifact_path(ROOT, path)) == expected, path
     for path, expected in protocol["preserved_files"].items():
-        assert sha(ROOT / path) == expected, path
+        assert sha(resolve_artifact_path(ROOT, path)) == expected, path
     assert (
-        sha(ROOT / protocol["parent_protocol_path"])
+        sha(resolve_artifact_path(ROOT, protocol["parent_protocol_path"]))
         == protocol["parent_protocol_file_sha256"]
     )
     manifest = json.loads((folder / "manifest.json").read_text())
@@ -205,8 +206,9 @@ def audit_stage(stage):
                     == details[name]
                     == parent["identity"][name]
                 )
-            assert sha(ROOT / details["scores_path"]) == details["scores_sha256"]
-            with np.load(ROOT / details["scores_path"]) as arrays:
+            score_path = resolve_artifact_path(ROOT, details["scores_path"])
+            assert sha(score_path) == details["scores_sha256"]
+            with np.load(score_path) as arrays:
                 expected = (
                     pd.concat([pools.members, pools.controls])[spec.split_group_col]
                     .astype(str)

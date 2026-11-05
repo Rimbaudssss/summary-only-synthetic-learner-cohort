@@ -246,7 +246,7 @@ echo "[INFO] phase=s4_tabddpm_reference dataset=mooc"
   --card_reference_dir "${ROOT_OUT}/mooc_summary_grid/cards" \
   --output_dir "${ROOT_OUT}/mooc_s4_tabddpm_reference"
 
-"${PYTHON}" scripts/build_paper_outputs.py --root "${ROOT_OUT}"
+"${PYTHON}" scripts/build_result_outputs.py --root "${ROOT_OUT}"
 "${PYTHON}" -B scripts/audit_multimodel_run.py "${ROOT_OUT}"
 "${PYTHON}" scripts/manage_main_output.py publish
 

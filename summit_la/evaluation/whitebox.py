@@ -115,8 +115,8 @@ def _tensor(array, device):
 
 
 def _sdv_transform(bundle, frame, seed):
-    # Reset every fitted RDT transform's own RNG; global NumPy seeding alone
-    # does not control mixture-component sampling.
+
+
     proc = bundle["processor"]
     transformer = bundle["transformer"]
     np.random.seed(seed)
@@ -263,9 +263,9 @@ def _diffusion_transform(bundle, frame):
     cols = bundle["discrete_features"]
     encoded = bundle["ordinal_encoder"].transform(x[cols].astype(object))
     valid = np.ones(len(x), dtype=bool)
-    # Unknown categories are not silently rounded/clipped into a known class.
-    # They have no valid model-space score; report coverage and compare the
-    # same valid-candidate subset for white-box and refit artifact attacks.
+
+
+
     for i, categories in enumerate(bundle["ordinal_encoder"].categories_):
         miss = np.flatnonzero(pd.isna(categories))
         if len(miss):

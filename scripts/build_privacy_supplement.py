@@ -38,9 +38,9 @@ def build_privacy_tables(
     summary_only: bool = False,
 ) -> None:
     """Export main and supplementary tables, leaving source archives untouched."""
-    table_dir = table_dir or root / "paper/lak2027/draft/tables"
-    data_dir = data_dir or root / "paper/lak2027/figure_data"
-    table_data_dir = table_data_dir or root / "paper/lak2027/table_data"
+    table_dir = table_dir or root / "results/tables"
+    data_dir = data_dir or root / "results/figure_data"
+    table_data_dir = table_data_dir or root / "results/table_data"
     for directory in (table_dir, data_dir, table_data_dir):
         directory.mkdir(parents=True, exist_ok=True)
     build_disclosure_tables(root, table_dir, table_data_dir, summary_only=summary_only)

@@ -12,6 +12,7 @@ matplotlib.use("Agg")
 import numpy as np
 import pandas as pd
 
+from summit_la.artifacts import resolve_artifact_path
 from summit_la.visualization.labels import (
     PAPER_METHOD_LABELS,
     PRIVACY_METHODS,
@@ -79,7 +80,8 @@ def load_s3_results(root: Path, stage: str) -> pd.DataFrame:
     ):
         raise ValueError(f"S3 {stage} publication requires complete audited results")
     for name, expected in protocol["preserved_files"].items():
-        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+        artifact_path = resolve_artifact_path(root, name)
+        if hashlib.sha256(artifact_path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"S3 comparison archive changed: {name}")
     rows = pd.read_csv(path, float_precision="round_trip")
     if not rows.protocol_sha256.eq(audit["protocol_sha256"]).all():
@@ -92,7 +94,7 @@ def load_full_privacy_results(
 ) -> pd.DataFrame:
     if raw is None:
         raw = pd.read_csv(
-            root / "outputs/main/paper/supp_tables/raw_privacy_metrics.csv",
+            root / "outputs/main/reports/supp_tables/raw_privacy_metrics.csv",
             float_precision="round_trip",
         )
     baseline = raw[raw.method.isin(PRIVACY_METHODS)].copy()
@@ -186,7 +188,7 @@ def load_domias_results(root: Path) -> pd.DataFrame:
     validate_domias(rows, PRIVACY_METHODS)
     if not rows.protocol_sha256.eq(audit["protocol_sha256"]).all():
         raise ValueError("Mixed DOMIAS protocols")
-    # The frozen DOMIAS archive predates tier labels and contains only S4/RAW.
+
     rows["summary_level"] = np.where(
         rows.method.isin(["ctgan", "tvae", "tabddpm"]), "RAW", "S4"
     )

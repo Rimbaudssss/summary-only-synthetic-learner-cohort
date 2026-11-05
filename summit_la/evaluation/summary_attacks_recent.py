@@ -23,9 +23,9 @@ from summit_la.evaluation.summary_attacks import ReleasedQueries
 from summit_la.generation.baselines import ConditionalMomentGenerator
 
 ZK_REFERENCE_SIZE = 5000
-ZK_TRAIN_PAIRS = 200  # 400 labeled aggregates, as in the source study.
+ZK_TRAIN_PAIRS = 200
 ZK_VALIDATION_PER_CLASS = 50
-RECON_TARGETS = 16  # paired secret=0/1 worlds, fixed before evaluation.
+RECON_TARGETS = 16
 
 
 class ZeroKnowledgeAggregateAttack:
@@ -51,7 +51,7 @@ class ZeroKnowledgeAggregateAttack:
         )
         self.base = weights @ ref
         self.out = self.base + ref[rng.integers(len(ref), size=ZK_TRAIN_PAIRS)]
-        # Independent IN/OUT validation worlds, never actual membership labels.
+
         vi = rng.multinomial(
             card.n - 1, np.full(len(ref), 1 / len(ref)), size=ZK_VALIDATION_PER_CLASS
         )
@@ -168,10 +168,10 @@ class LinearSummaryReconstruction:
         self.used = np.any(coefficient != 0, axis=1)
         coefficient = coefficient[self.used]
         rhs = self.queries.observed[self.used] - f0[:, self.used].sum(0)
-        # Public-query unit normalization improves numerical conditioning.
-        # Keep a one-row contribution numerically visible. Dividing all
-        # constraints by N is algebraically equivalent but can hide individual
-        # contributions below the LP solver's absolute feasibility tolerance.
+
+
+
+
         scale = np.maximum(1.0, np.max(np.abs(coefficient), axis=1))
         self.a = sparse.csr_matrix(coefficient / scale[:, None])
         self.b = rhs / scale

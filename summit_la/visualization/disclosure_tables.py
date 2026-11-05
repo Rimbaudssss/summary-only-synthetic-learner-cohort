@@ -125,8 +125,8 @@ def prepare_synthetic_table(
             "n_reference",
         ],
     )
-    # The S3 archive records pool equivalence in audit.json, not per-row hashes.
-    # Do not silently invent fingerprints for its rows from the S4 archive.
+
+
     _same_pools(
         density[~density.method.eq("summit_s3")],
         [
@@ -180,7 +180,7 @@ def prepare_synthetic_table(
         )
         if not np.isclose(row.query_coverage, expected, rtol=0, atol=1e-12):
             raise ValueError("Singling-out coverage changed; update the table note")
-    # Both attack families must score the same saved synthetic artifact and split.
+
     keys = ["dataset_family", "method", "seed"]
     provenance = [
         "synthetic_sha256",
@@ -359,7 +359,7 @@ def _cell(values: pd.Series, digits: int, *, signed: bool = False) -> str:
         raise ValueError("Every printed cell requires three finite replicate values")
     mean, sd = values.mean(), values.std(ddof=1)
     if abs(mean) < 0.5 * 10 ** (-digits):
-        mean = 0.0  # Avoid a rounded negative zero, without altering source values.
+        mean = 0.0
     sign = "+" if signed else ""
     return f"${mean:{sign}.{digits}f} \\pm {sd:.{digits}f}$"
 

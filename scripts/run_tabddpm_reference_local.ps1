@@ -136,7 +136,7 @@ foreach ($dataset in $datasetArguments) {
     )
 }
 
-Invoke-Python -Arguments @("scripts/build_paper_outputs.py", "--root", $runRoot)
+Invoke-Python -Arguments @("scripts/build_result_outputs.py", "--root", $runRoot)
 Invoke-Python -Arguments @(
     "-B",
     "scripts/audit_clean_run.py",

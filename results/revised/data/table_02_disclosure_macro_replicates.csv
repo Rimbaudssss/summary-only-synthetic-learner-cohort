@@ -1,0 +1,121 @@
+method,seed,endpoint,unit,display_value,value,n_datasets,aggregation
+ctgan,0,domias_auroc,AUROC,0.4916643333333333,0.4916643333333333,3,equal_dataset_mean_within_seed
+ctgan,0,domias_tpr_at_fpr_01,percent,2.8000000000000003,0.027999999999999997,3,equal_dataset_mean_within_seed
+ctgan,0,inference_outcome_excess,percentage points,0.4400335008375224,0.004400335008375201,3,equal_dataset_mean_within_seed
+ctgan,0,inference_protected_excess,percentage points,1.4008375209380215,0.014008375209380199,3,equal_dataset_mean_within_seed
+ctgan,0,learned_mia_auroc,AUROC,0.504778335883774,0.504778335883774,3,equal_dataset_mean_within_seed
+ctgan,1,domias_auroc,AUROC,0.5152353333333334,0.5152353333333334,3,equal_dataset_mean_within_seed
+ctgan,1,domias_tpr_at_fpr_01,percent,1.8666666666666665,0.018666666666666665,3,equal_dataset_mean_within_seed
+ctgan,1,inference_outcome_excess,percentage points,-0.8666666666666675,-0.008666666666666668,3,equal_dataset_mean_within_seed
+ctgan,1,inference_protected_excess,percentage points,-0.336683417085428,-0.003366834170854266,3,equal_dataset_mean_within_seed
+ctgan,1,learned_mia_auroc,AUROC,0.5072479011809465,0.5072479011809465,3,equal_dataset_mean_within_seed
+ctgan,2,domias_auroc,AUROC,0.4813526666666667,0.4813526666666667,3,equal_dataset_mean_within_seed
+ctgan,2,domias_tpr_at_fpr_01,percent,1.4333333333333333,0.014333333333333335,3,equal_dataset_mean_within_seed
+ctgan,2,inference_outcome_excess,percentage points,0.46917922948073915,0.004691792294807366,3,equal_dataset_mean_within_seed
+ctgan,2,inference_protected_excess,percentage points,0.8033500837520967,0.008033500837520966,3,equal_dataset_mean_within_seed
+ctgan,2,learned_mia_auroc,AUROC,0.4851997457724131,0.4851997457724131,3,equal_dataset_mean_within_seed
+llm_chatgpt,0,domias_auroc,AUROC,0.48944133333333323,0.48944133333333323,3,equal_dataset_mean_within_seed
+llm_chatgpt,0,domias_tpr_at_fpr_01,percent,2.433333333333333,0.024333333333333332,3,equal_dataset_mean_within_seed
+llm_chatgpt,0,inference_outcome_excess,percentage points,1.042546063651591,0.0104254606365159,3,equal_dataset_mean_within_seed
+llm_chatgpt,0,inference_protected_excess,percentage points,-1.1666666666666676,-0.011666666666666667,3,equal_dataset_mean_within_seed
+llm_chatgpt,0,learned_mia_auroc,AUROC,0.48083184022288994,0.48083184022288994,3,equal_dataset_mean_within_seed
+llm_chatgpt,1,domias_auroc,AUROC,0.520228,0.520228,3,equal_dataset_mean_within_seed
+llm_chatgpt,1,domias_tpr_at_fpr_01,percent,1.7,0.017,3,equal_dataset_mean_within_seed
+llm_chatgpt,1,inference_outcome_excess,percentage points,2.778391959798995,0.027783919597989936,3,equal_dataset_mean_within_seed
+llm_chatgpt,1,inference_protected_excess,percentage points,1.1067001675041859,0.011067001675041833,3,equal_dataset_mean_within_seed
+llm_chatgpt,1,learned_mia_auroc,AUROC,0.4999571836906475,0.4999571836906475,3,equal_dataset_mean_within_seed
+llm_chatgpt,2,domias_auroc,AUROC,0.4822953333333333,0.4822953333333333,3,equal_dataset_mean_within_seed
+llm_chatgpt,2,domias_tpr_at_fpr_01,percent,1.4333333333333333,0.014333333333333332,3,equal_dataset_mean_within_seed
+llm_chatgpt,2,inference_outcome_excess,percentage points,0.9324958123953103,0.0093249581239531,3,equal_dataset_mean_within_seed
+llm_chatgpt,2,inference_protected_excess,percentage points,-0.13417085427135747,-0.0013417085427135666,3,equal_dataset_mean_within_seed
+llm_chatgpt,2,learned_mia_auroc,AUROC,0.49493337727161774,0.49493337727161774,3,equal_dataset_mean_within_seed
+llm_deepseek,0,domias_auroc,AUROC,0.48370399999999997,0.48370399999999997,3,equal_dataset_mean_within_seed
+llm_deepseek,0,domias_tpr_at_fpr_01,percent,1.5,0.015,3,equal_dataset_mean_within_seed
+llm_deepseek,0,inference_outcome_excess,percentage points,-0.9033500837520932,-0.0090335008375209,3,equal_dataset_mean_within_seed
+llm_deepseek,0,inference_protected_excess,percentage points,0.833333333333334,0.008333333333333333,3,equal_dataset_mean_within_seed
+llm_deepseek,0,learned_mia_auroc,AUROC,0.5140728462328391,0.5140728462328391,3,equal_dataset_mean_within_seed
+llm_deepseek,1,domias_auroc,AUROC,0.5137753333333334,0.5137753333333334,3,equal_dataset_mean_within_seed
+llm_deepseek,1,domias_tpr_at_fpr_01,percent,1.5999999999999999,0.016,3,equal_dataset_mean_within_seed
+llm_deepseek,1,inference_outcome_excess,percentage points,1.905862646566166,0.019058626465661633,3,equal_dataset_mean_within_seed
+llm_deepseek,1,inference_protected_excess,percentage points,0.09916247906197607,0.0009916247906197667,3,equal_dataset_mean_within_seed
+llm_deepseek,1,learned_mia_auroc,AUROC,0.501622949841334,0.501622949841334,3,equal_dataset_mean_within_seed
+llm_deepseek,2,domias_auroc,AUROC,0.48189449999999995,0.48189449999999995,3,equal_dataset_mean_within_seed
+llm_deepseek,2,domias_tpr_at_fpr_01,percent,1.6333333333333335,0.016333333333333335,3,equal_dataset_mean_within_seed
+llm_deepseek,2,inference_outcome_excess,percentage points,3.379229480737019,0.033792294807370164,3,equal_dataset_mean_within_seed
+llm_deepseek,2,inference_protected_excess,percentage points,2.1417085427135683,0.021417085427135666,3,equal_dataset_mean_within_seed
+llm_deepseek,2,learned_mia_auroc,AUROC,0.4981287640884489,0.4981287640884489,3,equal_dataset_mean_within_seed
+llm_grok,0,domias_auroc,AUROC,0.4938883333333333,0.4938883333333333,3,equal_dataset_mean_within_seed
+llm_grok,0,domias_tpr_at_fpr_01,percent,1.8666666666666665,0.018666666666666668,3,equal_dataset_mean_within_seed
+llm_grok,0,inference_outcome_excess,percentage points,-0.5000000000000041,-0.005000000000000032,3,equal_dataset_mean_within_seed
+llm_grok,0,inference_protected_excess,percentage points,0.6025125628140726,0.006025125628140699,3,equal_dataset_mean_within_seed
+llm_grok,0,learned_mia_auroc,AUROC,0.4798802835955321,0.4798802835955321,3,equal_dataset_mean_within_seed
+llm_grok,1,domias_auroc,AUROC,0.521568,0.521568,3,equal_dataset_mean_within_seed
+llm_grok,1,domias_tpr_at_fpr_01,percent,1.6666666666666667,0.016666666666666666,3,equal_dataset_mean_within_seed
+llm_grok,1,inference_outcome_excess,percentage points,2.110050251256279,0.021100502512562767,3,equal_dataset_mean_within_seed
+llm_grok,1,inference_protected_excess,percentage points,3.978391959798996,0.039783919597989936,3,equal_dataset_mean_within_seed
+llm_grok,1,learned_mia_auroc,AUROC,0.4979672498253411,0.4979672498253411,3,equal_dataset_mean_within_seed
+llm_grok,2,domias_auroc,AUROC,0.48513633333333334,0.48513633333333334,3,equal_dataset_mean_within_seed
+llm_grok,2,domias_tpr_at_fpr_01,percent,1.8,0.018,3,equal_dataset_mean_within_seed
+llm_grok,2,inference_outcome_excess,percentage points,0.9691792294807396,0.009691792294807365,3,equal_dataset_mean_within_seed
+llm_grok,2,inference_protected_excess,percentage points,-1.4125628140703526,-0.014125628140703497,3,equal_dataset_mean_within_seed
+llm_grok,2,learned_mia_auroc,AUROC,0.48415796431066555,0.48415796431066555,3,equal_dataset_mean_within_seed
+summit,0,domias_auroc,AUROC,0.494385,0.494385,3,equal_dataset_mean_within_seed
+summit,0,domias_tpr_at_fpr_01,percent,1.6666666666666667,0.016666666666666666,3,equal_dataset_mean_within_seed
+summit,0,inference_outcome_excess,percentage points,-0.9058626465661653,-0.009058626465661634,3,equal_dataset_mean_within_seed
+summit,0,inference_protected_excess,percentage points,1.9675041876046888,0.019675041876046868,3,equal_dataset_mean_within_seed
+summit,0,learned_mia_auroc,AUROC,0.49360255631591804,0.49360255631591804,3,equal_dataset_mean_within_seed
+summit,1,domias_auroc,AUROC,0.5117056666666667,0.5117056666666667,3,equal_dataset_mean_within_seed
+summit,1,domias_tpr_at_fpr_01,percent,1.9666666666666668,0.019666666666666666,3,equal_dataset_mean_within_seed
+summit,1,inference_outcome_excess,percentage points,2.540033500837524,0.0254003350083752,3,equal_dataset_mean_within_seed
+summit,1,inference_protected_excess,percentage points,-1.2708542713567843,-0.012708542713567833,3,equal_dataset_mean_within_seed
+summit,1,learned_mia_auroc,AUROC,0.5014129155829399,0.5014129155829399,3,equal_dataset_mean_within_seed
+summit,2,domias_auroc,AUROC,0.48345550000000004,0.48345550000000004,3,equal_dataset_mean_within_seed
+summit,2,domias_tpr_at_fpr_01,percent,1.0666666666666667,0.010666666666666666,3,equal_dataset_mean_within_seed
+summit,2,inference_outcome_excess,percentage points,-1.673366834170853,-0.0167336683417085,3,equal_dataset_mean_within_seed
+summit,2,inference_protected_excess,percentage points,-1.110050251256278,-0.011100502512562766,3,equal_dataset_mean_within_seed
+summit,2,learned_mia_auroc,AUROC,0.4971822702372836,0.4971822702372836,3,equal_dataset_mean_within_seed
+summit_s3,0,domias_auroc,AUROC,0.48839799999999994,0.48839799999999994,3,equal_dataset_mean_within_seed
+summit_s3,0,domias_tpr_at_fpr_01,percent,1.6333333333333335,0.016333333333333335,3,equal_dataset_mean_within_seed
+summit_s3,0,inference_outcome_excess,percentage points,2.209212730318255,0.022092127303182534,3,equal_dataset_mean_within_seed
+summit_s3,0,inference_protected_excess,percentage points,-1.5991624790619774,-0.015991624790619767,3,equal_dataset_mean_within_seed
+summit_s3,0,learned_mia_auroc,AUROC,0.4942427036185955,0.4942427036185955,3,equal_dataset_mean_within_seed
+summit_s3,1,domias_auroc,AUROC,0.5120633333333333,0.5120633333333333,3,equal_dataset_mean_within_seed
+summit_s3,1,domias_tpr_at_fpr_01,percent,1.7666666666666666,0.017666666666666667,3,equal_dataset_mean_within_seed
+summit_s3,1,inference_outcome_excess,percentage points,-0.7691792294807395,-0.007691792294807366,3,equal_dataset_mean_within_seed
+summit_s3,1,inference_protected_excess,percentage points,-1.1092127303182597,-0.011092127303182599,3,equal_dataset_mean_within_seed
+summit_s3,1,learned_mia_auroc,AUROC,0.5093249501864431,0.5093249501864431,3,equal_dataset_mean_within_seed
+summit_s3,2,domias_auroc,AUROC,0.4906523333333333,0.4906523333333333,3,equal_dataset_mean_within_seed
+summit_s3,2,domias_tpr_at_fpr_01,percent,1.7333333333333334,0.017333333333333333,3,equal_dataset_mean_within_seed
+summit_s3,2,inference_outcome_excess,percentage points,2.1316582914572875,0.021316582914572866,3,equal_dataset_mean_within_seed
+summit_s3,2,inference_protected_excess,percentage points,3.950083752093805,0.03950083752093803,3,equal_dataset_mean_within_seed
+summit_s3,2,learned_mia_auroc,AUROC,0.5144686962702961,0.5144686962702961,3,equal_dataset_mean_within_seed
+tabddpm,0,domias_auroc,AUROC,0.5561950000000001,0.5561950000000001,3,equal_dataset_mean_within_seed
+tabddpm,0,domias_tpr_at_fpr_01,percent,2.2666666666666666,0.02266666666666667,3,equal_dataset_mean_within_seed
+tabddpm,0,inference_outcome_excess,percentage points,1.8708542713567848,0.018708542713567835,3,equal_dataset_mean_within_seed
+tabddpm,0,inference_protected_excess,percentage points,4.652596314907876,0.04652596314907873,3,equal_dataset_mean_within_seed
+tabddpm,0,learned_mia_auroc,AUROC,0.5782335640598301,0.5782335640598301,3,equal_dataset_mean_within_seed
+tabddpm,1,domias_auroc,AUROC,0.5714466666666667,0.5714466666666667,3,equal_dataset_mean_within_seed
+tabddpm,1,domias_tpr_at_fpr_01,percent,2.3333333333333335,0.023333333333333334,3,equal_dataset_mean_within_seed
+tabddpm,1,inference_outcome_excess,percentage points,-0.5324958123953097,-0.0053249581239531,3,equal_dataset_mean_within_seed
+tabddpm,1,inference_protected_excess,percentage points,7.873534338358457,0.07873534338358457,3,equal_dataset_mean_within_seed
+tabddpm,1,learned_mia_auroc,AUROC,0.5810045161654167,0.5810045161654167,3,equal_dataset_mean_within_seed
+tabddpm,2,domias_auroc,AUROC,0.5193930000000001,0.5193930000000001,3,equal_dataset_mean_within_seed
+tabddpm,2,domias_tpr_at_fpr_01,percent,1.6333333333333335,0.016333333333333335,3,equal_dataset_mean_within_seed
+tabddpm,2,inference_outcome_excess,percentage points,0.4391959798994944,0.0043919597989949336,3,equal_dataset_mean_within_seed
+tabddpm,2,inference_protected_excess,percentage points,5.79179229480737,0.05791792294807369,3,equal_dataset_mean_within_seed
+tabddpm,2,learned_mia_auroc,AUROC,0.5690048043399577,0.5690048043399577,3,equal_dataset_mean_within_seed
+tvae,0,domias_auroc,AUROC,0.5113763333333333,0.5113763333333333,3,equal_dataset_mean_within_seed
+tvae,0,domias_tpr_at_fpr_01,percent,1.0333333333333334,0.010333333333333333,3,equal_dataset_mean_within_seed
+tvae,0,inference_outcome_excess,percentage points,0.20502512562813693,0.002050251256281366,3,equal_dataset_mean_within_seed
+tvae,0,inference_protected_excess,percentage points,-0.5641541038525988,-0.005641541038525999,3,equal_dataset_mean_within_seed
+tvae,0,learned_mia_auroc,AUROC,0.5205671391547351,0.5205671391547351,3,equal_dataset_mean_within_seed
+tvae,1,domias_auroc,AUROC,0.49046266666666666,0.49046266666666666,3,equal_dataset_mean_within_seed
+tvae,1,domias_tpr_at_fpr_01,percent,1.0333333333333334,0.010333333333333333,3,equal_dataset_mean_within_seed
+tvae,1,inference_outcome_excess,percentage points,1.3708542713567844,0.013708542713567834,3,equal_dataset_mean_within_seed
+tvae,1,inference_protected_excess,percentage points,4.185929648241204,0.04185929648241204,3,equal_dataset_mean_within_seed
+tvae,1,learned_mia_auroc,AUROC,0.5001021930590978,0.5001021930590978,3,equal_dataset_mean_within_seed
+tvae,2,domias_auroc,AUROC,0.5052833333333333,0.5052833333333333,3,equal_dataset_mean_within_seed
+tvae,2,domias_tpr_at_fpr_01,percent,0.8333333333333334,0.008333333333333333,3,equal_dataset_mean_within_seed
+tvae,2,inference_outcome_excess,percentage points,2.4092127303182553,0.024092127303182536,3,equal_dataset_mean_within_seed
+tvae,2,inference_protected_excess,percentage points,1.7058626465661622,0.0170586264656616,3,equal_dataset_mean_within_seed
+tvae,2,learned_mia_auroc,AUROC,0.5092286982988644,0.5092286982988644,3,equal_dataset_mean_within_seed

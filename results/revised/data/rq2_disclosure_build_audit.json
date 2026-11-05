@@ -1,0 +1,16 @@
+{
+  "card_rows": 108,
+  "card_summary_rows": 36,
+  "card_source_match": true,
+  "cohort_all_endpoint_rows": 576,
+  "cohort_main_summary_rows": 40,
+  "macro_source_match": true,
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "uncertainty": "sample SD across three seeds (ddof=1)",
+  "dataset_macro": "equal dataset weighting within each seed, followed by seed mean and SD",
+  "no_model_or_attack_rerun": true
+}

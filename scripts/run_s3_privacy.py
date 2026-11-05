@@ -23,6 +23,7 @@ import pandas as pd
 import torch
 from threadpoolctl import threadpool_limits
 
+from summit_la.artifacts import resolve_artifact_path
 from summit_la.data.loaders import load_processed, read_synthetic_cohort
 from summit_la.data.splitting import binary_group_train_test_split
 from summit_la.evaluation.domias import density_attack, make_pools, score_metrics
@@ -41,7 +42,7 @@ from summit_la.randomness import named_stream_seed
 from summit_la.summary.card import SummaryCard
 
 OUTPUT = ROOT / "outputs/main/privacy_s3"
-RAW = ROOT / "outputs/main/paper/supp_tables/raw_privacy_metrics.csv"
+RAW = ROOT / "outputs/main/reports/supp_tables/raw_privacy_metrics.csv"
 STAGE_ROWS = {"full": 1, "controlled": 6, "domias": 2}
 
 
@@ -109,7 +110,7 @@ def stage_protocol(stage):
     parent_path = ROOT / f"outputs/main/{parent_folder}/protocol.json"
     parent = json.loads(parent_path.read_text(encoding="utf-8"))
     for path, expected in parent["implementation_sha256"].items():
-        if sha(ROOT / path) != expected:
+        if sha(resolve_artifact_path(ROOT, path)) != expected:
             raise ValueError(f"Frozen S4 implementation changed: {path}")
     for package, version in parent["packages"].items():
         if importlib.metadata.version(package) != version:
@@ -136,9 +137,9 @@ def stage_protocol(stage):
             "summit_la/summary/card.py": sha(ROOT / "summit_la/summary/card.py"),
         },
         "preserved_files": {
-            name: sha(ROOT / name)
+            name: sha(resolve_artifact_path(ROOT, name))
             for name in (
-                "outputs/main/paper/supp_tables/raw_privacy_metrics.csv",
+                "outputs/main/reports/supp_tables/raw_privacy_metrics.csv",
                 "outputs/main/privacy_attacks/attack_metrics.csv",
                 "outputs/main/domias_attacks/attack_metrics.csv",
                 "outputs/main/whitebox_attacks/attack_metrics.csv",
@@ -391,7 +392,7 @@ def main():
                     flush=True,
                 )
         for path, expected in protocol["preserved_files"].items():
-            if sha(ROOT / path) != expected:
+            if sha(resolve_artifact_path(ROOT, path)) != expected:
                 raise ValueError("Existing comparison results changed")
         if len(completed) != 9 or len(rows) != protocol["expected_rows"]:
             raise ValueError("Incomplete S3 coverage")

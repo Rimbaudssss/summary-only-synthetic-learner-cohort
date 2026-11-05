@@ -89,7 +89,7 @@ def test_fixed_direction_recovers_planted_membership_not_null():
     target = rng.normal(size=(targets, dimensions))
     labels = np.arange(targets) % 2
     released = rng.normal(scale=np.sqrt(n), size=target.shape)
-    # Independent IN/OUT worlds, population moments known for this positive control.
+
     released[labels == 1] = target[labels == 1] + rng.normal(
         scale=np.sqrt(n - 1), size=(int(labels.sum()), dimensions)
     )

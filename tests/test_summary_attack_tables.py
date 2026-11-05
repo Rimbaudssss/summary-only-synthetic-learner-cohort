@@ -108,7 +108,7 @@ def test_main_summary_figure_contains_all_attacks_and_true_seed_errors(tmp_path,
 
     def capture(fig, filename, **kwargs):
         assert len(fig.axes) == 9
-        assert not fig.texts  # No explanatory footer embedded in the image.
+        assert not fig.texts
         for row_index, attack in enumerate(STYLES):
             scale = 100 if attack == "linear_reconstruction" else 1
             for col_index, dataset in enumerate(("UCI", "OULAD", "MOOC")):
@@ -119,7 +119,7 @@ def test_main_summary_figure_contains_all_attacks_and_true_seed_errors(tmp_path,
                 )
                 endpoints = np.array([[v[0, 1], v[1, 1]] for v in errorbar.lines[2][0].get_segments()])
                 np.testing.assert_allclose(endpoints, np.tile([0.48 * scale, 0.5 * scale], (4, 1)))
-                assert len(ax.collections) == 4  # Error bars plus three actual seeds.
+                assert len(ax.collections) == 4
                 if row_index == 0:
                     assert ax.get_title() == dataset
         calls.append(filename.suffix)

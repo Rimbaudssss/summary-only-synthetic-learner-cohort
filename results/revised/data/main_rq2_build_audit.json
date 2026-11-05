@@ -1,0 +1,15 @@
+{
+  "source_card_rows": 108,
+  "card_summary_rows": 36,
+  "cohort_replicate_rows": 288,
+  "cohort_dataset_summary_rows": 96,
+  "validated_against_existing_audited_summaries": true,
+  "uncertainty": "sample SD across seed 0, 1, 2 (ddof=1)",
+  "cohort_main_figure_aggregation": "separate datasets; all 96 mean/SD endpoint cells shown",
+  "active_outputs": [
+    "table_03_card_disclosure",
+    "fig_04_cohort_disclosure"
+  ],
+  "reconstruction_metric": "paired-secret accuracy, percent; 16 targets in both bit worlds per seed",
+  "no_models_or_attacks_rerun": true
+}

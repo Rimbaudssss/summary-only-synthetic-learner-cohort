@@ -25,19 +25,19 @@ def fixture():
             }
             for dataset in fidelity.DATASETS
             for seed in range(3)
-            for index, method in enumerate(fidelity.METHODS)
+            for index, method in enumerate(fidelity.MAIN_METHODS)
         ]
     )
 
 
 def test_exact_methods_datasets_and_replicates_are_required():
-    fidelity.validate_groups(fixture())
-    with pytest.raises(ValueError, match="nine methods"):
-        fidelity.validate_groups(fixture().iloc[:-1])
+    fidelity.validate_groups(fixture(), fidelity.MAIN_METHODS)
+    with pytest.raises(ValueError, match="7 methods"):
+        fidelity.validate_groups(fixture().iloc[:-1], fidelity.MAIN_METHODS)
     rows = fixture()
-    rows.loc[0, "method"] = "ctgan"
-    with pytest.raises(ValueError, match="nine methods"):
-        fidelity.validate_groups(rows)
+    rows.loc[0, "method"] = "conditional_moments"
+    with pytest.raises(ValueError, match="7 methods"):
+        fidelity.validate_groups(rows, fidelity.MAIN_METHODS)
 
 
 def test_main_figure_has_three_panels_full_labels_and_no_footer(tmp_path, monkeypatch):
@@ -45,11 +45,16 @@ def test_main_figure_has_three_panels_full_labels_and_no_footer(tmp_path, monkey
         assert stem == fidelity.MAIN_STEM
         assert len(fig.axes) == 3
         assert not fig.texts
-        assert len(fig.legends) == 1
-        legend = {text.get_text() for text in fig.legends[0].get_texts()}
+        assert len(fig.legends) == 2
+        legend = {text.get_text() for legend in fig.legends for text in legend.get_texts()}
         assert "ChatGPT (GPT-5.6 xhigh)" in legend
         assert "DeepSeek (v4 pro)" in legend
         assert "Grok (4.6 expert)" in legend
+        assert {"CTGAN", "TVAE", "TabDDPM"}.issubset(legend)
+        assert len(legend) == 7
+        assert {legend.get_title().get_text() for legend in fig.legends} == {
+            "Summary Card access (S4)", "Learner-row access"
+        }
         fig.canvas.draw()
         renderer = fig.canvas.get_renderer()
         assert fig.legends[0].get_window_extent(renderer).y1 < min(
@@ -57,7 +62,7 @@ def test_main_figure_has_three_panels_full_labels_and_no_footer(tmp_path, monkey
         )
         for ax in fig.axes:
             assert ax.get_xscale() == "symlog"
-            assert len(ax.collections) == 18
+            assert len(ax.collections) == 14
             offsets = np.concatenate(
                 [collection.get_offsets() for collection in ax.collections]
             )
@@ -66,7 +71,7 @@ def test_main_figure_has_three_panels_full_labels_and_no_footer(tmp_path, monkey
 
     monkeypatch.setattr(fidelity, "_save", capture)
     fidelity.fidelity_utility_figure(fixture(), tmp_path, tmp_path)
-    assert len(pd.read_csv(tmp_path / f"{fidelity.MAIN_STEM}.csv")) == 81
+    assert len(pd.read_csv(tmp_path / f"{fidelity.MAIN_STEM}.csv")) == 63
 
 
 def test_duplicate_snapshots_are_not_extra_replicates(tmp_path):
@@ -110,7 +115,7 @@ def test_project_comparison_is_information_matched_and_conditioned(project_data)
     )
     actual = main.set_index(fidelity.KEYS).target_mean_error
     np.testing.assert_allclose(expected.sort_index(), actual.sort_index())
-    # Outcome-only errors must not be silently replaced by global+outcome means.
+
     combined = raw.groupby(fidelity.KEYS).mean_scaled_error.mean()
     assert not np.allclose(actual.sort_index(), combined.sort_index())
 
@@ -120,7 +125,7 @@ def test_full_fidelity_has_separate_scales_and_no_footer(
 ):
     def capture(fig, output, stem):
         assert stem == fidelity.SUPP_STEM
-        assert len(fig.axes) == 16  # 12 matrix panels, four separate colorbars
+        assert len(fig.axes) == 16
         assert not fig.texts
         assert len(fig.axes[0].texts) == 36
         assert fig.axes[0].images[0].norm is not fig.axes[1].images[0].norm

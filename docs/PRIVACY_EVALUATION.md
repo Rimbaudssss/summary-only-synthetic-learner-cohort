@@ -1,10 +1,8 @@
 # Empirical privacy evaluation
 
-The artifact-only tests and the additional model-white-box refits are separate
-empirical stress tests, not privacy guarantees. Original Summary Cards,
-benchmark cohorts, reporting splits, and downstream results are unchanged.
-The white-box stage refits only CTGAN, TVAE, and TabDDPM under the original
-configuration and saves their internal state. The paper's positioning is unchanged.
+Artifact-based tests and model-white-box refits are separate empirical stress
+tests, not privacy guarantees. The white-box stage refits CTGAN, TVAE, and
+TabDDPM under the benchmark configuration and retains their internal state.
 
 ## Scope and provenance
 
@@ -13,15 +11,13 @@ seeds 0/1/2: 108 saved cohorts. The six local summary methods and three LLM
 artifacts use S4; CTGAN, TVAE, and TabDDPM use RAW. All synthetic rows are
 available to the artifact attacker. No learner rows are sent to any service.
 
-Publication views select **eight configurations**, excluding the five local
-ablation/reference variants: SUMMIT-LA (S3), SUMMIT-LA (S4), ChatGPT (GPT-5.6 xhigh), DeepSeek
-(v4 pro), Grok (4.6 expert), CTGAN, TVAE, and TabDDPM. Labels share the main
-access-class figure's source. The publication tables display 72 cohorts; the original
-108-cohort audit archive is retained without deleting existing measurements.
+The combined result tables select **eight configurations**, excluding the five
+local ablation/reference variants: SUMMIT-LA (S3), SUMMIT-LA (S4), ChatGPT (GPT-5.6 xhigh), DeepSeek
+(v4 pro), Grok (4.6 expert), CTGAN, TVAE, and TabDDPM. The tables display 72 cohorts; the full S4 artifact evaluation contains
+108 cohorts.
 
-Main Figure 6 retains all three direct-Card attacks across S1-S4, including
-visibly caveated ZK-MIA. Synthetic-artifact results use tables; the separate
-DOMIAS supplementary figure is retired. Main Table 6 consolidates
+Direct-Card attacks cover S1-S4, including the documented ZK-MIA limitations.
+The combined synthetic-artifact table consolidates
 DOMIAS-paired DCR, controlled learned MIA and DOMIAS AUROC, DOMIAS TPR at
 empirical FPR <=1%, and outcome/protected-inference, linkage and singling-out
 excess for all eight synthetic configurations. Supplementary Table
@@ -60,14 +56,12 @@ seeds 0/1/2), using their own S3 Cards. It does not regenerate any data. Results
 live in `outputs/main/privacy_s3/`: `full/` contains all full-cohort metrics,
 `controlled/` contains 54 attack rows, and `domias/` contains 18 paired attack
 rows. Each stage has a protocol, input hashes, checkpoints, manifest and audit.
-The unchanged S4 implementation and original environment versions are checked
-before execution. Audits verify identical S3/S4 attack pools, independently
-recount exact matches/reproduction, and recompute DOMIAS ROC metrics from saved
-scores. The original 108-cohort controlled and 63-cohort DOMIAS archives remain
-unchanged; combined publication views contain 72 cohorts.
+Audits verify identical S3/S4 attack pools, independently recount exact
+matches/reproduction, and recompute DOMIAS ROC metrics from saved scores.
+Combined result tables contain 72 cohorts.
 
 The full combined per-seed metric export is
-`paper/lak2027/figure_data/supp_table_03_privacy_diagnostics.csv`; controlled
+`results/figure_data/supp_table_03_privacy_diagnostics.csv`; controlled
 attack details are in `supp_table_06_controlled_privacy_attacks.csv` alongside
 it. `outputs/main/privacy_s3/privacy_summary.csv` reports all numeric full-data
 endpoints by dataset, method/tier and replicate mean/SD/count. Publication labels use
@@ -75,11 +69,10 @@ endpoints by dataset, method/tier and replicate mean/SD/count. Publication label
 original information access and model designations. S3 in a method label is a
 release tier, not the supplementary table number.
 
-The retained `outputs/main/paper/main_tables/table_05_exact_privacy_metrics`
-CSV/Markdown includes SUMMIT-LA S3 for its original 19 endpoints. Historical
-raw exports remain provenance; the publication build neither overwrites them
-nor recreates the retired `fig_08_exact_empirical_privacy` graphic. Raw S4 audit
-inputs remain immutable; combined tables do not substitute measurements.
+The retained `outputs/main/reports/main_tables/table_05_exact_privacy_metrics`
+CSV/Markdown includes SUMMIT-LA S3 for its original 19 endpoints. Combined tables
+use the corresponding tier-specific measurements and keep the raw exports as
+provenance.
 
 ```powershell
 python -B scripts/run_s3_privacy.py --stage full --resume
@@ -93,8 +86,7 @@ Table S7 remains the neural model-internal experiment. SUMMIT-LA has no fitted
 neural weights at either tier, so its applicable Card/artifact MIA and DOMIAS
 are reported in Tables S3/S6/S8 instead of inventing model-internal scores.
 
-The original full-data numeric results are retained. Only misleading labels
-are migrated, without changing their numeric bytes:
+Full-cohort diagnostic fields have these interpretations:
 
 | Canonical field | Interpretation |
 |---|---|
@@ -211,7 +203,7 @@ cohorts and Cards remain immutable. Unit controls cover copies, near-copies,
 independent data, missing/constant features, RNG determinism, group separation,
 query shortfalls, and unflipped ROC orientation.
 
-## Publication assets and remaining boundaries
+## Result tables and evaluation boundaries
 
 - Main Figure 6: all three direct-Card attacks across S1-S4, with visible ZK limitations.
 - Main Table 6: one eight-method block of equal-dataset macro membership and inference/linkage/singling-out endpoints.
@@ -234,13 +226,11 @@ Our controlled wrappers are not the package's unmodified risk-score API.
 
 ## Model-white-box refit experiment
 
-The requested change is an actual attack using generator internals, not a
-renaming of the saved neighbor/Card scores. A workspace inventory found no
-persisted CTGAN, TVAE, or TabDDPM model checkpoints. The fitting functions in
+Model-white-box attacks require generator internals. The fitting functions in
 `summit_la/generation/raw_oracles.py` return sampled frames and aggregate
-diagnostics but do not serialize trained models. Provenance JSON files contain
-training settings and hashes, not weights. Therefore, the current CSVs cannot
-support model-white-box evaluation of those original fitted instances.
+diagnostics without serializing trained models. Saved CSVs and provenance
+settings therefore cannot establish model-white-box results for the original
+fitted instances; this experiment uses separate refits.
 
 | Method class | Internal access needed | Current status |
 |---|---|---|
@@ -253,7 +243,7 @@ support model-white-box evaluation of those original fitted instances.
 True model-white-box attacks have different input requirements, as illustrated
 by [LOGAN](https://petsymposium.org/popets/2019/popets-2019-0008.pdf) and
 [white-box diffusion membership inference](https://arxiv.org/abs/2308.06405).
-The authorized experiment refits three models on three datasets and seeds
+The experiment refits three models on three datasets and seeds
 0/1/2: **27 targets**. CTGAN/TVAE retain the original 300 epochs and batch sizes;
 TabDDPM retains 5,000 training steps, batch 1,024, and 1,000 diffusion steps.
 The unchanged main fitting function supplies every refit; constructor/fit
@@ -291,10 +281,9 @@ SUMMIT has no learner-row-trained neural target, and API LLM weights remain
 unavailable. Their neural model-white-box cells are N.A., not zero leakage.
 Aggregate-mechanism-aware reconstruction remains a separate threat model.
 
-Checkpoints and candidate scores stay in Git-ignored `.venv/whitebox_models/`.
-The checkpoints exclude training-row samplers and data loaders. Aggregate
-results, refit synthetic cohorts, hashes, runtimes, and run status are in
-`outputs/main/whitebox_attacks/`; original main results and Cards are unchanged.
+Model checkpoints and candidate scores are local caches excluded from version
+control. Aggregate results, hashes, runtimes, and run status are retained in
+`outputs/main/whitebox_attacks/`.
 
 ```powershell
 python -B -m pytest tests/test_whitebox_attacks.py tests/test_privacy_tables.py -q
@@ -302,9 +291,8 @@ powershell -NoProfile -File scripts/run_whitebox_local.ps1
 ```
 
 The script resumes compatible completed targets, audits all 27 refits and 81
-attack rows, refreshes the privacy tables including Table S7, and compiles
-the supplement. It stops on
-errors without publishing partial white-box values. `manifest.json` records
+attack rows, and refreshes the privacy result tables. Errors stop the run
+before partial values are published. `manifest.json` records
 status and `audit.json` binds the verified result CSV after completion.
 
 ## Uniform DOMIAS-KDE evaluation
@@ -354,7 +342,8 @@ The S3 extension adds **9 cohorts / 18 rows** in
 `outputs/main/privacy_s3/domias/`; the combined Table S8 source contains
 **72 cohorts / 144 rows**. S3/S4 have identical reference and target learners.
 
-Private per-learner scores/group checks stay in ignored `.venv/domias_scores/`.
+Per-learner scores and group checks are local caches excluded from version
+control.
 The audit reconstructs the original splits and the three disjoint learner pools,
 verifies all original input hashes, checks the density-ratio formula and
 recomputes all 126 ROC rows. Tests independently compare KDE against SciPy,
@@ -396,8 +385,8 @@ and limitations. The reference-free ZK experiment must not be described as
 using no synthetic data: it constructs its own synthetic reference internally.
 
 Outputs and immutable-input audits are in `outputs/main/summary_attacks/`.
-Main Figure 6 has vector PDF, PNG, caption sidecar and source CSV; Table S9
-retains all three attacks and membership low-FPR results. Weak or
+The retained figure is available as PNG with source CSV; Table S9 retains all
+three attacks and membership low-FPR results. Weak or
 below-chance results do not establish anonymity or differential privacy.
 
 ```powershell
@@ -406,9 +395,8 @@ python -B scripts/audit_recent_summary_attacks.py
 python -B scripts/build_privacy_supplement.py --summary-only
 ```
 
-The build command is presentation-only: by default it writes Main Table 6
-and Supplementary Tables S3/S6/S7/S8/S9; `--summary-only` writes Table S9.
-Main Figure 6 is generated by the complete figure builder, not by this command.
-No separate DOMIAS figure is recreated and no attack is rerun or repaired.
-The ZK screening/protocol limitations remain explicit in the figure, table
-and `SUMMARY_ATTACK_REVIEW.md`.
+The build command writes the aggregate privacy tables; `--summary-only`
+selects the direct-Card attack table. Figures are generated separately with
+`scripts/build_result_figures.py`. These builders do not rerun or correct
+attacks. ZK screening and protocol limitations are documented in
+[Summary attack limitations](SUMMARY_ATTACK_REVIEW.md).

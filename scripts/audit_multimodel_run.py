@@ -1159,7 +1159,7 @@ def main() -> int:
             )
             for name in required_paper:
                 audit.check(
-                    (root / "paper" / "main_tables" / name).is_file(),
+                    (root / "reports" / "main_tables" / name).is_file(),
                     f"missing paper table: {name}",
                 )
 

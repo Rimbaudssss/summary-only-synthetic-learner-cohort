@@ -1,73 +1,56 @@
-"""Keep standalone captions complete and synchronized with paper figures."""
+"""Keep standalone captions complete and synchronized with result figures."""
 
 import matplotlib.pyplot as plt
 import pandas as pd
 import pytest
 
-from scripts.build_lak2027_figures import (
+from scripts.build_result_figures import (
     DEFAULT_DATA,
     MAIN_FIGURE_STEMS,
     SUPPLEMENTARY_FIGURE_STEMS,
     prepare_development_decision_data,
     save_figure,
 )
-from summit_la.visualization.captions import (
-    _argument,
-    _plain_text,
-    figure_captions,
-    write_figure_caption,
-)
+from summit_la.visualization.captions import figure_captions, write_figure_caption
 
 
-def test_caption_arguments_handle_nested_groups_and_escaped_braces():
-    assert _argument(
-        r"\caption{A {nested} label \{x\}.}\label{fig:a}", r"\caption"
-    ) == (r"A {nested} label \{x\}.")
-    with pytest.raises(ValueError, match="Unbalanced"):
-        _argument(r"\caption{incomplete", r"\caption")
-
-
-def test_plain_captions_resolve_macros_and_references():
-    text = r"\summit{}: $\pm 1.96\,SE$; S1--S4; 1\% FPR; Table~\ref{tab:x}."
-    assert _plain_text(text, {"tab:x": "S8"}) == (
-        "SUMMIT: ± 1.96 SE; S1–S4; 1% FPR; Table S8."
-    )
-    with pytest.raises(ValueError, match="Unresolved"):
-        _plain_text(r"\ref{missing}", {})
-    with pytest.raises(ValueError, match="Unsupported"):
-        _plain_text(r"\unknown{macro}", {})
-
-
-def test_all_paper_figures_have_distinct_plain_text_captions():
+def test_all_result_figures_have_complete_plain_text_captions():
     captions = figure_captions()
-    assert set(captions) == set(MAIN_FIGURE_STEMS + SUPPLEMENTARY_FIGURE_STEMS)
-    assert len(captions) == 12
-    for stems, prefix in ((MAIN_FIGURE_STEMS, ""), (SUPPLEMENTARY_FIGURE_STEMS, "S")):
-        for number, stem in enumerate(stems, start=1):
-            assert captions[stem].startswith(f"Figure {prefix}{number}. ")
-            assert len(captions[stem]) > 100
-            assert not any(
-                token in captions[stem] for token in ("\\", "{", "}", "$$", "??")
-            )
+    revised_stems = {
+        "fig_02_predictive_utility",
+        "fig_03_profile_reconstruction",
+        "fig_04_generator_fidelity",
+        "fig_05_cohort_disclosure",
+        "fig_05_disclosure_risk",
+        "fig_06_cohort_disclosure",
+        "fig_06_development_decisions",
+        "fig_07_development_decisions",
+    }
+    assert set(captions) == set(MAIN_FIGURE_STEMS + SUPPLEMENTARY_FIGURE_STEMS) | revised_stems
+    for stem, caption in captions.items():
+        parts = stem.split("_")
+        identifier = f"S{int(parts[2])}" if parts[0] == "supp" else str(int(parts[1]))
+        assert caption.startswith(f"Figure {identifier}. ")
+        assert caption.endswith("\n")
+        assert len(caption) > 100
+        assert not any(token in caption for token in ("\\", "{", "}", "$", "?"))
 
 
-def test_synthetic_attacks_are_tables_and_summary_figure_has_all_attacks():
-    captions = figure_captions()
-    assert not any(
-        word in stem
-        for stem in captions
-        for word in ("privacy", "membership", "attacks")
-    )
-    summary = captions["fig_06_summary_disclosure"]
+def test_summary_figure_has_all_attacks_and_exploratory_caveat():
+    summary = figure_captions()["fig_06_summary_disclosure"]
     for attack in ("Gaussian LR", "ZK-MIA", "reconstruction"):
         assert attack in summary
     assert "exploratory" in summary
 
 
-def test_plain_table_captions_remove_formatting_but_keep_caveat_symbols():
-    assert _plain_text(r"\textit{Note.} ZK$\dagger$; FPR $\leq1\%$.", {}) == (
-        "Note. ZK†; FPR ≤1%."
-    )
+def test_plain_captions_keep_equations_and_caveat_symbols():
+    captions = figure_captions()
+    assert "\u2020 marks row-trained" in captions["fig_05_cohort_disclosure"]
+    assert "mean \u00b1 sample SD" in captions["fig_05_disclosure_risk"]
+    assert "|A_syn \u2229 A_Real|/k" in captions["fig_06_development_decisions"]
+    assert "k=ceil(qn)" in captions["fig_06_development_decisions"]
+    assert "10^-9" in captions["fig_03_profile_reconstruction"]
+    assert "Table 3" in captions["fig_04_generator_fidelity"]
 
 
 def test_exporter_writes_a_caption_next_to_the_artwork(tmp_path):
@@ -76,13 +59,11 @@ def test_exporter_writes_a_caption_next_to_the_artwork(tmp_path):
     ax.plot([0, 1], [0, 1])
     save_figure(fig, tmp_path, stem)
     assert {path.suffix for path in tmp_path.iterdir()} == {".pdf", ".png", ".txt"}
-    assert (tmp_path / f"{stem}.txt").read_text(encoding="utf-8") == figure_captions()[
-        stem
-    ]
+    assert (tmp_path / f"{stem}.txt").read_text(encoding="utf-8") == figure_captions()[stem]
 
 
 def test_missing_caption_fails_instead_of_exporting_an_unlabeled_asset(tmp_path):
-    with pytest.raises(ValueError, match="No manuscript caption"):
+    with pytest.raises(ValueError, match="No caption available"):
         write_figure_caption(tmp_path, "fig_99_missing")
     assert not list(tmp_path.iterdir())
 
@@ -97,7 +78,5 @@ def test_retained_decision_summaries_preserve_every_published_value():
         float_precision="round_trip",
     )
     rebuilt_overlap, rebuilt_regret = prepare_development_decision_data(overlap, regret)
-    pd.testing.assert_frame_equal(
-        rebuilt_overlap, overlap, check_like=True, check_exact=True
-    )
+    pd.testing.assert_frame_equal(rebuilt_overlap, overlap, check_like=True, check_exact=True)
     pd.testing.assert_frame_equal(rebuilt_regret, regret, check_exact=True)

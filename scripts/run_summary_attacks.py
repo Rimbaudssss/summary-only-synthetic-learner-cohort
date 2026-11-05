@@ -88,7 +88,7 @@ def main():
             raise ValueError(
                 "Previous Gaussian results are incomplete; preserve/resolve them before rerun"
             )
-    baseline = ROOT / "outputs/main/paper/supp_tables/raw_privacy_metrics.csv"
+    baseline = ROOT / "outputs/main/reports/supp_tables/raw_privacy_metrics.csv"
     frozen = {
         str(path.relative_to(ROOT)).replace("\\", "/"): sha(path)
         for path in [
@@ -205,8 +205,8 @@ def main():
                 inputs[path.relative_to(ROOT).as_posix()] = sha(path)
                 card = SummaryCard.load(path)
                 assert card.n == len(train) and card.level == level
-                # ONLY this constructor sees attacker inputs; train is used below
-                # solely by an independent query-reconstruction correctness check.
+
+
                 attack = make_attack(ATTACKS[0], card, reference, spec, seed)
                 totals = attack.queries.transform(train).sum(axis=0)
                 np.testing.assert_allclose(

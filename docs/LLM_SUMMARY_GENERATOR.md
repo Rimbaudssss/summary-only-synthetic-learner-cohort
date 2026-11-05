@@ -10,10 +10,12 @@ CSVs in that same response. Accepted artifacts are placed under
 datasets, and three seeds; until all 27 files pass validation, no LLM result may
 be reported.
 
-The LLM is an access-matched summary-only method. It may receive the public Card
-but never learner rows, IDs, split membership, held-out data, test metrics,
-privacy-attack outputs, or another generator's samples. CTGAN, TVAE, and TabDDPM
-remain raw-row-access references.
+The LLM baseline uses released Summary Cards rather than learner rows. Each
+request includes three replicate Cards, whereas each local generator receives
+one Card at a time. This shared context limits a strict single-Card
+access-matched interpretation. Learner rows, IDs, split membership, held-out
+records, test metrics, privacy-attack outputs, and other generators' samples
+are excluded from the outbound payload. CTGAN, TVAE, and TabDDPM use raw rows.
 
 ## Fixed experiment
 
@@ -42,18 +44,18 @@ identifiers. A valid response must have:
 - only released categorical levels;
 - finite non-missing numerics inside released bounds;
 - no forbidden post-landmark or full-course variables;
-- a manifest recording Card, prompt, and output hashes, provider/model snapshot,
-  replicate, any provider-side sampling setting, retry count, and validation
-  status.
+- validation metadata recording the Card and output hashes, replicate,
+  schema, exact target counts, and validation status.
 
 At most two complete retries are permitted for schema or constraint failures.
 Repairs may enforce only information already present in the Card. Manual row
 editing, best-of-N selection by held-out utility, test-set prompt tuning, and
 silent removal of failed calls are prohibited.
 
-An API seed is a best-effort control, not a cross-version reproducibility
-guarantee, so the exact prompt, response, accepted CSV, and manifest must be
-cached. Sending a disclosure-controlled Card to an API also creates a new
+An API seed does not guarantee reproducibility across model versions. The
+retained validator manifest records accepted CSVs and validation; it does not
+establish that complete request logs, model snapshots, or retry histories are
+available. Sending a disclosure-controlled Card to an API also creates a new
 authorized recipient; it does not create differential privacy or another formal
 privacy guarantee.
 

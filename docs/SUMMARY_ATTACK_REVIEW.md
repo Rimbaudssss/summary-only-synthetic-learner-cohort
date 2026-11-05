@@ -1,11 +1,9 @@
-# Summary attack implementation review
+# Summary attack limitations
 
-This review distinguishes **arithmetic reproducibility**, **attack coverage**,
-and **faithfulness to a source paper**. Passing the first does not establish the
-other two. The saved scores are reproducible, but none of the three methods is
-an exact paper replication. A concrete ZK feature-screening defect is recorded
-below. No generator, primary Card, attack implementation, or published attack
-score was changed during this review.
+Arithmetic reproducibility, attack coverage, and fidelity to the source methods
+are separate questions. Numerical replay validates saved calculations but does
+not establish adequate attack power or an exact replication of the source
+experiments. The ZK-MIA implementation has a known feature-screening defect.
 
 ## Source-to-implementation comparison
 
@@ -70,13 +68,13 @@ matrix ranks; dependencies can reduce rank further. The bounded feasible set
 can be highly nonunique. This does not prove that every target is protected,
 but explains why low aggregate recovery is not evidence of privacy safety.
 
-## What the numerical audit establishes
+## Scope of numerical verification
 
-The independent replay again verified 108 result blocks, 100,800 membership
+The saved numerical audit reports verification of 108 result blocks, 100,800 membership
 scores, 1,152 secret trials, 72 refitted ZK classifiers (zero score difference),
 and 72 re-solved LPs. Those checks validate the saved pipeline's calculations,
 not equivalence to original papers, adequate attack power, or absence of bugs.
 
-Next work, if requested, is to repair the ZK gate and rerun its 36 blocks, and
-separately implement the source-aligned per-target release evaluation. Keep
-these questions separate from main synthetic-data utility and generator training.
+Correcting the screening gate requires rerunning the 36 ZK blocks. Matching
+the source evaluation also requires a separate per-target repeated-release
+design. Neither change is established by the saved replay audit.

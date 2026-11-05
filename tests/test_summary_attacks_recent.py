@@ -47,7 +47,7 @@ def test_suppressed_counts_not_reconstructed_as_zero():
     policy.min_cell = 2
     card, _ = build_summary_card(data, spec, "S2", policy)
     attack = LinearSummaryReconstruction(card, data.drop(columns="y"))
-    assert len(attack.b) == 2  # only two released outcome counts survive.
+    assert len(attack.b) == 2
     np.testing.assert_allclose(attack.a @ data.y, attack.b, atol=1e-12)
 
 
@@ -60,7 +60,7 @@ def test_zk_pairing_and_candidate_batch_invariance(monkeypatch):
     )
     attack = ZeroKnowledgeAggregateAttack(card, 88, workers=1)
     x = attack.queries.transform(data.iloc[[0]])[0]
-    # Paired IN differs from the common N-1 background by exactly the target.
+
     np.testing.assert_allclose(
         (attack.base + x) - attack.base, np.tile(x, (len(attack.base), 1)), atol=1e-10
     )
@@ -77,8 +77,8 @@ def test_zk_does_not_accept_auxiliary_real_data():
 
 
 def test_zk_score_direction_on_incompatible_query_control():
-    # A deliberately impossible candidate checks implementation direction,
-    # not realistic population-level attack power.
+
+
     data, spec, policy = toy()
     card, _ = build_summary_card(data, spec, "S3", policy)
     attack = ZeroKnowledgeAggregateAttack(card, 88, workers=1)

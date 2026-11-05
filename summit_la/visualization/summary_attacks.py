@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from summit_la.artifacts import resolve_artifact_path
 from summit_la.visualization.captions import write_figure_caption
 
 FIGURE_STEM = "fig_06_summary_disclosure"
@@ -30,7 +31,8 @@ METRICS = {
 }
 
 
-def load_summary_attacks(root):
+def load_summary_attacks(root, *, verify_replay_inputs: bool = False) -> pd.DataFrame:
+    """Verify public result artifacts, optionally checking replay data and sources."""
     folder = root / "outputs/main/summary_attacks"
     audit = json.loads((folder / "audit.json").read_text(encoding="utf-8"))
     protocol = json.loads((folder / "protocol.json").read_text(encoding="utf-8"))
@@ -45,12 +47,14 @@ def load_summary_attacks(root):
     hashes = {
         "outputs/main/summary_attacks/protocol.json": audit["protocol_sha256"],
         "outputs/main/summary_attacks/attack_metrics.csv": audit["metrics_sha256"],
-        **audit["inputs_sha256"],
         **audit["preserved_files"],
-        **protocol["implementation_sha256"],
     }
+    if verify_replay_inputs:
+        hashes.update(audit["inputs_sha256"])
+        hashes.update(protocol["implementation_sha256"])
     for name, expected in hashes.items():
-        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+        path = resolve_artifact_path(root, name)
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"Summary attack audited input changed: {name}")
     rows = pd.read_csv(folder / "attack_metrics.csv")
     validate(rows)
@@ -116,7 +120,7 @@ def figure_summary_disclosure(rows, output, data):
             part = exported[exported.attack.eq(attack)]
             is_secret = attack == "linear_reconstruction"
             baseline = 50 if is_secret else 0.5
-            # One shared range per attack row, including every seed and SD bar.
+
             scale = 100 if is_secret else 1
             grouped = part.groupby(["dataset_family", "summary_level"]).display_value
             means, sds = grouped.mean(), grouped.std(ddof=1)

@@ -21,7 +21,7 @@ from summit_la.visualization.summary_attacks import load_summary_attacks
 
 
 def main():
-    results = load_summary_attacks(ROOT)  # Full coverage and immutable hashes.
+    results = load_summary_attacks(ROOT, verify_replay_inputs=True)
     for (instance, seed), group in results.groupby(["dataset_instance", "seed"]):
         data, spec = load_processed(
             ROOT / f"data/processed/{instance}.csv",
@@ -58,7 +58,7 @@ def main():
             replay, _ = attack.score(candidates)
             np.testing.assert_allclose(replay, scores, rtol=1e-12, atol=1e-12)
             if row.attack == "aggregate_gaussian_lr":
-                # Separate scipy.stats implementation, not optimized formula.
+
                 x = attack.queries.transform(candidates)[:, attack.valid]
                 om, ov = card.n * attack.mean, card.n * attack.variance
                 im, iv = (card.n - 1) * attack.mean + x, (card.n - 1) * attack.variance

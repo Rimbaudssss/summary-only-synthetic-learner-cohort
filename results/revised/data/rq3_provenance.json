@@ -1,0 +1,31 @@
+{
+  "builder": "scripts/build_rq3_decisions.py",
+  "n_replicates": 3,
+  "uncertainty": "sample standard deviation (ddof=1)",
+  "inputs": [
+    {
+      "path": "results/figure_data/fig_02c_pipeline_selection_regret.csv",
+      "sha256": "b75c95f3cb29740d5977c0509379e6f5d161f4d716f0a4c2d33eae4e69ec677a"
+    },
+    {
+      "path": "results/figure_data/supp_fig_03_alert_list_agreement.csv",
+      "sha256": "73ba4a707df055e79295cfc98222053de12707c3478a3bb506d396759cbfbfbf"
+    },
+    {
+      "path": "results/figure_data/supp_fig_05_capacity_prioritization.csv",
+      "sha256": "4b8e37bd3cf1ba7f7ed3600013e86b9e413039b3678edeb8166876e17aea3ed7"
+    },
+    {
+      "path": "results/figure_data/supp_fig_01_full_capability_trajectories.csv",
+      "sha256": "8e098b680170c29806b60ce0a1a700900d38206a95e21a149acde2b73cc58bb7"
+    },
+    {
+      "path": "outputs/main/reports/supp_tables/raw_model_metrics.csv",
+      "sha256": "6078cc689d28b48bca08daf5827f7153f309f05ee2dd3b491fe2eb6cde013afb"
+    },
+    {
+      "path": "outputs/main/reports/supp_tables/supp_table_01_all_analysis_rows.csv",
+      "sha256": "509d34b9477b45f9e18703d1d81b60d5786b5e582bd220d9da9de049912df9c4"
+    }
+  ]
+}

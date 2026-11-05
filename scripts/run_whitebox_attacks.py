@@ -146,7 +146,7 @@ def main():
             "White-box protocol changed; do not resume incompatible refits"
         )
     write_json(old_protocol, dict(protocol, protocol_sha256=protocol_hash))
-    raw = pd.read_csv(root / "paper/supp_tables/raw_privacy_metrics.csv")
+    raw = pd.read_csv(root / "reports/supp_tables/raw_privacy_metrics.csv")
     selected = raw[
         raw.dataset_family.isin(args.datasets)
         & raw.method.isin(args.methods)
@@ -271,7 +271,7 @@ def main():
                     checkpoint,
                 )
                 checkpoint_hash = sha(checkpoint)
-                # Exercise persistence before using any weights in the attack.
+
                 del bundle
                 gc.collect()
                 bundle = torch.load(
@@ -285,7 +285,7 @@ def main():
                     np.ones(len(pools.train), dtype=int),
                     np.zeros(len(pools.control), dtype=int),
                 ]
-                # Mix members/controls before stochastic encoding and MC draws.
+
                 order = np.random.default_rng(
                     named_stream_seed(seed, "whitebox:candidate_order")
                 ).permutation(len(candidates))
@@ -334,7 +334,7 @@ def main():
                         protocol_sha256=protocol_hash,
                         checkpoint_sha256=checkpoint_hash,
                     )
-                # Original artifacts and Cards are read-only inputs throughout.
+
                 if (
                     sha(original) != binding["original_synthetic_sha256"]
                     or sha(card) != binding["card_sha256"]

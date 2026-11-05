@@ -48,8 +48,8 @@ def _resolve_oracle_batch_size(kind: str, n_train: int, batch_size: Optional[int
     """Resolve an SDV-compatible batch size, with a small-data TVAE default."""
     if batch_size is None:
         if kind == "tvae" and n_train < 2_000:
-            # TVAE requires an even batch size. Avoid a batch larger than a very
-            # small training set while retaining the requested <=128 default.
+
+
             return max(2, min(128, int(n_train) - (int(n_train) % 2)))
         return 500
 
@@ -168,12 +168,12 @@ def _fit_sample_tabddpm(
     SynthyverseGenerator, backend_version = _load_synthyverse_tabddpm()
     cols = [spec.target_col] + spec.categorical_cols + spec.numeric_cols
     data = train[cols].copy()
-    # Synthyverse 0.2.6 constructs TabDDPM's FastTensorDataLoader with
-    # shuffle=False.  A learner-group split preserves the source table order,
-    # which is block-sorted by course in OULAD and causes every epoch to see
-    # the same long sequence of homogeneous mini-batches.  Apply a recorded,
-    # seeded permutation before fitting so generator quality cannot depend on
-    # an arbitrary storage order.  The permutation changes no rows or values.
+
+
+
+
+
+
     data = data.sample(frac=1.0, random_state=int(seed)).reset_index(drop=True)
     _seed_everything(seed)
     synth = SynthyverseGenerator(
@@ -264,14 +264,14 @@ def _fit_sample_sdv(
     except Exception as exc:
         raise OracleUnavailable(f"Could not import SDV synthesizer for {kind}") from exc
     _seed_everything(seed)
-    # CTGAN 0.12.x dispatches every column transform through
-    # ``joblib.Parallel(n_jobs=-1)`` once a table has at least 500 rows. On
-    # Windows, loky starts one fresh Python process per logical CPU; every
-    # child then imports the parent module graph (including PyTorch/CUDA). A
-    # medium-width OULAD cohort can consequently exhaust the system commit
-    # limit before model fitting starts. Joblib's public sequential backend
-    # preserves the exact ordered transform calls in the current process and
-    # leaves all CTGAN/TVAE model and training hyperparameters unchanged.
+
+
+
+
+
+
+
+
     try:
         from joblib import parallel_backend
     except Exception as exc:
@@ -280,9 +280,9 @@ def _fit_sample_sdv(
         ) from exc
     with parallel_backend("sequential"):
         synth.fit(data)
-    # The underlying ctgan package also maintains private NumPy/Torch RNG
-    # snapshots. Seed those before sampling when the installed version exposes
-    # the API, in addition to seeding the process-wide CPU/CUDA RNGs.
+
+
+
     underlying_model = getattr(synth, "_model", None)
     if underlying_model is not None and hasattr(underlying_model, "set_random_state"):
         underlying_model.set_random_state(int(seed))

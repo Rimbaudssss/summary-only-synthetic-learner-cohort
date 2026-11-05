@@ -75,10 +75,10 @@ def process_mooc_harvardx(
     )
     observable = registered & registration_date.notna() & internally_consistent
 
-    # The release has no official course-end field. The latest internally
-    # consistent event in each course is therefore used as a conservative
-    # recording boundary; learners without 28 days of observable follow-up are
-    # excluded rather than labelled as disengaged.
+
+
+
+
     recording_end = (
         last_event_date.where(observable).groupby(df["course_id"]).transform("max")
     )
@@ -101,8 +101,8 @@ def process_mooc_harvardx(
     else:
         df = df.reset_index(drop=True)
 
-    # `learner_id` identifies a person-course record. `person_id` preserves the
-    # underlying learner across courses solely for leakage-safe splitting.
+
+
     df["person_id"] = df["userid_DI"]
     df["learner_id"] = df["course_id"].astype(str) + "_" + df["userid_DI"].astype(str)
     df["country_group"] = _top_categories(df["final_cc_cname_DI"], top_n=12)

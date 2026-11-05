@@ -15,7 +15,7 @@ def _as_series(values: Sequence[Any] | pd.Series, name: str) -> pd.Series:
         return values.reset_index(drop=True)
     try:
         return pd.Series(values, name=name)
-    except Exception as exc:  # pragma: no cover - pandas supplies the details
+    except Exception as exc:  # pragma: no cover
         raise ValueError(f"{name} must be a one-dimensional sequence") from exc
 
 
@@ -166,8 +166,8 @@ def binary_group_split_indices(
             )
             test_prevalence_error = abs(test_positive / len(test_idx) - total_positive / n_rows)
 
-            # The first two terms select the best joint size/class allocation.
-            # Later terms give deterministic, interpretable tie-breaking.
+
+
             score = (
                 size_error + class_allocation_error,
                 max(size_error, class_allocation_error),
@@ -193,7 +193,7 @@ def binary_group_split_indices(
     train_idx, test_idx = best_indices
     train_groups = set(group.iloc[train_idx].tolist())
     test_groups = set(group.iloc[test_idx].tolist())
-    if train_groups.intersection(test_groups):  # defensive invariant
+    if train_groups.intersection(test_groups):
         raise RuntimeError("internal error: learner groups overlap between train and test")
 
     return train_idx, test_idx

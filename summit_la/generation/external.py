@@ -18,10 +18,10 @@ LLM_PROVIDER_DIRS = {
 }
 LLM_METHODS = tuple(f"llm_{provider}" for provider in LLM_PROVIDERS)
 
-# These values describe the API artifacts that were already collected before
-# the experiment adopted a single public replicate-seed vocabulary.  They are
-# retained only as provenance in validation manifests; no local experiment RNG
-# is initialized from them.
+
+
+
+
 LEGACY_API_ARTIFACT_SEEDS = {
     0: 101,
     1: 202,

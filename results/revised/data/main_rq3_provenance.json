@@ -1,0 +1,25 @@
+{
+  "builder": "scripts/render_main_rq3.py",
+  "n_seeds": 3,
+  "uncertainty": "sample standard deviation (ddof=1)",
+  "regret_and_overlap": "retained aggregate means and SDs; no invented replicate observations",
+  "recall": "paired within model and holdout, model macro within seed, seed mean and sample SD",
+  "inputs": [
+    {
+      "path": "results/figure_data/fig_02c_pipeline_selection_regret.csv",
+      "sha256": "b75c95f3cb29740d5977c0509379e6f5d161f4d716f0a4c2d33eae4e69ec677a"
+    },
+    {
+      "path": "results/figure_data/supp_fig_03_alert_list_agreement.csv",
+      "sha256": "73ba4a707df055e79295cfc98222053de12707c3478a3bb506d396759cbfbfbf"
+    },
+    {
+      "path": "results/figure_data/supp_fig_05_capacity_prioritization.csv",
+      "sha256": "4b8e37bd3cf1ba7f7ed3600013e86b9e413039b3678edeb8166876e17aea3ed7"
+    },
+    {
+      "path": "outputs/main/reports/supp_tables/raw_model_metrics.csv",
+      "sha256": "6078cc689d28b48bca08daf5827f7153f309f05ee2dd3b491fe2eb6cde013afb"
+    }
+  ]
+}

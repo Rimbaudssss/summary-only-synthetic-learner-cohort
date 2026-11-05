@@ -1,0 +1,12 @@
+{
+  "design": "Frozen SUMMIT S1--S4 cohorts are all evaluated against the same seed-specific S4 Card. The richer Card is evaluator-only and was not supplied to lower-profile generation.",
+  "unit": "One dataset x learner-disjoint split seed x generation profile; 36 cohorts, with no retraining or resynthesis.",
+  "numeric_errors": "Mean absolute difference in means or sample standard deviations divided by the corresponding S4-released standard deviation; scale=1 if reference SD is nonfinite or <=1e-9. Average equally across feature/outcome cells. Global and outcome-conditioned cells remain separate.",
+  "missing_error": "Mean absolute difference in numeric missingness proportions across the corresponding reference cells.",
+  "categorical_l1": "For each table, sum absolute synthetic-minus-reference count differences over S4-released cells, divided by Card N; then average tables equally within target, marginal, feature-outcome, or selected feature-feature-outcome families. It is not total variation over a complete distribution.",
+  "suppression": "Unreleased/suppressed S4 cells are excluded, never interpreted as zero. Reference and synthetic mass on evaluated keys are retained per family.",
+  "coverage": "Fraction of expected S4 numeric cells with evaluated status, and fraction of nonempty expected count tables evaluated. All 36 cohorts have complete coverage.",
+  "support_diagnostics": "unsupported_combination_rate and rare_combination_exposure_rate are reused from frozen disclosure_metrics.csv for the identical split/profile. They count synthetic mass on combinations of up to the first four protected attributes plus target that are absent, or have training count below k=10 respectively; absent combinations enter both. These are support diagnostics, not empirical attack success.",
+  "validation": "Generation and reference Card file hashes checked; cohort size/schema and target quotas matched; same model-metric split fingerprints across profiles confirmed; all profile-native count and numeric fidelity scores numerically replayed against frozen evaluated values.",
+  "aggregation": "Plot means and sample SD across three seeds separately per dataset. AUROC/AUPRC first average logistic, MLP and LightGBM within cohort; no nine-model pseudo-replication."
+}

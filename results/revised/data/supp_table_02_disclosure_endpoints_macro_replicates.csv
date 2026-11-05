@@ -1,0 +1,193 @@
+method,seed,endpoint,value,display_value,unit,n_datasets,query_coverage_mean,query_coverage_min,method_label,datasets,weight_per_dataset,aggregation
+summit_s3,0,paired_dcr_auroc,0.508483,0.508483,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,1,paired_dcr_auroc,0.5107611666666667,0.5107611666666667,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,2,paired_dcr_auroc,0.5110279999999999,0.5110279999999999,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,0,paired_dcr_auroc,0.5133166666666666,0.5133166666666666,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,0,paired_dcr_auroc,0.5011373333333333,0.5011373333333333,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,0,paired_dcr_auroc,0.4949408333333334,0.4949408333333334,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,0,paired_dcr_auroc,0.5116868333333333,0.5116868333333333,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,0,paired_dcr_auroc,0.5032363333333333,0.5032363333333333,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,0,paired_dcr_auroc,0.586088,0.586088,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,0,paired_dcr_auroc,0.5184108333333334,0.5184108333333334,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,1,paired_dcr_auroc,0.5042873333333334,0.5042873333333334,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,1,paired_dcr_auroc,0.5104248333333333,0.5104248333333333,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,1,paired_dcr_auroc,0.5104398333333333,0.5104398333333333,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,1,paired_dcr_auroc,0.507975,0.507975,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,1,paired_dcr_auroc,0.4961891666666667,0.4961891666666667,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,1,paired_dcr_auroc,0.591784,0.591784,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,1,paired_dcr_auroc,0.5096676666666666,0.5096676666666666,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,2,paired_dcr_auroc,0.5089823333333333,0.5089823333333333,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,2,paired_dcr_auroc,0.5197884999999999,0.5197884999999999,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,2,paired_dcr_auroc,0.504365,0.504365,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,2,paired_dcr_auroc,0.5146544999999999,0.5146544999999999,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,2,paired_dcr_auroc,0.5021446666666667,0.5021446666666667,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,2,paired_dcr_auroc,0.5673321666666666,0.5673321666666666,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,2,paired_dcr_auroc,0.5138236666666667,0.5138236666666667,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,0,learned_mia_auroc,0.4942427036185955,0.4942427036185955,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,1,learned_mia_auroc,0.5093249501864431,0.5093249501864431,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,2,learned_mia_auroc,0.5144686962702961,0.5144686962702961,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,0,learned_mia_auroc,0.5047783358837741,0.5047783358837741,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,0,learned_mia_auroc,0.48083184022289,0.48083184022289,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,0,learned_mia_auroc,0.5140728462328391,0.5140728462328391,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,0,learned_mia_auroc,0.4798802835955321,0.4798802835955321,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,0,learned_mia_auroc,0.493602556315918,0.493602556315918,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,0,learned_mia_auroc,0.5782335640598301,0.5782335640598301,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,0,learned_mia_auroc,0.5205671391547351,0.5205671391547351,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,1,learned_mia_auroc,0.5072479011809466,0.5072479011809466,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,1,learned_mia_auroc,0.4999571836906475,0.4999571836906475,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,1,learned_mia_auroc,0.501622949841334,0.501622949841334,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,1,learned_mia_auroc,0.4979672498253411,0.4979672498253411,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,1,learned_mia_auroc,0.5014129155829399,0.5014129155829399,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,1,learned_mia_auroc,0.5810045161654167,0.5810045161654167,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,1,learned_mia_auroc,0.5001021930590979,0.5001021930590979,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,2,learned_mia_auroc,0.4851997457724131,0.4851997457724131,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,2,learned_mia_auroc,0.4949333772716178,0.4949333772716178,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,2,learned_mia_auroc,0.4981287640884489,0.4981287640884489,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,2,learned_mia_auroc,0.4841579643106655,0.4841579643106655,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,2,learned_mia_auroc,0.4971822702372836,0.4971822702372836,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,2,learned_mia_auroc,0.5690048043399577,0.5690048043399577,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,2,learned_mia_auroc,0.5092286982988644,0.5092286982988644,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,0,domias_auroc,0.4883979999999999,0.4883979999999999,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,1,domias_auroc,0.5120633333333333,0.5120633333333333,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,2,domias_auroc,0.4906523333333333,0.4906523333333333,AUROC,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,0,domias_auroc,0.4916643333333333,0.4916643333333333,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,0,domias_auroc,0.4894413333333333,0.4894413333333333,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,0,domias_auroc,0.4837039999999999,0.4837039999999999,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,0,domias_auroc,0.4938883333333333,0.4938883333333333,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,0,domias_auroc,0.494385,0.494385,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,0,domias_auroc,0.5561950000000001,0.5561950000000001,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,0,domias_auroc,0.5113763333333333,0.5113763333333333,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,1,domias_auroc,0.5152353333333334,0.5152353333333334,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,1,domias_auroc,0.520228,0.520228,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,1,domias_auroc,0.5137753333333334,0.5137753333333334,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,1,domias_auroc,0.521568,0.521568,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,1,domias_auroc,0.5117056666666667,0.5117056666666667,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,1,domias_auroc,0.5714466666666667,0.5714466666666667,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,1,domias_auroc,0.4904626666666667,0.4904626666666667,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,2,domias_auroc,0.4813526666666667,0.4813526666666667,AUROC,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,2,domias_auroc,0.4822953333333333,0.4822953333333333,AUROC,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,2,domias_auroc,0.4818944999999999,0.4818944999999999,AUROC,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,2,domias_auroc,0.4851363333333333,0.4851363333333333,AUROC,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,2,domias_auroc,0.4834555,0.4834555,AUROC,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,2,domias_auroc,0.5193930000000001,0.5193930000000001,AUROC,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,2,domias_auroc,0.5052833333333333,0.5052833333333333,AUROC,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,0,domias_tpr_at_fpr_01,0.0163333333333333,1.6333333333333335,percent,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,1,domias_tpr_at_fpr_01,0.0176666666666666,1.7666666666666666,percent,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,2,domias_tpr_at_fpr_01,0.0173333333333333,1.7333333333333334,percent,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,0,domias_tpr_at_fpr_01,0.0279999999999999,2.8000000000000003,percent,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,0,domias_tpr_at_fpr_01,0.0243333333333333,2.433333333333333,percent,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,0,domias_tpr_at_fpr_01,0.015,1.5,percent,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,0,domias_tpr_at_fpr_01,0.0186666666666666,1.8666666666666665,percent,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,0,domias_tpr_at_fpr_01,0.0166666666666666,1.6666666666666667,percent,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,0,domias_tpr_at_fpr_01,0.0226666666666666,2.2666666666666666,percent,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,0,domias_tpr_at_fpr_01,0.0103333333333333,1.0333333333333332,percent,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,1,domias_tpr_at_fpr_01,0.0186666666666666,1.8666666666666665,percent,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,1,domias_tpr_at_fpr_01,0.017,1.7,percent,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,1,domias_tpr_at_fpr_01,0.016,1.6,percent,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,1,domias_tpr_at_fpr_01,0.0166666666666666,1.6666666666666667,percent,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,1,domias_tpr_at_fpr_01,0.0196666666666666,1.9666666666666668,percent,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,1,domias_tpr_at_fpr_01,0.0233333333333333,2.333333333333333,percent,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,1,domias_tpr_at_fpr_01,0.0103333333333333,1.0333333333333334,percent,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,2,domias_tpr_at_fpr_01,0.0143333333333333,1.4333333333333331,percent,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,2,domias_tpr_at_fpr_01,0.0143333333333333,1.4333333333333331,percent,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,2,domias_tpr_at_fpr_01,0.0163333333333333,1.6333333333333335,percent,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,2,domias_tpr_at_fpr_01,0.018,1.8,percent,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,2,domias_tpr_at_fpr_01,0.0106666666666666,1.0666666666666669,percent,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,2,domias_tpr_at_fpr_01,0.0163333333333333,1.6333333333333335,percent,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,2,domias_tpr_at_fpr_01,0.0083333333333333,0.8333333333333334,percent,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,0,inference_outcome_excess,0.0220921273031825,2.209212730318255,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,0,inference_protected_excess,-0.0159916247906197,-1.5991624790619774,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,0,linkability_excess,0.0,0.0,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,0,singling_out_excess,-0.01,-1.0000000000000009,percentage points,3,1.0,1.0,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,1,inference_outcome_excess,-0.0076917922948073,-0.7691792294807395,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,1,inference_protected_excess,-0.0110921273031825,-1.1092127303182595,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,1,linkability_excess,0.0,0.0,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,1,singling_out_excess,-0.01,-1.0000000000000002,percentage points,3,1.0,1.0,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,2,inference_outcome_excess,0.0213165829145728,2.131658291457287,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,2,inference_protected_excess,0.039500837520938,3.950083752093805,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,2,linkability_excess,-0.0033500837520938,-0.3350083752093802,percentage points,3,,,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit_s3,2,singling_out_excess,-0.018,-1.7999999999999998,percentage points,3,1.0,1.0,SUMMIT (S3),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,0,inference_outcome_excess,0.0044003350083752,0.4400335008375224,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,0,inference_protected_excess,0.0140083752093802,1.4008375209380215,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,0,linkability_excess,0.0020083752093802,0.2008375209380234,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,0,singling_out_excess,0.0059999999999999,0.5999999999999996,percentage points,3,1.0,1.0,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,0,inference_outcome_excess,0.0104254606365159,1.042546063651591,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,0,inference_protected_excess,-0.0116666666666666,-1.1666666666666676,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,0,linkability_excess,0.0003333333333333,0.0333333333333333,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,0,singling_out_excess,-0.0013333333333333,-0.1333333333333334,percentage points,3,1.0,1.0,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,0,inference_outcome_excess,-0.0090335008375209,-0.9033500837520932,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,0,inference_protected_excess,0.0083333333333333,0.833333333333334,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,0,linkability_excess,0.0,0.0,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,0,singling_out_excess,-0.0099999999999999,-0.9999999999999996,percentage points,3,1.0,1.0,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,0,inference_outcome_excess,-0.005,-0.5000000000000041,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,0,inference_protected_excess,0.0060251256281407,0.6025125628140726,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,0,linkability_excess,0.0,0.0,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,0,singling_out_excess,-0.006,-0.6000000000000001,percentage points,3,1.0,1.0,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,0,inference_outcome_excess,-0.0090586264656616,-0.9058626465661652,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,0,inference_protected_excess,0.0196750418760468,1.9675041876046888,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,0,linkability_excess,0.0020083752093802,0.2008375209380234,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,0,singling_out_excess,0.0013333333333333,0.1333333333333332,percentage points,3,1.0,1.0,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,0,inference_outcome_excess,0.0187085427135678,1.8708542713567848,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,0,inference_protected_excess,0.0465259631490787,4.652596314907876,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,0,linkability_excess,0.0381926298157453,3.81926298157454,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,0,singling_out_excess,0.0053333333333333,0.5333333333333329,percentage points,3,1.0,1.0,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,0,inference_outcome_excess,0.0020502512562813,0.2050251256281369,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,0,inference_protected_excess,-0.0056415410385259,-0.5641541038525988,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,0,linkability_excess,0.0033500837520938,0.3350083752093802,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,0,singling_out_excess,0.0011530758226037,0.1153075822603715,percentage points,3,0.9773333333333332,0.932,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,1,inference_outcome_excess,-0.0086666666666666,-0.8666666666666675,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,1,inference_protected_excess,-0.0033668341708542,-0.336683417085428,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,1,linkability_excess,-0.0003333333333333,-0.0333333333333333,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,1,singling_out_excess,0.0073333333333333,0.7333333333333331,percentage points,3,1.0,1.0,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,1,inference_outcome_excess,0.0277839195979899,2.7783919597989946,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,1,inference_protected_excess,0.0110670016750418,1.106700167504186,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,1,linkability_excess,0.0,0.0,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,1,singling_out_excess,-0.0026666666666666,-0.2666666666666664,percentage points,3,1.0,1.0,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,1,inference_outcome_excess,0.0190586264656616,1.905862646566166,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,1,inference_protected_excess,0.0009916247906197,0.099162479061976,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,1,linkability_excess,-0.0016750418760469,-0.1675041876046901,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,1,singling_out_excess,0.0119999999999999,1.1999999999999993,percentage points,3,1.0,1.0,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,1,inference_outcome_excess,0.0211005025125627,2.110050251256279,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,1,inference_protected_excess,0.0397839195979899,3.978391959798996,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,1,linkability_excess,-0.0003333333333333,-0.0333333333333333,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,1,singling_out_excess,0.0186666666666666,1.8666666666666665,percentage points,3,1.0,1.0,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,1,inference_outcome_excess,0.0254003350083752,2.540033500837524,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,1,inference_protected_excess,-0.0127085427135678,-1.2708542713567843,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,1,linkability_excess,0.0,0.0,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,1,singling_out_excess,0.01,1.0,percentage points,3,1.0,1.0,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,1,inference_outcome_excess,-0.005324958123953,-0.5324958123953097,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,1,inference_protected_excess,0.0787353433835845,7.873534338358457,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,1,linkability_excess,0.0415343383584589,4.153433835845896,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,1,singling_out_excess,0.0206666666666666,2.066666666666668,percentage points,3,1.0,1.0,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,1,inference_outcome_excess,0.0137085427135678,1.3708542713567844,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,1,inference_protected_excess,0.041859296482412,4.185929648241204,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,1,linkability_excess,-0.0006750418760469,-0.0675041876046901,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,1,singling_out_excess,-0.0063699421965317,-0.6369942196531794,percentage points,3,0.8973333333333334,0.692,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,2,inference_outcome_excess,0.0046917922948073,0.4691792294807391,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,2,inference_protected_excess,0.0080335008375209,0.8033500837520968,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,2,linkability_excess,0.0003333333333333,0.0333333333333333,percentage points,3,,,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+ctgan,2,singling_out_excess,0.0153333333333333,1.5333333333333334,percentage points,3,1.0,1.0,CTGAN,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,2,inference_outcome_excess,0.0093249581239531,0.93249581239531,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,2,inference_protected_excess,-0.0013417085427135,-0.1341708542713574,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,2,linkability_excess,0.0030167504187604,0.3016750418760469,percentage points,3,,,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_chatgpt,2,singling_out_excess,-0.0026666666666666,-0.2666666666666669,percentage points,3,1.0,1.0,ChatGPT (GPT-5.6 xhigh),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,2,inference_outcome_excess,0.0337922948073701,3.379229480737019,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,2,inference_protected_excess,0.0214170854271356,2.1417085427135683,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,2,linkability_excess,-0.0016750418760469,-0.1675041876046901,percentage points,3,,,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_deepseek,2,singling_out_excess,0.0006666666666666,0.0666666666666669,percentage points,3,1.0,1.0,DeepSeek (v4 pro),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,2,inference_outcome_excess,0.0096917922948073,0.9691792294807396,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,2,inference_protected_excess,-0.0141256281407035,-1.4125628140703526,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,2,linkability_excess,0.0020083752093802,0.2008375209380234,percentage points,3,,,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+llm_grok,2,singling_out_excess,0.0033333333333333,0.3333333333333332,percentage points,3,1.0,1.0,Grok (4.6 expert),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,2,inference_outcome_excess,-0.0167336683417085,-1.673366834170853,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,2,inference_protected_excess,-0.0111005025125627,-1.110050251256278,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,2,linkability_excess,0.0,0.0,percentage points,3,,,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+summit,2,singling_out_excess,-0.0019999999999999,-0.1999999999999997,percentage points,3,1.0,1.0,SUMMIT (S4),UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,2,inference_outcome_excess,0.0043919597989949,0.4391959798994945,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,2,inference_protected_excess,0.0579179229480737,5.79179229480737,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,2,linkability_excess,0.0378509212730318,3.7850921273031823,percentage points,3,,,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tabddpm,2,singling_out_excess,0.0226666666666666,2.266666666666667,percentage points,3,1.0,1.0,TabDDPM,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,2,inference_outcome_excess,0.0240921273031825,2.409212730318256,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,2,inference_protected_excess,0.0170586264656616,1.7058626465661622,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,2,linkability_excess,0.0003333333333333,0.0333333333333333,percentage points,3,,,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate
+tvae,2,singling_out_excess,0.0046666666666666,0.4666666666666653,percentage points,3,1.0,1.0,TVAE,UCI|OULAD|MOOC,0.3333333333333333,equal_dataset_mean_within_replicate

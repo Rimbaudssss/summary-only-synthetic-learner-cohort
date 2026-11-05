@@ -25,7 +25,7 @@ ATTACKS = {
 def audit() -> dict:
     protocol = json.loads((RESULTS / "protocol.json").read_text(encoding="utf-8"))
     manifest = json.loads((RESULTS / "manifest.json").read_text(encoding="utf-8"))
-    raw = pd.read_csv(SOURCE / "paper/supp_tables/raw_privacy_metrics.csv")
+    raw = pd.read_csv(SOURCE / "reports/supp_tables/raw_privacy_metrics.csv")
     metrics = pd.read_csv(RESULTS / "attack_metrics.csv")
     digest = protocol.pop("protocol_sha256")
     assert (

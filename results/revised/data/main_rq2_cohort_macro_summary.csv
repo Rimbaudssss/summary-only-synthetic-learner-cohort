@@ -1,0 +1,33 @@
+method,endpoint,unit,mean,sample_sd
+ctgan,domias_auroc,AUROC,0.4960841111111111,0.0173683505784175
+ctgan,inference_outcome_excess,percentage points,0.014182021217198026,0.76297652426833
+ctgan,inference_protected_excess,percentage points,0.6225013958682301,0.8827652227231537
+ctgan,learned_mia_auroc,AUROC,0.4990753276123779,0.012079880659071894
+llm_chatgpt,domias_auroc,AUROC,0.4973215555555555,0.020156766278716844
+llm_chatgpt,inference_outcome_excess,percentage points,1.5844779452819655,1.035422990857128
+llm_chatgpt,inference_protected_excess,percentage points,-0.06471245114461308,1.1382739314421155
+llm_chatgpt,learned_mia_auroc,AUROC,0.49190746706171834,0.009915230211079509
+llm_deepseek,domias_auroc,AUROC,0.4931246111111111,0.017906920974501406
+llm_deepseek,inference_outcome_excess,percentage points,1.4605806811836972,2.1757364162660178
+llm_deepseek,inference_protected_excess,percentage points,1.0247347850362927,1.0346373723774691
+llm_deepseek,learned_mia_auroc,AUROC,0.504608186720874,0.008380761795743295
+llm_grok,domias_auroc,AUROC,0.5001975555555556,0.019017657527014616
+llm_grok,inference_outcome_excess,percentage points,0.8597431602456717,1.308461985866599
+llm_grok,inference_protected_excess,percentage points,1.056113902847572,2.723951903987352
+llm_grok,learned_mia_auroc,AUROC,0.4873351659105129,0.009452806162940036
+summit,domias_auroc,AUROC,0.49651538888888896,0.0142450656996392
+summit,inference_outcome_excess,percentage points,-0.013065326633164768,2.2441035819725075
+summit,inference_protected_excess,percentage points,-0.13780011166945783,1.825018938977559
+summit,learned_mia_auroc,AUROC,0.4973992473787139,0.0039096978502073275
+summit_s3,domias_auroc,AUROC,0.49703788888888883,0.013061144293639046
+summit_s3,inference_outcome_excess,percentage points,1.1905639307649343,1.6976302934808967
+summit_s3,inference_protected_excess,percentage points,0.41390284757118917,3.072205108908957
+summit_s3,learned_mia_auroc,AUROC,0.5060121166917783,0.010512080860095743
+tabddpm,domias_auroc,AUROC,0.5490115555555556,0.026759997364086668
+tabddpm,inference_outcome_excess,percentage points,0.5925181462869898,1.2089886977540842
+tabddpm,inference_protected_excess,percentage points,6.105974316024567,1.6332921338724216
+tabddpm,learned_mia_auroc,AUROC,0.5760809615217348,0.006282797485099738
+tvae,domias_auroc,AUROC,0.5023741111111111,0.010756070091572225
+tvae,inference_outcome_excess,percentage points,1.3283640424343923,1.1027079458464053
+tvae,inference_protected_excess,percentage points,1.7758793969849223,2.3758157908349684
+tvae,learned_mia_auroc,AUROC,0.509966010170899,0.010252376615781196

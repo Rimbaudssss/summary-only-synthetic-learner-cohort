@@ -78,9 +78,9 @@ def _load_oulad_tables(extracted_dir: Path) -> dict:
 
 def _base_student_table(tables: dict) -> pd.DataFrame:
     info = tables["studentInfo"].copy()
-    # `learner_id` identifies a registration, while `person_id` identifies the
-    # same learner across module presentations.  The latter is split-only
-    # metadata and is deliberately excluded from every feature list below.
+
+
+
     info["person_id"] = info["id_student"]
     info["learner_id"] = (
         info["code_module"].astype(str)
@@ -250,7 +250,7 @@ def process_oulad(
             f"missing_assessments_week{week}",
             f"late_rate_week{week}",
         ]
-        # fill count-like missing values with zero. Leave mean score/delay missing if no submission.
+
         for col in df.columns:
             if col.startswith("clicks_") or col in numeric_prefixes:
                 df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
@@ -288,7 +288,7 @@ def process_oulad(
             f"assessments_due_week{week}",
             f"missing_assessments_week{week}",
         ]
-        # include activity type click columns if present
+
         for col in df.columns:
             if col.startswith("clicks_") and col.endswith(f"_week{week}") and col not in numeric_cols:
                 numeric_cols.append(col)

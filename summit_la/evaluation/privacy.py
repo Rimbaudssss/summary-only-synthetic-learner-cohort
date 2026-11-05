@@ -99,8 +99,8 @@ def _encode_frames(frames: List[pd.DataFrame], spec: DatasetSpec) -> tuple[List[
         levels = sorted(values.unique().tolist())
         cat_maps[col] = {value: i for i, value in enumerate(levels)}
 
-    # Privacy distances must not use held-out extrema.  The first frame is the
-    # institutional training cohort and is the sole range reference.
+
+
     real = prepared[0]
     ranges = []
     for col in num_cols:
@@ -172,7 +172,7 @@ def _nearest_gower_numpy(
         dist /= float(n_features)
         if return_indices:
             k = min(top_k, n_right)
-            # Stable ties follow the caller's prespecified reference order.
+
             chosen = np.argsort(dist, axis=1, kind="stable")[:, :k]
             indices[start:end, :k] = chosen
             out[start:end] = np.nan
@@ -734,9 +734,9 @@ def exact_privacy_metrics(
     syn_to_train_top2 = _nearest_gower(syn_e, train_e, ranges, batch_size=batch_size, top_k=2)
     syn_to_test = _nearest_gower(syn_e, test_e, ranges, batch_size=batch_size, top_k=1)[:, 0]
 
-    # The raw 70/30 pools mechanically favor the larger training set.  Retain
-    # that diagnostic explicitly, but make the headline proximity comparison
-    # on deterministic equal-sized row pools.
+
+
+
     matched_n = min(train_e.n_rows, test_e.n_rows)
     rng = np.random.default_rng(int(seed))
     train_idx = np.sort(rng.choice(train_e.n_rows, size=matched_n, replace=False))

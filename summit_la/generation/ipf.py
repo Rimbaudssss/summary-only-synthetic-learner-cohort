@@ -38,7 +38,7 @@ def select_joint_columns(card: SummaryCard, max_cells: int = 200_000) -> List[st
         for col in (a, b):
             if col in card.categorical_cols and col not in ordered:
                 ordered.append(col)
-    # Add course_id early if present because LA patterns are often course-specific.
+
     for col in ["course_id", "code_module", "code_presentation"]:
         if col in card.categorical_cols and col not in ordered:
             ordered.append(col)
@@ -92,9 +92,9 @@ def _constraint_tables(card: SummaryCard, joint_cols: List[str]) -> List[Tuple[s
             if col == card.target_col:
                 df[col] = df[col].astype(int)
         constraints.append((name, dims, df))
-    # IPF updates are not commutative.  Give semantically identical Cards one
-    # canonical constraint order instead of inheriting dictionary insertion
-    # order from an in-memory builder or JSON parser.
+
+
+
     constraints.sort(key=lambda item: (len(item[1]), item[0], tuple(item[1])))
     return constraints
 

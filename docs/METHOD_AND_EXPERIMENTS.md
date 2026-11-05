@@ -92,18 +92,20 @@ structural zeros.
   diffusion steps, conditional generation, median missing-value imputation,
   seeded row permutation, and GPU execution.
 - Real trains the downstream model directly on real training rows.
-- ChatGPT, DeepSeek, and Grok each receive only an S4 Card. Their 27 supplied
-  CSVs must pass the protocol in [`LLM/README.md`](../LLM/README.md).
+- ChatGPT, DeepSeek, and Grok receive the three replicate S4 Cards together
+  for each dataset, producing 27 supplied CSVs under the protocol in
+  [`LLM/README.md`](../LLM/README.md). This shared context differs from the
+  single-Card input used by each local generator.
 
 The ablation methods retain the original deterministic numeric compiler.
 SUMMIT-LA computes, for every numeric feature, the absolute target-mean shift
 divided by the pooled released target-group standard deviation. Its adaptive
 gate either shrinks weak target moments or selects the strongest one to three
 reliable numeric signals. When target-conditioned numeric moments are present
-and the minimum released target-class count is at least `1,000`, SUMMIT-LA uses
+and the minimum released target-class count is at least `500`, SUMMIT-LA uses
 global numeric moments to form a feature skeleton and assigns one coherent
 target from the suppression-aware categorical signal plus the selected numeric
-signals. Numeric evidence is scaled by `3n_min/(n_min+3000)`; the latent
+signals. Numeric evidence is scaled by `4n_min/(n_min+3000)`; the latent
 categorical assignment is retained with weight `1-n_min/(n_min+3000)`. From 16
 seeded exact-target-quota draws, the compiler selects the assignment with the
 lowest released categorical-count and selected numeric-mean error. Below the
@@ -140,18 +142,17 @@ For each dataset family, the main result root contains:
 3. one S4 TabDDPM utility/fidelity phase.
 
 There is exactly one dataset instance per family and exactly three replicates.
-Week 4/week 12 OULAD, the former full-course MOOC target, and seeds 3/4 are not
-canonical artifacts. The complete run is built in an isolated staging root,
-audited, and atomically published as `outputs/main`.
+The maintained run uses OULAD week 8 and replicate seeds 0/1/2. Aggregate
+results and reproduction metadata are stored in `outputs/main`.
 
-Canonical paper tables are generated from retained phase CSVs:
+Result tables are generated from retained phase CSVs:
 
-- [dataset/task summary](../outputs/main/paper/main_tables/table_01_dataset_task_summary.csv);
-- [summary method/level results](../outputs/main/paper/main_tables/table_02_main_results_by_method_level.csv);
-- [SUMMIT release frontier](../outputs/main/paper/main_tables/table_03_summit_release_frontier.csv);
-- [Real and raw-access TSTR comparison](../outputs/main/paper/main_tables/table_04_raw_oracle_tstr.csv);
-- [empirical privacy](../outputs/main/paper/main_tables/table_05_exact_privacy_metrics.csv).
-- [downstream-model robustness](../outputs/main/paper/main_tables/table_06_downstream_model_robustness.csv).
+- [dataset/task summary](../outputs/main/reports/main_tables/table_01_dataset_task_summary.csv);
+- [summary method/level results](../outputs/main/reports/main_tables/table_02_main_results_by_method_level.csv);
+- [SUMMIT release frontier](../outputs/main/reports/main_tables/table_03_summit_release_frontier.csv);
+- [Real and raw-access TSTR comparison](../outputs/main/reports/main_tables/table_04_raw_oracle_tstr.csv);
+- [empirical privacy](../outputs/main/reports/main_tables/table_05_exact_privacy_metrics.csv).
+- [downstream-model robustness](../outputs/main/reports/main_tables/table_06_downstream_model_robustness.csv).
 
 ## Privacy interpretation and limitations
 

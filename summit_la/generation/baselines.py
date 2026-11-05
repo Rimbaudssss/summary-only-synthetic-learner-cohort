@@ -51,7 +51,7 @@ def _sample_col_conditioned_on_target(
     target_values: np.ndarray,
     rng: np.random.Generator,
 ) -> np.ndarray:
-    # ``group_outcome::`` names a released card table; it is not a generator.
+
     cond_tbl = _table_for(card, f"group_outcome::{col}")
     n = len(target_values)
     out = np.empty(n, dtype=object)

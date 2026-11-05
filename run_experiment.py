@@ -143,7 +143,7 @@ def _replicate_stream_metadata(replicate_seed: int) -> Dict[str, object]:
     replicate = int(replicate_seed)
     return {
         "replicate_seed": replicate,
-        # Retain the established learner partitions and their Summary Cards.
+
         "split_seed": replicate,
         "synthesis_stream": SYNTHESIS_STREAM,
         "synthesis_stream_seed": int(child_seed),
@@ -600,9 +600,9 @@ def run_one_dataset_instance(
             **stream_metadata,
         }
 
-        # Each downstream learner gets its own raw-data reference on the exact
-        # same learner-disjoint split. Macro rows are descriptive averages, not
-        # a fourth trained learner.
+
+
+
         real_by_model: Dict[str, Tuple[Dict, np.ndarray]] = {}
         real_metric_rows: List[Dict] = []
         real_runtime_start = time.perf_counter()
@@ -940,16 +940,16 @@ def run_one_dataset_instance(
                 else:
                     synthetic_serialization_seconds = 0.0
 
-                # Summary and numerical fidelity.
+
                 fidelity_start = time.perf_counter()
                 all_summary_rows.extend(aggregate_records(summary_fidelity(syn, card), extra))
                 all_numeric_rows.extend(aggregate_records(numeric_moment_fidelity(syn, card), extra))
 
-                # Dashboard fidelity against raw training rows, because Summary Card represents the institutional cohort.
+
                 dash = dashboard_fidelity(train_raw, syn, spec, min_group_n=args.min_cell)
                 all_dashboard_rows.extend(aggregate_records(dash, extra))
 
-                # Disclosure diagnostics.
+
                 disc = disclosure_metrics(train_raw, syn, card, spec, min_cell=args.min_cell)
                 disc.update(quality_extra)
                 all_disclosure_rows.append(disc)
@@ -989,7 +989,7 @@ def run_one_dataset_instance(
                     all_privacy_rows.append(privacy)
                     privacy_seconds = float(time.perf_counter() - privacy_start)
 
-                # TSTR/prototype-to-real utility.
+
                 if quality_extra["generated_target_nunique"] < 2:
                     status = "failed_single_class"
                     reason = (

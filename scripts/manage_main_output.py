@@ -35,7 +35,7 @@ FULL_CHILDREN = PRIVACY_CHILDREN + (
     "uci_s4_tabddpm_reference",
     "oulad_s4_tabddpm_reference",
     "mooc_s4_tabddpm_reference",
-    "paper",
+    "reports",
 )
 
 

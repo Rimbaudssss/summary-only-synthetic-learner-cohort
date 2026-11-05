@@ -131,7 +131,7 @@ def nearest_reference_indices(
     seed: int,
 ) -> tuple[np.ndarray, np.ndarray]:
     """One neighbor, with a reproducible randomized reference order for ties."""
-    # encoded = full institutional train, member targets, controls, synthetic.
+
     _, member, control, syn = [_project(frame, spec, columns) for frame in encoded]
     nr = ranges[[spec.numeric_cols.index(c) for c in columns if c in spec.numeric_cols]]
     permutation = np.random.default_rng(seed).permutation(syn.n_rows)
@@ -187,7 +187,7 @@ def artifact_attacks(
     _, train_p, control_p, syn_p = prepared
     all_columns = [spec.target_col, *spec.categorical_cols, *spec.numeric_cols]
     rows = []
-    # The first protected attribute is fixed by each existing task contract.
+
     for attack, secret in (
         ("inference_outcome", spec.target_col),
         ("inference_protected", spec.protected_cols[0]),
@@ -223,7 +223,7 @@ def artifact_attacks(
         )
         rows.append(row)
 
-    # Fixed schema rule, never selected from observed attack performance.
+
     predictors = sorted([*spec.categorical_cols, *spec.numeric_cols])
     views = (predictors[::2], predictors[1::2])
     links = [
@@ -311,7 +311,7 @@ def singling_out_attack(
     baseline_rng = np.random.default_rng(
         named_stream_seed(seed, f"privacy:{spec.name}:singling:baseline")
     )
-    # Unordered Polars.unique() can change a seeded baseline across runs.
+
     unique_values = {
         col: synthetic[col].unique(maintain_order=True).to_list()
         for col in synthetic.columns
@@ -349,7 +349,7 @@ def singling_out_attack(
         )
         queries.extend(generated)
         by_arity[str(arity)] = len(generated)
-        # Match the successful query-arity mix, without selecting on real outcomes.
+
         baseline.extend(baseline_queries(len(generated), arity))
 
     def evaluate(data: Any, query_list: list) -> np.ndarray:

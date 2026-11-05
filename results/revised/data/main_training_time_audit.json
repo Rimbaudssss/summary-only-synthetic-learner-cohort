@@ -1,0 +1,28 @@
+{
+  "source": "outputs/main/reports/supp_tables/raw_runtime_metrics.csv",
+  "source_sha256": "7117bf673a22c0b141aef38a32782b258d36f432e1520dcbb7021119ba02d8e7",
+  "previous_summary": "results/table_data/table_05_runtime.csv",
+  "previous_summary_sha256": "7d51cf2a1012f48e0b848fc03c505ea5c9d771cb7f16806e9192f58bfe82aa3b",
+  "canonical_rows": 63,
+  "measured_seed_rows": 36,
+  "provider_time_not_recorded_rows": 27,
+  "table_rows": 5,
+  "measured_table_cells": 12,
+  "aggregation": "Mean and sample SD (ddof=1) over seeds 0, 1 and 2, separately by dataset and method.",
+  "timer_implementation": "run_experiment.py: acquisition_start immediately precedes make_generator+generate / generate_raw_oracle; acquisition timer ends immediately after cohort construction.",
+  "fit_only_timing_available": false,
+  "summit_stage": "Compile Summary Card and generate cohort; timing starts after Card creation.",
+  "neural_stage": "Original learner-row preprocessing/fitting and synthetic cohort generation; excludes later cached-file load timing.",
+  "neural_provenance_validation": "Verified 27 cohort content hashes and sidecar payload bindings with load_oracle_cache_provenance; matched original times and paired learner-split fingerprints to canonical native and aggregated runtime exports.",
+  "llm_stage": "Provider generation latency was not recorded; existing external-artifact loading timers are not substituted for generation latency.",
+  "excluded_stages": [
+    "Summary Card creation",
+    "cohort serialization",
+    "fidelity evaluation",
+    "privacy attacks",
+    "downstream fitting/evaluation"
+  ],
+  "scope": "Recorded stage-specific wall-clock times, not hardware-normalised speed comparisons.",
+  "previous_means_match": true,
+  "reran_training_or_generation": false
+}

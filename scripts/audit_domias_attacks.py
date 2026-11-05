@@ -38,7 +38,7 @@ def audit(root=ROOT):
     assert len(table) == 126 and table.protocol_sha256.eq(digest).all()
     assert not table.duplicated(["dataset_family", "method", "seed", "attack"]).any()
     assert set(table.method) == set(PRIVACY_METHODS) and set(table.seed) == {0, 1, 2}
-    raw = pd.read_csv(root / "outputs/main/paper/supp_tables/raw_privacy_metrics.csv")
+    raw = pd.read_csv(root / "outputs/main/reports/supp_tables/raw_privacy_metrics.csv")
     cache = {}
     for row in raw[raw.method.isin(PRIVACY_METHODS)].itertuples():
         key = f"{row.dataset_instance}_seed{row.seed}_{row.method}"

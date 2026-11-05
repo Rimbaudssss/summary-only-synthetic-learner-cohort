@@ -393,7 +393,7 @@ class SupportGatedOutcomeCompiler:
             loss = self._constraint_loss(candidate, active_numeric)
             if best is None or loss < best[0]:
                 best = (loss, labels)
-        if best is None:  # pragma: no cover - candidate_draws is bounded above.
+        if best is None:  # pragma: no cover
             raise RuntimeError("joint outcome compiler produced no candidate")
         output[self.card.target_col] = best[1]
         columns = [

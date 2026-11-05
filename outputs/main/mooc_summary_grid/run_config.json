@@ -68,7 +68,7 @@
   "downstream_reporting": "per_model_plus_unweighted_macro_average",
   "synthetic_input_dir": "",
   "synthetic_cache_dir": "",
-  "llm_root": "C:\\Users\\Administrator\\Desktop\\summary-only-synthetic-learner-cohort\\LLM\\synthetic_data",
+  "llm_root": "LLM/synthetic_data",
   "privacy_batch_size": 128,
   "privacy_numeric_range_reference": "train_only",
   "privacy_proximity_comparison": "deterministic_equal_row_pools",

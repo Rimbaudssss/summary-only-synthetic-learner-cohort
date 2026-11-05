@@ -18,13 +18,13 @@ MOOC target, and seeds 3/4 are not part of this root.
 
 Use the generated files rather than copying point estimates into prose:
 
-- [dataset and Real reference summary](paper/main_tables/table_01_dataset_task_summary.csv)
-- [summary-method results by release level](paper/main_tables/table_02_main_results_by_method_level.csv)
-- [minimum-release frontier](paper/main_tables/table_03_summit_release_frontier.csv)
-- [S4 Real/SUMMIT/LLM/raw-reference comparison](paper/main_tables/table_04_raw_oracle_tstr.csv)
-- [exact empirical privacy metrics](paper/main_tables/table_05_exact_privacy_metrics.csv)
-- [downstream-model robustness](paper/main_tables/table_06_downstream_model_robustness.csv)
-- [all seed-level analysis rows](paper/supp_tables/supp_table_01_all_analysis_rows.csv)
+- [dataset and Real reference summary](reports/main_tables/table_01_dataset_task_summary.csv)
+- [summary-method results by release level](reports/main_tables/table_02_main_results_by_method_level.csv)
+- [minimum-release frontier](reports/main_tables/table_03_summit_release_frontier.csv)
+- [S4 Real/SUMMIT/LLM/raw-reference comparison](reports/main_tables/table_04_raw_oracle_tstr.csv)
+- [exact empirical privacy metrics](reports/main_tables/table_05_exact_privacy_metrics.csv)
+- [downstream-model robustness](reports/main_tables/table_06_downstream_model_robustness.csv)
+- [all seed-level analysis rows](reports/supp_tables/supp_table_01_all_analysis_rows.csv)
 
 Metric families include predictive utility and top-k ranking, calibration,
 categorical/numeric fidelity with coverage, dashboard and fairness fidelity,

@@ -47,12 +47,12 @@ TABDDPM_METHODS = ("tabddpm",)
 BASE_COLUMNS = ("dataset_instance", "seed", "summary_level", "method")
 MODEL_KEY_COLUMNS = (*BASE_COLUMNS, "downstream_model")
 
-# Re-fitting the same seeded logistic evaluator can differ in the final few
-# probability bits across multithreaded BLAS reductions.  Keep this exception
-# deliberately narrow: only solver-derived floating metrics get a numerical
-# reproducibility tolerance.  Cards, split metadata, counts, target support,
-# fidelity, disclosure, rank/threshold metrics, and all other fields retain the
-# strict cross-phase comparison below.
+
+
+
+
+
+
 SOLVER_DERIVED_COMPARISON_COLUMNS: dict[str, frozenset[str]] = {
     "model_metrics.csv": frozenset(
         {"auroc", "auprc", "brier", "ece", "auroc_utility_ratio"}
@@ -196,8 +196,8 @@ FAMILY_INSTANCES = {
     "mooc": ("mooc_harvardx_day28_50k",),
 }
 
-# Counts are deliberately fixed to the clean, current processed datasets. Card-level
-# checks below independently verify every released table and numeric-moment key.
+
+
 EXPECTED_ROWS = {
     ("uci", "summary"): {
         "model_metrics.csv": 336,
@@ -1035,7 +1035,7 @@ def _audit_card_contract(
 
     moments = card.get("numeric_moments")
     if not isinstance(moments, list):
-        # The public-release audit already records this malformed field.
+
         return
     fidelity_moments = [
         moment
@@ -1288,10 +1288,10 @@ def _audit_card_references(
     configured_reference_dir = str(config.get("card_reference_dir", "")).strip()
     if configured_reference_dir:
         configured_path = Path(configured_reference_dir)
-        # Absolute run_config paths can become stale after the staging root is
-        # atomically renamed.  The manifest's root-relative path remains the
-        # authoritative, portable locator; for an absolute live path we can
-        # still require it to name the canonical Card store.
+
+
+
+
         if configured_path.is_absolute() and configured_path.exists():
             if configured_path.resolve() != canonical_cards_dir:
                 report.error(
@@ -1485,8 +1485,8 @@ def _audit_access_and_week(
         if method == "real":
             expected_levels = ("RAW", "RAW")
         elif method in ALL_SUMMARY_METHODS:
-            # Summary-only methods retain the Card level even when repeated in
-            # the raw-reference/privacy phase.
+
+
             expected_reference = reported_level
             expected_levels = (reported_level, expected_reference)
             if reported_level not in spec.levels:
@@ -1639,7 +1639,7 @@ def _audit_split_fingerprints_across_phases(
     for (family, kind), phase in phases.items():
         model = phase.tables.get("model_metrics.csv")
         if model is None or not set(required).issubset(model.columns):
-            # Phase-level validation reports missing model tables/columns.
+
             continue
         phase_label = f"{family}-{kind}"
         for (instance_value, seed_value), rows in model.groupby(
@@ -1657,7 +1657,7 @@ def _audit_split_fingerprints_across_phases(
                 for row in rows.to_dict(orient="records")
             }
             if len(pairs) != 1:
-                # The within-phase check reports the detailed inconsistency.
+
                 continue
             pair = next(iter(pairs))
             key = (instance, seed)
@@ -2271,9 +2271,9 @@ def _audit_successful_metrics(
             report,
             f"{spec.label}/results_long.csv successful",
         )
-        # A rank coefficient can be undefined for a constant grouping. Other
-        # dashboard quantities remain required and finite; finite correlations
-        # are range-checked separately.
+
+
+
         if "dashboard_risk_spearman_mean" not in results.columns:
             report.error(f"{spec.label}/results_long.csv: missing dashboard_risk_spearman_mean")
         else:
@@ -2978,7 +2978,7 @@ def _audit_json_cells(tables: Mapping[str, pd.DataFrame], spec: PhaseSpec, repor
                 continue
             for index, value in generated[column].items():
                 if _is_missing(value):
-                    # Multi-row fidelity tables intentionally do not carry target diagnostics.
+
                     continue
                 _strict_json_cell(value, report, f"{spec.label}/{name} row={index} column={column}")
 
@@ -3206,8 +3206,8 @@ def _audit_s4_consistency(phases: Mapping[tuple[str, str], PhaseData], report: A
             for row in raw_model[list(BASE_COLUMNS)].to_dict(orient="records")
         }
         if raw_model_bases != _expected_model_bases(raw.spec):
-            # The phase-level audit already reports precise missing/extra keys.
-            # Do not amplify a still-running phase into one consistency error per table.
+
+
             continue
         for card_key in _expected_card_keys(raw.spec):
             summary_card = summary.cards.get(card_key)
@@ -3386,7 +3386,7 @@ def _audit_paper_table_values(
     name: str,
     report: AuditReport,
 ) -> None:
-    context = f"paper/main_tables/{name}"
+    context = f"reports/main_tables/{name}"
     if frame.empty:
         report.error(f"{context}: table is empty")
         return
@@ -3696,7 +3696,7 @@ def _audit_supplemental_coverage(
 
 
 def _audit_paper(root: Path, report: AuditReport) -> None:
-    paper = root / "paper"
+    paper = root / "reports"
     if not paper.is_dir():
         report.error(f"paper: missing paper directory {paper}")
         return
@@ -3717,7 +3717,7 @@ def _audit_paper(root: Path, report: AuditReport) -> None:
             try:
                 frame = pd.read_csv(csv_path, low_memory=False)
             except Exception as exc:
-                report.error(f"paper/main_tables/{name}: cannot read CSV: {type(exc).__name__}: {exc}")
+                report.error(f"reports/main_tables/{name}: cannot read CSV: {type(exc).__name__}: {exc}")
             else:
                 _audit_paper_table_values(frame, name, report)
             if not markdown_path.is_file() or markdown_path.stat().st_size < 20:
@@ -3729,7 +3729,7 @@ def _audit_paper(root: Path, report: AuditReport) -> None:
             if not figure_path.is_file():
                 report.error(f"paper: missing main figure {figure_path}")
                 continue
-            _audit_png(figure_path, report, f"paper/main_figures/{name}")
+            _audit_png(figure_path, report, f"reports/main_figures/{name}")
 
     analysis_path = paper / "supp_tables" / "supp_table_01_all_analysis_rows.csv"
     if not analysis_path.is_file():

@@ -1,4 +1,4 @@
-"""Information-matched S4 fidelity/utility views of existing evaluation rows.
+"""Fidelity/utility comparisons from existing evaluation rows.
 
 No learner records enter a generator here. Numeric standard-deviation errors
 are merely rescaled using the already released Card, not newly evaluated.
@@ -37,6 +37,16 @@ METHODS = {
     "llm_deepseek": (PAPER_METHOD_LABELS["llm_deepseek"], "#BA699A", "X"),
     "llm_grok": (PAPER_METHOD_LABELS["llm_grok"], "#AD8718", "h"),
 }
+MAIN_METHODS = {
+    "summit": ("SUMMIT (S4)", "#008577", "*"),
+    "llm_chatgpt": METHODS["llm_chatgpt"],
+    "llm_deepseek": METHODS["llm_deepseek"],
+    "llm_grok": METHODS["llm_grok"],
+    "ctgan": ("CTGAN", "#0072B2", "o"),
+    "tvae": ("TVAE", "#D55E00", "s"),
+    "tabddpm": ("TabDDPM", "#7A61A8", "D"),
+}
+ROW_METHODS = {"ctgan", "tvae", "tabddpm"}
 
 
 def _sha(path: Path) -> str:
@@ -49,9 +59,9 @@ def _moment_key(feature, dims, target) -> tuple:
 
 
 def _source_rows(root: Path, name: str) -> pd.DataFrame:
-    rows = pd.read_csv(root / "outputs/main/paper/supp_tables" / name, low_memory=False)
-    # The raw-reference runs repeat cached S4 evaluations. Use exactly one
-    # canonical run per dataset, not duplicate snapshots as extra replications.
+    rows = pd.read_csv(root / "outputs/main/reports/supp_tables" / name, low_memory=False)
+
+
     expected_run = rows.dataset_family.str.lower() + "_summary_grid"
     rows = rows[
         rows.run.eq(expected_run)
@@ -65,15 +75,122 @@ def _source_rows(root: Path, name: str) -> pd.DataFrame:
     return rows
 
 
-def validate_groups(rows: pd.DataFrame) -> None:
+def validate_groups(rows: pd.DataFrame, methods=None) -> None:
+    methods = METHODS if methods is None else methods
     expected = {
         (dataset, seed, method)
         for dataset in DATASETS
         for seed in range(3)
-        for method in METHODS
+        for method in methods
     }
     if set(rows[KEYS].itertuples(index=False, name=None)) != expected:
-        raise ValueError("Exactly nine methods x three datasets x three seeds required")
+        raise ValueError(f"Exactly {len(methods)} methods x three datasets x three seeds required")
+
+
+def prepare_main_fidelity_data(root: Path) -> pd.DataFrame:
+    """Compare seven generators against the same released S4 statistics.
+
+    Reuse evaluated numerical errors and model scores, with one canonical run
+    per method. Raw-row access is retained as metadata, not labeled Card-only.
+    """
+    def source(name):
+        frame = pd.read_csv(root / "outputs/main/reports/supp_tables" / name, low_memory=False)
+        suffix = frame.method.map({
+            method: ("_s4_tabddpm_reference" if method == "tabddpm" else
+                     "_s4_raw_references" if method in ROW_METHODS else "_summary_grid")
+            for method in MAIN_METHODS
+        })
+        expected_run = frame.dataset_family.str.lower() + suffix
+        frame = frame[frame.run.eq(expected_run) & frame.reference_summary_level.eq("S4")].copy()
+        row_access = frame.method.isin(ROW_METHODS)
+        if not frame.access.eq(np.where(row_access, "raw_rows", "summary_only")).all():
+            raise ValueError("Generator access metadata differs from the comparison design")
+        if not frame.summary_level.eq(np.where(row_access, "RAW", "S4")).all():
+            raise ValueError("Unexpected generation profile in the main comparison")
+        return frame
+
+    models = source("raw_model_metrics.csv")
+    models = models[models.downstream_model.isin(MODELS)].copy()
+    numeric = source("raw_numeric_fidelity.csv")
+    cards = _load_cards(root)
+    validate_groups(models, MAIN_METHODS)
+    validate_groups(numeric, MAIN_METHODS)
+    if models.duplicated(KEYS + ["downstream_model"]).any():
+        raise ValueError("Duplicate main-comparison model rows")
+    if not models.evaluation_status.eq("ok").all() or not models.auroc.between(0, 1).all():
+        raise ValueError("Missing main-comparison predictive scores")
+    for frame in (models, numeric):
+        if not frame.group_overlap_count.eq(0).all() or not frame.seed.eq(frame.split_seed).all():
+            raise ValueError("Main comparison must use learner-disjoint paired splits")
+    split_columns = ["train_group_fingerprint", "test_group_fingerprint"]
+    combined = pd.concat([models, numeric], ignore_index=True)
+    if combined[split_columns].isna().any().any() or combined.groupby(
+        ["dataset_family", "seed"]
+    )[split_columns].nunique().ne(1).any().any():
+        raise ValueError("Fidelity and utility must share training and holdout learners")
+
+    manifest = json.loads((root / "LLM/validation_manifest.json").read_text(encoding="utf-8"))
+    results = []
+    for key, group in models.groupby(KEYS):
+        dataset, seed, method = key
+        entry = cards[dataset, seed]
+        card = entry["card"]
+        if len(group) != 3 or set(group.downstream_model) != set(MODELS):
+            raise ValueError("Each cohort requires exactly three downstream models")
+        if not group.n_train.eq(card["n"]).all():
+            raise ValueError("Generator cohort size differs from the S4 reference")
+        if method.startswith("llm_"):
+            records = [r for r in manifest["records"] if
+                       r["dataset_instance"] == group.dataset_instance.iloc[0]
+                       and r["replicate_seed"] == seed and r["provider"] == method[4:]]
+            if len(records) != 1:
+                raise ValueError("Missing evaluated LLM artifact binding")
+            record = records[0]
+            if (record["status"] != "accepted" or record["rows"] != card["n"]
+                    or record["card_sha256"] != entry["reference"]["card_sha256"]
+                    or not group.external_sha256.eq(record["sha256"]).all()):
+                raise ValueError("Saved LLM scores are not bound to the S4 Card")
+        part = numeric[(numeric.dataset_family == dataset) & (numeric.seed == seed)
+                       & (numeric.method == method)].copy()
+        moments = {_moment_key(m["feature"], m.get("group_dims", ""), m.get("at_risk")): m
+                   for m in card["numeric_moments"] if m.get("group_dims", "") != "GLOBAL_CORRELATION"}
+        keys = [_moment_key(r.feature, r.group_dims, r.at_risk) for r in part.itertuples()]
+        if len(keys) != len(set(keys)) or set(keys) != set(moments):
+            raise ValueError("Incomplete or duplicated S4 numerical reference cells")
+        if not part.evaluation_status.eq("evaluated").all():
+            raise ValueError("A main-comparison numeric cell was not evaluated")
+        scales = []
+        for row, moment_key in zip(part.itertuples(), keys):
+            moment = moments[moment_key]
+            if row.reference_group_n != moment["n"] or row.reference_observed_n != moment["n_observed"]:
+                raise ValueError("Numerical support differs from the S4 reference")
+            if moment_key[1] == "" and row.synthetic_group_n != card["n"]:
+                raise ValueError("Numeric evaluation uses a different cohort size")
+            scale = float(moment.get("std", 0) or 0)
+            scales.append(scale if np.isfinite(scale) and scale > 1e-9 else 1.0)
+        if (not np.isfinite(part.mean_scaled_error).all() or part.mean_scaled_error.lt(0).any()
+                or not np.allclose(part.mean_abs_error / scales, part.mean_scaled_error, atol=1e-12, rtol=1e-9)):
+            raise ValueError("Invalid numerical error scaling")
+        target = part[part.group_dims.eq("at_risk")]
+        if target.empty:
+            raise ValueError("Outcome-conditioned numerical cells are required")
+        results.append(dict(zip(KEYS, key)) | {
+            "method_label": MAIN_METHODS[method][0],
+            "access": group.access.iloc[0],
+            "summary_level": group.summary_level.iloc[0],
+            "reference_summary_level": "S4",
+            "target_mean_error": target.mean_scaled_error.mean(),
+            "auroc": group.auroc.mean(),
+            "numeric_coverage": len(part) / len(moments),
+            "numeric_target_cells": len(target),
+            "n_models": len(group),
+            "card_sha256": entry["reference"]["card_sha256"],
+            "card_n": card["n"],
+            "source_run": group.run.iloc[0],
+            "train_group_fingerprint": group.train_group_fingerprint.iloc[0],
+            "test_group_fingerprint": group.test_group_fingerprint.iloc[0],
+        })
+    return pd.DataFrame(results)
 
 
 def _load_cards(root: Path) -> dict:
@@ -351,41 +468,41 @@ def _save(fig, output: Path, stem: str) -> None:
 
 
 def fidelity_utility_figure(rows: pd.DataFrame, output: Path, data: Path) -> None:
-    validate_groups(rows)
+    validate_groups(rows, MAIN_METHODS)
     if rows.duplicated(KEYS).any() or not rows.numeric_coverage.eq(1).all():
         raise ValueError(
             "Exactly one fully covered observation per replicate is required"
         )
     configure()
-    fig, axes = plt.subplots(1, 3, figsize=(10.1, 4.25), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(10.1, 4.65), sharey=True)
     for index, (dataset, ax) in enumerate(zip(DATASETS, axes)):
         part = rows[rows.dataset_family.eq(dataset)]
-        for method, (label, color, marker) in METHODS.items():
+        for method, (label, color, marker) in MAIN_METHODS.items():
             values = part[part.method.eq(method)]
             size = 150 if method == "summit" else 65
             ax.scatter(
                 values.target_mean_error,
                 values.auroc,
                 s=22,
-                color=color,
+                facecolors="none" if method in ROW_METHODS else color,
                 marker=marker,
                 alpha=0.32,
-                edgecolors="none",
+                edgecolors=color if method in ROW_METHODS else "none",
                 zorder=2,
             )
             ax.scatter(
                 values.target_mean_error.mean(),
                 values.auroc.mean(),
                 s=size,
-                color=color,
+                facecolors="white" if method in ROW_METHODS else color,
                 marker=marker,
-                edgecolors="white",
-                linewidths=0.65,
+                edgecolors=color if method in ROW_METHODS else "white",
+                linewidths=1.35 if method in ROW_METHODS else 0.65,
                 zorder=5,
             )
         ax.set_xscale("symlog", linthresh=0.001, linscale=0.7)
         ax.set_xlim(-0.00018, max(0.1, part.target_mean_error.max() * 1.2))
-        ticks = [0, 0.001, 0.01, 0.1, 1]
+        ticks = [0, 0.001, 0.01, 0.1, 1, 5, 10]
         ax.set_xticks([tick for tick in ticks if tick <= ax.get_xlim()[1]])
         ax.xaxis.set_major_formatter(
             FuncFormatter(lambda v, _: "0" if v == 0 else f"{v:g}")
@@ -397,30 +514,37 @@ def fidelity_utility_figure(rows: pd.DataFrame, output: Path, data: Path) -> Non
         ax.set_title(f"{'ABC'[index]}  {dataset}", loc="left", fontweight="bold")
         ax.set_xlabel("Outcome-conditioned mean error\n(lower is better)", labelpad=9)
     axes[0].set_ylabel("Real-holdout AUROC\n(higher is better)", labelpad=10)
-    handles = [
+    def legend_handles(methods):
+        return [
         Line2D(
             [],
             [],
             marker=marker,
             color=color,
+            markerfacecolor="white" if key in ROW_METHODS else color,
             linestyle="",
             markersize=10 if key == "summit" else 7,
             label=label,
         )
-        for key, (label, color, marker) in METHODS.items()
-    ]
+        for key, (label, color, marker) in MAIN_METHODS.items() if key in methods
+        ]
     fig.legend(
-        handles=handles,
+        handles=legend_handles(set(MAIN_METHODS) - ROW_METHODS),
+        title="Summary Card access (S4)",
         loc="lower center",
-        bbox_to_anchor=(0.52, -0.015),
-        ncol=3,
+        bbox_to_anchor=(0.52, 0.085),
+        ncol=2,
         frameon=False,
-        fontsize=10.6,
-        columnspacing=2.0,
+        fontsize=10,
+        title_fontsize=10,
+        columnspacing=1.6,
         handletextpad=0.5,
-        labelspacing=0.8,
+        labelspacing=0.55,
     )
-    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.38, top=0.91, wspace=0.18)
+    fig.legend(handles=legend_handles(ROW_METHODS), title="Learner-row access",
+               loc="lower center", bbox_to_anchor=(0.52, -0.025), ncol=3,
+               frameon=False, fontsize=10, title_fontsize=10, columnspacing=2.0)
+    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.42, top=0.94, wspace=0.18)
     data.mkdir(parents=True, exist_ok=True)
     rows.to_csv(data / f"{MAIN_STEM}.csv", index=False)
     _save(fig, output, MAIN_STEM)
@@ -523,7 +647,7 @@ def fidelity_breakdown_figure(rows: pd.DataFrame, output: Path, data: Path) -> N
                     fontsize=10,
                     color="white" if norm(value) > 0.68 else "#1E3543",
                 )
-        # Colorbars are positioned after the final subplot layout below.
+
         axes[2, column]._fidelity_mesh = mesh
     fig.subplots_adjust(
         left=0.225, right=0.99, top=0.93, bottom=0.085, hspace=0.45, wspace=0.16
@@ -546,6 +670,7 @@ def fidelity_breakdown_figure(rows: pd.DataFrame, output: Path, data: Path) -> N
 
 
 def build_fidelity_figures(output_dir: Path, data_dir: Path, root: Path) -> None:
-    main, details = prepare_fidelity_data(root)
+    main = prepare_main_fidelity_data(root)
     fidelity_utility_figure(main, output_dir, data_dir)
+    _, details = prepare_fidelity_data(root)
     fidelity_breakdown_figure(details, output_dir, data_dir)

@@ -64,8 +64,8 @@ def reconstruct_games(train, spec, seed, level, policy, private_dir):
     private_dir.mkdir(parents=True, exist_ok=True)
     for number, target in enumerate(targets):
         for bit in (0, 1):
-            # Challenger alone sees y. Attacker gets one counterfactual Card
-            # and X, never original outcomes or the original comparison Card.
+
+
             game = shuffled.copy()
             game.loc[target, spec.target_col] = bit
             card, _ = build_summary_card(game, spec, level, policy)
@@ -126,7 +126,7 @@ def main():
     previous = previous[previous.attack.eq(ATTACKS[0])].copy()
     if len(previous) != 36:
         raise ValueError("Original Gaussian results must be complete and preserved")
-    raw_path = ROOT / "outputs/main/paper/supp_tables/raw_privacy_metrics.csv"
+    raw_path = ROOT / "outputs/main/reports/supp_tables/raw_privacy_metrics.csv"
     raw = pd.read_csv(raw_path)
     frozen = {
         p.relative_to(ROOT).as_posix(): sha(p)

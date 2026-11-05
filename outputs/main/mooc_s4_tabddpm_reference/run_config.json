@@ -54,7 +54,7 @@
   "card_storage": "verified_sha256_reference",
   "card_reference_dir": "outputs/main/mooc_summary_grid/cards",
   "downstream_reporting": "per_model_plus_unweighted_macro_average",
-  "synthetic_input_dir": "C:\\Users\\Administrator\\Desktop\\summary-only-synthetic-learner-cohort\\outputs\\.main.incomplete\\.synthetic_cache\\mooc_harvardx_day28_50k",
+  "synthetic_input_dir": "outputs/.main.incomplete/.synthetic_cache/mooc_harvardx_day28_50k",
   "synthetic_cache_dir": "",
   "raw_oracle_cache_provenance": "required_content_addressed_sidecar",
   "cached_artifact_materialization": "exact_byte_copy",

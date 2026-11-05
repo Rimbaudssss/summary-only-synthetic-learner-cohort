@@ -30,7 +30,7 @@ from summit_la.visualization.summary_attacks import load_summary_attacks
 
 
 def main():
-    rows = load_summary_attacks(ROOT)
+    rows = load_summary_attacks(ROOT, verify_replay_inputs=True)
     counts = {
         "membership_scores": 0,
         "paired_secret_trials": 0,
@@ -79,7 +79,7 @@ def main():
                 np.testing.assert_array_equal(correct, games.correct.astype(bool))
                 assert abs(correct.mean() - row.primary_value) < 1e-12
                 counts["paired_secret_trials"] += len(games)
-                # Re-solve both worlds for target 0, chosen before seeing scores.
+
                 target = int(targets[0])
                 for bit in (0, 1):
                     challenge = shuffled.copy()
@@ -114,8 +114,8 @@ def main():
                         np.testing.assert_allclose(
                             expected, scores, atol=1e-12, rtol=1e-12
                         )
-                        # Refit one fixed candidate from each class; all scores
-                        # above are independently checked from saved weights.
+
+
                         selected = [0, len(pools.members)]
                         attack = ZeroKnowledgeAggregateAttack(
                             card,
@@ -123,8 +123,8 @@ def main():
                             workers=1,
                         )
                         replay, _ = attack.score(candidates.iloc[selected])
-                        # Published fits are sequential so candidate-local
-                        # optimization cannot share a concurrent random stream.
+
+
                         difference = float(np.max(np.abs(replay - scores[selected])))
                         counts["max_zk_refit_probability_difference"] = max(
                             counts["max_zk_refit_probability_difference"], difference

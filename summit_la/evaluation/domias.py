@@ -89,8 +89,8 @@ class DensityEncoder:
         columns = []
         for col, levels in self.levels.items():
             values = p[col].astype(str).to_numpy()
-            # Full one-hot preserves label permutation invariance. The common
-            # singular direction is explicitly regularized, never silently dropped.
+
+
             columns.extend([(values == level).astype(float) for level in levels])
             columns.append((~np.isin(values, levels)).astype(float))
         for col, (median, scale) in self.numeric.items():
@@ -190,8 +190,8 @@ def density_attack(reference, synthetic, candidates, spec, device="cpu"):
     """Labels and private generator-training rows are deliberately not inputs."""
     encoder = DensityEncoder().fit(reference, synthetic, spec)
     r, s, q = [encoder.transform(f) for f in (reference, synthetic, candidates)]
-    # Remove only dimensions constant on BOTH fit sources. No candidate access.
-    # Unseen nominal values retain the all-zero known-category representation.
+
+
     keep = np.ptp(np.concatenate([r, s]), axis=0) > 1e-12
     r, s, q = r[:, keep], s[:, keep], q[:, keep]
     if not r.shape[1]:

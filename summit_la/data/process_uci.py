@@ -117,8 +117,8 @@ def process_uci_student(
     if subjects == "both":
         df[SPLIT_GROUP_COL] = df.apply(_official_student_group_id, axis=1)
     else:
-        # A single subject file contains one record per enrollment, so every
-        # row is its own learner-level split group.
+
+
         df[SPLIT_GROUP_COL] = df["learner_id"]
     df["course_id"] = df["subject"].map({"mat": "Mathematics", "por": "Portuguese"}).fillna(df["subject"])
     df["at_risk"] = (df["G3"] < 10).astype(int)

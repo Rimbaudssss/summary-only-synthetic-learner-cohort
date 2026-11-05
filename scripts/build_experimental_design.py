@@ -78,15 +78,15 @@ def build() -> None:
             joinstyle="round", zorder=2,
         ))
 
-    # Connections are drawn beneath all nodes, with the private holdout routed
-    # around the entire generation and development area.
+
+
     edge([(205, 417), (205, 445)], BLUE)
     edge([(205, 570), (205, 635)], BLUE)
     edge([(40, 507), (20, 507), (20, 884), (40, 884)], BLUE)
     edge([(370, 675), (397, 675), (397, 353), (430, 353)], TEAL)
     edge([(370, 675), (397, 675), (397, 735), (430, 735)], AMBER)
     edge([(370, 675), (397, 675), (397, 884), (430, 884)], BLUE)
-    # A bracket spans all four tiers; the second arrow begins at S4 only.
+
     line(733, 192, 738, 192, TEAL, 1.4)
     line(738, 192, 738, 544, TEAL, 1.4)
     line(733, 544, 738, 544, TEAL, 1.4)
@@ -101,7 +101,7 @@ def build() -> None:
     edge([(1145, 884), (1200, 884), (1200, 744), (1225, 744)], BLUE)
     edge([(205, 928), (205, 1015), (1614, 1015), (1614, 652), (1575, 652)], BLUE, lw=2)
 
-    # Stage labels, not an embedded overall figure title.
+
     text(40, 32, "01  INSTITUTIONAL TASKS", 16, BLUE, "bold")
     text(430, 32, "02  CONTROLLED GENERATION", 16, TEAL, "bold")
     text(1225, 32, "03  DEVELOPMENT + TEST", 16, BLUE, "bold")
@@ -109,7 +109,7 @@ def build() -> None:
     line(430, 77, 1145, 77, TEAL, 1.7)
     line(1225, 77, 1575, 77, BLUE, 1.7)
 
-    # Institutional tasks: no implication that all three have a strict landmark.
+
     box(40, 110, 330, 307, PALE_BLUE, "#B8CBDC")
     text(60, 128, "Three binary learner-risk tasks", 12.5, BLUE, "bold")
     text(60, 170, "UCI Student Performance", 13.5, INK, "bold")
@@ -134,7 +134,7 @@ def build() -> None:
     text(205, 857, "Protected real holdout", 16, BLUE, "bold", "center")
     text(205, 892, "Never used for synthesis or selection", 11.6, align="center")
 
-    # Aggregate-only arm: one family of Cards, two controlled comparisons.
+
     box(430, 110, 715, 528, PALE_TEAL, "#9BC4BE", lw=1.5, zorder=1)
     text(450, 129, "AGGREGATE-ONLY ACCESS  /  TRAINING-ONLY SUMMARY CARDS", 12.0, TEAL, "bold")
     text(450, 154, "One global configuration frozen after auxiliary calibration", 10.8, MUTED)
@@ -171,7 +171,7 @@ def build() -> None:
     text(460, 585, "S3 control: same compiler, numeric evidence on / off  ·  OULAD + MOOC",
          12.1, TEAL)
 
-    # Contextual row-access comparisons are not portrayed as external compilers.
+
     box(430, 684, 715, 102, PALE_AMBER, "#D8B98D")
     text(450, 702, "INSTITUTIONAL ROW-TRAINED GENERATORS", 12.7, AMBER, "bold")
     text(450, 738, "CTGAN · TVAE  (300 epochs)       TabDDPM  (5,000 updates)", 14)
@@ -180,8 +180,8 @@ def build() -> None:
     text(450, 857, "REAL-TRAINED REFERENCE", 12.7, BLUE, "bold")
     text(450, 893, "Same model families, trained on real institutional training data", 13.6)
 
-    # Development receives only synthetic cohorts. Pipeline choice does not use
-    # a real validation set or a metric computed on the protected real holdout.
+
+
     box(1225, 110, 350, 340, PALE_TEAL, TEAL, lw=1.5)
     text(1245, 130, "Synthetic-only development", 13.9, TEAL, "bold")
     text(1245, 177, "Cohort validation", 13.5, INK, "bold")
@@ -207,8 +207,8 @@ def build() -> None:
     text(1245, 894, "Fidelity + coverage · runtime", 12.8)
     text(1245, 929, "Card attacks ≠ synthetic-cohort attacks", 11.4)
 
-    # Fail on a text block crossing its enclosing node, rather than relying only
-    # on the final visual inspection.  Header text outside boxes is intentional.
+
+
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     overflow = []
@@ -227,9 +227,10 @@ def build() -> None:
     if overflow:
         raise RuntimeError(f"Text exceeds diagram nodes: {overflow!r}")
 
-    # Save paths rather than rasterizing glyphs, then convert *that SVG* to PDF.
-    svg_path = ROOT / "experimental_design.svg"
-    pdf_path = ROOT / "experimental_design.pdf"
+
+    svg_path = ROOT / "results" / "experimental_design.svg"
+    pdf_path = ROOT / "results" / "experimental_design.pdf"
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(svg_path, format="svg", facecolor="white", metadata={"Date": None})
     plt.close(fig)
     with fitz.open(svg_path) as svg_document:

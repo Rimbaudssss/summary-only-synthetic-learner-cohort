@@ -1,0 +1,97 @@
+method,seed,endpoint,unit,display_value
+ctgan,0,domias_auroc,AUROC,0.4916643333333333
+ctgan,0,inference_outcome_excess,percentage points,0.4400335008375224
+ctgan,0,inference_protected_excess,percentage points,1.4008375209380215
+ctgan,0,learned_mia_auroc,AUROC,0.504778335883774
+ctgan,1,domias_auroc,AUROC,0.5152353333333334
+ctgan,1,inference_outcome_excess,percentage points,-0.8666666666666675
+ctgan,1,inference_protected_excess,percentage points,-0.336683417085428
+ctgan,1,learned_mia_auroc,AUROC,0.5072479011809465
+ctgan,2,domias_auroc,AUROC,0.4813526666666667
+ctgan,2,inference_outcome_excess,percentage points,0.46917922948073915
+ctgan,2,inference_protected_excess,percentage points,0.8033500837520967
+ctgan,2,learned_mia_auroc,AUROC,0.4851997457724131
+llm_chatgpt,0,domias_auroc,AUROC,0.48944133333333323
+llm_chatgpt,0,inference_outcome_excess,percentage points,1.042546063651591
+llm_chatgpt,0,inference_protected_excess,percentage points,-1.1666666666666676
+llm_chatgpt,0,learned_mia_auroc,AUROC,0.48083184022288994
+llm_chatgpt,1,domias_auroc,AUROC,0.520228
+llm_chatgpt,1,inference_outcome_excess,percentage points,2.778391959798995
+llm_chatgpt,1,inference_protected_excess,percentage points,1.1067001675041859
+llm_chatgpt,1,learned_mia_auroc,AUROC,0.4999571836906475
+llm_chatgpt,2,domias_auroc,AUROC,0.4822953333333333
+llm_chatgpt,2,inference_outcome_excess,percentage points,0.9324958123953103
+llm_chatgpt,2,inference_protected_excess,percentage points,-0.13417085427135747
+llm_chatgpt,2,learned_mia_auroc,AUROC,0.49493337727161774
+llm_deepseek,0,domias_auroc,AUROC,0.48370399999999997
+llm_deepseek,0,inference_outcome_excess,percentage points,-0.9033500837520932
+llm_deepseek,0,inference_protected_excess,percentage points,0.833333333333334
+llm_deepseek,0,learned_mia_auroc,AUROC,0.5140728462328391
+llm_deepseek,1,domias_auroc,AUROC,0.5137753333333334
+llm_deepseek,1,inference_outcome_excess,percentage points,1.905862646566166
+llm_deepseek,1,inference_protected_excess,percentage points,0.09916247906197607
+llm_deepseek,1,learned_mia_auroc,AUROC,0.501622949841334
+llm_deepseek,2,domias_auroc,AUROC,0.48189449999999995
+llm_deepseek,2,inference_outcome_excess,percentage points,3.379229480737019
+llm_deepseek,2,inference_protected_excess,percentage points,2.1417085427135683
+llm_deepseek,2,learned_mia_auroc,AUROC,0.4981287640884489
+llm_grok,0,domias_auroc,AUROC,0.4938883333333333
+llm_grok,0,inference_outcome_excess,percentage points,-0.5000000000000041
+llm_grok,0,inference_protected_excess,percentage points,0.6025125628140726
+llm_grok,0,learned_mia_auroc,AUROC,0.4798802835955321
+llm_grok,1,domias_auroc,AUROC,0.521568
+llm_grok,1,inference_outcome_excess,percentage points,2.110050251256279
+llm_grok,1,inference_protected_excess,percentage points,3.978391959798996
+llm_grok,1,learned_mia_auroc,AUROC,0.4979672498253411
+llm_grok,2,domias_auroc,AUROC,0.48513633333333334
+llm_grok,2,inference_outcome_excess,percentage points,0.9691792294807396
+llm_grok,2,inference_protected_excess,percentage points,-1.4125628140703526
+llm_grok,2,learned_mia_auroc,AUROC,0.48415796431066555
+summit,0,domias_auroc,AUROC,0.494385
+summit,0,inference_outcome_excess,percentage points,-0.9058626465661653
+summit,0,inference_protected_excess,percentage points,1.9675041876046888
+summit,0,learned_mia_auroc,AUROC,0.49360255631591804
+summit,1,domias_auroc,AUROC,0.5117056666666667
+summit,1,inference_outcome_excess,percentage points,2.540033500837524
+summit,1,inference_protected_excess,percentage points,-1.2708542713567843
+summit,1,learned_mia_auroc,AUROC,0.5014129155829399
+summit,2,domias_auroc,AUROC,0.48345550000000004
+summit,2,inference_outcome_excess,percentage points,-1.673366834170853
+summit,2,inference_protected_excess,percentage points,-1.110050251256278
+summit,2,learned_mia_auroc,AUROC,0.4971822702372836
+summit_s3,0,domias_auroc,AUROC,0.48839799999999994
+summit_s3,0,inference_outcome_excess,percentage points,2.209212730318255
+summit_s3,0,inference_protected_excess,percentage points,-1.5991624790619774
+summit_s3,0,learned_mia_auroc,AUROC,0.4942427036185955
+summit_s3,1,domias_auroc,AUROC,0.5120633333333333
+summit_s3,1,inference_outcome_excess,percentage points,-0.7691792294807395
+summit_s3,1,inference_protected_excess,percentage points,-1.1092127303182597
+summit_s3,1,learned_mia_auroc,AUROC,0.5093249501864431
+summit_s3,2,domias_auroc,AUROC,0.4906523333333333
+summit_s3,2,inference_outcome_excess,percentage points,2.1316582914572875
+summit_s3,2,inference_protected_excess,percentage points,3.950083752093805
+summit_s3,2,learned_mia_auroc,AUROC,0.5144686962702961
+tabddpm,0,domias_auroc,AUROC,0.5561950000000001
+tabddpm,0,inference_outcome_excess,percentage points,1.8708542713567848
+tabddpm,0,inference_protected_excess,percentage points,4.652596314907876
+tabddpm,0,learned_mia_auroc,AUROC,0.5782335640598301
+tabddpm,1,domias_auroc,AUROC,0.5714466666666667
+tabddpm,1,inference_outcome_excess,percentage points,-0.5324958123953097
+tabddpm,1,inference_protected_excess,percentage points,7.873534338358457
+tabddpm,1,learned_mia_auroc,AUROC,0.5810045161654167
+tabddpm,2,domias_auroc,AUROC,0.5193930000000001
+tabddpm,2,inference_outcome_excess,percentage points,0.4391959798994944
+tabddpm,2,inference_protected_excess,percentage points,5.79179229480737
+tabddpm,2,learned_mia_auroc,AUROC,0.5690048043399577
+tvae,0,domias_auroc,AUROC,0.5113763333333333
+tvae,0,inference_outcome_excess,percentage points,0.20502512562813693
+tvae,0,inference_protected_excess,percentage points,-0.5641541038525988
+tvae,0,learned_mia_auroc,AUROC,0.5205671391547351
+tvae,1,domias_auroc,AUROC,0.49046266666666666
+tvae,1,inference_outcome_excess,percentage points,1.3708542713567844
+tvae,1,inference_protected_excess,percentage points,4.185929648241204
+tvae,1,learned_mia_auroc,AUROC,0.5001021930590978
+tvae,2,domias_auroc,AUROC,0.5052833333333333
+tvae,2,inference_outcome_excess,percentage points,2.4092127303182553
+tvae,2,inference_protected_excess,percentage points,1.7058626465661622
+tvae,2,learned_mia_auroc,AUROC,0.5092286982988644

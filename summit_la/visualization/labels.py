@@ -22,6 +22,6 @@ PRIVACY_METHODS = [
     "tabddpm",
 ]
 
-# Keep the frozen seven-method attack archive unchanged. Publication now also
-# includes the independently evaluated S3 artifact from the same reporting split.
+
+
 PRIVACY_VARIANTS = ["summit_s3", *PRIVACY_METHODS]

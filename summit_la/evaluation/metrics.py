@@ -54,8 +54,8 @@ def summary_fidelity(syn: pd.DataFrame, card: SummaryCard) -> List[Dict[str, Any
                 "released_cell_normalized_l1": l1,
                 "released_cell_mae": mae,
                 "released_cell_max_abs_error": max_abs,
-                # Backwards-compatible aliases used by the plotting code. Their
-                # semantics are now explicitly released-cell-only.
+
+
                 "normalized_l1": l1,
                 "cell_mae": mae,
                 "max_abs_error": max_abs,
@@ -118,9 +118,9 @@ def numeric_moment_fidelity(syn: pd.DataFrame, card: SummaryCard) -> List[Dict[s
     if not card.numeric_moments:
         return []
     rows: List[Dict[str, Any]] = []
-    # Iterate over the original records. Constructing a mixed DataFrame and then
-    # using iterrows coerces integer target keys to floats (0 -> 0.0), which made
-    # every conditional row miss when compared through strings.
+
+
+
     for moment in card.numeric_moments:
         m = dict(moment)
         if str(m.get("group_dims", "")) == "GLOBAL_CORRELATION":
@@ -136,16 +136,16 @@ def numeric_moment_fidelity(syn: pd.DataFrame, card: SummaryCard) -> List[Dict[s
                 missing_dims.append(d)
                 continue
             reference_key = _canonical_group_value(m[d], numeric=d == card.target_col)
-            # Compare inside the mapper. Comparing a Series of tuple keys with a
-            # tuple scalar lets pandas/NumPy interpret the tuple as a length-two
-            # array, which raises a broadcasting error once an earlier dimension
-            # has already reduced ``sub`` to zero rows.
+
+
+
+
             key_mask = sub[d].map(
                 lambda value: _canonical_group_value(value, numeric=d == card.target_col) == reference_key
             ).astype(bool)
             sub = sub.loc[key_mask]
         if missing_dims:
-            # Do not report errors computed over a partially filtered population.
+
             sub = syn.iloc[0:0]
         x = pd.to_numeric(sub[feature], errors="coerce")
         obs = x.dropna()
@@ -309,9 +309,9 @@ def disclosure_metrics(
     spec: DatasetSpec,
     min_cell: int = 10,
 ) -> Dict[str, Any]:
-    # Freshly built cards carry evaluator-only aggregate diagnostics containing
-    # pre-suppression minima. These minima are deliberately omitted from
-    # serialized/public cards; loaded cards fall back to public diagnostics.
+
+
+
     report_records = getattr(card, "_evaluation_release_report", card.release_report)
     reports = pd.DataFrame(report_records)
 

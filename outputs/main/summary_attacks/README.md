@@ -43,7 +43,8 @@ python -B scripts/audit_recent_summary_attacks.py
 python -B scripts/build_privacy_supplement.py --summary-only
 ```
 
-Figure S8 is `paper/lak2027/draft/figures/supp_fig_08_summary_attacks.pdf`,
-with matching PNG, caption TXT, and per-seed CSV. Table S9 consolidates all
+The retained summary figure is `results/figures/fig_06_summary_disclosure.png`;
+its source CSV is in `results/figure_data`, and its standalone description is
+in `summit_la/visualization/figure_captions.json`. Table S9 consolidates all
 three attacks and membership TPR at empirical 1% FPR. Near-chance scores are
 not privacy guarantees; reconstruction's limited target budget bounds power.

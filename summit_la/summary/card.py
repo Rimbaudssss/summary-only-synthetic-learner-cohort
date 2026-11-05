@@ -198,9 +198,9 @@ def _add_numeric_moments(
     if not released.empty:
         frames.append(released)
 
-    # The public card records aggregate release burden, never the identities or
-    # observed counts of suppressed feature/group rows.  The raw minimum is kept
-    # only on the in-memory evaluator copy used by disclosure_metrics.
+
+
+
     public_report = {k: v for k, v in report.items() if k != "min_cell_raw"}
     card.release_report.append(public_report)
     card.__dict__.setdefault("_evaluation_release_report", []).append(report)
@@ -253,7 +253,7 @@ def build_summary_card(
             _add_table(card, work, [col], policy, f"marginal::{col}")
 
     if level in {"S2", "S3", "S4"}:
-        # Stable Summary Card table namespace, not a public generator method.
+
         for col in spec.categorical_cols:
             _add_table(card, work, [col, spec.target_col], policy, f"group_outcome::{col}")
 
@@ -262,9 +262,9 @@ def build_summary_card(
             if a in spec.categorical_cols and b in spec.categorical_cols:
                 _add_table(card, work, [a, b, spec.target_col], policy, f"intersection::{a}::{b}")
 
-    # S1 and S2 release global moments only. S3 adds target-conditioned
-    # numerical moments, isolating their utility from the selected
-    # intersection-by-target tables that are added only at S4.
+
+
+
     numeric_frames: List[pd.DataFrame] = []
     if level in SUMMARY_LEVEL_SET and spec.numeric_cols and include_global_numeric:
         _add_numeric_moments(
@@ -289,9 +289,9 @@ def build_summary_card(
         )
 
     if numeric_frames:
-        # Keep records from different conditioning hierarchies sparse. Concatenating
-        # heterogeneous frames introduces NaN placeholders for dimensions that do
-        # not apply to a record, which in turn produces non-standard JSON.
+
+
+
         card.numeric_moments = [
             record
             for frame in numeric_frames

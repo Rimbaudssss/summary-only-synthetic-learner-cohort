@@ -1,0 +1,17 @@
+* text=auto
+*.py text eol=lf
+*.sbatch text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+.gitignore text eol=lf
+*.json -text
+*.csv -text
+*.svg -text
+*.png binary
+*.gz binary
+/data export-ignore
+/run_logs export-ignore
+/.venv export-ignore
+/.pytest_cache export-ignore
+/**/__pycache__ export-ignore

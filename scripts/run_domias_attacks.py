@@ -135,7 +135,7 @@ def main():
     p = protocol(device)
     digest = hashlib.sha256(json.dumps(p, sort_keys=True).encode()).hexdigest()
     write_json(base / "protocol.json", dict(p, protocol_sha256=digest))
-    raw = pd.read_csv(ROOT / "outputs/main/paper/supp_tables/raw_privacy_metrics.csv")
+    raw = pd.read_csv(ROOT / "outputs/main/reports/supp_tables/raw_privacy_metrics.csv")
     raw = raw[raw.method.isin(PRIVACY_METHODS)].copy()
     if len(raw) != 63 or raw.duplicated(["dataset_family", "seed", "method"]).any():
         raise ValueError("Expected exactly 63 main synthetic cohorts, no ablations")

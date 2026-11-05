@@ -265,8 +265,8 @@ class ConditionalMomentSampler:
             options = ", ".join(sorted(valid_modes))
             raise ValueError(f"hierarchy_mode must be one of: {options}")
 
-        # S1 and S2 do not release conditional numeric information. Fail closed if
-        # an externally supplied card contains records beyond that contract.
+
+
         if str(self.card.level).upper() in _GLOBAL_ONLY_LEVELS:
             return [[]]
 
